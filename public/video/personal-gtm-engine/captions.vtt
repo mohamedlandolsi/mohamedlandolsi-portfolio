@@ -1,129 +1,160 @@
 WEBVTT
 
-00:00:00.360 --> 00:00:02.490
-Good outbound comes down to three things.
+00:00:00.150 --> 00:00:01.731
+Most outbound is spray and pray.
 
-00:00:02.980 --> 00:00:06.940
-The right company. The right person.
-And the right first line.
+00:00:02.150 --> 00:00:05.771
+This engine finds the right startups,
+writes to the right founder,
 
-00:00:07.450 --> 00:00:12.510
-The Personal GTM Engine does the research
-and leaves the final call to a human.
+00:00:06.070 --> 00:00:08.066
+and then it stops.
 
-00:00:13.460 --> 00:00:16.600
-It runs in eight stages.
-It discovers companies,
+00:00:08.310 --> 00:00:09.990
+Because a human sends.
 
-00:00:16.990 --> 00:00:20.230
-filters them with plain rules,
-scores them, and enriches them.
+00:00:10.483 --> 00:00:12.653
+This is my Personal GTM Engine.
 
-00:00:20.730 --> 00:00:23.440
-Then it finds the founder
-and drafts a first message.
+00:00:12.963 --> 00:00:16.478
+Built on n8n, Neon, Clay and HubSpot.
 
-00:00:23.930 --> 00:00:28.170
-A human reviews every draft, and
-approved work goes straight into HubSpot.
+00:00:16.963 --> 00:00:19.923
+Running cost: zero dollars a month.
 
-00:00:29.130 --> 00:00:31.950
-The rule is simple.
-No AI before the gates.
+00:00:20.350 --> 00:00:21.190
+Eight stages.
 
-00:00:32.440 --> 00:00:36.340
-In one run, 377 YC companies came in.
+00:00:21.470 --> 00:00:23.732
+Free, rule-based steps run first.
 
-00:00:36.830 --> 00:00:43.140
-Time zone, activity, and team size filters cut that
-down to 23 before a single credit was spent.
+00:00:24.030 --> 00:00:27.388
+Credits and AI only come in
+once an account has earned it.
 
-00:00:44.130 --> 00:00:45.810
-Only the survivors cost anything.
+00:00:27.630 --> 00:00:30.190
+And every stage ends in front of a human.
 
-00:00:46.300 --> 00:00:49.420
-A free website scan detects their CRM and tools.
+00:00:30.650 --> 00:00:33.961
+In one run, three hundred
+seventy-seven companies came in.
 
-00:00:49.900 --> 00:00:54.130
-Clay adds a research summary and a dated trigger
-for one credit per account.
+00:00:34.170 --> 00:00:36.844
+Plain code dropped all but twenty-three.
 
-00:00:54.660 --> 00:00:59.660
-Founders come from the company's YC page,
-accepted only when the domain matches,
+00:00:37.130 --> 00:00:40.214
+Wrong timezone, inactive, wrong size.
 
-00:01:00.140 --> 00:01:03.720
-and Clay's email waterfall verified 19 out of 20.
+00:00:40.490 --> 00:00:41.892
+Zero credits spent.
 
-00:01:04.700 --> 00:01:08.740
-Drafts are written by free models,
-falling back from Groq to Gemini,
+00:00:42.170 --> 00:00:43.770
+Zero AI calls.
 
-00:01:09.110 --> 00:01:11.060
-with a template as the last resort.
+00:00:44.250 --> 00:00:47.015
+Every account gets a score
+from zero to a hundred,
 
-00:01:11.550 --> 00:01:13.650
-Every draft passes a strict validator.
+00:00:47.210 --> 00:00:48.920
+and you can read why.
 
-00:01:14.140 --> 00:01:17.420
-No invented numbers.
-Only tools seen on their site.
+00:00:49.450 --> 00:00:53.312
+Fit, budget signal,
+automation need, timezone,
 
-00:01:17.920 --> 00:01:20.230
-And never pitching a company its own product.
+00:00:53.530 --> 00:00:54.402
+reachability.
 
-00:01:20.730 --> 00:01:22.980
-In the latest run, 8 of 8 passed.
+00:00:54.890 --> 00:00:56.650
+No black box.
 
-00:01:23.930 --> 00:01:25.240
-Then a human steps in.
+00:00:57.117 --> 00:00:59.209
+The hardest bug wasn't the AI.
 
-00:01:25.740 --> 00:01:29.800
-Every draft lands in a private review console
-with the reasoning behind it.
+00:00:59.677 --> 00:01:04.411
+Searching for a company called
+Twenty returned complete strangers.
 
-00:01:30.290 --> 00:01:32.190
-Why this person, and why now.
+00:01:05.517 --> 00:01:09.117
+Now founders come from the
+company's own YC page,
 
-00:01:32.690 --> 00:01:36.160
-You approve, edit, or reject.
-There's no send button.
+00:01:09.197 --> 00:01:12.637
+and only count if that page
+lists the same website.
 
-00:01:36.660 --> 00:01:39.960
-Messages go out by hand,
-and every decision is logged.
+00:01:13.083 --> 00:01:14.260
+Then the drafting.
 
-00:01:40.930 --> 00:01:46.090
-Once a draft is approved, the company, the contact,
-and a deal are created in HubSpot.
+00:01:14.523 --> 00:01:17.637
+The model only sees facts
+from the company's own site.
 
-00:01:46.580 --> 00:01:51.160
-Deal stages sync back every 30 minutes,
-and a second run writes nothing new.
+00:01:18.043 --> 00:01:21.100
+If one model fails, the
+next one takes over.
 
-00:01:52.130 --> 00:01:53.940
-The whole stack runs on free tiers.
+00:01:21.483 --> 00:01:27.782
+In the last run, twenty-six calls failed,
+and all eight drafts still landed.
 
-00:01:54.440 --> 00:01:57.780
-n8n, Neon, Vercel, Clay, Groq, and HubSpot.
+00:01:28.283 --> 00:01:32.763
+A validator rejects invented
+numbers, tools they don't use,
 
-00:01:58.260 --> 00:02:00.300
-Total cost: $0 a month.
+00:01:32.763 --> 00:01:35.483
+and pitching a company its own product.
 
-00:02:01.300 --> 00:02:02.390
-The results so far.
+00:01:35.983 --> 00:01:38.747
+Every draft waits in my review console.
 
-00:02:02.940 --> 00:02:07.800
-49 accounts scored, 37 verified founder emails,
-42 drafts, 7 deals in HubSpot,
+00:01:39.263 --> 00:01:40.628
+Eleven in review.
 
-00:02:07.800 --> 00:02:12.680
-and 0 messages sent without approval.
+00:01:41.023 --> 00:01:42.781
+Thirty-four rejected.
 
-00:02:13.630 --> 00:02:17.420
-The Personal GTM Engine.
-Built by Mohamed Landolsi.
+00:01:43.343 --> 00:01:45.774
+Zero sent automatically.
 
-00:02:17.920 --> 00:02:22.000
-The code is on GitHub,
-and there's more at mohamedlandolsi.tech.
+00:01:47.023 --> 00:01:49.031
+There is no send node.
+
+00:01:49.503 --> 00:01:50.543
+By design.
+
+00:01:51.083 --> 00:01:54.204
+Approve one, and within thirty
+minutes it's a company,
+
+00:01:54.443 --> 00:01:56.852
+a contact and a deal in HubSpot.
+
+00:01:57.403 --> 00:02:00.363
+Run it again, and it writes nothing.
+
+00:02:00.850 --> 00:02:02.210
+And it actually runs.
+
+00:02:02.450 --> 00:02:05.556
+Forty-seven engine runs,
+over two hundred syncs.
+
+00:02:05.810 --> 00:02:08.690
+Every one logged, every credit metered.
+
+00:02:09.183 --> 00:02:10.783
+Rules before AI.
+
+00:02:11.343 --> 00:02:13.012
+Every score explained.
+
+00:02:13.583 --> 00:02:15.255
+A human presses send.
+
+00:02:15.823 --> 00:02:19.774
+I'm Mohamed, and I'm looking for
+remote GTM engineering roles.
+
+00:02:20.143 --> 00:02:20.863
+Let's talk.
