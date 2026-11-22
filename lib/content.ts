@@ -135,7 +135,7 @@ export interface Skills {
   groups: SkillGroup[];
 }
 
-export type DecisionStatus = "accepted" | "superseded";
+export type DecisionStatus = "accepted" | "superseded" | "superseded in part";
 
 export interface Decision {
   id: string;

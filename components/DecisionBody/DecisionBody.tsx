@@ -2,7 +2,7 @@ import Link from "next/link";
 import { RichText } from "@/components/RichText/RichText";
 import type { Decision } from "@/lib/content";
 
-export type DecisionText = Pick<Decision, "id" | "title" | "context" | "decision" | "tradeoffs">;
+export type DecisionText = Pick<Decision, "id" | "title" | "status" | "context" | "decision" | "tradeoffs">;
 export type DecisionRef = Pick<Decision, "id" | "title">;
 
 /**
@@ -30,7 +30,7 @@ export function DecisionBody({
     <>
       {replacement && (
         <p className="decision-superseded">
-          Superseded by{" "}
+          {decision.status === "superseded in part" ? "Superseded in part by" : "Superseded by"}{" "}
           {inLog ? (
             <a href={`#${replacement.id}`}>{replacementLabel}</a>
           ) : (

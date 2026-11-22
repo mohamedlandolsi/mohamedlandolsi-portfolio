@@ -87,10 +87,10 @@ function DecisionRow({ decision, current }: { decision: LogDecision; current: bo
         <span className="decision-id">{decision.id}</span>
         <span className="decision-title">
           {decision.title}
-          {decision.status === "superseded" && (
+          {decision.status !== "accepted" && (
             <>
               {" "}
-              <span className="decision-status">Superseded</span>
+              <span className="decision-status">{upperFirst(decision.status)}</span>
             </>
           )}
         </span>
