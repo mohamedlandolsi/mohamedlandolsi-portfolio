@@ -2,10 +2,10 @@
   {
     "slug": "personal-gtm-engine",
     "title": "Personal GTM Engine",
-    "one_liner": "An outbound engine that finds B2B startups likely to need GTM automation, enriches them in Clay, verifies their founders, drafts a grounded first message, waits for my approval in a private console and syncs approved accounts into HubSpot.",
+    "one_liner": "An outbound engine that finds B2B startups, GTM agencies and gig posts, with a scheduled Claude agent as a second lead source, enriches them in Clay, drafts a grounded first message, waits for my approval in a private console and syncs approved accounts into HubSpot.",
     "role": "Solo: design, build, operation",
-    "period": "September to October 2026",
-    "status": "Running on demand on my laptop (n8n in Docker), with the review console on Vercel. Approved accounts sync to HubSpot Free CRM every 30 minutes while n8n runs.",
+    "period": "September to November 2026",
+    "status": "The engine runs on demand on my laptop (n8n in Docker), and the scheduled Claude agent runs on Monday, Wednesday and Friday. The review console is on Vercel. Approved accounts sync to HubSpot Free CRM every 30 minutes while n8n runs.",
     "stack": [
       "n8n",
       "Google Sheets",
@@ -18,7 +18,8 @@
       "Tavily",
       "Groq",
       "Gemini",
-      "Discord",
+      "Claude (scheduled agent)",
+      "Discord (alerts)",
       "YC directory",
       "Hacker News API"
     ],
@@ -29,14 +30,14 @@
         "label": "YC companies screened in one run"
       },
       {
-        "claim": "G2",
-        "value": "23",
-        "label": "passed the source gates and moved on to scoring"
+        "claim": "G38",
+        "value": "15",
+        "label": "leads added by the Claude agent, 0 errors"
       },
       {
-        "claim": "G6",
-        "value": "19",
-        "label": "founders verified from YC pages, 0 search credits"
+        "claim": "G36",
+        "value": "18",
+        "label": "deals synced to HubSpot"
       },
       {
         "claim": "G9",
@@ -117,7 +118,7 @@
         "id": "digest-workflow",
         "file": "/screenshots/personal-gtm-engine/digest-workflow.png",
         "alt": "The digest workflow on the n8n canvas after a run, with item counts on each connection: a schedule or manual trigger, reads of the config, the outreach queue, accounts, contacts and the digest log, then a node that builds the digest, a post to Discord, a step that remembers what was posted and a final write of run statistics.",
-        "caption": "The digest after a run. It reads the outreach queue, posts each new draft to Discord, records what it posted so a re-run posts nothing twice, and appends its counters to its own ops tab."
+        "caption": "The digest after a run, before Sprint 12 retired it. It read the outreach queue, posted each new draft to Discord, recorded what it posted so a re-run posted nothing twice, and appended its counters to its own ops tab. Discord now carries failure alerts and hot-gig pings only."
       },
       {
         "id": "accounts-sheet",
@@ -129,7 +130,7 @@
         "id": "discord-review-card",
         "file": "/screenshots/personal-gtm-engine/discord-review-card.png",
         "alt": "A review card in Discord with one draft: the proof point, a LinkedIn note with its character count, a longer message and three follow-ups. The recipient's name and company are covered.",
-        "caption": "One draft as it reached me in Discord, before the review console: LinkedIn note, longer message and follow-ups. The card now links to the draft in the console. The recipient's name and company are covered."
+        "caption": "One draft as it reached me in Discord: the review step before Sprint 12, when review moved fully into the console. LinkedIn note, longer message and follow-ups. The recipient's name and company are covered."
       },
       {
         "id": "ops-log",

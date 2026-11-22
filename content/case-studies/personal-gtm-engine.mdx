@@ -2,10 +2,10 @@
 slug: personal-gtm-engine
 title: Personal GTM Engine
 page_title: Personal GTM Engine: outbound with rules first
-summary: An outbound engine that finds B2B startups likely to need GTM automation, enriches them in Clay, verifies their founders, drafts a grounded first message, waits for my approval in a private console and syncs approved accounts into HubSpot.
+summary: An outbound engine that finds B2B startups, GTM agencies and gig posts, with a scheduled Claude agent as a second lead source, enriches them in Clay, drafts a grounded first message, waits for my approval in a private console and syncs approved accounts into HubSpot.
 status: published
 published: 2026-10-08
-updated: 2026-10-28
+updated: 2026-11-22
 ---
 
 <ProjectFacts slug="personal-gtm-engine" />
@@ -16,26 +16,26 @@ I needed clients for remote GTM automation work, and I wanted the search itself 
 
 ## What I built
 
-A set of n8n workflows that started on one shared Google Sheet, so I could inspect and correct anything between steps. Clay now does the enrichment it is best at, and drafts and my decisions live in Postgres behind a private review console.
+A set of n8n workflows that started on one shared Google Sheet, so I could inspect and correct anything between steps. Clay now does the enrichment it is best at, and drafts and my decisions live in Postgres behind a private review console. Since November the same engine runs three lead tracks, and a scheduled Claude agent adds leads as a second source.
 
-<Diagram name="gtm-engine-overview" alt="Three workflows in sequence. The engine discovers, filters, scores and enriches accounts, then queues them for contact lookup. The contact finder reads founders from YC company pages, with a gated search as fallback. The engine drafts messages, a validator checks them, and the digest pings Discord so I review each draft in the console. Google Sheets holds accounts, contacts and the Clay hand-offs; Neon Postgres holds config, drafts and review decisions." />
+<Diagram name="gtm-engine-overview" alt="Three workflows in sequence. The engine discovers, filters, scores and enriches accounts, then queues them for contact lookup. The contact finder reads founders from YC company pages, with a gated search as fallback. The engine drafts messages and a validator checks them, then I review each draft in the console. Google Sheets holds accounts, contacts and the Clay hand-offs; Neon Postgres holds config, drafts, review decisions and the leads a scheduled Claude agent adds through one function." />
 
 1. **Discover and filter.** Companies come from Y Combinator's public directory, Hacker News hiring threads and a seed list. Plain rules run before any AI call: domain, team size, industry, keywords, timezone and seen-before.
 2. **Score and enrich.** Every account gets an explainable 0 to 100 score with its breakdown. A single website fetch detects the CRM and tooling the company actually uses. Accounts that score high enough go to Clay for structured research and, for the best ones, a recent trigger.
 3. **Find the right person.** Founders are read from the company's YC page and accepted only if that page lists the same website. Companies outside YC go to a search with company and location gates. Clay then looks for a verified work email for one founder per qualified account.
-4. **Draft, check, review.** A fallback chain of three Groq models and Gemini writes a LinkedIn note, a longer message and three follow-ups from facts only. A rule-based validator rejects bad drafts and asks for one repair. Discord pings me with a link, and I approve, edit or reject each draft in the console. Nothing is sent by the system.
+4. **Draft, check, review.** A fallback chain of three Groq models and Gemini writes a LinkedIn note, a longer message and three follow-ups from facts only. A rule-based validator rejects bad drafts and asks for one repair. I approve, edit or reject each draft in the console. Nothing is sent by the system. Until Sprint 12 a Discord digest pinged me for each draft; Discord now carries failure alerts and hot-gig pings only.
 
 <Sieve project="personal-gtm-engine" />
 
 ### The narrated walkthrough
 
-The same pipeline, told end to end over real screens, from one YC run to the deals in HubSpot. To share it, use [its own page](/work/personal-gtm-engine/walkthrough).
+The same pipeline, told end to end over real screens, from one YC run to the deals in HubSpot. It was recorded in October 2026, before the lead tracks and the Claude agent. To share it, use [its own page](/work/personal-gtm-engine/walkthrough).
 
 <Video project="personal-gtm-engine" />
 
 ### The same system on screen
 
-The overview diagram is redrawn for reading. These are the workflows as they run, the sheet they write to and a draft as it reaches me.
+The overview diagram is redrawn for reading. These are the workflows as they ran in October, the sheet they write to and a draft as it reached me before the console.
 
 <Screenshot project="personal-gtm-engine" id="engine-workflow" />
 <Screenshot project="personal-gtm-engine" id="contact-finder-workflow" />
@@ -68,7 +68,7 @@ At first Clay only wrote company summaries: three separate AI columns per accoun
 
 <Screenshot project="personal-gtm-engine" id="clay-ops" />
 
-**A reason to write now.** The latest addition gives each hot account one recent, sourced trigger: a relevant job opening first, then a funding round, then news ([ADR-S11-3](/decisions#ADR-S11-3)). It travels from Clay through the sheet and Postgres into the drafting prompt and the console, and the validator accepts it as a fact a draft may quote. The first run limited the job search to GTM titles and found a trigger for <Metric claim="G24" inline />. Funding did no better: <Metric claim="G25" inline />. Provider coverage for small startups was the limit, not the build, so I widened the job search to sales roles and then any role while keeping the order strict. The final run covers <Metric claim="G23" inline />.
+**A reason to write now.** An October addition gives each hot account one recent, sourced trigger: a relevant job opening first, then a funding round, then news ([ADR-S11-3](/decisions#ADR-S11-3)). It travels from Clay through the sheet and Postgres into the drafting prompt and the console, and the validator accepts it as a fact a draft may quote. The first run limited the job search to GTM titles and found a trigger for <Metric claim="G24" inline />. Funding did no better: <Metric claim="G25" inline />. Provider coverage for small startups was the limit, not the build, so I widened the job search to sales roles and then any role while keeping the order strict. The final run covers <Metric claim="G23" inline />.
 
 Two details mattered more than the providers. The news provider's date filter applies to when it first saw an article, not when the article was published, so the formula checks the article date itself. And the drafting validator rejects any currency sign, so a funding amount would have pushed every draft to the template: the import rewrites amounts as a number and a currency code, and the validator stays as strict as it was ([ADR-S11-7](/decisions#ADR-S11-7)).
 
@@ -82,9 +82,41 @@ Drafts and my decisions lived in Postgres, but there was no CRM to work the deal
 
 <Screenshot project="personal-gtm-engine" id="hubspot-deals" />
 
-**Ownership split and stage pull.** The engine owns the company and contact fields it sends, and HubSpot owns the deal once it exists ([ADR-095](/decisions#ADR-095)). When someone replies, I move their deal to Replied in HubSpot, and the sync pulls the stage back into the console ([ADR-099](/decisions#ADR-099)). Companies, contacts and deals sync live. Notes, follow-up tasks and the reply pull are built, awaiting first live send: the offline checks cover them, but no message has gone out yet.
+**Ownership split and stage pull.** The engine owns the company and contact fields it sends, and HubSpot owns the deal once it exists ([ADR-095](/decisions#ADR-095)). When someone replies, I move their deal to Replied in HubSpot, and the sync pulls the stage back into the console ([ADR-099](/decisions#ADR-099)). Companies, contacts and deals synced live from the first run. Notes, follow-up tasks and the move to Contacted waited for the first real send, and they are live now: HubSpot holds <Metric claim="G36" inline />. The reply pull is built, awaiting its first reply.
 
 **Claude as the operator layer.** Claude's HubSpot connector reviews the pipeline, audits data quality and moves a deal stage when I ask. It is never the sync: n8n stays the only writer of records, so every write is scheduled and logged ([ADR-101](/decisions#ADR-101)).
+
+### Three lead tracks
+
+Small, scoped work is easier to win than a full outbound build, so Sprint 15 added two tracks next to startups: boutique GTM agencies that may hand off overflow work, and gig posts. I did not start a second project. One `lead_track` column on accounts and drafts tells each step which rules apply, and dedupe, the gates, the model chain, the console and HubSpot are reused as they are ([ADR-113](/decisions#ADR-113)).
+
+Agencies come from the Clay experts directory. A listing there counts as the dated reason to write, and the product-overlap gate is off for this track, because agencies sell GTM services by definition ([ADR-117](/decisions#ADR-117)). The engine now holds <Metric claim="G44" inline />.
+
+Gig posts are harder to get honestly. The community forums allow crawling in robots.txt, but their terms forbid automated access, so the engine never fetches them: posts arrive as the forum's own notification emails, and a separate Gig Finder workflow reads that mail. When the n8n experts directory started to answer HTTP 403, I turned that source off instead of working around it ([ADR-119](/decisions#ADR-119)). So far the gig lane has found <Metric claim="G51" inline />.
+
+### A Claude agent with one write path
+
+A scheduled Claude task already searched for leads, but it wrote them to Notion. That made two queues: its leads skipped the engine's dedupe, never reached the review console and never synced to HubSpot. Sprint 17 made it a source of the engine with one write path ([ADR-133](/decisions#ADR-133)).
+
+The agent may run a read-only check and one Postgres function, `gtm_ingest_agent_lead()`, and nothing else. The function recomputes the score from its parts instead of trusting the model's arithmetic, dedupes on domain, LinkedIn and email, rejects sales-tech overlap, and parks a draft with style problems in Re-draft instead of dropping the lead ([ADR-135](/decisions#ADR-135)). Every call writes a log row. Agent rows live in Postgres only and never touch the Sheet, so the Sheets sync cannot overwrite them ([ADR-134](/decisions#ADR-134)).
+
+One limit is real: the database connector has owner rights, so calling only those functions is a rule in the prompt, not a database permission. The function and its log make any deviation visible. In Sprints 17 and 18 the write path passed <Metric claim="G42" inline />, and the function on the branch matched production byte for byte. In production it has handled <Metric claim="G38" inline />.
+
+### From pitch to proof
+
+The engine's generic pitch was not landing: I approved <Metric claim="G35" inline />. A pitch says what I could build for a startup. Proof shows it. In the sample-list lane, every first message lists <Metric claim="G50" inline /> ([ADR-137](/decisions#ADR-137)).
+
+The gates live in the database, not in the prompt: a buyer pool large enough to matter, a recent round or a revenue signal, almost no sales team yet, and enough valid sample rows, each dated and with a source URL ([ADR-138](/decisions#ADR-138)). A row names a company and a buyer title, and a person only when the trigger article itself names them. Emails, phone numbers and LinkedIn links of people at the sample companies stay out ([ADR-140](/decisions#ADR-140), [ADR-144](/decisions#ADR-144)). The database can check the shape of a row, not its truth, so I open every one by hand before a draft goes out. The first run had <Metric claim="G41" inline />.
+
+The first result: <Metric claim="G40" inline />. That sample is too small to call, so the lane gets its first real number on 3 December 2026.
+
+Some leads are not clients at all. A startup hiring for a role I could take is a job to apply to, not a company to pitch, so the agent routes it to a jobs list and never drafts a message ([ADR-141](/decisions#ADR-141)). A job reaches that list only after a seniority gate and a check that the posting is still open ([ADR-145](/decisions#ADR-145)).
+
+### Gates waiting for their first run
+
+On 16 November 2026 I reviewed a batch of engine drafts against the companies' own pages and LinkedIn: <Metric claim="G52" inline />. The engine wrote confidently from stale or misread facts: a detected tool used in the wrong role, a founder who had left, a startup too large to buy a small build.
+
+Sprint 16 built the gates for it. Triggers come from a cached Tavily news search parsed by fixed rules ([ADR-120](/decisions#ADR-120)). An ICP gate drops later-stage and larger startups ([ADR-122](/decisions#ADR-122)). Countries where cold B2B email needs prior consent get LinkedIn only ([ADR-129](/decisions#ADR-129)). A Clay people search skips companies that already have an in-house GTM team and confirms the contact still works there, within the Free plan's <Metric claim="G53" inline /> ([ADR-128](/decisions#ADR-128), [ADR-131](/decisions#ADR-131)). The tables are in production and the nodes are applied, but the engine has not run since: none of these gates has run live yet.
 
 ## Decisions that mattered
 
@@ -92,6 +124,8 @@ Drafts and my decisions lived in Postgres, but there was no CRM to work the deal
 <Decision id="ADR-076" />
 <Decision id="ADR-S10-2" />
 <Decision id="ADR-094" />
+<Decision id="ADR-133" />
+<Decision id="ADR-137" />
 
 ## What broke, and what I changed
 
@@ -105,17 +139,28 @@ Drafts and my decisions lived in Postgres, but there was no CRM to work the deal
 
 **Errors said only "Bad request".** That failure first reached the log as n8n's generic message, not the reason. The error step now stores HubSpot's own message, so the event log names the missing or wrong field. With a deliberately broken config, the run still completes, and every failed row names the bad property.
 
+**The agent credited a post to the wrong person.** Agent drafts credited a Hacker News post to the wrong co-founder. "Your post" phrasing is now allowed only when the post's author is the contact, and a draft that breaks the rule goes to Re-draft ([ADR-142](/decisions#ADR-142)).
+
+**A fresh round went unused.** A startup announced its seed round the day the agent wrote to it, and the draft never mentioned it. The same validator now requires a recent round to appear in the draft ([ADR-142](/decisions#ADR-142)).
+
+**The first lane A rubric failed every funded seed startup.** Its need score asked for a recent round and no sales hire, but in the hand test even a freshly funded seed startup already had commercial people. I changed the score to count sales people instead ([ADR-143](/decisions#ADR-143)). The rubric passed <Metric claim="G43" inline />.
+
+**Both routed jobs were dead.** The jobs list held <Metric claim="G48" inline />, and one of them was senior. The agent had taken the posted date from its own text and never opened the posting. It now skips senior and team-lead roles, opens each posting once and routes it only if it still takes applications and shows a recent date ([ADR-145](/decisions#ADR-145)).
+
+**Sample rows invented buyer titles.** A manual review of agent leads found titles no source showed, such as an assumed CFO and an assumed COO. A title must now come from a source, or the row names a plain function instead ([ADR-144](/decisions#ADR-144)).
+
 ## Results
 
-<MetricRow claims="G18,G7,G9,G28" />
+<MetricRow claims="G36,G38,G40,G9" />
 
-Numbers come from the engine's own run log. Every run appends counters and error samples to an ops tab, now mirrored in Postgres, and debugging starts there. Clay costs come from the meter's log, and HubSpot counts from the sync's own run log in Postgres.
+Numbers come from the engine's own run log. Every run appends counters and error samples to an ops tab, now mirrored in Postgres, and debugging starts there. Clay costs come from the meter's log, and HubSpot counts from the sync's own run log in Postgres. The November numbers were read from Postgres on 22 November 2026. The whole system runs at <Metric claim="G54" inline />.
 
 <Screenshot project="personal-gtm-engine" id="ops-log" />
 
 ## What I would do next
 
-- Measure reply rate from HubSpot stages once sends start.
-- Feed reply rate back into scoring.
+- Compare the sample-list approval rate on 3 December 2026 with the engine's <Metric claim="G35" inline />.
+- Watch the first live run of the Sprint 16 gates, and check each gate's rows against the drafts it allowed.
+- Measure reply rate from HubSpot stages across the sends so far (<Metric claim="G34" inline />), then feed it back into scoring.
 
 <Links slug="personal-gtm-engine" />

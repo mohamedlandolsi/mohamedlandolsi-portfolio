@@ -353,7 +353,7 @@
   {
     "id": "G40",
     "value": "3 of 4",
-    "label": "first sample-list drafts I reviewed that I approved (early, n = 4; 6 written)",
+    "label": "sample-list drafts approved in my first reviews (early, n = 4)",
     "inline": "3 of the first 4 I reviewed approved (early, n = 4)",
     "source": "Neon outreach_queue where angle = sample_list: 6 written, 3 approved, 1 rejected, 2 pending. Note: early, n = 4",
     "date": "2026-11-22",
@@ -363,7 +363,7 @@
     "id": "G41",
     "value": "9 of 9",
     "label": "sample rows of the first run opened by hand against their sources (2 moved from an aggregator to the original article, 1 date corrected; hand test before it: 6 of 6 correct)",
-    "inline": "9 of 9 sample rows in the first run, opened by hand: 2 moved from an aggregator to the original article and 1 date corrected",
+    "inline": "9 of 9 sample rows checked: 2 moved from an aggregator to the original article and 1 date corrected",
     "source": "Sprint 18 guide, cases 19, 20 and 26 (hand test 2026-11-19)",
     "date": "2026-11-22",
     "status": "verified"
@@ -372,7 +372,7 @@
     "id": "G42",
     "value": "16 and 13",
     "label": "database test cases for the agent write path (Sprint 17 and Sprint 18), with the function identical on the test branch and in production",
-    "inline": "16 test cases in Sprint 17 and 13 in Sprint 18 on a database branch, with the function identical on the branch and in production",
+    "inline": "16 and 13 test cases on a database branch",
     "source": "Sprint 17 guide section 5 (branch s17-test), Sprint 18 guide section 9 (branch s18-test), function md5 compared",
     "date": "2026-11-22",
     "status": "verified"
@@ -426,7 +426,7 @@
     "id": "G48",
     "value": "2",
     "label": "jobs routed to the jobs list by the agent, both later found closed",
-    "inline": "2 jobs routed, both later found closed",
+    "inline": "2 routed jobs, both later found closed",
     "source": "Neon v_agent_job_openings, Sprint 18 guide case 27",
     "date": "2026-11-22",
     "status": "verified"
