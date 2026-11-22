@@ -39,10 +39,66 @@ Status values: `verified` (checked against a primary record), `self-reported` (M
 | G29 | Crash adoption: one company link deleted in Neon, then re-run | adopted 1, same HubSpot ID, still 7 companies | Sprint 13 guide 8.1: T6, n8n execution 400 | 2026-10-27 | verified |
 | G30 | Offline checks of the HubSpot SQL layer | 29 of 29 pass (PGlite, schema applied twice) | Sprint 13 guide 8.1: T0, `scripts/s13_sql_test.mjs` | 2026-10-27 | verified |
 | G31 | HubSpot sync interval | every 30 minutes while n8n runs | Sprint 13 guide 8.1: T12, n8n execution 416 | 2026-10-27 | verified |
+| G32 | Accounts in Neon, each with a score and breakdown | 141: 126 from the engine (120 SMB, 6 agency), 15 from the Claude agent (13 SMB, 2 agency) | `accounts` (`source`, `lead_track`, `score_breakdown`) | 2026-11-22 | verified |
+| G33 | Contacts with a verified email | 46 of 140 | `contacts.email_status` | 2026-11-22 | verified |
+| G34 | Drafts written, approved, sent by hand | 109 written, 14 approved, 13 sent | `outreach_queue` (`approval_status`, `sent_at`) | 2026-11-22 | verified |
+| G35 | Engine drafts (generic pitch) | 94 written, 10 approved and sent, 54 rejected, 30 superseded: 10 of 64 reviewed | `outreach_queue` where `llm_provider <> 'claude_digest'` | 2026-11-22 | verified |
+| G36 | HubSpot records | 18 companies, 18 contacts, 18 deals; 13 notes, 13 tasks, 13 deals moved to Contacted by the sync | `hubspot_links` by `link_type` | 2026-11-22 | verified |
+| G37 | Deal stages pulled back from HubSpot | 13 qualifiedtobuy, 4 closedlost, 1 appointmentscheduled (internal stage IDs; check the stage-to-label mapping in config before naming them on the site) | `hubspot_links.deal_stage` | 2026-11-22 | verified |
+| G38 | Claude lead digest runs | 3 runs, 18 calls: 15 inserted, 2 jobs routed, 1 rejected (product overlap), 0 errors | `v_agent_ingest_runs`, `agent_ingest_log` | 2026-11-22 | verified |
+| G39 | Agent drafts | 15: 4 approved (3 sent), 2 rejected, 9 pending | `outreach_queue` where `llm_provider = 'claude_digest'` | 2026-11-22 | verified |
+| G40 | Sample-list drafts (lane A) | 6 written: 3 approved, 1 rejected, 2 pending. 3 of the first 4 reviewed approved. Note: early, n = 4 | `outreach_queue.angle = 'sample_list'` | 2026-11-22 | verified |
+| G41 | Sample rows opened by hand against their source pages | Hand test: 6 of 6 correct (2026-11-19). First run: 9 of 9 opened, 2 moved from an aggregator to the original article, 1 date corrected | Sprint 18 guide, cases 19, 20 and 26 | 2026-11-22 | verified |
+| G42 | Database tests of the agent write path | 16 cases (S17, branch `s17-test`), 13 cases (S18, branch `s18-test`), function md5 identical on branch and production | Sprint 17 guide section 5, Sprint 18 guide section 9 | 2026-11-22 | verified |
+| G43 | Hand test with the first rubric, then ADR-143 | 0 of 3 passed (scores 44, 51, 48), then 2 of 3 inserted (73, 58) | Sprint 18 guide, cases 18 to 21 | 2026-11-22 | verified |
+| G44 | Agency accounts | 8 scored 70 to 83 (6 directory, 2 agent) | `accounts.lead_track = 'agency_partner'` | 2026-11-22 | verified |
+| G45 | GTM workflows in n8n | 12 (engine, Contact Finder, Gig Finder, GTM Run, Neon Sync, HubSpot Sync, HubSpot Upsert Record, 4 Clay workflows, Error Alerts) | n8n, repo `workflows/` | 2026-11-22 | verified |
+| G46 | Runs and review actions | 54 engine runs, 334 Sheets-to-Neon syncs, 194 console review actions | `ops`, `sync_ops`, `console_events`; 334 is the engine README value read 2026-11-22 (the sync doc said 333) | 2026-11-22 | verified |
+| G47 | Offline SQL checks | s13 29, s14 21, s15 44, s16 29 (all pass) | `scripts/s1x_sql_test.mjs`, S15 run report, `scripts/s16/PROGRESS.md` (s14 corrected from 19 to 21 by Mohamed) | 2026-11-22 | verified |
+| G48 | Jobs routed to "Jobs to apply to" | 2 (both later found closed; led to the ADR-145 gates) | `v_agent_job_openings`, Sprint 18 guide case 27 | 2026-11-22 | verified |
+| G49 | Architecture decisions, GTM engine | 130 (ADR-001 to ADR-145, some numbers unused). Not shown on the site: the decision log shows 140 GTM entries, because it also holds the ADR-S10 and ADR-S11 records from the sprint guides | repo `docs/ADR.md` at `e176ccc` | 2026-11-22 | verified |
+| G50 | Sample accounts in each lane A first message | 3 to 5, each with a dated, sourced trigger (5 rows by email, 3 on LinkedIn) | design rule: ADR-137, ADR-140 | 2026-11-22 | verified |
+| G51 | Gig posts found by the Gig Finder | 0 in 3 runs (forum mail lane only, ADR-119) | `gig_posts`, `gig_ops`; Sprint 18 sync doc section 1 | 2026-11-22 | verified |
+| G52 | Drafts in the Nov 16 review | 1 of 9 usable as is, 5 with false or wrong-role facts | Sprint 16 - Draft Accuracy Fixes Guide (Part 2), section 6.4; `Draft Review - 2026-11-16.md` for the 9 rows | 2026-11-16 | verified |
+| G53 | Clay Public API limit on the Free plan | 100 results per rolling 30 days (HTTP 402 when exceeded) | ADR-131 | 2026-11-22 | verified |
+| G54 | Monthly running cost | $0 per month in infrastructure, APIs and data (n8n self-hosted, Neon Free, Vercel Hobby, HubSpot Free, Clay Free search, Tavily, Groq and Gemini free tiers); the scheduled agent runs on my existing Claude Pro plan. "$0 per month" alone is fine on /cv | Mohamed, 2026-11-22 | 2026-11-22 | verified |
 
-Not yet proven live (Sprint 13 tests T8 and T9 wait for a real send and a real reply): notes, tasks, the move to Contacted and the reply pull. The site says "built, awaiting first live send", never "working".
+Proven live since Sprint 13 (G36): notes, follow-up tasks and the move to Contacted, 13 of each after 13 real sends. Still not proven live: the reply pull (Sprint 13 test T9 waits for a real reply). The site says "built, awaiting first reply", never "working".
 
-TODO (Mohamed): the walkthrough video (`public/video/personal-gtm-engine/explainer.mp4`, replaced 2026-11-03) shows numbers that have no row above. Give each a source and date, or re-render the video without it: 33 LLM calls with 26 failures in the last run (G8 has 27 calls and 19 retries on 2026-10-08), review queue tabs at Review 11, Approved 6, Rejected 34, All 51, 47 engine runs and 204 syncs, an engine run that succeeded in 3m 52s, and the PaletteHQ score of 96 with its breakdown. Every other number in the video matches a row above (G1 to G3, G7, G9, G12, G15, G28, G31).
+TODO (Mohamed): the walkthrough video (`public/video/personal-gtm-engine/explainer.mp4`, replaced 2026-11-03) shows numbers that have no row above. Give each a source and date, or re-render the video without it: 33 LLM calls with 26 failures in the last run (G8 has 27 calls and 19 retries on 2026-10-08), review queue tabs at Review 11, Approved 6, Rejected 34, All 51, 47 engine runs and 204 syncs, an engine run that succeeded in 3m 52s, and the PaletteHQ score of 96 with its breakdown. Every other number in the video matches a row above (G1 to G3, G7, G9, G12, G15, G28, G31). The video is a dated October story: it predates Sprints 15 to 18 (lead tracks, the Claude agent, the sample-list offer, 18 HubSpot deals in G36), so it stays as it is until it is re-recorded.
+
+Numbers quoted inside the GTM decisions ADR-103 to ADR-145 (`content/decisions.json`), all from the engine repo `docs/ADR.md` at `e176ccc`, where each entry names its sprint guide:
+
+| Number | Where |
+|---|---|
+| 8 Nov 3 drafts | ADR-103 |
+| at most 8 homepage GETs per run | ADR-104 |
+| about 3 extra minutes per run | ADR-105 |
+| 1 of 6 angles; about 30 of 37 drafts with the same pitch | ADR-107 |
+| +5 sort preference, 65 threshold | ADR-109 |
+| impact 3.5 | ADR-110 |
+| under 10 people; 4 people; 11 of the 25 Nov 3 accounts | ADR-111 |
+| 3 days default wait, about 10 minutes of Clay clicks, 9 of 9 verified emails on 2026-11-13 | ADR-112 |
+| a 70-node engine, every 3 hours | ADR-115 |
+| intent 40 instead of 100 | ADR-116 |
+| 1.5 s politeness; HTTP 403; 0 hiring posts in four monthly threads | ADR-119 |
+| 49 queued accounts, 6 runs, up to 10 Tavily credits per run of 1,000 a month | ADR-120, ADR-121 |
+| more than 40 staff, a round of 15M or more, 50 staff | ADR-122 |
+| 72 of 105 contacts, buyer score 70, 1 extra GET | ADR-123 |
+| 2 shared words | ADR-126 |
+| 2 or more GTM people, minus 15, up to 2 Clay results, 0 credits | ADR-128 |
+| 14 days, up to 3 Clay results | ADR-130 |
+| 100 results per rolling 30 days, up to 5 per check, 4 accounts per run, 30-day cache, 90 of 100, about 18 accounts a month | ADR-131 (G53) |
+| 5 accounts, 83 vs 10, more than 3x | ADR-132 |
+| score 55 or more, 200 people or fewer, two weeks | ADR-135 |
+| 94 drafts, 10 approved, 3 to 5 accounts | ADR-137 (G35, G50) |
+| buyer pool 20 or more, 12 months, fewer than 3 sales people, 3 rows, 120 days | ADR-138 |
+| 5 rows by email, 3 on LinkedIn | ADR-140 (G50) |
+| about 2 years or less | ADR-141 |
+| 2 of 3 agent drafts, 30 days | ADR-142 |
+| 60 days, 9 days, $25M, 2 or fewer, 30 and 22 points, 61 to 180 days, under 55 | ADR-143 (G43) |
+| 10 agent leads, 3 to 80 characters | ADR-144 |
+| 2 jobs, 3 years, 21 days | ADR-145 (G48) |
 
 ## Job Radar
 

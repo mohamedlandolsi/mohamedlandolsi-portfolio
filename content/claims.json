@@ -279,6 +279,213 @@
     "status": "verified"
   },
   {
+    "id": "G32",
+    "value": "141",
+    "label": "accounts in Postgres, each with a score and its breakdown (126 from the engine, 15 from the Claude agent)",
+    "inline": "141 accounts, 126 from the engine and 15 from the Claude agent",
+    "source": "Neon accounts table (source, lead_track, score_breakdown): engine 120 SMB and 6 agency, agent 13 SMB and 2 agency",
+    "date": "2026-11-22",
+    "status": "verified"
+  },
+  {
+    "id": "G33",
+    "value": "46 of 140",
+    "label": "contacts with a verified email",
+    "inline": "46 of 140 contacts with a verified email",
+    "source": "Neon contacts.email_status",
+    "date": "2026-11-22",
+    "status": "verified"
+  },
+  {
+    "id": "G34",
+    "value": "13",
+    "label": "approved drafts I sent by hand (109 written, 14 approved)",
+    "inline": "109 drafts written, 14 approved and 13 sent by hand",
+    "source": "Neon outreach_queue (approval_status, sent_at)",
+    "date": "2026-11-22",
+    "status": "verified"
+  },
+  {
+    "id": "G35",
+    "value": "10 of 64",
+    "label": "generic engine pitches approved, of those I reviewed (94 written: 10 approved and sent, 54 rejected, 30 superseded)",
+    "inline": "10 of the 64 generic pitches I reviewed",
+    "source": "Neon outreach_queue where llm_provider is not claude_digest",
+    "date": "2026-11-22",
+    "status": "verified"
+  },
+  {
+    "id": "G36",
+    "value": "18",
+    "label": "deals synced to HubSpot (18 companies, 18 contacts; 13 notes, 13 tasks and 13 deals moved to Contacted by the sync)",
+    "inline": "18 companies, 18 contacts and 18 deals, plus 13 notes, 13 tasks and 13 deals moved to Contacted",
+    "source": "Neon hubspot_links by link_type",
+    "date": "2026-11-22",
+    "status": "verified"
+  },
+  {
+    "id": "G37",
+    "value": "13 / 4 / 1",
+    "label": "deal stages pulled back from HubSpot (internal IDs qualifiedtobuy, closedlost, appointmentscheduled; label mapping not yet checked)",
+    "inline": "13, 4 and 1 deals at three stages pulled back from HubSpot",
+    "source": "Neon hubspot_links.deal_stage",
+    "date": "2026-11-22",
+    "status": "verified"
+  },
+  {
+    "id": "G38",
+    "value": "15",
+    "label": "leads added by the Claude agent in 3 runs (18 calls: 2 jobs routed, 1 rejected for product overlap, 0 errors)",
+    "inline": "3 runs and 18 calls: 15 leads inserted, 2 jobs routed, 1 rejected for product overlap and 0 errors",
+    "source": "Neon v_agent_ingest_runs and agent_ingest_log",
+    "date": "2026-11-22",
+    "status": "verified"
+  },
+  {
+    "id": "G39",
+    "value": "15",
+    "label": "agent drafts (4 approved, 3 of them sent; 2 rejected; 9 pending)",
+    "inline": "15 agent drafts: 4 approved, 2 rejected and 9 pending",
+    "source": "Neon outreach_queue where llm_provider = claude_digest",
+    "date": "2026-11-22",
+    "status": "verified"
+  },
+  {
+    "id": "G40",
+    "value": "3 of 4",
+    "label": "first sample-list drafts I reviewed that I approved (early, n = 4; 6 written)",
+    "inline": "3 of the first 4 I reviewed approved (early, n = 4)",
+    "source": "Neon outreach_queue where angle = sample_list: 6 written, 3 approved, 1 rejected, 2 pending. Note: early, n = 4",
+    "date": "2026-11-22",
+    "status": "verified"
+  },
+  {
+    "id": "G41",
+    "value": "9 of 9",
+    "label": "sample rows of the first run opened by hand against their sources (2 moved from an aggregator to the original article, 1 date corrected; hand test before it: 6 of 6 correct)",
+    "inline": "9 of 9 sample rows in the first run, opened by hand: 2 moved from an aggregator to the original article and 1 date corrected",
+    "source": "Sprint 18 guide, cases 19, 20 and 26 (hand test 2026-11-19)",
+    "date": "2026-11-22",
+    "status": "verified"
+  },
+  {
+    "id": "G42",
+    "value": "16 and 13",
+    "label": "database test cases for the agent write path (Sprint 17 and Sprint 18), with the function identical on the test branch and in production",
+    "inline": "16 test cases in Sprint 17 and 13 in Sprint 18 on a database branch, with the function identical on the branch and in production",
+    "source": "Sprint 17 guide section 5 (branch s17-test), Sprint 18 guide section 9 (branch s18-test), function md5 compared",
+    "date": "2026-11-22",
+    "status": "verified"
+  },
+  {
+    "id": "G43",
+    "value": "0 of 3",
+    "label": "funded seed startups that passed the first lane A rubric in the hand test (scores 44, 51, 48); after ADR-143, 2 of 3 inserted (73, 58)",
+    "inline": "0 of 3 startups in the hand test (scores 44, 51 and 48), then 2 of 3 after the fix (73 and 58)",
+    "source": "Sprint 18 guide, cases 18 to 21",
+    "date": "2026-11-22",
+    "status": "verified"
+  },
+  {
+    "id": "G44",
+    "value": "8",
+    "label": "agency accounts scored 70 to 83 (6 from the directory, 2 from the agent)",
+    "inline": "8 agency accounts scored 70 to 83, 6 from the directory and 2 from the agent",
+    "source": "Neon accounts where lead_track = agency_partner",
+    "date": "2026-11-22",
+    "status": "verified"
+  },
+  {
+    "id": "G45",
+    "value": "12",
+    "label": "GTM workflows in n8n",
+    "inline": "12 workflows",
+    "source": "n8n and repo workflows/: engine, Contact Finder, Gig Finder, GTM Run, Neon Sync, HubSpot Sync, HubSpot Upsert Record, 4 Clay workflows, Error Alerts",
+    "date": "2026-11-22",
+    "status": "verified"
+  },
+  {
+    "id": "G46",
+    "value": "54",
+    "label": "engine runs (334 Sheets-to-Postgres syncs, 194 console review actions)",
+    "inline": "54 engine runs, 334 syncs and 194 review actions in the console",
+    "source": "Neon ops, sync_ops and console_events, as in the engine README (read 2026-11-22; the sync doc said 333 syncs)",
+    "date": "2026-11-22",
+    "status": "verified"
+  },
+  {
+    "id": "G47",
+    "value": "29, 21, 44, 29",
+    "label": "offline SQL checks in the Sprint 13, 14, 15 and 16 suites, all passing",
+    "inline": "offline SQL suites of 29, 21, 44 and 29 checks, all passing",
+    "source": "scripts/s13 to s16_sql_test.mjs, S15 run report, scripts/s16/PROGRESS.md (s14 has 21 checks, not 19)",
+    "date": "2026-11-22",
+    "status": "verified"
+  },
+  {
+    "id": "G48",
+    "value": "2",
+    "label": "jobs routed to the jobs list by the agent, both later found closed",
+    "inline": "2 jobs routed, both later found closed",
+    "source": "Neon v_agent_job_openings, Sprint 18 guide case 27",
+    "date": "2026-11-22",
+    "status": "verified"
+  },
+  {
+    "id": "G49",
+    "value": "130",
+    "label": "architecture decisions in the engine repo (ADR-001 to ADR-145, some numbers unused)",
+    "inline": "130 architecture decisions",
+    "source": "engine repo docs/ADR.md at e176ccc",
+    "date": "2026-11-22",
+    "status": "verified"
+  },
+  {
+    "id": "G50",
+    "value": "3 to 5",
+    "label": "real accounts in each sample-list first message, each with a dated, sourced trigger",
+    "inline": "3 to 5 real accounts that fit the prospect's buyer, each with a dated, sourced trigger",
+    "source": "design rule: ADR-137 and ADR-140 (5 rows by email, 3 on LinkedIn)",
+    "date": "2026-11-22",
+    "status": "verified"
+  },
+  {
+    "id": "G51",
+    "value": "0",
+    "label": "gig posts found by the Gig Finder so far (3 runs, forum mail lane only)",
+    "inline": "0 posts in 3 runs",
+    "source": "Neon gig_posts and gig_ops; Sprint 18 sync doc, section 1",
+    "date": "2026-11-22",
+    "status": "verified"
+  },
+  {
+    "id": "G52",
+    "value": "1 of 9",
+    "label": "drafts usable as is in the review of 16 November 2026 (5 with false or wrong-role facts)",
+    "inline": "1 of 9 drafts usable as is, and 5 with false or wrong-role facts",
+    "source": "Sprint 16 - Draft Accuracy Fixes Guide (Part 2), section 6.4; Draft Review - 2026-11-16.md (the 9 rows)",
+    "date": "2026-11-16",
+    "status": "verified"
+  },
+  {
+    "id": "G53",
+    "value": "100",
+    "label": "results per rolling 30 days from Clay's Public API on the Free plan",
+    "inline": "100 results per rolling 30 days",
+    "source": "ADR-131 (HTTP 402 when exceeded)",
+    "date": "2026-11-22",
+    "status": "verified"
+  },
+  {
+    "id": "G54",
+    "value": "$0",
+    "label": "per month in infrastructure, APIs and data; the scheduled agent runs on my existing Claude Pro plan",
+    "inline": "$0 per month in infrastructure, APIs and data (n8n self-hosted, Neon Free, Vercel Hobby, HubSpot Free, Clay Free search, Tavily, Groq and Gemini free tiers); the scheduled agent runs on my existing Claude Pro plan",
+    "source": "Mohamed, 2026-11-22: free tiers only; Claude Pro is an existing personal plan, not a cost of the engine",
+    "date": "2026-11-22",
+    "status": "verified"
+  },
+  {
     "id": "J1",
     "value": "11",
     "label": "active job sources (12 wired)",
