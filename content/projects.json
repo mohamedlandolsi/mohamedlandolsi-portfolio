@@ -45,6 +45,41 @@
         "label": "messages sent without my approval"
       }
     ],
+    "cv_highlights": [
+      {
+        "text": "Built 12 n8n workflows that source startups and GTM agencies (YC, HN, Clay experts), filter them with rules before any LLM or paid call (377 cut to 23 in one run), score them 0 to 100 and enrich them in Clay at 1 credit each.",
+        "claims": [
+          "G45",
+          "G1",
+          "G2",
+          "G16"
+        ]
+      },
+      {
+        "text": "Added a scheduled Claude agent as a second lead source that writes only through one Postgres function, which recomputes the score, dedupes, rejects sales-tech overlap and routes job posts (15 leads, 0 errors).",
+        "claims": [
+          "G38"
+        ]
+      },
+      {
+        "text": "Changed the offer to proof: each first message lists 3 to 5 real accounts that fit the prospect's buyer, each with a dated, sourced trigger. 3 of the first 4 reviewed were approved, against 10 of 64 generic pitches.",
+        "claims": [
+          "G50",
+          "G40",
+          "G35"
+        ]
+      },
+      {
+        "text": "Live results: 141 accounts, 46 verified emails, 13 approved sends, 18 deals synced to HubSpot, $0 per month.",
+        "claims": [
+          "G32",
+          "G33",
+          "G34",
+          "G36",
+          "G54"
+        ]
+      }
+    ],
     "sieve": {
       "claim": "G3",
       "date": "2026-10-08",

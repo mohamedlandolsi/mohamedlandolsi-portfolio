@@ -117,6 +117,8 @@ export interface Project {
   status: string;
   stack: string[];
   metrics: ProjectMetric[];
+  /** The project's lines on /cv, in place of the one-liner, each with the claims behind its numbers. */
+  cv_highlights?: ExperienceHighlight[];
   sieve?: Sieve;
   screenshots?: Screenshot[];
   video?: Video;

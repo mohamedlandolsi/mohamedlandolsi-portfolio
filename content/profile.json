@@ -68,7 +68,7 @@
   "principles": [
     {
       "title": "Rules before models",
-      "text": "Plain rules screen every account before any model or paid call: domain, team size, industry, timezone, seen before. Spend stays predictable, and the model only sees what passed.",
+      "text": "Plain rules screen every account before any model or paid call: domain, team size, industry, timezone, seen before. Spend stays predictable, and the model only sees what passed. A Claude agent that finds leads writes only through one Postgres function, which runs the same rules on every row it adds.",
       "decision": "ADR-004"
     },
     {

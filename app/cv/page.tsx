@@ -108,7 +108,15 @@ export default function Cv() {
                   <p className="cv-period">{project.period}</p>
                 </div>
                 <p className="cv-meta">{project.role}</p>
-                <p className="cv-text">{project.one_liner}</p>
+                {project.cv_highlights ? (
+                  <ul className="cv-points">
+                    {project.cv_highlights.map((highlight) => (
+                      <li key={highlight.text}>{highlight.text}</li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="cv-text">{project.one_liner}</p>
+                )}
                 <p className="cv-stack">{project.stack.join(", ")}</p>
                 {/* On paper the title is not a link, so the address is printed under it. */}
                 {href && <p className="cv-print-only cv-print-url">{displayUrl(`${links.site}${href}`)}</p>}
