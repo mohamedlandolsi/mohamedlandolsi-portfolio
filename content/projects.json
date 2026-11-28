@@ -220,41 +220,58 @@
   {
     "slug": "job-radar",
     "title": "Job Radar",
-    "one_liner": "A daily job-intelligence pipeline that merges hundreds of remote postings, filters them with config-driven rules and scores the survivors against my profile with an explainable formula.",
+    "one_liner": "A daily job-search pipeline that pulls postings from job APIs, job boards, LinkedIn, Reddit and company career pages, drops most of them with explainable rules that keep the reason and the evidence, has an LLM check the best of the rest, and puts the matches in a console where every search rule is versioned config.",
     "role": "Solo: design, build, deployment",
-    "period": "2026",
-    "status": "Deployed on a GCP Always Free VM, scheduled daily at 07:00 Tunis time",
+    "period": "September 2026 to present",
+    "status": "Version 2 since 31 October 2026. n8n runs on my laptop and checks every 30 minutes from 07:00 to 22:30 Tunis time, with 1 scheduled run a day. Neon Postgres is the source of truth, and the review console is on Vercel.",
     "stack": [
       "n8n",
       "Docker",
-      "GCP e2-micro",
-      "Google Sheets",
+      "Neon Postgres",
+      "Next.js",
+      "Vercel",
       "Groq",
       "Gemini",
-      "Discord",
-      "REST APIs",
-      "RSS"
+      "Jina Reader",
+      "Tavily",
+      "Discord (alerts)"
     ],
     "metrics": [
       {
-        "claim": "J1",
-        "value": "11",
-        "label": "active job sources (12 wired)"
+        "claim": "J10",
+        "value": "23",
+        "label": "job sources per run"
       },
       {
-        "claim": "J2",
-        "value": "466 to 617",
-        "label": "postings merged per full run"
+        "claim": "J11",
+        "value": "1,094 to 1,377",
+        "label": "postings merged per run"
       },
       {
-        "claim": "J3",
-        "value": "15",
-        "label": "at most this many reach the LLM per run"
+        "claim": "J12",
+        "value": "40",
+        "label": "postings at most reach the LLM per run"
       },
       {
-        "claim": "J7",
-        "value": "$0",
-        "label": "infrastructure cost"
+        "claim": "J13",
+        "value": "148",
+        "label": "automated tests, all passing"
+      }
+    ],
+    "cv_highlights": [
+      {
+        "text": "Built a daily n8n and Neon pipeline over 23 job sources (job APIs, Greenhouse, Lever and Ashby ATS APIs, LinkedIn, job boards, Reddit), with deduplication and config-driven hard filters before an LLM check on the top 40.",
+        "claims": [
+          "J10",
+          "J12"
+        ]
+      },
+      {
+        "text": "Stored the rule and evidence behind every dropped posting, kept search rules as versioned config in a Next.js console, and tracked precision per config version; 148 automated tests.",
+        "claims": [
+          "J16",
+          "J13"
+        ]
       }
     ],
     "links": {

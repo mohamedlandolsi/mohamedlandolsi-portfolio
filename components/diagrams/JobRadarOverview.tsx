@@ -1,7 +1,7 @@
 import { Flow } from "./Flow";
 
 // Redrawn from docs/reference/job-radar-spec.md, section 3 (as-built wiring) and section 7 (status column).
-export const caption = "One workflow, run every morning.";
+export const caption = "Version 1: one workflow, run every morning.";
 
 export function JobRadarOverview() {
   return (

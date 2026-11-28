@@ -2,10 +2,10 @@
 slug: job-radar
 title: Job Radar
 page_title: Job Radar: a ranked job shortlist on free tiers
-summary: A daily job-intelligence pipeline that merges hundreds of remote postings, filters them with config-driven rules and scores the survivors against my profile with an explainable formula.
+summary: A daily job-search pipeline that pulls postings from job APIs, job boards, LinkedIn, Reddit and company career pages, drops most of them with explainable rules that keep the reason and the evidence, has an LLM check the best of the rest, and puts the matches in a console where every search rule is versioned config.
 status: published
 published: 2026-10-08
-updated: 2026-10-08
+updated: 2026-11-27
 ---
 
 <ProjectFacts slug="job-radar" />
@@ -14,7 +14,115 @@ updated: 2026-10-08
 
 Remote junior roles in automation and GTM engineering are scattered across a dozen boards, most postings are a poor fit (wrong seniority, wrong region, a language I do not speak), and reading them by hand every morning does not scale. I wanted a ranked shortlist with reasons, built at no cost, that I could tune without touching code.
 
-## What I built
+## Version 2 (31 October 2026)
+
+### Why I rebuilt it
+
+Version 1 worked, then went quiet. When I read the live system at the end of October, it had produced no runs for weeks, and nothing had told me: a dead run looked exactly like a quiet day. It had also never applied its own config, because every run logged revision `v0`. And it turned hundreds of postings a run into almost no matches, with no record of where the rest went.
+
+<Metric claim="J9" inline />. Three ideas carry it: a ledger that stores every posting with the stage and the rule that dropped it, explainable hard filters before the model, and search rules as data that I edit and measure per revision.
+
+### What I built
+
+n8n still fetches and scores, now on my laptop instead of a cloud VM: <Metric claim="J15" inline />. A run I request from my phone is picked up at the next check, so the laptop never has to accept a connection. Neon Postgres holds the ledger, the matches, the runs and the config, and every rule that must hold lives in a SQL function. The console never writes to a table: it calls those functions and shows their errors as they are.
+
+<Diagram name="job-radar-v2" alt="Sources feed three gates in a row. Gate A checks metadata, gate B checks the posting text and gate C re-checks the model's extraction and applies the score. Matches go to my review in the console. Underneath, Neon Postgres keeps the funnel ledger, matches, runs and versioned config, and every dropped posting keeps the rule and the text that dropped it." />
+
+1. **Ingest.** <Metric claim="J10" inline />. Every source reports what it fetched, passed and failed on each run.
+2. **Gate A and dedupe.** Metadata rules drop senior or blocked titles, roles outside my targets, stale postings and remote roles locked to another region. Postgres then dedupes on the URL and on company plus title.
+3. **Gate B.** The description is fetched and checked for a stated minimum of experience, a language I do not speak, a missing visa signal on hybrid or on-site roles, and unpaid or commission-only offers.
+4. **Gate C and score.** The best of what is left goes to the model, Groq first with Gemini as the fallback: <Metric claim="J12" inline />. Its structured extraction is checked again, and the weighted score must clear the minimum.
+5. **Review.** Matches wait in the console, best first. I mark each one as a good fit, not a fit with a reason, or applied.
+
+### Three gates, and the evidence for every drop
+
+The radar runs <Metric claim="J16" inline />. The rule-based gates drop only on clear evidence, and the model's gate is strict. "At least one year in RevOps is a must" has none of the words the experience rule looks for, so gate B lets it through and gate C drops it.
+
+This is a real drop from the ledger, under config rev `v2-004`:
+
+<dl className="cells spec-grid case-wide" aria-label="One dropped posting from the ledger">
+  <div className="spec-cell">
+    <dt className="spec-label">Posting</dt>
+    <dd className="spec-value">Full-Stack Developer, via Remotive</dd>
+  </div>
+  <div className="spec-cell">
+    <dt className="spec-label">Stage</dt>
+    <dd className="spec-value"><code>dropped_b</code> (gate B, description)</dd>
+  </div>
+  <div className="spec-cell">
+    <dt className="spec-label">Reason</dt>
+    <dd className="spec-value"><code>experience_years</code>: requires more experience</dd>
+  </div>
+  <div className="spec-cell">
+    <dt className="spec-label">Lever</dt>
+    <dd className="spec-value"><code>experience.max_years_required</code>, set to 0</dd>
+  </div>
+  <div className="spec-cell spec-cell-wide">
+    <dt className="spec-label">Evidence</dt>
+    <dd className="spec-value">…<code>t we’re looking for 3+ years of experience as a full-stack or frontend-he</code>…</dd>
+  </div>
+</dl>
+
+The evidence is the text exactly as gate B stored it, cut mid-word on both sides of the match. The Filtered screen counts drops per reason, with the config lever behind each, and every dropped posting has a "Should have passed" button, so the misses are counted too. Postings that miss the model's cap or fail a fetch go back to the queue instead of being lost.
+
+### Sources
+
+Each source reports fetched, passed, new, matches and errors on every run, and the console turns that into a health dot per source.
+
+<dl className="cells spec-grid case-wide" aria-label="Job sources by type">
+  <div className="spec-cell">
+    <dt className="spec-label">Job APIs and feeds</dt>
+    <dd className="spec-value">Remotive, RemoteOK, Arbeitnow, two We Work Remotely feeds, n8n Community jobs, Jobicy, HN Who is Hiring, Himalayas, Clay Community and Working Nomads, through their public APIs and feeds.</dd>
+  </div>
+  <div className="spec-cell">
+    <dt className="spec-label">Job boards</dt>
+    <dd className="spec-value">GTM Jobs, GTM Jobs HQ, Uplift GTM, RevOps Careers, Cargo, GTMfund portfolio jobs, startup.jobs, RevOps Roles and Remocate, all through one Jina Reader adapter. A board is a list of URLs and a link pattern in config.</dd>
+  </div>
+  <div className="spec-cell">
+    <dt className="spec-label">LinkedIn</dt>
+    <dd className="spec-value">The public guest search, paced, with its searches set in config.</dd>
+  </div>
+  <div className="spec-cell">
+    <dt className="spec-label">Reddit</dt>
+    <dd className="spec-value">Tavily search limited to reddit.com and a list of subreddits, because Reddit closed its self-serve API.</dd>
+  </div>
+  <div className="spec-cell spec-cell-wide">
+    <dt className="spec-label">Company career pages</dt>
+    <dd className="spec-value">The public Greenhouse, Lever and Ashby job-board APIs for a watchlist of companies.</dd>
+  </div>
+</dl>
+
+### Search rules as versioned config
+
+All search rules are one JSON document: experience limits, work modes and visa phrases, role terms, blocked languages, freshness, the model's budget, scoring weights, the profile sent to the model and every source. A change needs a new rev and a note. Postgres checks the invariants and the free-tier budgets, and a copy of the same schema in the console checks the full shape before it saves.
+
+Every run records the rev it used, so the Runs screen shows precision per rev from my own verdicts, false positives per reason with the config key to change, and the misses I flagged with "Should have passed". A new rev also re-evaluates earlier drops that are still listed, so relaxing a rule brings those postings back. This is the calibration version 1 kept in a sheet tab, now measured in the database.
+
+### Decisions that mattered
+
+<Decision id="ADR-JR-28" />
+<Decision id="ADR-JR-32" />
+<Decision id="ADR-JR-35" />
+
+### What broke, and what I changed
+
+**LinkedIn throttled the burst.** In the first runs the guest search answered a few pages, then returned HTTP 429, even after a long pause between runs. It was a limit on bursts, not a daily quota, and the postings it did return then waited for descriptions it would not serve. The source now waits several seconds with random jitter between requests, retries once after a minute, reads only the first page of each search, and paces description fetches too. It still happens: on 27 November 2026 it answered 429 partway through the run. The run keeps what it got, logs a partial count for the source, and puts the throttled descriptions back in the queue.
+
+**A board went blank now and then.** One board sometimes returned a list page with no job links at all. A board whose link pattern stops matching now shows `parser_no_links` with "fix job_url_regex in the console" on the Sources screen instead of failing quietly, and an empty list page is retried once, without the reader's cache and with a full browser, before it counts as an error.
+
+**Two version 1 sources had to move.** One old node read the page text from the wrong field, and the site had changed its date format anyway. The other called an API path that the site's robots.txt disallows, and a bot check answered it. Both now run as boards through the same reader, on pages their robots.txt allows.
+
+### Results
+
+<MetricRow claims="J10,J11,J12,J13,J14" />
+
+Counts come from the runs, postings, matches and config tables in Postgres, read on 27 November 2026: <Metric claim="J14" inline />. The tests run the schema, the gates and the whole pipeline against PGlite with recorded payloads, so they need no database or API keys.
+
+## Version 1 (September 2026)
+
+The first version ran the same idea on n8n, with Google Sheets for storage and a Discord digest. It is kept here as it was written in October.
+
+### What I built
 
 One n8n workflow, deployed on a free cloud VM, runs every morning.
 
@@ -27,25 +135,30 @@ One n8n workflow, deployed on a free cloud VM, runs every morning.
 
 All thresholds, keyword lists and weights live in a config tab. Tuning is a sheet edit with a revision number, never a code change.
 
-## Decisions that mattered
+### Decisions that mattered
 
 <Decision id="ADR-JR-08" />
 <Decision id="ADR-JR-17" />
 <Decision id="ADR-JR-16" />
 
-## What broke, and what I changed
+### What broke, and what I changed
 
 **A provider outage.** <Metric claim="J5" inline />. The run finished on the last route in the chain, which is why the chain exists.
 
 **An n8n update blocked environment variables.** <Metric claim="J6" inline />. The ops row showed the exact error for every provider, so the fix took one setting, not a debugging session.
 
-## Results
+### Results
 
 <MetricRow claims="J1,J2,J3,J7" />
 
-## What I would do next
+### What I planned next, in September
 
 - Finish calibration: one week of reviewed matches, then set the score threshold at the elbow of the distribution.
 - Reuse the router and config pattern in other workflows (the Personal GTM Engine already does).
+
+## What I would do next
+
+- Decide the experience rule with data: save a rev that relaxes it, then compare precision per rev on the calibration panel before keeping either.
+- Add an e-mail alert bridge for the sources that need a login, but only if the Filtered screen shows they hold roles I want.
 
 <Links slug="job-radar" />

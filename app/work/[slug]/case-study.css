@@ -76,3 +76,7 @@
   .project-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .project-facts .spec-cell:nth-child(n + 4) { grid-column: 1 / -1; }
 }
+
+/* Spec grids inside the text (Job Radar v2): a long value, such as stored evidence, takes the whole row. */
+.case-body .spec-cell-wide { grid-column: 1 / -1; }
+.case-body .spec-value code { overflow-wrap: anywhere; }
