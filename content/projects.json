@@ -30,14 +30,14 @@
         "label": "YC companies screened in one run"
       },
       {
-        "claim": "G38",
-        "value": "15",
-        "label": "leads added by the Claude agent, 0 errors"
+        "claim": "G62",
+        "value": "24",
+        "label": "accounts added by the Claude agent, 0 errors"
       },
       {
-        "claim": "G36",
-        "value": "18",
-        "label": "deals synced to HubSpot"
+        "claim": "G61",
+        "value": "35",
+        "label": "deal records synced to HubSpot"
       },
       {
         "claim": "G9",
@@ -56,26 +56,26 @@
         ]
       },
       {
-        "text": "Added a scheduled Claude agent as a second lead source that writes only through one Postgres function, which recomputes the score, dedupes, rejects sales-tech overlap and routes job posts (15 leads, 0 errors).",
+        "text": "Added a scheduled Claude agent as a second lead source that writes only through one Postgres function, which recomputes the score, dedupes, rejects sales-tech overlap and routes job posts (24 accounts over 6 runs, 0 errors).",
         "claims": [
-          "G38"
+          "G62"
         ]
       },
       {
-        "text": "Changed the offer to proof: each first message lists 3 to 5 real accounts that fit the prospect's buyer, each with a dated, sourced trigger. 3 of the first 4 reviewed were approved, against 10 of 64 generic pitches.",
+        "text": "Changed the offer to proof: sample-list first messages name 3 to 5 real accounts that fit the prospect's buyer, each with a dated, sourced trigger. 12 of 13 passed my review, against 10 of 64 generic pitches.",
         "claims": [
           "G50",
-          "G40",
-          "G35"
+          "G59",
+          "G58"
         ]
       },
       {
-        "text": "Live results: 141 accounts, 46 verified emails, 13 approved sends, 18 deals synced to HubSpot, $0 per month.",
+        "text": "Live results: 150 accounts, 46 verified emails, 33 approved sends, 35 deal records in HubSpot, $0 per month.",
         "claims": [
-          "G32",
-          "G33",
-          "G34",
-          "G36",
+          "G55",
+          "G56",
+          "G57",
+          "G61",
           "G54"
         ]
       }

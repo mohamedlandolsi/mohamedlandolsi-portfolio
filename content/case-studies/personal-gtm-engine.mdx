@@ -5,7 +5,7 @@ page_title: Personal GTM Engine: outbound with rules first
 summary: An outbound engine that finds B2B startups, GTM agencies and gig posts, with a scheduled Claude agent as a second lead source, enriches them in Clay, drafts a grounded first message, waits for my approval in a private console and syncs approved accounts into HubSpot.
 status: published
 published: 2026-10-08
-updated: 2026-11-22
+updated: 2026-11-27
 ---
 
 <ProjectFacts slug="personal-gtm-engine" />
@@ -82,7 +82,7 @@ Drafts and my decisions lived in Postgres, but there was no CRM to work the deal
 
 <Screenshot project="personal-gtm-engine" id="hubspot-deals" />
 
-**Ownership split and stage pull.** The engine owns the company and contact fields it sends, and HubSpot owns the deal once it exists ([ADR-095](/decisions#ADR-095)). When someone replies, I move their deal to Replied in HubSpot, and the sync pulls the stage back into the console ([ADR-099](/decisions#ADR-099)). Companies, contacts and deals synced live from the first run. Notes, follow-up tasks and the move to Contacted waited for the first real send, and they are live now: HubSpot holds <Metric claim="G36" inline />. The reply pull is built, awaiting its first reply.
+**Ownership split and stage pull.** The engine owns the company and contact fields it sends, and HubSpot owns the deal once it exists ([ADR-095](/decisions#ADR-095)). When someone replies, I move their deal to Replied in HubSpot, and the sync pulls the stage back into the console ([ADR-099](/decisions#ADR-099)). Companies, contacts and deals synced live from the first run. Notes, follow-up tasks and the move to Contacted waited for the first real send, and they are live now: HubSpot holds <Metric claim="G61" inline />. The reply pull is built, awaiting its first reply.
 
 **Claude as the operator layer.** Claude's HubSpot connector reviews the pipeline, audits data quality and moves a deal stage when I ask. It is never the sync: n8n stays the only writer of records, so every write is scheduled and logged ([ADR-101](/decisions#ADR-101)).
 
@@ -92,7 +92,7 @@ Small, scoped work is easier to win than a full outbound build, so Sprint 15 add
 
 Agencies come from the Clay experts directory. A listing there counts as the dated reason to write, and the product-overlap gate is off for this track, because agencies sell GTM services by definition ([ADR-117](/decisions#ADR-117)). The engine now holds <Metric claim="G44" inline />.
 
-Gig posts are harder to get honestly. The community forums allow crawling in robots.txt, but their terms forbid automated access, so the engine never fetches them: posts arrive as the forum's own notification emails, and a separate Gig Finder workflow reads that mail. When the n8n experts directory started to answer HTTP 403, I turned that source off instead of working around it ([ADR-119](/decisions#ADR-119)). So far the gig lane has found <Metric claim="G51" inline />.
+Gig posts are harder to get honestly. The community forums allow crawling in robots.txt, but their terms forbid automated access, so the engine never fetches them: posts arrive as the forum's own notification emails, and a separate Gig Finder workflow reads that mail. When the n8n experts directory started to answer HTTP 403, I turned that source off instead of working around it ([ADR-119](/decisions#ADR-119)). The Gig Finder's own first runs found <Metric claim="G51" inline />. The posts came from the Claude agent instead: <Metric claim="G64" inline />.
 
 ### A Claude agent with one write path
 
@@ -100,15 +100,15 @@ A scheduled Claude task already searched for leads, but it wrote them to Notion.
 
 The agent may run a read-only check and one Postgres function, `gtm_ingest_agent_lead()`, and nothing else. The function recomputes the score from its parts instead of trusting the model's arithmetic, dedupes on domain, LinkedIn and email, rejects sales-tech overlap, and parks a draft with style problems in Re-draft instead of dropping the lead ([ADR-135](/decisions#ADR-135)). Every call writes a log row. Agent rows live in Postgres only and never touch the Sheet, so the Sheets sync cannot overwrite them ([ADR-134](/decisions#ADR-134)).
 
-One limit is real: the database connector has owner rights, so calling only those functions is a rule in the prompt, not a database permission. The function and its log make any deviation visible. In Sprints 17 and 18 the write path passed <Metric claim="G42" inline />, and the function on the branch matched production byte for byte. In production it has handled <Metric claim="G38" inline />.
+One limit is real: the database connector has owner rights, so calling only those functions is a rule in the prompt, not a database permission. The function and its log make any deviation visible. In Sprints 17 and 18 the write path passed <Metric claim="G42" inline />, and the function on the branch matched production byte for byte. In production it has handled <Metric claim="G62" inline />.
 
 ### From pitch to proof
 
-The engine's generic pitch was not landing: I approved <Metric claim="G35" inline />. A pitch says what I could build for a startup. Proof shows it. In the sample-list lane, every first message lists <Metric claim="G50" inline /> ([ADR-137](/decisions#ADR-137)).
+The engine's generic pitch was not landing: I approved <Metric claim="G58" inline />. A pitch says what I could build for a startup. Proof shows it. In the sample-list lane, every first message lists <Metric claim="G50" inline /> ([ADR-137](/decisions#ADR-137)).
 
 The gates live in the database, not in the prompt: a buyer pool large enough to matter, a recent round or a revenue signal, almost no sales team yet, and enough valid sample rows, each dated and with a source URL ([ADR-138](/decisions#ADR-138)). A row names a company and a buyer title, and a person only when the trigger article itself names them. Emails, phone numbers and LinkedIn links of people at the sample companies stay out ([ADR-140](/decisions#ADR-140), [ADR-144](/decisions#ADR-144)). The database can check the shape of a row, not its truth, so I open every one by hand before a draft goes out. The first run had <Metric claim="G41" inline />.
 
-The first result: <Metric claim="G40" inline />. That sample is too small to call, so the lane gets its first real number on 3 December 2026.
+The result, read on 27 November 2026: <Metric claim="G59" inline />, against <Metric claim="G58" inline />. Approval is my judgment, not the market's. I sent every approved draft by hand, and the honest count so far is <Metric claim="G57" inline />.
 
 Some leads are not clients at all. A startup hiring for a role I could take is a job to apply to, not a company to pitch, so the agent routes it to a jobs list and never drafts a message ([ADR-141](/decisions#ADR-141)). A job reaches that list only after a seniority gate and a check that the posting is still open ([ADR-145](/decisions#ADR-145)).
 
@@ -151,16 +151,15 @@ Sprint 16 built the gates for it. Triggers come from a cached Tavily news search
 
 ## Results
 
-<MetricRow claims="G36,G38,G40,G9" />
+<MetricRow claims="G55,G57,G59,G61,G62,G9" />
 
-Numbers come from the engine's own run log. Every run appends counters and error samples to an ops tab, now mirrored in Postgres, and debugging starts there. Clay costs come from the meter's log, and HubSpot counts from the sync's own run log in Postgres. The November numbers were read from Postgres on 22 November 2026. The whole system runs at <Metric claim="G54" inline />.
+Numbers come from the engine's own run log. Every run appends counters and error samples to an ops tab, now mirrored in Postgres, and debugging starts there. Clay costs come from the meter's log, and HubSpot counts from the sync's own run log in Postgres. The November numbers were read from Postgres on 22 and 27 November 2026, and each one shows its date on hover. The whole system runs at <Metric claim="G54" inline />.
 
 <Screenshot project="personal-gtm-engine" id="ops-log" />
 
 ## What I would do next
 
-- Compare the sample-list approval rate on 3 December 2026 with the engine's <Metric claim="G35" inline />.
+- The approval rate of the sample-list lane is measured now. The next number is the reply rate: read it from HubSpot stages across the sends so far (<Metric claim="G57" inline />), by lane, and feed it back into scoring.
 - Watch the first live run of the Sprint 16 gates, and check each gate's rows against the drafts it allowed.
-- Measure reply rate from HubSpot stages across the sends so far (<Metric claim="G34" inline />), then feed it back into scoring.
 
 <Links slug="personal-gtm-engine" />

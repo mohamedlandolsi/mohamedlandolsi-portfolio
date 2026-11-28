@@ -17,7 +17,7 @@ function RowMetric({ id }: { id: string }) {
   );
 }
 
-/** Two to five results in a number strip; it wraps to two columns on a phone. Hover or focus shows the source. */
+/** Two to six results in a number strip; it wraps to two columns on a phone. Hover or focus shows the source. */
 export function MetricRow({ claims }: { claims: string }) {
   const ids = claims.split(",").map((id) => id.trim());
   return (
