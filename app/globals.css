@@ -140,6 +140,9 @@
   .shell { position: relative; z-index: 1; width: 100%; max-width: 920px; margin-inline: auto; padding-inline: var(--page-margin); }
   .section { position: relative; z-index: 1; padding-block: 72px; border-bottom: 1px solid var(--color-line); }
   .section-last { border-bottom: 0; }
+  /* The run sits right under the hero, so its numbers show on the first screen. */
+  .section-run { padding-top: 44px; }
+  .section-run .sec-head { margin-bottom: 28px; }
   @media (max-width: 720px) { .section { padding-block: 56px; } }
 
   /* Type roles */
@@ -211,8 +214,8 @@
   .skip-link:focus { transform: none; }
 
   /* Hero */
-  .hero { padding-block: 88px 76px; border-bottom: 1px solid var(--color-line); }
-  @media (max-width: 720px) { .hero { padding-block: 64px 52px; } }
+  .hero { padding-block: 80px 48px; border-bottom: 1px solid var(--color-line); }
+  @media (max-width: 720px) { .hero { padding-block: 60px 44px; } }
   .eyebrow {
     display: flex; align-items: center; gap: 10px; margin-bottom: 28px;
     font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-dim);
@@ -220,8 +223,8 @@
   .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--color-cyan); box-shadow: 0 0 0 4px var(--glow-cyan); animation: pulseDot 3.2s ease-in-out infinite; }
   .hero-faint { color: var(--color-faint); }
   .role-line { margin-top: 18px; font-family: var(--font-mono); font-size: 1rem; letter-spacing: 0.02em; color: var(--color-cyan); }
-  .thesis { max-width: 56ch; margin-top: 22px; font-size: 1.08rem; color: var(--color-dim); }
-  .hero-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 34px; }
+  .thesis { max-width: 64ch; margin-top: 22px; font-size: 1.08rem; color: var(--color-dim); }
+  .hero-meta { display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px; margin-top: 30px; }
   .chip {
     display: inline-flex; align-items: center; gap: 10px; padding: 7px 12px;
     border: 1px solid var(--color-line-strong); border-radius: var(--radius); background: var(--color-panel);
@@ -233,12 +236,13 @@
     animation: softPulse 4.5s ease-in-out infinite;
   }
   .cv-link {
-    display: inline-block; margin-top: 22px; padding: 9px 16px; border-radius: var(--radius);
-    border: 1px solid color-mix(in srgb, var(--color-amber) 35%, transparent);
-    font-family: var(--font-mono); font-size: 0.82rem; color: var(--color-amber);
-    transition: transform 0.2s ease, background-color 0.2s ease;
+    display: inline-flex; align-items: center; padding: 9px 16px; border-radius: var(--radius);
+    border: 1px solid var(--color-cyan);
+    font-family: var(--font-mono); font-size: 0.82rem; color: var(--color-cyan);
+    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
   }
-  .cv-link:hover { text-decoration: none; transform: translateY(-1px); background: color-mix(in srgb, var(--color-amber) 8%, transparent); }
+  /* A download is an action, not a status: cyan like the other buttons, not amber. */
+  .cv-link:hover { text-decoration: none; transform: translateY(-1px); background: var(--color-cyan); color: var(--color-bg); }
 
   /* Section heading: title on the left, a mono tag on the right. */
   .sec-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px; margin-bottom: 42px; }

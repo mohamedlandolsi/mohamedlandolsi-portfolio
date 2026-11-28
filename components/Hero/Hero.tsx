@@ -12,10 +12,6 @@ export function Hero() {
   return (
     <>
       <section className="shell hero" aria-labelledby="hero-title">
-        <p className="eyebrow">
-          <span className="dot" aria-hidden="true" />
-          Open to opportunities
-        </p>
         <h1 id="hero-title" className="type-display">
           {profile.name}
           <br />
@@ -28,13 +24,13 @@ export function Hero() {
             {profile.location} ({profile.timezone})
           </span>
           <span className="chip chip-status">{profile.availability.short}</span>
+          <a href={profile.links.cv_pdf} className="cv-link">
+            Download CV (PDF)
+          </a>
         </div>
-        <a href={profile.links.cv_pdf} className="cv-link">
-          Download CV (PDF)
-        </a>
       </section>
       {sieveProject?.sieve && (
-        <section className="shell section" aria-labelledby="run-title">
+        <section className="shell section section-run" aria-labelledby="run-title">
           <SectionHead id="run-title" title="One real run" tag={`YC directory, ${formatShortDate(sieveProject.sieve.date)}`} />
           <Sieve slug={sieveProject.slug} />
         </section>

@@ -52,7 +52,7 @@
 
 /* The sieve gets the full column on phones (its labels need the width), a panel from 640px. */
 @media (min-width: 640px) {
-  .case-sieve { padding: 28px; border: 1px solid var(--color-line-strong); border-radius: var(--radius); background: var(--color-panel); }
+  .case-sieve { padding: 28px; border: 1px solid var(--color-line-strong); border-radius: var(--radius); background: var(--color-panel); --sieve-bg: var(--color-panel); }
 }
 
 /* Steps of a pipeline: faint mono numbers. Other lists: the reference's arrow bullets. One indent. */

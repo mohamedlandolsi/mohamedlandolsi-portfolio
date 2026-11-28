@@ -1,8 +1,7 @@
 import Link from "next/link";
 import { getSieve, type Sieve as SieveData } from "@/lib/content";
 import { SieveAnimator } from "./SieveAnimator";
-import { SieveNarrow } from "./SieveNarrow";
-import { SieveWide } from "./SieveWide";
+import { SieveFlow } from "./SieveFlow";
 import "./sieve.css";
 
 const ID = "sieve";
@@ -20,7 +19,7 @@ function describe(sieve: SieveData): string {
 }
 
 /**
- * The hero visual: one real run of the GTM Engine falling through its rule gates.
+ * The hero visual: one real run of the GTM Engine as a flow. Every band is as wide as its count.
  * Server-rendered in its final state; SieveAnimator plays the load animation once on top
  * (home page only: `animate={false}` keeps the final state, as in case studies).
  * getSieve fails the build if the counts do not add up.
@@ -32,8 +31,8 @@ export function Sieve({ slug, animate = true }: { slug: string; animate?: boolea
   return (
     <>
       <figure id={ID} data-sieve="final" className="sieve" suppressHydrationWarning>
-        <SieveWide sieve={sieve} label={label} />
-        <SieveNarrow sieve={sieve} label={label} />
+        <SieveFlow sieve={sieve} label={label} variant="wide" />
+        <SieveFlow sieve={sieve} label={label} variant="narrow" />
         {/* A table cannot shrink to sr-only size itself, so its wrapper does. */}
         <div className="sr-only">
           <table>
@@ -62,7 +61,7 @@ export function Sieve({ slug, animate = true }: { slug: string; animate?: boolea
             </tbody>
           </table>
         </div>
-        <figcaption className="type-meta measure mt-14 text-pretty">
+        <figcaption className="type-meta measure mt-8 text-pretty">
           {sieve.caption}
           {/* On the home page the caption points to the case study; inside it, it does not need to. */}
           {animate && (

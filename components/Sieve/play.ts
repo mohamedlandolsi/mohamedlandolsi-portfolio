@@ -1,81 +1,66 @@
 import type { Sieve } from "@/lib/content";
-import { narrowLayout, wideLayout } from "./geometry";
+import { bandPoint, flowLayout, seeded } from "./geometry";
 import { TIMING, WIDE_QUERY } from "./timing";
 
 // Draws the run on a temporary canvas over the drawing, then removes it. CSS transforms on 377
-// SVG circles repaint the whole SVG every frame (about 170 ms per frame on a throttled phone);
-// a canvas costs well under a frame. The SVG underneath holds the final state.
+// SVG circles repaint the whole SVG every frame (ADR P-06); a canvas costs well under a frame.
+// The SVG and HTML underneath hold the final state.
 //
-// Each company starts as a full-ink dot in the source field and leaves a light-ink dot behind.
-// Rejected ones drop into their bin; the bin's halftone and count grow only as dots land.
+// Each company leaves the source in full ink and follows its band. Rejected ones turn to the
+// light ink and stop at their rule's node, where the count grows only as they land. The ones
+// that passed turn cyan; on the wide composition a few of them run on along the track.
 
-/** cubic-bezier(0.2, 0.7, 0.2, 1), the sieve's easing, as a lookup table. */
-const EASE = (() => {
-  const curve = (a: number, b: number, t: number) => 3 * a * t * (1 - t) ** 2 + 3 * b * t * t * (1 - t) + t ** 3;
-  const size = 256;
-  const table = new Float32Array(size + 1);
-  let t = 0;
-  for (let i = 0; i <= size; i++) {
-    const x = i / size;
-    while (t < 1 && curve(0.2, 0.2, t) < x) t += 1 / 2048;
-    table[i] = curve(0.7, 1, t);
-  }
-  return (x: number) => table[Math.round(Math.min(1, Math.max(0, x)) * size)];
-})();
-
-const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+const ease = (t: number) => 1 - (1 - t) ** 3;
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
-
-/** Rejected: 600 ms to the gate, 400 ms drop. Passed: 600 ms to the gate, 600 ms on to the cluster. */
-const REJECTED = { duration: 1000, gate: 0.6 };
-const PASSED = { duration: 1200, gate: 0.5 };
-
-function rgb(hex: string): number[] {
-  const value = hex.trim().replace("#", "");
-  return [0, 2, 4].map((index) => parseInt(value.slice(index, index + 2), 16));
-}
 
 /** Starts the animation; returns a function that stops it and restores the final state. */
 export function play(figure: HTMLElement, sieve: Sieve, onDone: () => void): () => void {
   const wide = window.matchMedia(WIDE_QUERY).matches;
-  const layout = (wide ? wideLayout : narrowLayout)(sieve);
-  const host = figure.querySelector<HTMLElement>(`[data-composition="${wide ? "wide" : "narrow"}"]`);
+  const layout = flowLayout(sieve, wide ? "wide" : "narrow");
+  const host = figure.querySelector<HTMLElement>(`[data-composition="${layout.variant}"]`);
   const svg = host?.querySelector("svg");
   const context = document.createElement("canvas").getContext("2d");
   if (!host || !svg || !context) return () => {};
 
-  const fills = [...host.querySelectorAll<HTMLElement>("[data-bin-fill]")];
-  const counts = [...figure.querySelectorAll<HTMLElement>("[data-count]")];
-  const travelers = layout.travelers();
-  const totals = sieve.rejected.map((bin) => bin.count);
+  const counts = [...host.querySelectorAll<HTMLElement>("[data-count]")];
+  const random = seeded(377);
+  const dots = layout.bands.flatMap((band) =>
+    Array.from({ length: band.count }, (_, i) => {
+      const passed = band.index === -1;
+      return {
+        band,
+        passed,
+        // Across the band, leaving the edges clear.
+        u: (random() - 0.5) * 0.8,
+        // The ones that passed leave in the first part of the run, so they reach the track in time.
+        delay: TIMING.moveStart + random() * TIMING.launchSpread * (passed ? 0.6 : 1),
+        duration: TIMING.travel + random() * TIMING.travelJitter,
+        runs: wide && passed && i % 3 === 0,
+      };
+    }),
+  );
 
   const { canvas } = context;
-  const box = svg.getBoundingClientRect();
+  const rect = svg.getBoundingClientRect();
   const ratio = window.devicePixelRatio || 1;
   canvas.className = "sieve-canvas";
   canvas.setAttribute("aria-hidden", "true");
-  canvas.width = Math.round(box.width * ratio);
-  canvas.height = Math.round(box.height * ratio);
+  canvas.width = Math.round(rect.width * ratio);
+  canvas.height = Math.round(rect.height * ratio);
   svg.after(canvas);
-  const scale = (box.width / layout.width) * ratio;
+  const scale = (rect.width / layout.width) * ratio;
   context.setTransform(scale, 0, 0, scale, 0, 0);
 
   const style = getComputedStyle(figure);
-  const ink = rgb(style.getPropertyValue("--color-ink"));
-  const light = rgb(style.getPropertyValue("--color-ink-55"));
-  const inkFill = `rgb(${ink})`;
-  // Companies that pass the gate turn cyan, the colour of the cluster they settle in.
-  const passFill = `rgb(${rgb(style.getPropertyValue("--color-cyan"))})`;
-  const lightFill = `rgb(${light})`;
-  const dot = (x: number, y: number) => {
-    context.beginPath();
-    context.arc(x, y, layout.dot, 0, Math.PI * 2);
-    context.fill();
-  };
+  const ink = style.getPropertyValue("--color-ink").trim();
+  const light = style.getPropertyValue("--color-ink-55").trim();
+  const cyan = style.getPropertyValue("--color-cyan").trim();
+  const radius = wide ? 1.7 : 1.5;
+  const totals = layout.bands.map((band) => band.count);
+  const shown = totals.map(() => -1);
 
   let start = 0;
   let frame = 0;
-  const shown = totals.map(() => -1);
 
   const draw = (now: number) => {
     start ||= now;
@@ -83,41 +68,34 @@ export function play(figure: HTMLElement, sieve: Sieve, onDone: () => void): () 
     const landed = totals.map(() => 0);
     context.clearRect(0, 0, layout.width, layout.height);
 
-    // What the run left behind in the source field.
-    context.globalAlpha = 1;
-    context.fillStyle = lightFill;
-    for (const t of travelers) if (elapsed >= t.delay) dot(t.x + t.sx, t.y + t.sy);
-
-    for (const t of travelers) {
-      const passed = t.bin === -1;
-      const { duration, gate } = passed ? PASSED : REJECTED;
-      const progress = clamp((elapsed - t.delay) / duration);
-      if (!passed && progress >= 1) {
-        landed[t.bin]++;
-        continue;
+    for (const dot of dots) {
+      const t = (elapsed - dot.delay) / dot.duration;
+      if (t <= 0) continue;
+      let x: number;
+      let y: number;
+      if (t < 1) {
+        [x, y] = bandPoint(layout, dot.band, ease(t), dot.u);
+        context.fillStyle = t < 0.3 ? ink : dot.passed ? cyan : light;
+      } else {
+        landed[layout.bands.indexOf(dot.band)]++;
+        if (!dot.runs || !layout.track) continue;
+        const run = clamp((elapsed - Math.max(dot.delay + dot.duration, TIMING.trackStart)) / TIMING.trackRun);
+        if (run >= 1) continue;
+        x = layout.track.x0 + (layout.track.x1 - layout.track.x0) * ease(run);
+        y = layout.track.y;
+        context.fillStyle = cyan;
       }
-      const [fromX, fromY, toX, toY, local] =
-        progress < gate
-          ? [t.x + t.sx, t.y + t.sy, t.x + t.gx, t.y + t.gy, progress / gate]
-          : [t.x + t.gx, t.y + t.gy, t.x, t.y, (progress - gate) / (1 - gate)];
-      const eased = EASE(local);
-      context.globalAlpha = 1;
-      context.fillStyle = passed && progress >= gate ? passFill : inkFill;
-      if (!passed && progress >= gate) {
-        // Fades to the light ink on the way down, then dissolves into the halftone.
-        context.fillStyle = `rgb(${ink.map((channel, index) => Math.round(lerp(channel, light[index], clamp(local * 2))))})`;
-        context.globalAlpha = 1 - clamp(local * 2 - 1);
-      }
-      dot(lerp(fromX, toX, eased), lerp(fromY, toY, eased));
+      context.beginPath();
+      context.arc(x, y, radius, 0, Math.PI * 2);
+      context.fill();
     }
 
-    landed.forEach((value, index) => {
-      if (value === shown[index]) return;
-      shown[index] = value;
-      const share = value / totals[index];
-      const open = `${(1 - share) * 100}%`;
-      fills[index]?.style.setProperty("clip-path", wide ? `inset(${open} 0 0 0)` : `inset(0 ${open} 0 0)`);
-      for (const count of counts) if (count.dataset.index === String(index)) count.textContent = String(value);
+    // Each rule's count is the number of its companies that have landed: the counter is the data.
+    landed.forEach((value, i) => {
+      const band = layout.bands[i];
+      if (band.index === -1 || value === shown[i]) return;
+      shown[i] = value;
+      for (const count of counts) if (count.dataset.index === String(band.index)) count.textContent = String(value);
     });
 
     if (elapsed < TIMING.end) frame = requestAnimationFrame(draw);
@@ -130,7 +108,6 @@ export function play(figure: HTMLElement, sieve: Sieve, onDone: () => void): () 
   function stop() {
     cancelAnimationFrame(frame);
     canvas.remove();
-    for (const fill of fills) fill.style.removeProperty("clip-path");
     for (const count of counts) count.textContent = count.dataset.count ?? "";
   }
 

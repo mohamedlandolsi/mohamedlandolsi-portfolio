@@ -1,54 +1,57 @@
 # The sieve (hero visual)
 
-A data visual of one real run: 377 YC companies enter, rule gates reject 354 into five labeled bins, 23 move on, and a dotted path leads through the next stages to an amber "My review" mark. It is the only thing on the site that moves without being asked to.
+A data visual of one real run, drawn as a flow: 377 YC companies leave one source, plain rules split them into six bands, and every band is as wide as the number of companies in it. Five bands end at the rule that rejected them (354 in all); the cyan band of 23 runs on along a track through the next stages to an amber "My review" mark. It is the only thing on the site that moves without being asked to. It replaced the field, gate and bins drawing on 28 November 2026 (ADR P-14).
 
 ## Data
 
-Read everything from `content/projects.json` → `projects[slug=personal-gtm-engine].sieve`. Never hard-code counts. Assert at build time that `sum(rejected.count) + passed.value === input.value` and fail the build if not.
+Read everything from `content/projects.json` > `projects[slug=personal-gtm-engine].sieve`. Never hard-code counts. Assert at build time that `sum(rejected.count) + passed.value === input.value` and fail the build if not. The drawing shows no number that is not in the data: no running totals between rules, because the order in which the engine applied them is not a claim.
 
-## Composition (desktop, about 1240 by 420)
+## Composition
+
+Geometry lives in `components/Sieve/geometry.ts` (`flowLayout`), one spec per composition. The SVG holds only the bands and their nodes; everything with text, the halftone source and the track are HTML placed over it in percent, so type keeps its real size. Two type sizes inside the drawing: 0.84rem sans (names, reasons, stage names) and 0.72rem mono (the tag, the rules, the review mark).
 
 ```text
- source field            gate            passed       next stages                    review
- :::::::::::::::     |  ||  |          ::            . . . . . . . . . . . . . .     ( My review )
- :::::::::::::::  >  |  ||  |   >      ::     website   founders   drafts & checks     amber
- :::::::::::::::     |  ||  |          23                                            circle
-        377          bins below the gate: halftone columns, height = count, label + count
-                     timezone 234 | inactive 86 | size 27 | duplicate 5 | no website 2
+ 377                         23
+ YC companies in the run     Moved on to scoring
+           RULES, NO AI        Website     Founder     Drafting
+ ::::  ====|=================  enrichment  lookup      and checks
+ ::::  ----|--.                ....o............o............o.......( My review )
+ ::::      |   `-------------| 234  Timezone outside UTC+0 to UTC+4
+ ::::      |                 |      Allowed UTC offsets: 0 to 4
+ ::::  ----|-----------------| 86   Company no longer active ...
+ ::::  ----|-----------------| 27, 5, 2 ...
 ```
 
-- **Source field**: 377 dots (3px radius) in a 29 by 13 grid, with the number 377 above it in `.type-metric` (Space Grotesk, cyan). At rest the field is in `--color-faint`, so the 23 that passed (cyan) stand out; in the start state it is `--color-text` and drains to the faint tone as each company leaves.
-- **Gate**: two vertical lines in `--color-faint`, 1px. Label above: "Rules, no AI". Labels inside the drawing use IBM Plex Sans at 0.8rem (the mono face is too wide for labels that sit side by side).
-- **Bins**: five columns below the gate, the largest hanging straight off it, filled with a halftone of `--color-faint` dots (CSS dots on whole pixels, so the screen stays crisp at every scale), height proportional to count (square-root scale so the 2 and 5 bins stay visible, minimum 8px). Each bin label: the count in mono cyan at text size (377 and 23 are the only large numbers) and the reason in sentence case. Hover or focus fills the label with `--color-panel-2` and shows the gate rule in a tooltip.
-- **Passed**: 23 dots in `--color-cyan`, clustered, with "23" in `.type-metric` and the label "moved on to scoring". During the animation a company turns cyan as it passes the gate.
-- **Next stages**: a dotted line in `--color-faint` with the stage labels from `sieve.next` on one line under it in the wide layout and in gaps left in the line in the narrow one (no node dots: one dot means one company), ending in a 56px circle: `--color-panel` fill, 2px `--color-amber` ring with a soft amber glow, "My review" in amber mono. This is the only amber in the drawing.
-- **Caption** below: `sieve.caption`, `.type-meta`, plus a link "How the gates work" to the case study.
+- **Wide (from 1024px), drawn at 864 units**, about one unit per pixel in the 864px column. Source: a 56-unit halftone bar 300 units tall (`--color-faint` dots on whole pixels, the top slice in cyan for the 23 that passed). The bands split at the source's edge, where the rules apply, so there is no gate line: "Rules, no AI" is a mono uppercase tag above the fan. Bands: fills of `--color-faint` at 15% with a hairline edge; the passed band in cyan at 28%. Nodes: 6-unit bars at x 340, the rejected ones at 62% of `--color-faint` so the passed node stays the strongest mark. Labels from x 360: each rejected row shows the count (mono cyan), the reason (sans, dim) and the rule from the config (mono, faint) under it. Rows get at least 52 units and a thin band sits in the middle of its slot, so the labels step evenly and the bands of 5 and 2 keep a readable label. The drawing ends where the last label ends.
+- **The two numbers** (`.type-metric`, cyan) sit on one line above the drawing: 377 over the source, 23 over the passed node. They show from the first paint.
+- **Track (wide only)**: a dotted cyan line from the passed node to the review mark, a stop per stage from `sieve.next` with its name above it (at most 5.5rem wide, so each name wraps to two balanced lines), and a 60px review mark at its end: panel fill, 2px amber ring, soft amber glow. This is the only amber in the drawing.
+- **Narrow (below 1024px), drawn at 340 units**, shown up to 440px wide. The same flow with a 34-unit source; 23 and its label sit beside the passed node; the rule is a tooltip on hover, focus or tap (rows take focus); from 600px, where the drawing keeps its 440px size, the rows run into the room on its right and print the rule; the stages are a vertical list under the drawing that ends in the amber review dot.
+- **Caption** below: `sieve.caption` (it says that every band is as wide as its count), `.type-meta`, plus a link "How the gates work" to the case study on the home page.
+- **In a case study** the same component renders inside a panel, final state only (`animate={false}`), with `--sieve-bg` set to the panel colour.
 
-Below 1024px: rotate the flow to vertical. Source field on top (the same 29 by 13 grid, 2px radius), gate as horizontal lines, bins as horizontal bars listed under the gate with labels on the right (counts in a right-aligned column, reasons on one left edge), then passed, then the stages as a vertical list ending in the review mark.
-
-## Motion (plays once per page view)
+## Motion (plays once per page view, when 25% of the figure is on screen)
 
 | Time | What happens |
 |---|---|
-| 0 ms | Server-rendered final state is visible. On hydration, if motion is allowed and the sieve is in the viewport, reset dots to the source field without a visible jump (they are already there in the final state for 354 + 23 dots, only positions change). |
-| 300 to 1500 ms | Dots move right toward the gate in 6 waves, each wave delayed 120 ms, easing `cubic-bezier(.2,.7,.2,1)`. |
-| 900 to 2000 ms | At the gate, rejected dots drop into their bins (color fades to `--color-faint`, then they dissolve into the halftone). Each bin's halftone and count grow only as its dots land (first landing about 1300 ms), so the counter is the data, not a count-up. |
-| 1500 to 2100 ms | The 23 passed dots continue and settle. The dotted path draws left to right (`stroke-dashoffset`). |
-| 2100 to 2400 ms | The review mark appears and scales from 0.85 to 1 (it is not shown before the path reaches it). Done. Total at most 2.4 s. |
+| Before first paint | If motion is allowed, an inline script sets the start state: the bands are clipped away, the source is in full ink, counts and late labels are hidden. If the client code never arrives, the final state comes back after 4 s. |
+| 0 ms | The figure reaches 25% in view (IntersectionObserver), and the play starts. At 1440 by 900 that is the first screen. |
+| 200 to 1600 ms | The bands open left to right (`clip-path`), the source fades to its resting colours. |
+| 250 to 2350 ms | Each company leaves the source as a dot on a temporary canvas and follows its band (700 to 1000 ms each, launches spread over 1.1 s). It turns light grey (rejected) or cyan (passed). Each rule's count shows how many of its companies have landed: the counter is the data, not a count-up. |
+| 900 to 1340 ms | The rejected rows' late parts fade in, in order. |
+| 1500 to 2100 ms | Wide: the track shows, then a third of the passed dots run along it (never before it shows); the stops and stage names appear in turn. Narrow: 23 and the stage list appear. |
+| 2350 to 2650 ms | The review mark appears and scales from 0.85 to 1. The canvas is removed at 2.7 s. |
 
 Implementation:
 
-- The final state is server-rendered SVG. While the animation plays, the moving dots (one per company) are drawn on a temporary `<canvas>` over the drawing and removed at the end (`components/Sieve/play.ts`); CSS transforms on 377 SVG circles cost about 460 ms of blocking time on a throttled phone (see ADR P-06). No per-dot React state, no `motion` component per dot.
-- One small client component (`components/Sieve/SieveAnimator.tsx`) sets `data-sieve` (`armed`, `play`, `done`); CSS animates the bins, path and review mark. A tiny inline script arms the start state before the first paint, so hydration causes no visible jump.
-- Respect `prefers-reduced-motion: reduce`: no animation, final state only.
-- If JavaScript is off, the final state is what everyone sees. That state must be complete and readable on its own.
-- Pause nothing, loop nothing. No replay button.
+- The final state is server-rendered (SVG bands, HTML labels). The moving dots are drawn on a temporary `<canvas>` (`components/Sieve/play.ts`, ADR P-06); CSS handles the reveal, the late labels and the mark.
+- One small client component (`components/Sieve/SieveAnimator.tsx`) sets `data-sieve` (`armed`, `play`, `done`, `skip`) and waits for the figure to scroll into view.
+- `prefers-reduced-motion: reduce`, no JavaScript, and print all show the final state. Pause nothing, loop nothing. No replay button.
 
 ## Interaction and accessibility
 
-- Wrap in `<figure>` with a `<figcaption>`. The SVG has `role="img"` and an `aria-label` that states the whole result in one sentence, generated from the data ("377 companies screened in one run: 354 rejected by rules (timezone 234, inactive 86, size 27, duplicate 5, no website 2), 23 moved on to scoring, then founders, drafts and my review.").
+- Wrap in `<figure>` with a `<figcaption>`. The SVG has `role="img"` and an `aria-label` that states the whole result in one sentence, generated from the data.
 - Also render a visually hidden `<table>` with the same counts.
-- Each bin is focusable (`tabindex="0"`) and on hover or focus shows the gate rule from the config in a small tooltip: for example "Allowed UTC offsets: 0 to 4". Tooltip text lives in `projects.json` (add a `rule` field per bin; ask Mohamed if a rule is unclear).
+- The rejected rows are a list labelled "Rejected by rules". On the wide composition the rule is printed; on the narrow one each row is focusable and shows its rule in a tooltip.
 
 ## Other diagrams on the site
 
