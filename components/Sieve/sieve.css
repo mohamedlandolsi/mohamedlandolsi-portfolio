@@ -1,201 +1,164 @@
-/* The hero sieve, drawn as a flow: every band is as wide as the number of companies in it. The
-   final state is the default. [data-sieve="armed"] is the start state, set before the first
-   paint; [data-sieve="play"] runs the timing table from sieve.md once. The moving dots and the
-   growing counts are drawn by play.ts; the reveal, the late labels and the mark use the delays
-   below and in SieveFlow.tsx, which match components/Sieve/timing.ts. */
+/* The hero run, as a unit chart: one square per company, a row per outcome. The final state is the
+   default. [data-sieve="armed"] is the start state, set before the first paint (every square in
+   the same ink, counts hidden); [data-sieve="play"] hides the real squares while play.ts sorts a
+   mixed field into the rows on a canvas, then the final state returns. */
 
+.sieve { --run-label: 18rem; }
+.sieve figcaption { font-family: var(--font-sans); font-size: 0.8rem; letter-spacing: 0; }
+
+/* The input: 377, over the panel that splits it. */
+.run-stat { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 22px; }
+.run-n {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.6rem, 6vw, 3.6rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  color: var(--color-text);
+  font-variant-numeric: tabular-nums;
+}
+.run-l { font-size: 0.92rem; color: var(--color-dim); }
+
+/* The board: one panel, a row per outcome, hairlines between them. */
+.run-board {
+  position: relative;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--color-panel) 85%, transparent);
+  overflow: hidden;
+}
+.run-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.run-rejected { margin: 0; padding: 0; list-style: none; }
+.run-group {
+  display: grid;
+  grid-template-columns: var(--run-label) minmax(0, 1fr);
+  gap: 10px 24px;
+  align-items: start;
+  padding: 16px 22px;
+  border-top: 1px solid var(--color-line);
+}
+.run-rejected .run-group:first-child { border-top: 0; }
+.run-label { display: grid; grid-template-columns: 2.8rem minmax(0, 1fr); column-gap: 10px; align-items: baseline; margin: 0; }
+.run-count {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.25rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text);
+}
+.run-reason { font-size: 0.88rem; line-height: 1.3; color: var(--color-text); text-wrap: balance; }
+.run-rule { grid-column: 2; margin-top: 3px; font-family: var(--font-mono); font-size: 0.72rem; line-height: 1.4; color: var(--color-faint); text-wrap: pretty; }
+/* The first row of squares sits on the line of the count and the reason. */
+.run-body { padding-top: 5px; }
+
+/* Squares: two quiet tints alternate between the rejected rows, so neighbouring rows stay apart. */
+.run-dots { display: flex; flex-wrap: wrap; gap: 4px; }
+.run-dot { width: 9px; height: 9px; border-radius: 2px; background: var(--run-off-a); }
+.run-rejected .run-group:nth-child(even) .run-dot { background: var(--run-off-b); }
 .sieve {
-  --sieve-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
-  /* What the stops and the mark are filled with: the page, or the panel in a case study. */
-  --sieve-bg: var(--color-bg);
+  --run-off-a: color-mix(in srgb, var(--color-faint) 30%, var(--color-panel));
+  --run-off-b: color-mix(in srgb, var(--color-faint) 42%, var(--color-panel));
 }
 
-/* Two compositions: drawn at 340 units below 1024px, at 864 units above. */
-.sieve-wide { display: none; }
-.sieve-narrow { max-width: 440px; }
-@media (min-width: 1024px) {
-  .sieve-wide { display: block; }
-  .sieve-narrow { display: none; }
+/* The companies that passed: cyan, with a soft light, and the lane on to my review. */
+/* The companies that passed: a flat cyan tint on the row, cyan count and squares. No glow. */
+.run-pass { background: color-mix(in srgb, var(--color-cyan) 6%, transparent); }
+.run-pass .run-count { color: var(--color-cyan); }
+.run-pass .run-dot { background: var(--color-cyan); }
+.run-body { min-width: 0; }
+/* The lane after scoring: its own line under the passed row, aligned with the reasons. It runs
+   left to right where it fits, and becomes a short vertical list on phones. */
+.run-lane {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 30px;
+  margin: 4px 0 0;
+  padding: 0 0 0 calc(2.8rem + 10px);
+  list-style: none;
 }
-
-.sieve svg { display: block; width: 100%; height: auto; overflow: visible; }
-.sieve-canvas { position: absolute; top: 0; left: 0; width: 100%; height: auto; pointer-events: none; }
-
-/* Bands: quiet fills with a hairline edge. The companies that passed are cyan, like all data. */
-.sieve-band {
-  fill: color-mix(in srgb, var(--color-faint) 15%, transparent);
-  stroke: color-mix(in srgb, var(--color-faint) 34%, transparent);
-  stroke-width: 0.6px;
-  vector-effect: non-scaling-stroke;
-}
-.sieve-band-pass {
-  fill: color-mix(in srgb, var(--color-cyan) 28%, transparent);
-  stroke: color-mix(in srgb, var(--color-cyan) 60%, transparent);
-}
-/* Rejected nodes stay quieter than the passed one in both palettes. */
-.sieve-node { fill: color-mix(in srgb, var(--color-faint) 62%, transparent); }
-.sieve-node-pass { fill: var(--color-cyan); }
-
-/* The source: a halftone screen on whole pixels, so it stays crisp at every scale. */
-.sieve-source {
+.run-lane li { position: relative; white-space: nowrap; line-height: 1; }
+/* A dashed cyan link before each stop after the first, so the line wraps with the stops. */
+.run-lane li + li::before {
+  content: "";
   position: absolute;
-  color: var(--color-ink-55);
-  background-image: radial-gradient(circle, currentColor 1px, transparent 1.4px);
-  background-size: 4px 4px;
+  right: calc(100% + 4px);
+  top: 50%;
+  width: 22px;
+  height: 1px;
+  background-image: linear-gradient(90deg, color-mix(in srgb, var(--color-cyan) 70%, transparent) 50%, transparent 50%);
+  background-size: 6px 1px;
 }
-.sieve-source-pass { color: var(--color-cyan); }
-
-/* HTML labels over the drawing keep real type sizes at every width. */
-.sieve-label { position: absolute; margin: 0; white-space: nowrap; }
-/* Two sizes in the drawing: 0.84rem sans for names and reasons, 0.72rem mono for the tag, rules and mark. */
-.sieve .type-meta { font-family: var(--font-sans); font-size: 0.84rem; letter-spacing: 0; }
-.sieve-number { display: flex; flex-direction: column; gap: 0.5rem; }
-/* The counts stay below the page headline in rank. */
-.sieve-number .type-metric { font-size: clamp(2rem, 3.4vw, 2.6rem); }
-.sieve-pass-label { color: var(--color-text); }
-.sieve-number-side { gap: 0.35rem; }
-.sieve-tag {
-  translate: -50% calc(-100% - 10px);
+.run-stop {
+  padding: 6px 9px;
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius);
+  background: var(--color-panel-2);
+  font-size: 0.8rem;
+  color: var(--color-text);
+}
+/* Amber marks the human step: where a person decides. An amber ring before the words, as on the
+   diagrams' human node, so it reads as a step and not as a second status chip. */
+.run-review {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.76rem;
+  color: var(--color-amber);
+}
+.run-review::after {
+  content: "";
+  order: -1;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--color-amber);
+  border-radius: 50%;
+}
+
+.run-divider {
+  display: flex;
+  text-wrap: balance;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  padding: 10px 22px;
+  border-top: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--color-line);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--color-faint);
 }
+.run-divider-n { color: var(--color-dim); font-variant-numeric: tabular-nums; }
 
-/* The track after scoring (wide): a dotted cyan line, a stop per stage, the review mark at its end. */
-.sieve-track {
-  position: absolute;
-  height: 3px;
-  translate: 0 -50%;
-  background-image: radial-gradient(circle, color-mix(in srgb, var(--color-cyan) 75%, transparent) 1px, transparent 1.3px);
-  background-size: 7px 3px;
-  background-repeat: repeat-x;
-}
-.sieve-stop {
-  position: absolute;
-  width: 9px;
-  height: 9px;
-  translate: -50% -50%;
-  border: 1.5px solid var(--color-faint);
-  border-radius: 50%;
-  background: var(--sieve-bg);
-}
-.sieve-stage { translate: -50% calc(-100% - 12px); width: max-content; max-width: 5.5rem; font-size: 0.84rem; line-height: 1.3; color: var(--color-text); text-align: center; white-space: normal; text-wrap: balance; }
-
-/* Amber marks the human step: where a person decides. It is the only amber in the drawing. */
-.sieve-mark {
-  position: absolute;
-  translate: -50% -50%;
-  display: grid;
-  place-items: center;
-  width: 60px;
-  height: 60px;
-  padding: 0 6px;
-  border-radius: 50%;
-  border: 2px solid var(--color-amber);
-  background: var(--sieve-bg);
-  color: var(--color-amber);
-  box-shadow: 0 0 0 5px color-mix(in srgb, var(--color-amber) 10%, transparent);
-  font-family: var(--font-mono);
-  font-weight: 500;
-  font-size: 0.72rem;
-  line-height: 1.1;
-  text-align: center;
+/* Phones: the label sits above its squares, and the lane is a vertical list. */
+@media (max-width: 720px) {
+  .run-lane { flex-direction: column; align-items: flex-start; gap: 12px; padding-left: calc(2.6rem + 10px); }
+  .run-lane li + li::before { right: auto; left: 14px; top: auto; bottom: 100%; width: 1px; height: 12px; background-image: linear-gradient(180deg, color-mix(in srgb, var(--color-cyan) 70%, transparent) 50%, transparent 50%); background-size: 1px 6px; }
+  .run-head { grid-template-columns: auto minmax(0, 1fr); column-gap: 28px; }
+  .run-gate { display: none; }
+  .run-group { grid-template-columns: minmax(0, 1fr); padding: 14px 16px; }
+  .run-divider { padding-inline: 16px; }
+  .run-label { grid-template-columns: 2.6rem minmax(0, 1fr); }
 }
 
-/* One row per rule: its count, its reason and the rule itself. */
-.sieve ul, .sieve ol { margin: 0; padding: 0; list-style: none; }
-.sieve-row {
-  position: absolute;
-  translate: 0 -50%;
-  display: grid;
-  grid-template-columns: 2.4rem minmax(0, 1fr);
-  column-gap: 8px;
-  align-items: baseline;
-  margin-left: -6px;
-  padding: 2px 6px;
-  border-radius: var(--radius);
-}
-.sieve-count { font-family: var(--font-mono); font-weight: 500; color: var(--color-cyan); text-align: right; font-variant-numeric: tabular-nums; }
-.sieve-reason { font-size: 0.84rem; line-height: 1.35; color: var(--color-dim); text-wrap: balance; }
-.sieve-rule { grid-column: 2; font-family: var(--font-mono); font-size: 0.72rem; line-height: 1.4; color: var(--color-faint); }
-.sieve-wide .sieve-rule { margin-top: 2px; }
-
-/* Phones: the rule is a tooltip on hover, focus or tap (a tap focuses the row; the amber ring
-   still shows only for the keyboard). */
-.sieve-narrow .sieve-row { cursor: default; transition: background-color 0.15s ease; }
-.sieve-narrow .sieve-row:is(:hover, :focus) { background: var(--color-panel-2); }
-.sieve-narrow .sieve-row:is(:hover, :focus) .sieve-reason { color: var(--color-text); }
-.sieve-narrow .sieve-rule {
-  display: none;
-  position: absolute;
-  left: 0;
-  top: calc(100% + 6px);
-  z-index: 10;
-  width: max-content;
-  max-width: 100%;
-  padding: 6px 10px;
-  border: 1px solid var(--color-line-strong);
-  border-radius: var(--radius);
-  background: var(--color-panel-2);
-  color: var(--color-text);
-  text-wrap: pretty;
-}
-.sieve-narrow .sieve-row:is(:hover, :focus) .sieve-rule { display: block; }
-
-/* Tablets: the drawing keeps its phone size, so the rows run into the room on its right and
-   print the rule, as on the wide composition. */
-@media (min-width: 600px) and (max-width: 1023px) {
-  .sieve-narrow .sieve-row { width: max-content !important; max-width: calc(100vw - 260px); }
-  .sieve-narrow .sieve-reason { text-wrap: wrap; }
-  .sieve-narrow .sieve-rule { display: block; position: static; padding: 0; border: 0; background: none; color: var(--color-faint); margin-top: 2px; }
-  .sieve-narrow .sieve-row:is(:hover, :focus) .sieve-rule { color: var(--color-text); }
-}
-
-/* Phones: the stages after scoring, as a list under the flow. */
-.sieve-stages { position: relative; margin-top: 28px !important; padding-left: 22px !important; }
-.sieve-stages::before { content: ""; position: absolute; left: 4px; top: 14px; bottom: 16px; border-left: 1.5px dotted var(--color-faint); }
-.sieve-stages li { position: relative; padding: 5px 0; font-size: 0.86rem; color: var(--color-text); }
-.sieve-stages li::before {
-  content: "";
-  position: absolute;
-  left: -22px;
-  top: 11px;
-  width: 9px;
-  height: 9px;
-  border: 1.5px solid var(--color-faint);
-  border-radius: 50%;
-  background: var(--sieve-bg);
-}
-.sieve-stages .sieve-stage-first::before { border-color: var(--color-cyan); background: var(--color-cyan); }
-.sieve-stages .sieve-stage-review { color: var(--color-amber); font-family: var(--font-mono); font-size: 0.8rem; }
-.sieve-stages .sieve-stage-review::before { left: -24px; top: 8px; width: 13px; height: 13px; border: 2px solid var(--color-amber); }
-
-/* Start state: the whole batch in the source, nothing sorted yet. */
-.sieve[data-sieve="armed"] .sieve-source { color: var(--color-ink); }
-.sieve[data-sieve="armed"] .sieve-flow svg { clip-path: inset(0 100% 0 0); }
-.sieve[data-sieve="armed"] :is(.sieve-count, .sieve-late, .sieve-mark) { opacity: 0; }
+/* Start state: one mixed field in the same ink, counts and the lane not there yet. */
+.sieve[data-sieve="armed"] .run-dot { background: var(--color-dim); box-shadow: none; }
+.sieve[data-sieve="armed"] :is(.run-count, .run-lane) { opacity: 0; }
 
 /* The one play */
-.sieve[data-sieve="play"] .sieve-source { transition: color 1200ms ease 400ms; }
-.sieve[data-sieve="play"] .sieve-flow svg { animation: sieve-reveal 1400ms var(--sieve-ease) 200ms both; }
-.sieve[data-sieve="play"] .sieve-count { animation: sieve-show 1ms linear 250ms both; }
-.sieve[data-sieve="play"] .sieve-late { animation: sieve-show 400ms ease-out var(--t) both; }
-.sieve[data-sieve="play"] .sieve-mark { animation: sieve-mark 300ms var(--sieve-ease) var(--t) both; }
+.sieve[data-sieve="play"] .run-dot { visibility: hidden; }
+.sieve[data-sieve="play"] .run-count { animation: run-show 1ms linear 150ms both; }
+.sieve[data-sieve="play"] .run-lane li { animation: run-show 350ms ease-out both; animation-delay: calc(1900ms + var(--i) * 140ms); }
 
-@keyframes sieve-reveal {
-  from { clip-path: inset(0 100% 0 0); }
-  to { clip-path: inset(0 0 0 0); }
-}
-@keyframes sieve-show { from { opacity: 0; } to { opacity: 1; } }
-@keyframes sieve-mark {
-  from { opacity: 0; scale: 0.85; }
-  to { opacity: 1; scale: 1; }
-}
+@keyframes run-show { from { opacity: 0; } to { opacity: 1; } }
 
 /* Paper shows the result, whatever state the screen was in. */
 @media print {
-  .sieve .sieve-flow svg { clip-path: none !important; animation: none !important; }
-  .sieve :is(.sieve-count, .sieve-late, .sieve-mark) { opacity: 1 !important; animation: none !important; }
+  .sieve .run-dot { visibility: visible !important; }
+  .sieve :is(.run-count, .run-lane, .run-lane li) { opacity: 1 !important; animation: none !important; }
 }

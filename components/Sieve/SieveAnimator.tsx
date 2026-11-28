@@ -7,8 +7,8 @@ import { play } from "./play";
 // The figure renders its final state on the server. data-sieve then moves through:
 //   final  server default, no JS, or not yet decided
 //   armed  start state, set before the first paint when motion is allowed
-//   play   the timing table runs once, when 25% of the figure is in view: CSS for the reveal and
-//          the late labels, a canvas for the moving dots
+//   play   runs once, when 25% of the figure is in view: a canvas sorts a mixed field of squares
+//          into their rows, CSS shows the counts and the lane
 //   done   back to the final state
 //   skip   reduced motion, or JS arrived too late: the final state stays
 

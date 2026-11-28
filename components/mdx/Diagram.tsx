@@ -9,7 +9,7 @@ export function Diagram({ name, alt }: { name: DiagramName; alt: string }) {
   const { Drawing, caption } = diagrams[name];
   return (
     <figure className="diagram">
-      <div role="img" aria-label={alt}>
+      <div role="img" aria-label={alt} className="diagram-panel">
         <Drawing />
       </div>
       <figcaption className="diagram-caption">{caption}</figcaption>

@@ -1,0 +1,83 @@
+/* Work on the home page: editorial entries on hairlines, not boxes in boxes. A meta column (number,
+   period, role) beside the title; from 720px down it becomes one line above the title. */
+
+.work-list { border-top: 1px solid var(--color-line-strong); }
+.work-entry {
+  display: grid;
+  grid-template-columns: 12.5rem minmax(0, 1fr);
+  gap: 16px 40px;
+  padding: 36px 0;
+  border-bottom: 1px solid var(--color-line-strong);
+}
+.work-meta { display: flex; flex-direction: column; gap: 6px; padding-top: 6px; }
+.work-period { font-family: var(--font-mono); font-size: 0.74rem; color: var(--color-faint); }
+.work-role { font-size: 0.84rem; line-height: 1.4; color: var(--color-dim); text-wrap: pretty; }
+
+.work-title { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 1.55rem; line-height: 1.15; letter-spacing: -0.01em; }
+.work-title a { color: inherit; text-decoration: none; transition: color 0.2s ease; }
+.work-title a:hover { color: var(--color-cyan); }
+.work-desc { max-width: 62ch; margin-top: 12px; font-size: 0.98rem; line-height: 1.6; color: var(--color-dim); }
+
+/* Four numbers over short rules. Each figure spans two rows of the strip (subgrid), so every number
+   shares row one and every label row two, however a range wraps. dt comes first in the source. */
+.work-figs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: auto auto;
+  gap: 0 22px;
+  margin: 26px 0 0;
+}
+.work-fig {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-line-strong);
+}
+.work-fig dd { grid-row: 1; margin: 0; }
+.work-fig dt { grid-row: 2; margin-top: 6px; font-size: 0.78rem; line-height: 1.4; color: var(--color-dim); }
+.work-num {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.65rem;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: var(--color-cyan);
+}
+
+/* The stack in small condensed type, one line that wraps, as the brief asks. */
+.work-foot { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; margin-top: 24px; }
+.work-stack { margin: 0; padding: 0; list-style: none; font-family: var(--font-mono); font-size: 0.72rem; line-height: 1.7; color: var(--color-faint); }
+.work-stack li { display: inline; }
+.work-stack li:not(:last-child)::after { content: ", "; }
+.work-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+
+/* Smaller builds: the same form, one step quieter. */
+.work-smaller { margin-top: 56px; }
+.work-list-smaller { border-top: 0; }
+.work-smaller-title {
+  margin: 0;
+  padding-bottom: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-faint);
+}
+.work-entry-compact { padding: 26px 0; }
+.work-entry-compact .work-title { font-size: 1.2rem; }
+.work-entry-compact .work-desc { font-size: 0.92rem; }
+.work-entry-compact .work-figs { margin-top: 18px; }
+.work-entry-compact .work-foot { margin-top: 18px; }
+.work-entry-compact .work-num { font-size: 1.25rem; }
+
+/* Up to 900px the meta column folds into one line above the title and the numbers go two by two. */
+@media (max-width: 900px) {
+  .work-entry { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 28px 0; }
+  .work-meta { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding-top: 0; }
+  .work-figs { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 0; }
+  .work-fig:nth-child(n + 3) { margin-top: 18px; }
+  .work-num { font-size: 1.5rem; }
+}

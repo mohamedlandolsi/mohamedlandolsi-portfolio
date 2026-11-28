@@ -1,10 +1,10 @@
-/* Case study diagrams in the console style: panels with Space Grotesk titles and mono cyan notes,
-   thin faint arrows between steps, shared state in a dashed cyan box, amber only on the step where a
-   person decides. HTML and CSS, so the text stays readable on a phone. */
+/* Case study diagrams in the console style: a panel with Space Grotesk titles and mono cyan notes,
+   amber only on the step where a person decides. HTML and CSS, so the text stays readable on a
+   phone. The caption sits under the panel, like the run's. */
 
-.diagram { padding: 18px; border: 1px solid var(--color-line-strong); border-radius: var(--radius); background: var(--color-panel); }
-@media (min-width: 720px) { .diagram { padding: 22px; } }
-.diagram-caption { margin-top: 14px; font-size: 0.78rem; line-height: 1.5; color: var(--color-faint); }
+.diagram-panel { padding: 18px; border: 1px solid var(--color-line-strong); border-radius: var(--radius); background: var(--color-panel); }
+@media (min-width: 720px) { .diagram-panel { padding: 24px; } }
+.diagram-caption { margin-top: 12px; font-size: 0.8rem; line-height: 1.5; color: var(--color-dim); }
 
 .dg { --dg-gap: 22px; --dg-arrow: var(--color-faint); }
 .dg ol, .dg ul { list-style: none; margin: 0; padding: 0; }
@@ -22,38 +22,75 @@
 }
 .dg-title { font-family: var(--font-display); font-weight: 600; font-size: 0.95rem; line-height: 1.3; color: var(--color-text); text-wrap: balance; }
 .dg-body { font-size: 0.82rem; line-height: 1.45; color: var(--color-dim); }
-.dg-writes { margin-top: auto; padding-top: 4px; font-family: var(--font-mono); font-size: 0.72rem; line-height: 1.4; color: var(--color-cyan); overflow-wrap: anywhere; }
+.dg-writes { padding-top: 2px; font-family: var(--font-mono); font-size: 0.72rem; line-height: 1.4; color: var(--color-cyan); overflow-wrap: anywhere; }
 
 /* The human step: an amber border and title, no glow (the sieve's mark keeps that). */
 .dg-human { border: 2px solid var(--color-amber); }
 .dg-human .dg-title { color: var(--color-amber); }
 
-/* Pipeline: top to bottom, left to right from 1024px. Faint arrows in the gaps. */
-.dg-flow { display: grid; gap: var(--dg-gap); }
-.dg-flow > .dg-step + .dg-step::before {
-  content: ""; position: absolute; left: 24px; top: calc(-1 * var(--dg-gap)); height: calc(var(--dg-gap) - 4px);
-  border-left: 1px solid var(--dg-arrow);
+/* Pipeline (Flow): numbered steps on a hairline track. Square nodes for the machine steps (they
+   echo the run's squares); a ring only for the step where a person decides. A connector runs from
+   each step to the next and stops at the last one. Top to bottom below 1024px, left to right above. */
+.dg-steps { display: grid; gap: 18px; }
+.dg-st {
+  position: relative;
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  column-gap: 14px;
+  align-content: start;
 }
-.dg-flow > .dg-step + .dg-step::after {
-  content: ""; position: absolute; left: 20.5px; top: -8px; border: 4px solid transparent; border-bottom: 0; border-top: 5px solid var(--dg-arrow);
+.dg-st:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 16.5px;
+  top: 40px;
+  bottom: -14px;
+  width: 1px;
+  background: var(--color-line-strong);
 }
+.dg-num {
+  grid-row: span 3;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius);
+  background: var(--color-panel-2);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--color-dim);
+}
+.dg-st-title { padding-top: 7px; font-family: var(--font-display); font-weight: 600; font-size: 0.98rem; line-height: 1.3; color: var(--color-text); text-wrap: balance; }
+.dg-st-writes { margin-top: 5px; font-family: var(--font-mono); font-size: 0.7rem; line-height: 1.45; color: var(--color-faint); }
+.dg-st-what { display: block; color: var(--color-cyan); overflow-wrap: anywhere; }
+.dg-st-body { margin-top: 5px; font-size: 0.84rem; line-height: 1.5; color: var(--color-dim); }
+/* The human step: an amber ring and title, no glow. */
+.dg-st-human .dg-num { border: 2px solid var(--color-amber); border-radius: 50%; color: var(--color-amber); }
+.dg-st-human .dg-st-title { color: var(--color-amber); }
 @media (min-width: 1024px) {
-  .dg-flow { grid-template-columns: repeat(var(--dg-steps), minmax(0, 1fr)); gap: 18px; --dg-gap: 18px; }
-  .dg-flow > .dg-step + .dg-step::before { left: calc(-1 * var(--dg-gap)); top: 50%; width: calc(var(--dg-gap) - 4px); height: 0; border-left: 0; border-top: 1px solid var(--dg-arrow); }
-  .dg-flow > .dg-step + .dg-step::after { left: -8px; top: calc(50% - 3.5px); border: 4px solid transparent; border-right: 0; border-left: 5px solid var(--dg-arrow); }
+  /* Each step spans three rows of the track (subgrid): titles, notes and bodies line up across. */
+  .dg-steps { grid-template-columns: var(--dg-template, repeat(var(--dg-steps), minmax(0, 1fr))); grid-template-rows: auto auto auto; gap: 0 20px; }
+  .dg-st { grid-template-columns: minmax(0, 1fr); grid-row: span 3; grid-template-rows: subgrid; }
+  .dg-st:not(:last-child)::after { left: 40px; right: -14px; top: 16.5px; bottom: auto; width: auto; height: 1px; }
+  .dg-num { grid-row: auto; }
+  .dg-st-title { padding-top: 14px; }
 }
 
-/* Shared state: the reference's dashed cyan box. On a phone it sits apart from the steps; from
-   1024px it spans the steps that read it. */
-.dg-base-row { margin-top: calc(var(--dg-gap) * 2); }
-.dg-base {
-  display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; margin: 0; padding: 12px 14px;
-  border: 1.2px dashed color-mix(in srgb, var(--color-cyan) 70%, transparent); border-radius: var(--radius);
+/* Shared state: a dashed cyan rule under the whole track. From 1024px its name sits under the
+   first step and what it holds under the rest, on the steps' own columns. */
+.dg-shared {
+  display: grid;
+  gap: 6px 20px;
+  margin: 24px 0 0;
+  padding-top: 16px;
+  border-top: 1px dashed color-mix(in srgb, var(--color-cyan) 45%, transparent);
 }
-.dg-base .dg-title { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 500; color: var(--color-cyan); }
+.dg-shared-title { font-family: var(--font-mono); font-size: 0.76rem; font-weight: 500; color: var(--color-cyan); }
+.dg-shared-body { font-size: 0.84rem; line-height: 1.5; color: var(--color-dim); }
 @media (min-width: 1024px) {
-  .dg-base-row { display: grid; grid-template-columns: repeat(var(--dg-steps), minmax(0, 1fr)); gap: 18px; margin-top: 18px; }
-  .dg-base { grid-column: var(--dg-from) / var(--dg-to); }
+  .dg-shared { grid-template-columns: var(--dg-template, repeat(var(--dg-steps), minmax(0, 1fr))); }
+  .dg-shared-body { grid-column: 2 / -1; }
 }
 
 /* Layers: services on top of a shared core, on top of shared infrastructure. */

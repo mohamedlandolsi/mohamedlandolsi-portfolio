@@ -3,109 +3,81 @@ import { MetricValue } from "@/components/MetricValue/MetricValue";
 import { SectionHead } from "@/components/SectionHead/SectionHead";
 import { isPublished } from "@/lib/case-studies";
 import { getFeaturedProjects, getSmallerBuilds, isTodo, type Project } from "@/lib/content";
+import "./work.css";
 
-function ProjectCard({ project }: { project: Project }) {
+/**
+ * One project as an editorial entry: a meta column (period, role) beside the title, the one-liner,
+ * four numbers over short rules (the same treatment as a case study's results), the stack as one
+ * quiet line and the links. No box around it and no boxes inside it.
+ */
+function Entry({ project, compact = false }: { project: Project; compact?: boolean }) {
   const href = isPublished(project.slug) ? `/work/${project.slug}` : null;
   const repo = isTodo(project.links.repo) ? null : project.links.repo;
+  const Title = compact ? "h4" : "h3";
   return (
-    <article className="panel lift project-card reveal">
-      <div className="project-top">
-        <div>
-          <h3 className="project-name">{href ? <Link href={href}>{project.title}</Link> : project.title}</h3>
-          <p className="project-sub">{project.role}</p>
-        </div>
-        <span className="status-badge">{project.period}</span>
+    <article className={`work-entry reveal ${compact ? "work-entry-compact" : ""}`}>
+      <div className="work-meta">
+        <span className="work-period">{project.period}</span>
+        <span className="work-role">{project.role}</span>
       </div>
-      <p className="project-desc">{project.one_liner}</p>
-      <dl className="cells proof-strip">
-        {project.metrics.map((metric) => (
-          <div key={metric.claim} className="cell proof-item flex flex-col-reverse justify-end">
-            <dt className="proof-label">{metric.label}</dt>
-            <dd>
-              <MetricValue claim={metric.claim} className="proof-num" />
-            </dd>
-          </div>
-        ))}
-      </dl>
-      <dl className="cells spec-grid">
-        <div className="spec-cell">
-          <dt className="spec-label">Status</dt>
-          <dd className="spec-value">{project.status}</dd>
-        </div>
-        <div className="spec-cell">
-          <dt className="spec-label">Stack</dt>
-          <dd className="spec-value">{project.stack.join(", ")}</dd>
-        </div>
-      </dl>
-      {(href || repo) && (
-        <div className="project-links">
-          {href && (
-            <Link href={href} className="project-link-btn">
-              Read the case study
-            </Link>
+      <div className="work-main">
+        <Title className="work-title">{href ? <Link href={href}>{project.title}</Link> : project.title}</Title>
+        <p className="work-desc">{project.one_liner}</p>
+        <dl className="work-figs">
+          {project.metrics.map((metric) => (
+            <div key={metric.claim} className="work-fig">
+              <dt>{metric.label}</dt>
+              <dd>
+                <MetricValue claim={metric.claim} className="work-num" />
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <div className="work-foot">
+          <ul className="work-stack" aria-label="Stack">
+            {project.stack.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+          {(href || repo) && (
+            <div className="work-links">
+              {href && (
+                <Link href={href} className="project-link-btn">
+                  Read the case study
+                </Link>
+              )}
+              {repo && (
+                <a href={repo} className="project-link-text">
+                  Repository on GitHub
+                </a>
+              )}
+            </div>
           )}
-          {repo && (
-            <a href={repo} className="project-link-text">
-              Repository on GitHub
-            </a>
-          )}
         </div>
-      )}
+      </div>
     </article>
   );
 }
 
-/** A small build without a case study: one compact panel with its numbers inline and a link to the repo. */
-function SmallerBuild({ project }: { project: Project }) {
-  const repo = isTodo(project.links.repo) ? null : project.links.repo;
-  return (
-    <li className="panel small-build">
-      <div className="small-build-head">
-        <h4 className="small-build-name">{project.title}</h4>
-        <span className="status-badge">{project.period}</span>
-      </div>
-      <p className="small-build-desc">{project.one_liner}</p>
-      <dl className="small-build-facts">
-        {project.metrics.map((metric) => (
-          <div key={metric.claim} className="small-build-fact">
-            <dt>{metric.label}</dt>
-            <dd>
-              <MetricValue claim={metric.claim} className="small-build-num" />
-            </dd>
-          </div>
-        ))}
-      </dl>
-      <p className="small-build-foot">
-        <span className="small-build-stack">{project.stack.join(", ")}</span>
-        {repo && (
-          <a href={repo} className="project-link-text">
-            Repository on GitHub
-          </a>
-        )}
-      </p>
-    </li>
-  );
-}
-
-/** One card per featured project. A card links to its case study once that is published, and to its repository once content/ names it. */
+/** The featured projects as entries, then the smaller builds in the same form, quieter. */
 export function WorkRows() {
   const smaller = getSmallerBuilds();
   return (
     <section id="work" className="shell section" aria-labelledby="work-title">
       <SectionHead id="work-title" title="Work" tag="Projects" />
-      <div className="grid gap-6">
+      <div className="work-list">
         {getFeaturedProjects().map((project) => (
-          <ProjectCard key={project.slug} project={project} />
+          <Entry key={project.slug} project={project} />
         ))}
       </div>
       {smaller.length > 0 && (
-        <div className="small-builds reveal">
-          <h3 className="small-builds-title">Smaller builds</h3>
-          <ul className="grid gap-4">
+        <div className="work-smaller">
+          <h3 className="work-smaller-title">Smaller builds</h3>
+          <div className="work-list work-list-smaller">
             {smaller.map((project) => (
-              <SmallerBuild key={project.slug} project={project} />
+              <Entry key={project.slug} project={project} compact />
             ))}
-          </ul>
+          </div>
         </div>
       )}
     </section>

@@ -1,7 +1,8 @@
 import type { CSSProperties } from "react";
 
-// A left-to-right pipeline (top to bottom on narrow screens) in the console style. Machine steps
-// show a title and what they hand on; only the human step carries a sentence.
+// A pipeline as a numbered stepper in the console style: a hairline track with a numbered node per
+// step, left to right from 1024px and top to bottom below. Machine steps show a title and what
+// they hand on; only the human step carries a sentence, and only it is amber.
 
 export interface FlowStep {
   title: string;
@@ -16,30 +17,36 @@ export interface FlowStep {
 export interface FlowBase {
   title: string;
   body: string;
-  /** First and last step (1-based) that read this shared state; all steps if left out. */
+  /** Kept for the callers; the shared state now always spans the whole track. */
   span?: [number, number];
 }
 
 export function Flow({ steps, base }: { steps: FlowStep[]; base?: FlowBase }) {
-  const span = base?.span ?? [1, steps.length];
+  // The step where a person decides carries a sentence, so it gets a wider column.
+  const template = steps.map((step) => (step.human ? "minmax(0, 1.3fr)" : "minmax(0, 1fr)")).join(" ");
   return (
-    <div className="dg" style={{ "--dg-steps": steps.length } as CSSProperties}>
-      <ol className="dg-flow">
-        {steps.map((step) => (
-          <li key={step.title} className={step.human ? "dg-step dg-human" : "dg-step"}>
-            <span className="dg-title">{step.title}</span>
-            {step.body && <span className="dg-body">{step.body}</span>}
-            {step.writes && <span className="dg-writes">Writes {step.writes}</span>}
+    <div className="dg" style={{ "--dg-steps": steps.length, "--dg-template": template } as CSSProperties}>
+      <ol className="dg-steps">
+        {steps.map((step, index) => (
+          <li key={step.title} className={step.human ? "dg-st dg-st-human" : "dg-st"}>
+            <span className="dg-num" aria-hidden="true">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <span className="dg-st-title">{step.title}</span>
+            {step.writes && (
+              <span className="dg-st-writes">
+                Writes <span className="dg-st-what">{step.writes}</span>
+              </span>
+            )}
+            {step.body && <span className="dg-st-body">{step.body}</span>}
           </li>
         ))}
       </ol>
       {base && (
-        <div className="dg-base-row">
-          <p className="dg-base" style={{ "--dg-from": span[0], "--dg-to": span[1] + 1 } as CSSProperties}>
-            <span className="dg-title">{base.title}</span>
-            <span className="dg-body">{base.body}</span>
-          </p>
-        </div>
+        <p className="dg-shared">
+          <span className="dg-shared-title">{base.title}</span>
+          <span className="dg-shared-body">{base.body}</span>
+        </p>
       )}
     </div>
   );

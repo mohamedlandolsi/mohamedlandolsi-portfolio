@@ -1,67 +1,94 @@
 import Link from "next/link";
-import { getSieve, type Sieve as SieveData } from "@/lib/content";
+import type { CSSProperties } from "react";
+import { getSieve } from "@/lib/content";
 import { SieveAnimator } from "./SieveAnimator";
-import { SieveFlow } from "./SieveFlow";
 import "./sieve.css";
 
 const ID = "sieve";
 
-const lowerFirst = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
 const upperFirst = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
-/** The whole result in one sentence, for the SVG's accessible name. */
-function describe(sieve: SieveData): string {
-  const rejected = sieve.rejected.reduce((sum, bin) => sum + bin.count, 0);
-  const bins = sieve.rejected.map((bin) => `${bin.short} ${bin.count}`).join(", ");
-  const next = sieve.next.map(lowerFirst);
-  const stages = next.length > 1 ? `${next.slice(0, -1).join(", ")}, and ${next[next.length - 1]}` : next[0];
-  return `${sieve.input.value} ${sieve.input.label}: ${rejected} rejected by rules before any AI call (${bins}), ${sieve.passed.value} ${sieve.passed.label}, then ${stages}.`;
+/** One square per company. The squares are decoration for the count beside them. */
+function Squares({ count, group }: { count: number; group: number }) {
+  return (
+    <span className="run-dots" aria-hidden="true">
+      {Array.from({ length: count }, (_, index) => (
+        <span key={index} className="run-dot" data-g={group} />
+      ))}
+    </span>
+  );
 }
 
 /**
- * The hero visual: one real run of the GTM Engine as a flow. Every band is as wide as its count.
- * Server-rendered in its final state; SieveAnimator plays the load animation once on top
- * (home page only: `animate={false}` keeps the final state, as in case studies).
- * getSieve fails the build if the counts do not add up.
+ * The hero visual: one real run of the GTM Engine as a unit chart. Every company is one square,
+ * sorted into the row of the rule that rejected it; the companies that passed glow cyan and lead
+ * on to my review. Everything with meaning is text, so the figure reads the same to a screen
+ * reader and without JavaScript. Server-rendered in its final state; SieveAnimator sorts a
+ * mixed field into these rows once (home page only: `animate={false}` keeps the final state,
+ * as in case studies). getSieve fails the build if the counts do not add up.
  */
 export function Sieve({ slug, animate = true }: { slug: string; animate?: boolean }) {
   const sieve = getSieve(slug);
-  const label = describe(sieve);
+  const rejected = sieve.rejected.reduce((sum, bin) => sum + bin.count, 0);
+  const stages = sieve.next.slice(0, -1);
+  const review = sieve.next[sieve.next.length - 1];
 
   return (
     <>
       <figure id={ID} data-sieve="final" className="sieve" suppressHydrationWarning>
-        <SieveFlow sieve={sieve} label={label} variant="wide" />
-        <SieveFlow sieve={sieve} label={label} variant="narrow" />
-        {/* A table cannot shrink to sr-only size itself, so its wrapper does. */}
-        <div className="sr-only">
-          <table>
-            <caption>Companies at each step of the run</caption>
-            <thead>
-              <tr>
-                <th scope="col">Step</th>
-                <th scope="col">Companies</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">{upperFirst(sieve.input.label)}</th>
-                <td>{sieve.input.value}</td>
-              </tr>
-              {sieve.rejected.map((bin) => (
-                <tr key={bin.reason}>
-                  <th scope="row">Rejected: {lowerFirst(bin.reason)}</th>
-                  <td>{bin.count}</td>
-                </tr>
-              ))}
-              <tr>
-                <th scope="row">{upperFirst(sieve.passed.label)}</th>
-                <td>{sieve.passed.value}</td>
-              </tr>
-            </tbody>
-          </table>
+        {/* The input over the panel that splits it: the panel says 23 and 354 itself. */}
+        <p className="run-stat">
+          <span className="run-n">{sieve.input.value}</span>
+          <span className="run-l">{upperFirst(sieve.input.label)}</span>
+        </p>
+
+        <div className="run-board">
+          <div className="run-group run-pass">
+            <p className="run-label">
+              <span className="run-count" data-count={sieve.passed.value} data-group="-1">
+                {sieve.passed.value}
+              </span>
+              <span className="run-reason">{upperFirst(sieve.passed.label)}</span>
+            </p>
+            <div className="run-body">
+              <Squares count={sieve.passed.value} group={-1} />
+            </div>
+            <ol className="run-lane" aria-label="Then">
+                {stages.map((stage, index) => (
+                  <li key={stage} className="run-stop" style={{ "--i": index } as CSSProperties}>
+                    {stage}
+                  </li>
+                ))}
+                <li className="run-review" style={{ "--i": stages.length } as CSSProperties}>
+                  {review}
+                </li>
+              </ol>
+          </div>
+
+          <p className="run-divider">
+            <span>Rejected by rules, before any AI call</span>
+            <span className="run-divider-n">{rejected}</span>
+          </p>
+
+          <ul className="run-rejected">
+            {sieve.rejected.map((bin, index) => (
+              <li key={bin.reason} className="run-group">
+                <p className="run-label">
+                  <span className="run-count" data-count={bin.count} data-group={index}>
+                    {bin.count}
+                  </span>
+                  <span className="run-reason">{bin.reason}</span>
+                  <span className="run-rule">{bin.rule}</span>
+                </p>
+                <div className="run-body">
+                  <Squares count={bin.count} group={index} />
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
-        <figcaption className="type-meta measure mt-8 text-pretty">
+
+        <figcaption className="type-meta measure mt-4 text-pretty">
           {sieve.caption}
           {/* On the home page the caption points to the case study; inside it, it does not need to. */}
           {animate && (

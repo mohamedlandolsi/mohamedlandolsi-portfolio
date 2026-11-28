@@ -10,7 +10,7 @@ export function JobRadarV2() {
         { title: "Sources", writes: "postings to the ledger" },
         { title: "Gate A: metadata" },
         { title: "Gate B: description" },
-        { title: "Gate C: LLM re-check and score", writes: "matches" },
+        { title: "Gate C: LLM re‑check and score", writes: "matches" },
         {
           title: "My review",
           body: "A verdict on each match, and a flag on any drop that should have passed.",

@@ -130,7 +130,7 @@
         "Drafting and checks",
         "My review"
       ],
-      "caption": "One run of the YC directory source, 8 October 2026. Every band is as wide as the number of companies in it. Counts from the engine's own run log."
+      "caption": "One run of the YC directory source, 8 October 2026. One square per company. Counts from the engine's own run log."
     },
     "links": {
       "repo": "https://github.com/mohamedlandolsi/personal-gtm-engine",

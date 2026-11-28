@@ -68,7 +68,7 @@ Body text is 1rem with line-height 1.55. Paragraph width: `.measure` (64ch) or t
 | Section head | `components/SectionHead` (`.sec-head`, `.sec-title`, `.sec-tag`); under 480px the tag always sits on its own line below the title, so a font swap cannot move it |
 | Panels | `.panel` (+ `.lift` for the 2px hover lift) |
 | Cell grids | `.cells` + `.cell`, with `.proof-strip` / `.proof-item` / `.proof-num` / `.proof-label`, `.spec-grid` / `.spec-cell` / `.spec-label` / `.spec-value`, `.matrix` / `.matrix-col` / `.matrix-head` / `.matrix-text` / `.evidence-link` |
-| Project card | `.project-card`, `.project-top`, `.project-name`, `.project-sub`, `.status-badge`, `.project-desc`, `.project-links`, `.project-link-btn` |
+| Work entries | In `components/WorkRows/work.css`: `.work-entry` (meta column + main), `.work-meta`, `.work-period`, `.work-role`, `.work-title`, `.work-desc`, `.work-figs` / `.work-fig` / `.work-num`, `.work-stack` (one comma line), `.work-links` with `.project-link-btn` and `.project-link-text`. Case study results: `components/mdx/metric-row.css` (`.metric-row`, `.metric-fig`) |
 | Background panels | `.bg-panel`, `.bg-kicker`, `.edu-item` (`.edu-degree`, `.edu-school`, `.edu-period`), `.lang-row` (`.lang-name`, `.lang-level`) |
 | Buttons | `.button`, `.button-primary` (cyan fill), `.button-row` |
 | Contact | `.contact`, `.contact-title`, `.contact-note` |

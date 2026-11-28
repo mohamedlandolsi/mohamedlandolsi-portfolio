@@ -1,0 +1,34 @@
+/* Results in a case study: each number over a short hairline, no boxes. The rules line up across
+   a row, broken by the column gap, like the head rules of a table. */
+
+.metric-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: auto auto;
+  gap: 0 22px;
+}
+@media (min-width: 1024px) { .metric-row { grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); } }
+/* Each figure spans two rows of the strip (subgrid): numbers share one row, labels the next. */
+.metric-fig {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  margin-bottom: 24px;
+  padding-top: 14px;
+  border-top: 1px solid var(--color-line-strong);
+  transition: border-color 0.2s ease;
+}
+.metric-fig:is(:hover, :focus-visible) { border-top-color: var(--color-cyan); }
+.metric-fig dd { grid-row: 1; margin: 0; }
+.metric-fig dt { grid-row: 2; }
+@media (max-width: 1023px) { .metric-fig:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+.metric-fig-num {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.9rem;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: var(--color-cyan);
+}
+.metric-fig-label { margin-top: 8px; font-size: 0.8rem; line-height: 1.45; color: var(--color-dim); }
