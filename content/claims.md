@@ -62,8 +62,20 @@ Status values: `verified` (checked against a primary record), `self-reported` (M
 | G52 | Drafts in the Nov 16 review | 1 of 9 usable as is, 5 with false or wrong-role facts | Sprint 16 - Draft Accuracy Fixes Guide (Part 2), section 6.4; `Draft Review - 2026-11-16.md` for the 9 rows | 2026-11-16 | verified |
 | G53 | Clay Public API limit on the Free plan | 100 results per rolling 30 days (HTTP 402 when exceeded) | ADR-131 | 2026-11-22 | verified |
 | G54 | Monthly running cost | $0 per month in infrastructure, APIs and data (n8n self-hosted, Neon Free, Vercel Hobby, HubSpot Free, Clay Free search, Tavily, Groq and Gemini free tiers); the scheduled agent runs on my existing Claude Pro plan. "$0 per month" alone is fine on /cv | Mohamed, 2026-11-22 | 2026-11-22 | verified |
+| G55 | Accounts, each with a score and breakdown | 150: 126 from the engine (98 YC directory, 16 HN hiring, 6 seed, 6 Clay experts agencies), 24 from the Claude agent (22 SMB, 2 agency) | `accounts` by `source`, `lead_track` | 2026-11-27 | verified |
+| G56 | Contacts with a verified email | 46 of 149 | `contacts.email_status` | 2026-11-27 | verified |
+| G57 | Drafts written, approved and sent by hand | 121 written, 33 approved and sent, 0 replies recorded so far | `outreach_queue` (`approval_status`, `send_status`, `reply_received`) | 2026-11-27 | verified |
+| G58 | Engine drafts (generic pitch) | 94 written: 10 approved and sent, 54 rejected, 30 superseded (10 of 64 reviewed) | `outreach_queue` where `llm_provider <> 'claude_digest'` | 2026-11-27 | verified |
+| G59 | Sample-list drafts (lane A) | 13: 12 approved and sent, 1 rejected (12 of 13) | `outreach_queue.angle = 'sample_list'` | 2026-11-27 | verified |
+| G60 | Other agent drafts | 14: 11 approved and sent, 3 rejected | `outreach_queue` where `llm_provider = 'claude_digest'` and angle is not `sample_list` | 2026-11-27 | verified |
+| G61 | HubSpot records | 35 companies, 35 contacts, 35 deals; 31 notes, 31 tasks, 31 deals moved to Contacted | `hubspot_links` by `link_type` | 2026-11-27 | verified |
+| G62 | Claude lead digest | 6 runs (2026-11-17 to 2026-11-27), 30 calls: 27 inserted, 2 jobs routed, 1 rejected, 0 errors; 24 accounts carry `source = claude_digest` | `v_agent_ingest_runs`, `accounts` | 2026-11-27 | verified |
+| G63 | Console review actions | 244 | `console_events` | 2026-11-27 | verified |
+| G64 | Gig posts | 3, all found by the Claude agent (HN and n8n forum), 1 answered by email, 2 drafted; the Gig Finder itself found 0 in 3 runs (G51). No poster or company names | `gig_posts` (`platform`, `status`, `first_seen_at` inside the digest runs of 2026-11-23 06:54 and 2026-11-25 07:21), `v_agent_ingest_runs` | 2026-11-27 | verified |
 
 Proven live since Sprint 13 (G36): notes, follow-up tasks and the move to Contacted, 13 of each after 13 real sends. Still not proven live: the reply pull (Sprint 13 test T9 waits for a real reply). The site says "built, awaiting first reply", never "working".
+
+As of 2026-11-27 (G61, G57): notes, tasks and the move to Contacted stand at 31 of each after 33 sends, and the reply pull is still not proven live: 0 replies are recorded so far. Source of the sync: Sync 2026-11-27 - LinkedIn, CV and Portfolio.md; every value re-read from Neon on 2026-11-28, unchanged.
 
 TODO (Mohamed): the walkthrough video (`public/video/personal-gtm-engine/explainer.mp4`, replaced 2026-11-03) shows numbers that have no row above. Give each a source and date, or re-render the video without it: 33 LLM calls with 26 failures in the last run (G8 has 27 calls and 19 retries on 2026-10-08), review queue tabs at Review 11, Approved 6, Rejected 34, All 51, 47 engine runs and 204 syncs, an engine run that succeeded in 3m 52s, and the PaletteHQ score of 96 with its breakdown. Every other number in the video matches a row above (G1 to G3, G7, G9, G12, G15, G28, G31). The video is a dated October story: it predates Sprints 15 to 18 (lead tracks, the Claude agent, the sample-list offer, 18 HubSpot deals in G36), so it stays as it is until it is re-recorded.
 
@@ -104,14 +116,37 @@ Numbers quoted inside the GTM decisions ADR-103 to ADR-145 (`content/decisions.j
 
 | ID | Claim | Value | Source | Date | Status |
 |---|---|---|---|---|---|
-| J1 | Job sources | 12 wired, 11 enabled | workflow export (41 nodes) and `config` tab (`remocate_enabled=FALSE`) | 2026-10 | verified |
-| J2 | Postings merged per full run | 466 to 617 | `ops` tab, full runs 2026-09-09 to 2026-09-21 | 2026-09 | verified |
-| J3 | Maximum postings sent to the LLM per run | 15 (`slice_cap`, config v4; earlier runs used 25) | `config` tab | 2026-10 | verified |
+| J1 | Job sources (v1, Sep to Oct 2026) | 12 wired, 11 enabled | workflow export (41 nodes) and `config` tab (`remocate_enabled=FALSE`) | 2026-10 | verified |
+| J2 | Postings merged per full run (v1, Sep to Oct 2026) | 466 to 617 | `ops` tab, full runs 2026-09-09 to 2026-09-21 | 2026-09 | verified |
+| J3 | Maximum postings sent to the LLM per run (v1, Sep to Oct 2026) | 15 (`slice_cap`, config v4; earlier runs used 25) | `config` tab | 2026-10 | verified |
 | J4 | Scoring formula | 0.40 match + 0.25 filter fit + 0.20 feasibility + 0.15 recency; pass at 65, priority at 80 | SPEC v3.2 section 8 | 2026-09 | verified |
 | J5 | Fallback held during a provider outage | Groq returned 401 and one Gemini model 404; the remaining route scored 24 of 24 postings | `ops` tab row 2026-09-15 09:33 | 2026-09-15 | verified |
 | J6 | Recovery after an n8n update blocked env access | failed run at 09:11, fixed and re-run with 25 of 25 scored at 09:25 (14 minutes) | `ops` tab rows 2026-09-21 | 2026-09-21 | verified |
-| J7 | Infrastructure | Docker on a GCP e2-micro Always Free VM, daily schedule 07:00 Africa/Tunis, $0 | SPEC v3.2 sections 1 and 2 | 2026-09 | verified |
+| J7 | Infrastructure (v1, Sep to Oct 2026) | Docker on a GCP e2-micro Always Free VM, daily schedule 07:00 Africa/Tunis, $0 | SPEC v3.2 sections 1 and 2 | 2026-09 | verified |
 | J8 | Workflow size | 41 nodes | workflow export | 2026-10 | verified |
+| J9 | v2 shipped | 2026-10-31: Neon Postgres as the source of truth, Next.js console, versioned config | job-radar repo commits | 2026-11-27 | verified |
+| J10 | Sources per run | 23: 11 job APIs and feeds, 9 job boards through one Jina Reader adapter, LinkedIn guest search (6 searches), Reddit through Tavily (15 subreddits), Greenhouse, Lever and Ashby APIs for 11 companies. Weekly sources (Cargo) skip some days, so a run can report 22 | `jr_runs.source_stats`, active config `v2-005` | 2026-11-27 | verified |
+| J11 | Postings merged per run | 1,094 to 1,377 across 24 runs (2026-10-30 to 2026-11-27) | `jr_runs.funnel.merged` | 2026-11-27 | verified |
+| J12 | LLM check | at most 40 postings per run | config `llm.slice_cap = 40` | 2026-11-27 | verified |
+| J13 | Automated tests | 148 checks, all passing (re-run 2026-11-28: 148 ok, 0 failed) | `cd tests && npm test` | 2026-11-27 | verified |
+| J14 | Output | 82 matches in 24 runs, 11,391 postings stored, 16 config revisions | `jr_matches`, `jr_postings`, `jr_config_versions` | 2026-11-27 | verified |
+| J15 | Schedule | n8n checks every 30 min from 07:00 to 22:30 Tunis time while the laptop is on; 1 scheduled run a day | Job Radar v2 Runbook | 2026-11-27 | verified |
+| J16 | Gates | A (metadata), B (description), C (LLM re-check); every drop stores its rule and the matched evidence | job-radar README | 2026-11-27 | verified |
+
+J1 to J8 are dated v1 facts (September to October 2026). They stay true as history and are shown only under the Version 1 heading, never as the current state.
+
+Numbers quoted in the Job Radar v2 text (`content/case-studies/job-radar.mdx`, Version 2 section) and inside the decisions ADR-JR-26 to ADR-JR-38 (`content/decisions.json`). Sources: the job-radar README, `Job Radar v2 - Plan and Build Guide.md` (section A2, A5 and "Why each source is in that state"), the v2 Runbook and `jr_runs`. Approved by Mohamed on 2026-11-28 as a table, not as J rows.
+
+| Number | Where | Source |
+|---|---|---|
+| every run logged revision `v0` (version 1) | Why I rebuilt it | README "Why v2"; plan A1 |
+| "At least one year in RevOps is a must" (the phrasing gate C catches) | Three gates | plan A5; README gate table |
+| config rev `v2-004`; "3+ years" in the stored evidence; `experience.max_years_required` set to 0 | Drop example | README, `v_jr_dropped`, 2026-10-31 |
+| HTTP 429 from LinkedIn, partway through the run of 27 November 2026 | What broke | plan "Why each source is in that state"; `jr_runs` run 24 (`linkedin: partial after 5 of 6 requests, 429`) |
+| 45 days (unmatched postings purged) | ADR-JR-28 | plan A2 |
+| at most 20 list requests a run; HTTP 429 or 999 | ADR-JR-31 | plan A2 |
+| 0 (`experience.max_years_required`) | ADR-JR-33 | plan A2 |
+| every 30 minutes, 07:00 to 22:30, at most 3 completed runs a day | ADR-JR-37 (J15) | plan A2; Runbook |
 
 ## Wavess internship (source: end-of-studies report, printed page numbers)
 
@@ -142,6 +177,17 @@ Numbers quoted inside the Wavess decisions (`content/decisions.json`, IDs `ADR-W
 | scans of up to an hour | ADR-WV-16 | report Table 3.3, p.70 (3600 s timeout) |
 | 6 eligibility checks, one scan per day | ADR-WV-24 | report Table 5.7, p.129 |
 | weights 0.40, 0.25, 0.20, 0.15; criteria rated 1 to 5; high priority from 4.0 | ADR-WV-26 | report p.36 |
+
+## Signal Machine (prototype)
+
+| ID | Claim | Value | Source | Date | Status |
+|---|---|---|---|---|---|
+| S1 | Job posts in one live run | 100 (50 per search) | signal-machine README, "Results of the last live run" (n8n execution 637) | 2026-11-09 | verified |
+| S2 | Posts dropped before any paid step | 51: 29 no matching role, 14 duplicates, 8 excluded | same | 2026-11-09 | verified |
+| S3 | Companies sent to a person (tier 1) | 8 of 49 routed | same | 2026-11-09 | verified |
+| S4 | Acceptance tests | 13, all passing in fixtures mode | signal-machine README and `spec/SPEC.md` section 9 | 2026-11-09 | verified |
+
+Never name the companies in its data (job posters, agencies, tools in its exclude list).
 
 ## Other
 

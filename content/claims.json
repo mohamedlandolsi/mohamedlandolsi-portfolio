@@ -486,9 +486,99 @@
     "status": "verified"
   },
   {
+    "id": "G55",
+    "value": "150",
+    "label": "accounts, each with a score and its breakdown",
+    "inline": "150 accounts, 126 from the engine and 24 from the Claude agent",
+    "source": "Neon accounts by source and lead_track: engine 98 YC directory, 16 HN hiring, 6 seed, 6 Clay experts agencies; agent 22 SMB, 2 agency",
+    "date": "2026-11-27",
+    "status": "verified"
+  },
+  {
+    "id": "G56",
+    "value": "46 of 149",
+    "label": "contacts with a verified email",
+    "inline": "46 of 149 contacts with a verified email",
+    "source": "Neon contacts.email_status",
+    "date": "2026-11-27",
+    "status": "verified"
+  },
+  {
+    "id": "G57",
+    "value": "33",
+    "label": "approved drafts I sent by hand (121 written), 0 replies recorded so far",
+    "inline": "121 drafts written, 33 approved and sent by hand, and 0 replies recorded so far",
+    "source": "Neon outreach_queue (approval_status, send_status, reply_received)",
+    "date": "2026-11-27",
+    "status": "verified"
+  },
+  {
+    "id": "G58",
+    "value": "10 of 64",
+    "label": "generic engine pitches approved, of those I reviewed (94 written: 10 approved and sent, 54 rejected, 30 superseded)",
+    "inline": "10 of the 64 generic pitches I reviewed",
+    "source": "Neon outreach_queue where llm_provider is not claude_digest",
+    "date": "2026-11-27",
+    "status": "verified"
+  },
+  {
+    "id": "G59",
+    "value": "12 of 13",
+    "label": "sample-list drafts approved and sent (1 rejected)",
+    "inline": "12 of 13 sample-list drafts approved and sent",
+    "source": "Neon outreach_queue where angle = sample_list",
+    "date": "2026-11-27",
+    "status": "verified"
+  },
+  {
+    "id": "G60",
+    "value": "11 of 14",
+    "label": "other agent drafts approved and sent (3 rejected)",
+    "inline": "11 of 14 other agent drafts approved and sent",
+    "source": "Neon outreach_queue where llm_provider = claude_digest and angle is not sample_list",
+    "date": "2026-11-27",
+    "status": "verified"
+  },
+  {
+    "id": "G61",
+    "value": "35",
+    "label": "deal records synced to HubSpot (35 companies, 35 contacts; 31 notes, 31 tasks and 31 deals moved to Contacted by the sync)",
+    "inline": "35 companies, 35 contacts and 35 deals, plus 31 notes, 31 tasks and 31 deals moved to Contacted",
+    "source": "Neon hubspot_links by link_type",
+    "date": "2026-11-27",
+    "status": "verified"
+  },
+  {
+    "id": "G62",
+    "value": "24",
+    "label": "accounts added by the Claude agent in 6 runs (30 calls: 27 inserted, 2 jobs routed, 1 rejected, 0 errors)",
+    "inline": "6 runs and 30 calls: 27 inserted, 2 jobs routed, 1 rejected and 0 errors, with 24 accounts from the agent",
+    "source": "Neon v_agent_ingest_runs (2026-11-17 to 2026-11-27) and accounts where source = claude_digest",
+    "date": "2026-11-27",
+    "status": "verified"
+  },
+  {
+    "id": "G63",
+    "value": "244",
+    "label": "console review actions",
+    "inline": "244 review actions in the console",
+    "source": "Neon console_events",
+    "date": "2026-11-27",
+    "status": "verified"
+  },
+  {
+    "id": "G64",
+    "value": "3",
+    "label": "gig posts, all found by the Claude agent (HN and n8n forum): 1 answered by email, 2 drafted; the Gig Finder itself found 0 in 3 runs",
+    "inline": "3 gig posts, all found by the Claude agent on Hacker News and the n8n forum: 1 answered by email and 2 drafted",
+    "source": "Neon gig_posts (platform, status, first_seen_at inside the agent runs of 2026-11-23 and 2026-11-25) and v_agent_ingest_runs",
+    "date": "2026-11-27",
+    "status": "verified"
+  },
+  {
     "id": "J1",
     "value": "11",
-    "label": "active job sources (12 wired)",
+    "label": "active job sources, 12 wired (v1, Sep to Oct 2026)",
     "inline": "12 sources are wired and 11 enabled",
     "source": "workflow export and config tab",
     "date": "2026-10",
@@ -497,7 +587,7 @@
   {
     "id": "J2",
     "value": "466 to 617",
-    "label": "postings merged per full run",
+    "label": "postings merged per full run (v1, Sep to Oct 2026)",
     "inline": "466 to 617 postings per full run",
     "source": "ops tab, full runs",
     "date": "2026-09",
@@ -506,7 +596,7 @@
   {
     "id": "J3",
     "value": "15",
-    "label": "postings at most reach the LLM per run",
+    "label": "postings at most reach the LLM per run (v1, Sep to Oct 2026)",
     "inline": "at most 15 postings per run",
     "source": "config tab slice_cap (v4)",
     "date": "2026-10",
@@ -542,7 +632,7 @@
   {
     "id": "J7",
     "value": "$0",
-    "label": "infrastructure: Docker on a GCP Always Free VM, daily at 07:00",
+    "label": "infrastructure: Docker on a GCP Always Free VM, daily at 07:00 (v1, Sep to Oct 2026)",
     "inline": "$0 on a GCP Always Free VM",
     "source": "SPEC v3.2",
     "date": "2026-09",
@@ -555,6 +645,78 @@
     "inline": "41 nodes",
     "source": "workflow export",
     "date": "2026-10",
+    "status": "verified"
+  },
+  {
+    "id": "J9",
+    "value": "2026-10-31",
+    "label": "v2 shipped: Neon Postgres as the source of truth, a Next.js console and versioned config",
+    "inline": "On 31 October 2026, v2 moved the radar to Neon Postgres as its source of truth, with a Next.js console and versioned config",
+    "source": "job-radar repo commits (merge of branch v2)",
+    "date": "2026-11-27",
+    "status": "verified"
+  },
+  {
+    "id": "J10",
+    "value": "23",
+    "label": "job sources per run (22 on days a weekly source skips)",
+    "inline": "23 sources per run: 11 job APIs and feeds, 9 job boards through one Jina Reader adapter, LinkedIn guest search (6 searches), Reddit through Tavily (15 subreddits), and the Greenhouse, Lever and Ashby APIs for 11 companies",
+    "source": "Neon jr_runs.source_stats, active config v2-005; weekly sources (Cargo) skip some days, so a run can report 22",
+    "date": "2026-11-27",
+    "status": "verified"
+  },
+  {
+    "id": "J11",
+    "value": "1,094 to 1,377",
+    "label": "postings merged per run (24 runs)",
+    "inline": "1,094 to 1,377 postings merged per run across 24 runs",
+    "source": "Neon jr_runs.funnel.merged, 2026-10-30 to 2026-11-27",
+    "date": "2026-11-27",
+    "status": "verified"
+  },
+  {
+    "id": "J12",
+    "value": "40",
+    "label": "postings at most reach the LLM per run",
+    "inline": "at most 40 postings per run",
+    "source": "config llm.slice_cap = 40",
+    "date": "2026-11-27",
+    "status": "verified"
+  },
+  {
+    "id": "J13",
+    "value": "148",
+    "label": "automated tests, all passing",
+    "inline": "148 automated checks, all passing",
+    "source": "cd tests && npm test in the job-radar repo",
+    "date": "2026-11-27",
+    "status": "verified"
+  },
+  {
+    "id": "J14",
+    "value": "82",
+    "label": "matches in 24 runs",
+    "inline": "82 matches in 24 runs, 11,391 postings stored and 16 config revisions",
+    "source": "Neon jr_matches, jr_postings, jr_config_versions",
+    "date": "2026-11-27",
+    "status": "verified"
+  },
+  {
+    "id": "J15",
+    "value": "1",
+    "label": "scheduled run a day; n8n checks every 30 minutes from 07:00 to 22:30 Tunis time while my laptop is on",
+    "inline": "n8n checks every 30 minutes from 07:00 to 22:30 Tunis time while my laptop is on, and starts 1 scheduled run a day",
+    "source": "Job Radar v2 Runbook",
+    "date": "2026-11-27",
+    "status": "verified"
+  },
+  {
+    "id": "J16",
+    "value": "3",
+    "label": "gates: A (metadata), B (description), C (LLM re-check); every drop stores its rule and the matched evidence",
+    "inline": "three gates, A on metadata, B on the description and C as an LLM re-check, and every drop stores its rule and the text that matched",
+    "source": "job-radar README",
+    "date": "2026-11-27",
     "status": "verified"
   },
   {
@@ -645,6 +807,42 @@
     "inline": "five access layers: token verification, tenant resolution, organization entitlement, user entitlement and a route guard",
     "source": "report Table 3.1, p.67",
     "date": "2026",
+    "status": "verified"
+  },
+  {
+    "id": "S1",
+    "value": "100",
+    "label": "job posts in one live run (50 per search)",
+    "inline": "100 job posts in one live run",
+    "source": "signal-machine README, last live run (n8n execution 637)",
+    "date": "2026-11-09",
+    "status": "verified"
+  },
+  {
+    "id": "S2",
+    "value": "51",
+    "label": "posts dropped before any paid step (29 no matching role, 14 duplicates, 8 excluded)",
+    "inline": "51 of 100 posts dropped before any paid step",
+    "source": "signal-machine README, last live run (n8n execution 637)",
+    "date": "2026-11-09",
+    "status": "verified"
+  },
+  {
+    "id": "S3",
+    "value": "8",
+    "label": "companies sent to a person as tier 1 (of 49 routed)",
+    "inline": "8 of 49 routed companies sent to a person",
+    "source": "signal-machine README, last live run (n8n execution 637)",
+    "date": "2026-11-09",
+    "status": "verified"
+  },
+  {
+    "id": "S4",
+    "value": "13",
+    "label": "acceptance tests, all passing in fixtures mode",
+    "inline": "13 acceptance tests, all passing in fixtures mode",
+    "source": "signal-machine README and spec/SPEC.md section 9",
+    "date": "2026-11-09",
     "status": "verified"
   },
   {
