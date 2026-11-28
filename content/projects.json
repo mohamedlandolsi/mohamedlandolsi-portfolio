@@ -330,5 +330,49 @@
     "featured": true,
     "order": 3,
     "notes": "No client names, no product screenshots with third-party data. Diagrams must be redrawn, not copied from the report."
+  },
+  {
+    "slug": "signal-machine",
+    "title": "Signal Machine (prototype)",
+    "one_liner": "Turns public job posts into routed sales signals: free checks first, rule-based scores, one destination per company, and nothing sent automatically.",
+    "role": "Solo: design and build",
+    "period": "November 2026",
+    "status": "Prototype. The daily schedule stays off until live runs are trusted.",
+    "stack": [
+      "n8n",
+      "Apify",
+      "HubSpot",
+      "Google Sheets",
+      "Slack"
+    ],
+    "metrics": [
+      {
+        "claim": "S1",
+        "value": "100",
+        "label": "job posts in one live run"
+      },
+      {
+        "claim": "S2",
+        "value": "51",
+        "label": "dropped before any paid step"
+      },
+      {
+        "claim": "S3",
+        "value": "8",
+        "label": "sent to a person as tier 1"
+      },
+      {
+        "claim": "S4",
+        "value": "13",
+        "label": "acceptance tests, all passing"
+      }
+    ],
+    "links": {
+      "repo": "https://github.com/mohamedlandolsi/signal-machine"
+    },
+    "featured": false,
+    "smaller_build": true,
+    "order": 4,
+    "notes": "No company names from its data (job posters, agencies, tools on its exclude list). Numbers are from the README run of 9 November 2026 (S1 to S4)."
   }
 ]

@@ -294,6 +294,20 @@
   .project-link-btn:hover { text-decoration: none; background: var(--color-cyan); color: var(--color-bg); transform: translateY(-1px); }
   /* A second link beside the button: text only, so the button stays the one primary action. */
   .project-link-text { padding: 8px 0; font-family: var(--font-mono); font-size: 0.82rem; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); text-underline-offset: 0.2em; }
+  /* Smaller builds: one compact panel per build under the project cards, no case study. */
+  .small-builds { margin-top: 56px; }
+  .small-builds-title { margin-bottom: 12px; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-faint); }
+  .small-build { padding: 20px 24px; }
+  .small-build-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 14px; margin-bottom: 8px; }
+  .small-build-name { font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; line-height: 1.3; }
+  .small-build-desc { max-width: 66ch; font-size: 0.92rem; color: var(--color-dim); }
+  .small-build-facts { display: grid; grid-template-columns: 1fr; gap: 6px 28px; margin-top: 14px; font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-faint); }
+  .small-build-fact { display: flex; align-items: baseline; gap: 6px; }
+  .small-build-fact > dd { order: -1; }
+  @media (min-width: 640px) { .small-build-facts { grid-template-columns: repeat(2, max-content); } }
+  .small-build-num { font-family: var(--font-display); font-weight: 700; font-size: 1rem; color: var(--color-cyan); }
+  .small-build-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 18px; margin-top: 12px; }
+  .small-build-stack { font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-faint); }
   /* "466 to 617": the joining word stays small. */
   .metric-word { font-family: var(--font-mono); font-size: 0.5em; font-weight: 400; color: var(--color-faint); }
 

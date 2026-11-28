@@ -124,6 +124,8 @@ export interface Project {
   video?: Video;
   links: { repo?: string; loom?: string };
   featured: boolean;
+  /** A small build shown as one line under the work cards on the home page, with no case study. */
+  smaller_build?: boolean;
   order: number;
   notes?: string;
 }
@@ -189,6 +191,10 @@ export function getProjects(): Project[] {
 
 export function getFeaturedProjects(): Project[] {
   return projects.filter((project) => project.featured);
+}
+
+export function getSmallerBuilds(): Project[] {
+  return projects.filter((project) => project.smaller_build && !project.featured);
 }
 
 export function getProject(slug: string): Project {
