@@ -2176,5 +2176,38 @@
     "decision": "Each requirement gets a score from four criteria rated 1 to 5: business value (weight 0.40), client urgency (0.25), technical risk reduction (0.20) and architectural dependency (0.15). A score of 4.0 or more is high priority and blocks the MVP. I scored the requirements and the CEO reviewed the scores in sprint planning.",
     "tradeoffs": "One person scored and one reviewed: there was no formal inter-rater validation.",
     "source_internal": "report section 2.4.1, Table 2.4 (p.36)"
+  },
+  {
+    "id": "ADR-SM-1",
+    "project": "signal-machine",
+    "title": "Free checks run before anything can spend money",
+    "status": "accepted",
+    "superseded_by": null,
+    "context": "Most job posts should be dropped anyway: duplicates, recruiting agencies, existing customers, companies already in a sequence. Paying to enrich them is waste.",
+    "decision": "The order is fixed: exclude list, posts older than 30 days, duplicates, HubSpot customer or open deal, already sent to a person or a sequence. Only a record that passes all of them reaches a step that can spend credits.",
+    "tradeoffs": "Every passed record costs HubSpot lookups, and HubSpot rate-limits searches. Calls go one per second with retries, and a HubSpot failure stops the run instead of passing unchecked records through.",
+    "source_internal": "signal-machine README (Key design decisions; What broke and how I fixed it); spec/SPEC.md"
+  },
+  {
+    "id": "ADR-SM-2",
+    "project": "signal-machine",
+    "title": "Rules, not an LLM, decide the score",
+    "status": "accepted",
+    "superseded_by": null,
+    "context": "The score decides who gets a person and who gets a sequence. A rep has to be able to read why, and tests have to pin the behavior down.",
+    "decision": "The score from 0 to 100 is the sum of three parts: fit (company size), signal (signal type, extra sales posts, phone-first) and recency. Every routed row stores the parts and a route_reason, for example \"tier 1: 85 = fit 40 + signal 35 + recency 10 (phone-first)\".",
+    "tradeoffs": "The weights are demo assumptions until reply and win data exist to tune them. An LLM could help later with messy post text, but not with the decision itself. In return the score is free, the same input always gives the same output, and 13 acceptance tests cover it.",
+    "source_internal": "signal-machine README (Key design decisions; What broke and how I fixed it); spec/SPEC.md sections on scoring and acceptance tests"
+  },
+  {
+    "id": "ADR-SM-3",
+    "project": "signal-machine",
+    "title": "Tier 1 needs a score of 85 or more and a strong flag",
+    "status": "accepted",
+    "superseded_by": null,
+    "context": "In the first live run a score alone sent 38 of 49 companies to a person. Recency gave full points to the whole past week, and a single generic SDR post scored as high as a phone-first team hiring several reps.",
+    "decision": "Recency now splits into 0 to 2, 3 to 7 and 8 to 30 days. Tier 1 needs 85 or more and a strong flag: phone-first, 2 or more sales posts in the run, or a GTM engineer role that mentions Clay. The live run of 9 November sent 8 of 49 to a person.",
+    "tradeoffs": "A company at 85 with one generic SDR post stays in tier 2, however fresh the post. Some real buyers wait in the sequence queue instead of getting a person.",
+    "source_internal": "signal-machine README (Key design decisions; What broke and how I fixed it); live run of 9 November 2026 (n8n execution 637)"
   }
 ]

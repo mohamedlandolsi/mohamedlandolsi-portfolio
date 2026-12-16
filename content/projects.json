@@ -359,12 +359,12 @@
       {
         "claim": "S3",
         "value": "8",
-        "label": "sent to a person as tier 1"
+        "label": "routed to a person as tier 1"
       },
       {
         "claim": "S4",
         "value": "13",
-        "label": "acceptance tests, all passing"
+        "label": "acceptance tests, all passing in fixtures mode"
       }
     ],
     "links": {
@@ -373,6 +373,20 @@
     "featured": false,
     "smaller_build": true,
     "order": 4,
-    "notes": "No company names from its data (job posters, agencies, tools on its exclude list). Numbers are from the README run of 9 November 2026 (S1 to S4)."
+    "notes": "No company names from its data (job posters, agencies, tools on its exclude list). Numbers are from the README run of 9 November 2026 (S1 to S4). Screenshots: the signals tab is cropped to the scoring columns (the keyword column names a vendor); the workflow canvas is not used.",
+    "screenshots": [
+      {
+        "id": "run-summary",
+        "file": "/screenshots/signal-machine/run-summary.png",
+        "alt": "The Run summary node's output in n8n for the live run: 100 raw posts; dropped as 14 duplicates, 8 excluded and 29 with no matching role; routed as 33 to the sequence queue, 8 to a person, 7 to wait and 1 suppressed; 49 rows written to the signals tab.",
+        "caption": "The run summary of the live run of 9 November: what came in, what was dropped and why, and where each company went. Cropped above the list of dropped posts, which names companies."
+      },
+      {
+        "id": "signals-tab",
+        "file": "/screenshots/signal-machine/signals.png",
+        "alt": "The signals tab in Google Sheets, cropped to the scoring columns: fit, signal and recency points, the total, the tier, the route and a route_reason per company, such as tier 1: 85 = fit 40 + signal 35 + recency 10 (phone-first), and one row suppressed as a customer.",
+        "caption": "The signals tab: each routed company's score parts, tier, route and the reason for it. Cropped to the scoring columns; company, post and keyword columns are left out."
+      }
+    ]
   }
 ]

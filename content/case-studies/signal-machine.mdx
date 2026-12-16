@@ -1,0 +1,63 @@
+---
+slug: signal-machine
+title: Signal Machine
+page_title: Signal Machine: job posts routed as sales signals
+summary: Turns public job posts into routed sales signals, with free checks first, rule-based scores, one destination per company, and nothing sent automatically.
+status: published
+published: 2026-12-16
+updated: 2026-12-16
+---
+
+<ProjectFacts slug="signal-machine" />
+
+## The problem
+
+A lot of signal-based outreach fires everything at everyone. A tool spots a signal, such as a company hiring SDRs, and every match goes into the same sequence. Reps get so many alerts that they stop trusting them, customers and open deals get cold emails, one company is contacted twice for two signals, and nobody can say why a company got a message.
+
+This prototype is my own take on a project described in a public GTM engineer job post, not a copy of any company's system. It assumes a seller of contact data: a company hiring SDRs, or a GTM engineer who works in Clay, is about to need verified emails and mobile numbers, so its job post is a buying signal.
+
+## What I built
+
+An n8n workflow that does the opposite: the cheap checks run before anything costs money, each company goes to exactly one place, and every decision is saved with its reason.
+
+<Diagram name="signal-machine" alt="Seven steps in a row. Job posts are collected, a volume check stops the run if a search came back empty, posts are normalized, free checks drop posts with a reason, the rest are scored and merged into one row per company, and a router writes each company to one of four sheet tabs. Only tier 1 reaches a person, as a Slack alert; nothing is sent automatically. Under all steps, a memory table remembers each company and signal so later runs do not route it twice." />
+
+1. **Collect.** Two Apify searches pull public LinkedIn job posts from the past week: SDR roles, and GTM engineer roles that mention Clay.
+2. **Volume check.** If a search returns nothing, a Slack warning goes out and the run stops. A broken scraper usually fails silently.
+3. **Normalize.** Every post becomes the same record: company, domain, signal type, role, location, and a phone-first flag for words like cold calling or dialer.
+4. **Free checks.** Exclude list, old posts, duplicates, HubSpot customers and open deals, and companies already contacted.
+5. **Score and merge.** A score from rules, then one row per company: two signals from one company should lead to one better conversation, not two messages.
+6. **Route.** Each company lands in one tab with a `route_reason`: a person (tier 1, with a Slack alert), the sequence queue with a ready first line (tier 2), a held tab with a recheck date (tier 3), or suppressed with the reason.
+7. **Find the person.** A separate workflow, run by hand, looks up the sales leader at a few tier 1 companies and writes back a safe email and a mobile.
+
+## Decisions that mattered
+
+<Decision id="ADR-SM-1" />
+<Decision id="ADR-SM-2" />
+<Decision id="ADR-SM-3" />
+
+## What broke, and what I changed
+
+**Most companies went to a person.** Before the fix: <Metric claim="S6" inline />. Recency gave full points to the whole past week, and tier 1 was a score alone. A finer recency split and a strong-flag rule fixed it: <Metric claim="S3" inline /> in the live run of 9 November ([ADR-SM-3](/decisions#ADR-SM-3)).
+
+**HubSpot refused the lookups.** Searches hit HubSpot's rate limit. The calls now go one per second with retries, and a HubSpot failure stops the run instead of passing unchecked records through.
+
+**A vendor looked like its own buyer.** A dialer company's job posts named its own product, so they looked phone-first. A match on the company's own name no longer counts. A GTM tool vendor and recruiting agencies looked like buyers too, so they sit on an exclude list that runs first.
+
+**An undeliverable email was kept.** The contact step kept an undeliverable email for one contact. Only safe emails are stored now, and that case is marked phone only.
+
+## Results
+
+<MetricRow claims="S1,S2,S3,S4" />
+
+From the live run of 9 November 2026, with <Metric claim="S5" inline />. Every routed company carries its score parts and the reason for its route, and the run summary counts every drop by cause. Apify is the only cost, <Metric claim="S7" inline />; HubSpot, Google Sheets and Slack cost nothing. The contact step, run once by hand: <Metric claim="S8" inline />.
+
+<Screenshot project="signal-machine" id="run-summary" />
+<Screenshot project="signal-machine" id="signals-tab" />
+
+## What I would do next
+
+- Tune the weights on reply and win data. Every row keeps its signal type and score parts, so that join is ready.
+- Add a second signal source, such as website visitors, and push the tier 2 queue to a sequencer after a human check. The daily schedule stays off until live runs are trusted.
+
+<Links slug="signal-machine" />

@@ -248,6 +248,8 @@ Numbers quoted inside the Wavess decisions (`content/decisions.json`, IDs `ADR-W
 
 Never name the companies in its data (job posters, agencies, tools in its exclude list).
 
+Numbers quoted inside the Signal Machine decisions ADR-SM-1 to ADR-SM-3 (source: signal-machine README and `spec/SPEC.md`, read 2026-12-16): posts older than 30 days are dropped; tier 1 needs a score of 85 or more and a strong flag (phone-first, 2 or more sales posts in the run, or a Clay role); recency splits 0 to 2, 3 to 7 and 8 to 30 days; the example route_reason "tier 1: 85 = fit 40 + signal 35 + recency 10 (phone-first)" is a row from the live run; 38 of 49 is S6, 8 of 49 is S3, 13 tests is S4, and the run of 9 November 2026 is n8n execution 637.
+
 ## Pharmacy lead table (take-home for a GTM agency)
 
 Source: the take-home folder (Clay export, import file, `maps_raw.json`, `_work/p1_filter_log.json`, Clay Build Guide), submitted 2026-12-11. Described as a take-home assignment for a GTM agency; the agency is not named.
