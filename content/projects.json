@@ -4,7 +4,7 @@
     "title": "Personal GTM Engine",
     "one_liner": "An outbound engine that finds B2B startups, GTM agencies and gig posts, with a scheduled Claude agent as a second lead source, enriches them in Clay, drafts a grounded first message, waits for my approval in a private console and syncs approved accounts into HubSpot.",
     "role": "Solo: design, build, operation",
-    "period": "September to November 2026",
+    "period": "September to December 2026",
     "status": "The engine runs on demand on my laptop (n8n in Docker), and the scheduled Claude agent runs on Monday, Wednesday and Friday. The review console is on Vercel. Approved accounts sync to HubSpot Free CRM every 30 minutes while n8n runs.",
     "stack": [
       "n8n",
@@ -25,19 +25,19 @@
     ],
     "metrics": [
       {
-        "claim": "G1",
-        "value": "377",
-        "label": "YC companies screened in one run"
+        "claim": "G65",
+        "value": "285",
+        "label": "accounts, each with a score and breakdown"
       },
       {
-        "claim": "G62",
-        "value": "24",
-        "label": "accounts added by the Claude agent, 0 errors"
-      },
-      {
-        "claim": "G61",
-        "value": "35",
+        "claim": "G71",
+        "value": "63",
         "label": "deal records synced to HubSpot"
+      },
+      {
+        "claim": "G68",
+        "value": "3 of 59",
+        "label": "sends got a positive reply"
       },
       {
         "claim": "G9",
@@ -56,26 +56,26 @@
         ]
       },
       {
-        "text": "Added a scheduled Claude agent as a second lead source that writes only through one Postgres function, which recomputes the score, dedupes, rejects sales-tech overlap and routes job posts (24 accounts over 6 runs, 0 errors).",
+        "text": "Added a scheduled Claude agent as a second lead source that writes only through one Postgres function, which recomputes the score, dedupes, rejects sales-tech overlap and routes job posts (44 accounts over 13 runs, 0 errors).",
         "claims": [
-          "G62"
+          "G72"
         ]
       },
       {
-        "text": "Changed the offer to proof: sample-list first messages name 3 to 5 real accounts that fit the prospect's buyer, each with a dated, sourced trigger. 12 of 13 passed my review, against 10 of 64 generic pitches.",
+        "text": "Changed the offer to proof: sample-list first messages name 3 to 5 real accounts that fit the prospect's buyer, each with a dated, sourced trigger. 18 of 19 passed my review; 0 of 18 sends have a reply yet.",
         "claims": [
           "G50",
-          "G59",
-          "G58"
+          "G69",
+          "G70"
         ]
       },
       {
-        "text": "Live results: 150 accounts, 46 verified emails, 33 approved sends, 35 deal records in HubSpot, $0 per month.",
+        "text": "Live results: 285 accounts, 59 approved sends, 3 positive replies, 63 deal records in HubSpot, $0 per month.",
         "claims": [
-          "G55",
-          "G56",
-          "G57",
-          "G61",
+          "G65",
+          "G67",
+          "G68",
+          "G71",
           "G54"
         ]
       }
@@ -243,8 +243,8 @@
         "label": "job sources per run"
       },
       {
-        "claim": "J11",
-        "value": "1,094 to 1,377",
+        "claim": "J17",
+        "value": "1,039 to 1,637",
         "label": "postings merged per run"
       },
       {

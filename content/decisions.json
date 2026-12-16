@@ -1540,6 +1540,94 @@
     "source_internal": "docs/ADR.md (personal-gtm-engine repo, e176ccc); Sprints/Sprint 18 - Pipeline Lane and Agent Fixes Guide.md (section 9 case 27, section 12, where it is labelled ADR-144); GTM lead digest prompt v4 (scheduled task, 2026-11-22)"
   },
   {
+    "id": "ADR-146",
+    "project": "personal-gtm-engine",
+    "title": "The source bake-off runs in Lab workflows and its own tables; the engine is untouched",
+    "status": "accepted",
+    "superseded_by": null,
+    "context": "Sprint 19 compares Tapline and Apify as data sources. The engine is a 93-node manual workflow with live Sheets, Neon and HubSpot syncs, so test rows inside it would pollute `accounts` and `ops`.",
+    "decision": "Three workflows in an n8n Lab folder (`BK Tapline Call`, `BK Apify Run`, `GTM Source Bake-off`), never published, and `bk_` tables in Neon. The only bridge into the engine is a promotion through `seed_accounts` with `source = bakeoff_s19`.",
+    "tradeoffs": "Three more workflows to maintain, and a winning source still needs wiring into the engine later. New source nodes inside the engine, a Node script, and Claude calling the two vendor connectors directly were rejected; the last one gives no repeatable timing or cost ledger.",
+    "source_internal": "docs/ADR.md (personal-gtm-engine repo, 5ddcbdf); Sprints/Sprint 19 - Tapline vs Apify Bake-off Plan.md (section 13)"
+  },
+  {
+    "id": "ADR-147",
+    "project": "personal-gtm-engine",
+    "title": "One logging path per provider",
+    "status": "accepted",
+    "superseded_by": null,
+    "context": "A fair cost comparison needs every request counted the same way.",
+    "decision": "Every Tapline request and every Apify run goes through its sub-workflow, which checks the budget (`bk_guard`), writes `bk_calls` and stores the raw items. Same idea as the agent's single write path (ADR-133).",
+    "tradeoffs": "The sub-workflow call adds the same overhead to both providers, so latency is compared inside the lab only, never against vendor claims.",
+    "source_internal": "docs/ADR.md (personal-gtm-engine repo, 5ddcbdf); Sprints/Sprint 19 - Tapline vs Apify Bake-off Plan.md (section 13)"
+  },
+  {
+    "id": "ADR-148",
+    "project": "personal-gtm-engine",
+    "title": "Hard caps and reconciliation against the vendor meters",
+    "status": "accepted",
+    "superseded_by": null,
+    "context": "Apify ran on the $5 free plan, shared with the job-search actors; Tapline credits were prepaid.",
+    "decision": "Caps of $3.00 for Apify and 2,500 credits for Tapline, with `maxTotalChargeUsd` on every Apify start. Balances are read before and after each run and must match the ledger. Spend between runs (the scheduled Claude digest) is recorded as outside spend; only an in-run mismatch fails a run.",
+    "tradeoffs": "The decision-maker lane was sized small (25 accounts) and round 2 covered the hiring lane only. Final spend: Apify $2.6471, Tapline 1,344 credits. Tapline matched its meter exactly in 7 of 8 main runs; one run shows 17 credits more on the meter than in the ledger, still unexplained.",
+    "source_internal": "docs/ADR.md (personal-gtm-engine repo, 5ddcbdf); Sprints/Sprint 19 - Tapline vs Apify Bake-off Plan.md (section 13); Sprints/Sprint 19 - Bake-off Report.md (section 9)"
+  },
+  {
+    "id": "ADR-149",
+    "project": "personal-gtm-engine",
+    "title": "Fairness rules fixed before the runs, and every later change written down",
+    "status": "accepted",
+    "superseded_by": null,
+    "context": "A vendor comparison is only credible if the inputs, scoring and decision rules are fixed before the results are seen, and if every later change is written down.",
+    "decision": "Frozen queries, the same window and depth, alternating order, identical enrichment inputs, one normalizer, blind labels, and weights and decision rules fixed before the first run. Each later change was written before anyone read a label-based score: trigger and decision-maker query templates frozen after the pilots; link shorteners no longer count as company domains; round 2 of the hiring lane ran about 8 days later, at depth 20; the company page industry decides the hiring pre-gate for both vendors; the blind label queue hides vendor fingerprints.",
+    "tradeoffs": "The industry change favors Tapline, whose page data it uses, so the report shows both versions; the winner is the same under both. The labels are Claude's (two blind passes, accepted by Mohamed without an item-by-item check), and the trigger lane is only partly blind because LinkedIn post links are recognizable. The report says both. Tuning that would help one vendor, such as Apify's city split, was left out on purpose.",
+    "source_internal": "docs/ADR.md (personal-gtm-engine repo, 5ddcbdf); Sprints/Sprint 19 - Tapline vs Apify Bake-off Plan.md (section 13), ADR-149 notes"
+  },
+  {
+    "id": "ADR-150",
+    "project": "personal-gtm-engine",
+    "title": "Cost is compared at list price, with a pay-as-you-go check",
+    "status": "accepted",
+    "superseded_by": null,
+    "context": "Tapline credits are prepaid and renew monthly; Apify spend is actual USD on the free tier.",
+    "decision": "Tapline credits are valued at $0.39 per 1,000 (Starter) in the scorecard, with $1.80 per 1,000 (pay as you go) reported next to it. Apify is valued at its own usage figure. Free-tier Apify prices are higher than paid tiers, and the report says so.",
+    "tradeoffs": "The cheaper answer depends on the plan: in the hiring lane Tapline is about 4x cheaper per job at list price and about 13% dearer at pay as you go.",
+    "source_internal": "docs/ADR.md (personal-gtm-engine repo, 5ddcbdf); Sprints/Sprint 19 - Tapline vs Apify Bake-off Plan.md (section 13)"
+  },
+  {
+    "id": "ADR-151",
+    "project": "personal-gtm-engine",
+    "title": "Person data in the bake-off is minimal and purged",
+    "status": "accepted",
+    "superseded_by": null,
+    "context": "The decision-maker and contact-check lanes look up people at accounts already in the CRM.",
+    "decision": "Only name, title, employer, profile slug and match flags are kept. Raw person payloads are deleted at close-out (done 2026-12-15). No bake-off data goes in the repo.",
+    "tradeoffs": "No re-analysis of raw person data after the sprint.",
+    "source_internal": "docs/ADR.md (personal-gtm-engine repo, 5ddcbdf); Sprints/Sprint 19 - Tapline vs Apify Bake-off Plan.md (section 13)"
+  },
+  {
+    "id": "ADR-152",
+    "project": "personal-gtm-engine",
+    "title": "Logged-out LinkedIn data through third-party APIs: read-only and time-boxed",
+    "status": "accepted",
+    "superseded_by": null,
+    "context": "The Sprint 7 contact finder avoided LinkedIn scrapers because of LinkedIn's terms, while the job lanes already read LinkedIn's public guest job search.",
+    "decision": "Allowed for this evaluation only: no login, no cookies, read-only, public pages. Production use needs its own decision per data type (jobs and company pages carry less risk than people).",
+    "tradeoffs": "Vendor or platform changes can break a lane without notice, and some clients will not accept LinkedIn-derived data. The report shows the non-LinkedIn arms (news) separately.",
+    "source_internal": "docs/ADR.md (personal-gtm-engine repo, 5ddcbdf); Sprints/Sprint 19 - Tapline vs Apify Bake-off Plan.md (section 13)"
+  },
+  {
+    "id": "ADR-153",
+    "project": "personal-gtm-engine",
+    "title": "Lane winners of the source bake-off, and no new engine source yet",
+    "status": "accepted",
+    "superseded_by": null,
+    "context": "Sprint 19 scored both providers in five lanes and promoted the top 30 companies of the hiring lane into the engine. The plan required at least 5 of those 30 to become accounts at 65 or more before a lane goes to production.",
+    "decision": "Tapline wins hiring signals (98.0 vs 77.1 with full job data, 92.7 vs 44.2 on posts only), company facts (96.4 vs 81.1) and triggers (LinkedIn company posts at 95.2; both news searches fell under the 70% precision floor). Apify wins the decision maker (91.3 vs 62.5; right person in the top 3, 0.80 vs 0.48) and the contact check (100 vs 50.7; logged-out Tapline profiles carry no title). The promotion wrote 4 of 30 companies as accounts, all at 61 and none at 65 or more: 22 failed the engine's industry list and 4 its keyword list. So no new company source is wired in, and the Claude digest stays the main lane. Tapline company data and posts, and Apify people search and profile checks, stay candidates, each needing its own decision under ADR-152.",
+    "tradeoffs": "Company overlap in the hiring lane was 0.94, so that lane is a price choice, not a coverage choice. Samples are small (20 to 30 labels per arm) and the labels are Claude's. The cost edge holds only on a Tapline plan. Wiring the hiring winner anyway was rejected because it fails the gate set before the runs; widening the engine's industry and keyword lists would change the ICP, not the vendor.",
+    "source_internal": "docs/ADR.md (personal-gtm-engine repo, 5ddcbdf); Sprints/Sprint 19 - Bake-off Report.md; Neon views `v_bk_scorecard`, `v_bk_quality`, `v_bk_downstream` (2026-12-15)"
+  },
+  {
     "id": "ADR-JR-01",
     "project": "job-radar",
     "title": "Router inlined in the main workflow",

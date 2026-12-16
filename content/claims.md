@@ -72,10 +72,25 @@ Status values: `verified` (checked against a primary record), `self-reported` (M
 | G62 | Claude lead digest | 6 runs (2026-11-17 to 2026-11-27), 30 calls: 27 inserted, 2 jobs routed, 1 rejected, 0 errors; 24 accounts carry `source = claude_digest` | `v_agent_ingest_runs`, `accounts` | 2026-11-27 | verified |
 | G63 | Console review actions | 244 | `console_events` | 2026-11-27 | verified |
 | G64 | Gig posts | 3, all found by the Claude agent (HN and n8n forum), 1 answered by email, 2 drafted; the Gig Finder itself found 0 in 3 runs (G51). No poster or company names | `gig_posts` (`platform`, `status`, `first_seen_at` inside the digest runs of 2026-11-23 06:54 and 2026-11-25 07:21), `v_agent_ingest_runs` | 2026-11-27 | verified |
+| G65 | Accounts, each with a score and breakdown | 285: 237 from the engine (103 YC directory, 17 HN hiring, 6 seed, 111 Clay experts agencies), 44 from the Claude agent, 4 from the Sprint 19 bake-off promotion | `accounts` by `source` | 2026-12-16 | verified |
+| G66 | Contacts with a verified email | 46 of 216 | `contacts.email_status` | 2026-12-16 | verified |
+| G67 | Drafts written, approved and sent by hand | 160 written: 59 approved and sent (45 on LinkedIn, 14 by email), 71 rejected, 30 superseded | `outreach_queue` (`approval_status`, `send_status`, `channel`) | 2026-12-16 | verified |
+| G68 | Replies, by category | 59 sends: 3 positive (2 agencies, 1 gig post, all agent drafts), 1 out-of-office auto-reply (engine draft), 0 negative, 0 neutral, 0 bounces; 0 human replies from the 39 sends to startups (`smb_direct`). Counts only: where a reply led is kept in Neon, not on the site (Mohamed, 2026-12-16) | `outreach_replies` (one row per reply, `category` checked), `v_outreach_reply_stats`; replies found in Gmail and in LinkedIn message notification emails, 2026-12-16 | 2026-12-16 | verified |
+| G69 | Approval by lane | engine 11 of 67 reviewed (97 written: 11 sent, 56 rejected, 30 superseded); sample list 18 of 19; other agent drafts 30 of 44 | `outreach_queue` by `llm_provider`, `angle` | 2026-12-16 | verified |
+| G70 | Replies by lane | sample list 0 of 18 sends; engine 0 of 11 (plus 1 out-of-office auto-reply); other agent drafts 3 of 30, all positive | `v_outreach_reply_stats` | 2026-12-16 | verified |
+| G71 | HubSpot records | 63 companies, 63 contacts, 63 deals; 58 notes, 58 tasks, 58 deals moved to Contacted (59 sends, minus the gig post, which has no deal). Stages read on 2026-12-16: 58 Contacted, 4 Lost, 1 Approved | `hubspot_links` by `link_type` and `deal_stage`, `v_hubspot_config.stages` | 2026-12-16 | verified |
+| G72 | Claude lead digest | 13 runs (first logged call 2026-11-18, last 2026-12-12), 70 calls: 63 inserted, 6 jobs routed, 1 rejected, 0 errors; 2 of the inserted rows sent back for a redraft; 44 accounts carry `source = claude_digest` | `v_agent_ingest_runs`, `agent_ingest_log.created_at`, `accounts` | 2026-12-16 | verified |
+| G73 | Runs and review actions | 60 engine runs (last 2026-12-15), 446 Sheets-to-Neon syncs, 364 console review actions | `ops`, `sync_ops`, `console_events` | 2026-12-16 | verified |
+| G74 | Gig posts | 3, all found by the Claude agent: 1 answered by email (positive reply, G68), 2 expired unanswered. No poster or company names | `gig_posts.status`, `outreach_replies` | 2026-12-16 | verified |
+| G75 | Architecture decisions, GTM engine repo | 138 entries, ADR-001 to ADR-153 (numbers 007 to 012, 018 to 020 and 027 to 032 are not used) | repo `docs/ADR.md` at `5ddcbdf`, ADR headings | 2026-12-16 | verified |
+| G76 | n8n workflows | 12 production GTM workflows, plus 3 Lab workflows for the Sprint 19 bake-off, never published | n8n workflow list | 2026-12-16 | verified |
+| G77 | HubSpot reply pull | works: the 2 deals with a positive reply (both agencies) are moved to Replied by hand, and the stage pull marks their sent drafts as replied. The gig-post reply has no deal | Mohamed, 2026-12-16. Verify with `hubspot_links.deal_stage = 'presentationscheduled'` and `console_events` action `crm_reply` | 2026-12-16 | self-reported |
 
 Proven live since Sprint 13 (G36): notes, follow-up tasks and the move to Contacted, 13 of each after 13 real sends. Still not proven live: the reply pull (Sprint 13 test T9 waits for a real reply). The site says "built, awaiting first reply", never "working".
 
 As of 2026-11-27 (G61, G57): notes, tasks and the move to Contacted stand at 31 of each after 33 sends, and the reply pull is still not proven live: 0 replies are recorded so far. Source of the sync: Sync 2026-11-27 - LinkedIn, CV and Portfolio.md; every value re-read from Neon on 2026-11-28, unchanged.
+
+As of 2026-12-16 (G65 to G77): G55 to G64 are the 27 November 2026 snapshot. They stay true as dated history and are never shown as the current state. Replies are logged one row per reply in the Neon table `outreach_replies` (engine repo `db/s20_outreach_replies.sql`), because the stage pull overwrites `outreach_queue.reply_received` with `yes`. On 2026-12-16 Mohamed decided the site states the reply pull as working (G77, self-reported until the 2 moved deals show in `hubspot_links`); this replaces "built, awaiting first reply". Replies are shown as counts only. G62 dates the first digest run 2026-11-17 from its run label (`claude-digest-2026-11-17`); its first logged call is 2026-11-18 15:49 UTC, and G72 uses the logged call time.
 
 TODO (Mohamed): the walkthrough video (`public/video/personal-gtm-engine/explainer.mp4`, replaced 2026-11-03) shows numbers that have no row above. Give each a source and date, or re-render the video without it: 33 LLM calls with 26 failures in the last run (G8 has 27 calls and 19 retries on 2026-10-08), review queue tabs at Review 11, Approved 6, Rejected 34, All 51, 47 engine runs and 204 syncs, an engine run that succeeded in 3m 52s, and the PaletteHQ score of 96 with its breakdown. Every other number in the video matches a row above (G1 to G3, G7, G9, G12, G15, G28, G31). The video is a dated October story: it predates Sprints 15 to 18 (lead tracks, the Claude agent, the sample-list offer, 18 HubSpot deals in G36), so it stays as it is until it is re-recorded.
 
@@ -112,6 +127,34 @@ Numbers quoted inside the GTM decisions ADR-103 to ADR-145 (`content/decisions.j
 | 10 agent leads, 3 to 80 characters | ADR-144 |
 | 2 jobs, 3 years, 21 days | ADR-145 (G48) |
 
+Numbers quoted inside the Sprint 19 decisions ADR-146 to ADR-153 (`content/decisions.json`), from the engine repo `docs/ADR.md` at `5ddcbdf`, the Bake-off Plan (section 13) and the Bake-off Report:
+
+| Number | Where |
+|---|---|
+| a 93-node manual workflow; 3 Lab workflows | ADR-146 (G76) |
+| $5 free plan; caps of $3.00 and 2,500 credits; 25 accounts; Apify $2.6471, Tapline 1,344 credits; 7 of 8 main runs; 17 credits | ADR-148 (B2, B10) |
+| about 8 days later, depth 20; two blind passes | ADR-149 (B9) |
+| $0.39 and $1.80 per 1,000 credits; about 4x cheaper, about 13% dearer | ADR-150 (B4) |
+| five lanes; top 30; at least 5 of 30 at 65 or more; 98.0 vs 77.1, 92.7 vs 44.2, 96.4 vs 81.1, 95.2, 91.3 vs 62.5, 100 vs 50.7; 70% precision floor; 0.80 vs 0.48; 4 of 30 at 61; 22 and 4; overlap 0.94; 20 to 30 labels per arm | ADR-153 (B1, B3, B6, B8) |
+
+## Sprint 19 source bake-off (Personal GTM Engine)
+
+Source: `Sprints/Sprint 19 - Bake-off Report.md` (2026-12-15) and the Neon `v_bk_` views, re-read 2026-12-16. Sprint 19 is part of the GTM engine; Tapline provided its credits, and that is said wherever the bake-off is shown.
+
+| ID | Claim | Value | Source | Date | Status |
+|---|---|---|---|---|---|
+| B1 | Lane winners (score out of 100) | Hiring signals: Tapline 98.0 vs 77.1 (rich), 92.7 vs 44.2 (posts only, no labels). Company facts: Tapline 96.4 vs 81.1. Triggers: Tapline LinkedIn posts 95.2 (Tapline news 30.2, Apify news 27.9, both under the precision floor). Decision maker: Apify 91.3 vs 62.5. Contact check: Apify 100 vs 50.7 | `v_bk_scorecard`; Bake-off Report section 2 | 2026-12-16 | verified |
+| B2 | Spend | Apify $2.65 of a $3.00 cap (free plan); Tapline 1,344 of 2,500 credits ($0.52 at Starter list price, $2.42 at pay as you go). Tapline provided the credits; both totals include pilots and superseded calls | `v_bk_budget`; Bake-off Report sections 3 and 9 | 2026-12-16 | verified |
+| B3 | Company overlap in the hiring lane | Jaccard 0.94 on average over 10 queries, lowest 0.78 | `v_bk_overlap`; Bake-off Report L1 | 2026-12-16 | verified |
+| B4 | Hiring lane, rich bracket | precision 0.767 (Tapline) vs 0.800 (Apify), 30 labels each; per qualified company $0.0022 (Tapline) vs $0.0088 (Apify) at list price; per job at pay as you go Tapline about 13% dearer ($0.00229 vs $0.00202) | `v_bk_scorecard`; Bake-off Report L1, H1 | 2026-12-16 | verified |
+| B5 | Triggers | company LinkedIn posts: precision 1.00, 213 useful posts for $0.012, 3 of 6 known events; news searches 0.40 (Tapline) and 0.45 (Apify), 0 known events | Bake-off Report L3, H5 | 2026-12-16 | verified |
+| B6 | Decision maker | hit@3 0.80 (Apify) vs 0.48 (Tapline), 25 accounts with a known answer | Bake-off Report L4, H4 | 2026-12-16 | verified |
+| B7 | Contact check | Apify title match 0.90 (31 known contacts); Tapline title match 0, because logged-out profiles return no title; both detected every departure | Bake-off Report L5 | 2026-12-16 | verified |
+| B8 | Promotion into the engine | 30 companies in, 4 written as accounts, all at 61, 0 at 65 or more (22 rejected on industry, 4 on keywords) | `v_bk_downstream`; Bake-off Report section 5 | 2026-12-16 | verified |
+| B9 | Labels | 134, written by Claude, blind, in two passes; accepted by Mohamed without an item-by-item check | Bake-off Report section 9, ADR-149 | 2026-12-16 | verified |
+| B10 | Meter reconciliation | Tapline exact in 7 of 8 main runs (the L4 run 17 credits off, unexplained); Apify within $0.001 in every main run | Bake-off Report section 9, ADR-148 | 2026-12-16 | verified |
+| B11 | Schema checks | 81 SQL checks pass | Bake-off Report section 10 | 2026-12-16 | verified |
+
 ## Job Radar
 
 | ID | Claim | Value | Source | Date | Status |
@@ -132,8 +175,12 @@ Numbers quoted inside the GTM decisions ADR-103 to ADR-145 (`content/decisions.j
 | J14 | Output | 82 matches in 24 runs, 11,391 postings stored, 16 config revisions | `jr_matches`, `jr_postings`, `jr_config_versions` | 2026-11-27 | verified |
 | J15 | Schedule | n8n checks every 30 min from 07:00 to 22:30 Tunis time while the laptop is on; 1 scheduled run a day | Job Radar v2 Runbook | 2026-11-27 | verified |
 | J16 | Gates | A (metadata), B (description), C (LLM re-check); every drop stores its rule and the matched evidence | job-radar README | 2026-11-27 | verified |
+| J17 | Postings merged per run | 1,039 to 1,637 across 36 completed runs (2026-10-30 to 2026-12-16) | `jr_runs.funnel.merged` | 2026-12-16 | verified |
+| J18 | Output | 123 matches in 36 runs, 16,835 postings stored, 16 config revisions | `jr_matches`, `jr_postings`, `jr_config_versions` | 2026-12-16 | verified |
 
 J1 to J8 are dated v1 facts (September to October 2026). They stay true as history and are shown only under the Version 1 heading, never as the current state.
+
+J11 and J14 are the 27 November 2026 snapshot; J17 and J18 (2026-12-16) replace them as the current state. J13 keeps its date until `npm test` is run again.
 
 Numbers quoted in the Job Radar v2 text (`content/case-studies/job-radar.mdx`, Version 2 section) and inside the decisions ADR-JR-26 to ADR-JR-38 (`content/decisions.json`). Sources: the job-radar README, `Job Radar v2 - Plan and Build Guide.md` (section A2, A5 and "Why each source is in that state"), the v2 Runbook and `jr_runs`. Approved by Mohamed on 2026-11-28 as a table, not as J rows.
 
@@ -186,8 +233,33 @@ Numbers quoted inside the Wavess decisions (`content/decisions.json`, IDs `ADR-W
 | S2 | Posts dropped before any paid step | 51: 29 no matching role, 14 duplicates, 8 excluded | same | 2026-11-09 | verified |
 | S3 | Companies sent to a person (tier 1) | 8 of 49 routed | same | 2026-11-09 | verified |
 | S4 | Acceptance tests | 13, all passing in fixtures mode | signal-machine README and `spec/SPEC.md` section 9 | 2026-11-09 | verified |
+| S5 | Routing in the live run | 49: 8 tier 1, 33 tier 2, 7 tier 3, 1 suppressed | signal-machine README, "Results of the last live run" | 2026-11-09 | verified |
+| S6 | Before the tier 1 rule | 38 of 49 companies went to tier 1 in the first live run; the new recency split and the "85 plus a strong flag" rule brought it to 8 | signal-machine README (decision 2, what broke) | 2026-11-09 | verified |
+| S7 | Cost per run | about $0.20 in Apify (100 results at $0.002 each); each Apify call capped at $0.11 | signal-machine README | 2026-11-09 | verified |
+| S8 | Contact step | one run on 3 tier 1 companies: 2 sales leaders found, 21 of 50 free credits used | signal-machine README, contacts step | 2026-11-09 | verified |
 
 Never name the companies in its data (job posters, agencies, tools in its exclude list).
+
+## Pharmacy lead table (take-home for a GTM agency)
+
+Source: the take-home folder (Clay export, import file, `maps_raw.json`, `_work/p1_filter_log.json`, Clay Build Guide), submitted 2026-12-11. Described as a take-home assignment for a GTM agency; the agency is not named.
+
+| ID | Claim | Value | Source | Date | Status |
+|---|---|---|---|---|---|
+| P1 | Places scraped from Google Maps through Apify | 564: 290 from the pharmacy search, 274 from the EDEKA search (used for the distance rule) | `maps_raw.json`, `searchString` | 2026-12-11 | verified |
+| P2 | Sourcing funnel | 290 candidates; 276 pharmacies, 275 operating, 271 after place dedup, 271 with a phone, 264 with a website, 257 with their own or a platform site, 246 after merging chain sites, 245 in Berlin; top 150 by Google reviews kept | `_work/p1_filter_log.json` | 2026-12-11 | verified |
+| P3 | Leads delivered | 150, every one with a phone number, 100 with a company email | `clay_export_berlin_150.csv` | 2026-12-11 | verified |
+| P4 | Named owner | 120 of 150; 70 of the 73 in tiers A and B | `clay_export_berlin_150.csv` | 2026-12-11 | verified |
+| P5 | Tiers | 29 A, 44 B, 77 C (A from 35 points, B from 22: top 20% and median) | `clay_export_berlin_150.csv`; build guide E2 | 2026-12-11 | verified |
+| P6 | Clay usage | 18.9 data credits and 159 actions, free plan | build guide G2, copied from Clay Settings > Usage at build time | 2026-12-11 | self-reported |
+| P7 | EDEKA distance rule from the brief | 147 of 150 within 5 km; 59 within 400 m (median 543 m) | `clay_import_berlin_pharmacies_150.csv` | 2026-12-11 | verified |
+| P8 | Owner waterfall | regex 83 owners at no cost, then AI on the rows it missed, then a web agent on 18 tier A and B rows | build guide D2, D4b | 2026-12-11 | verified |
+| P9 | Owner spot check | 5 checked against the Impressum: 4 correct, 1 cut short by the regex and fixed by hand, 0 invented | build guide D9 | 2026-12-11 | verified |
+| P10 | Opening lines | 29, tier A only, at most 20 words | `clay_export_berlin_150.csv`; prompt in build guide E3 | 2026-12-11 | verified |
+
+Never show owner names, pharmacy names, phone numbers, emails or place IDs, in text or in screenshots.
+
+TODO (Mohamed): the Part 2 submission PDF says the Maps scrape cost about $2. The connected Apify account has no Google Maps run, so the cost has no record yet; it stays off the site until there is one. The same PDF says "about 80% fewer input tokens"; use it only after measuring the average Impressum length in the import file.
 
 ## Other
 

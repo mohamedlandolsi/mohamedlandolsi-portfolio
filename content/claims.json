@@ -576,6 +576,222 @@
     "status": "verified"
   },
   {
+    "id": "G65",
+    "value": "285",
+    "label": "accounts, each with a score and breakdown (237 from the engine, 44 from the Claude agent, 4 from the bake-off)",
+    "inline": "285 accounts: 237 from the engine (103 YC directory, 17 HN hiring, 6 seed, 111 Clay experts agencies), 44 from the Claude agent and 4 from the bake-off promotion",
+    "source": "Neon accounts by source",
+    "date": "2026-12-16",
+    "status": "verified"
+  },
+  {
+    "id": "G66",
+    "value": "46 of 216",
+    "label": "contacts with a verified email",
+    "inline": "46 of 216 contacts with a verified email",
+    "source": "Neon contacts.email_status",
+    "date": "2026-12-16",
+    "status": "verified"
+  },
+  {
+    "id": "G67",
+    "value": "59",
+    "label": "approved drafts I sent by hand (160 written): 45 on LinkedIn, 14 by email",
+    "inline": "160 drafts written, 59 approved and sent by hand (45 on LinkedIn, 14 by email)",
+    "source": "Neon outreach_queue (approval_status, send_status, channel)",
+    "date": "2026-12-16",
+    "status": "verified"
+  },
+  {
+    "id": "G68",
+    "value": "3 of 59",
+    "label": "sends got a positive reply, all to drafts the Claude agent wrote (2 agencies, 1 gig post); 0 from 39 sends to startups",
+    "inline": "3 positive replies from 59 sends, all to drafts the Claude agent wrote (2 agencies and 1 gig post), and 0 from the 39 sends to startups",
+    "source": "Neon outreach_replies and v_outreach_reply_stats (replies logged 2026-12-16 from Gmail and LinkedIn message notifications)",
+    "date": "2026-12-16",
+    "status": "verified"
+  },
+  {
+    "id": "G69",
+    "value": "11 of 67",
+    "label": "engine drafts approved after review (97 written, 30 superseded); sample list 18 of 19; other agent drafts 30 of 44",
+    "inline": "11 of 67 reviewed engine drafts approved (97 written, 30 superseded), against 18 of 19 sample-list drafts and 30 of 44 other agent drafts",
+    "source": "Neon outreach_queue by llm_provider and angle",
+    "date": "2026-12-16",
+    "status": "verified"
+  },
+  {
+    "id": "G70",
+    "value": "3 of 30",
+    "label": "other agent drafts got a positive reply; sample list 0 of 18; engine drafts 0 of 11 (1 out-of-office reply)",
+    "inline": "0 replies from 18 sample-list sends, 0 from 11 engine sends (1 out-of-office reply) and 3 positive replies from 30 other agent sends",
+    "source": "Neon v_outreach_reply_stats",
+    "date": "2026-12-16",
+    "status": "verified"
+  },
+  {
+    "id": "G71",
+    "value": "63",
+    "label": "deal records synced to HubSpot (63 companies, 63 contacts; 58 notes, 58 tasks and 58 deals moved to Contacted by the sync)",
+    "inline": "63 companies, 63 contacts and 63 deals, plus 58 notes, 58 tasks and 58 deals moved to Contacted",
+    "source": "Neon hubspot_links by link_type",
+    "date": "2026-12-16",
+    "status": "verified"
+  },
+  {
+    "id": "G72",
+    "value": "13",
+    "label": "Claude lead digest runs (70 calls: 63 inserted, 6 jobs routed, 1 rejected, 0 errors; 2 of the inserted sent back for a redraft)",
+    "inline": "13 runs and 70 calls: 63 inserted, 6 jobs routed, 1 rejected and 0 errors, with 44 accounts from the agent",
+    "source": "Neon v_agent_ingest_runs (first call 2026-11-18, last 2026-12-12) and accounts where source = claude_digest",
+    "date": "2026-12-16",
+    "status": "verified"
+  },
+  {
+    "id": "G73",
+    "value": "60",
+    "label": "engine runs logged (446 Sheets-to-Neon syncs, 364 console review actions)",
+    "inline": "60 engine runs, 446 Sheets-to-Neon syncs and 364 console review actions",
+    "source": "Neon ops, sync_ops, console_events",
+    "date": "2026-12-16",
+    "status": "verified"
+  },
+  {
+    "id": "G74",
+    "value": "3",
+    "label": "gig posts found by the Claude agent: 1 answered by email, and it got a positive reply",
+    "inline": "3 gig posts found by the Claude agent; I answered 1 by email and it got a positive reply",
+    "source": "Neon gig_posts (status) and outreach_replies",
+    "date": "2026-12-16",
+    "status": "verified"
+  },
+  {
+    "id": "G75",
+    "value": "138",
+    "label": "architecture decisions in the engine repo (numbered ADR-001 to ADR-153, with gaps)",
+    "inline": "138 architecture decisions, numbered ADR-001 to ADR-153",
+    "source": "personal-gtm-engine repo docs/ADR.md at 5ddcbdf (ADR headings)",
+    "date": "2026-12-16",
+    "status": "verified"
+  },
+  {
+    "id": "G76",
+    "value": "12",
+    "label": "production GTM workflows in n8n, plus 3 Lab workflows for the bake-off that were never published",
+    "inline": "12 production GTM workflows, plus 3 Lab workflows for the bake-off that were never published",
+    "source": "n8n workflow list (2026-12-16)",
+    "date": "2026-12-16",
+    "status": "verified"
+  },
+  {
+    "id": "G77",
+    "value": "2",
+    "label": "deals with a positive reply moved to Replied in HubSpot; the stage pull then marks their drafts as replied",
+    "inline": "the reply pull works: I move a deal to Replied in HubSpot and the next pull marks its sent draft as replied",
+    "source": "Mohamed, 2026-12-16 (moves the 2 deals by hand); to verify: hubspot_links.deal_stage = presentationscheduled and console_events action crm_reply",
+    "date": "2026-12-16",
+    "status": "self-reported"
+  },
+  {
+    "id": "B1",
+    "value": "3 of 5",
+    "label": "lanes won by Tapline (hiring signals, company facts, triggers); Apify won decision maker and contact check",
+    "inline": "Tapline won hiring signals (98.0 vs 77.1 with rich data; 92.7 vs 44.2 on posts only, no labels), company facts (96.4 vs 81.1) and triggers (LinkedIn posts 95.2, while both news searches fell under the precision floor at 30.2 and 27.9); Apify won decision maker (91.3 vs 62.5) and contact check (100 vs 50.7)",
+    "source": "Neon v_bk_scorecard; Sprint 19 Bake-off Report section 2",
+    "date": "2026-12-16",
+    "status": "verified"
+  },
+  {
+    "id": "B2",
+    "value": "$2.65",
+    "label": "Apify spend of a $3.00 cap; Tapline used 1,344 of 2,500 credits ($0.52 at list price), credits provided by Tapline",
+    "inline": "Apify $2.65 of a $3.00 cap on the free plan, and 1,344 of 2,500 Tapline credits ($0.52 at Starter list price), with the credits provided by Tapline",
+    "source": "Neon v_bk_budget; Bake-off Report sections 3 and 9",
+    "date": "2026-12-16",
+    "status": "verified"
+  },
+  {
+    "id": "B3",
+    "value": "0.94",
+    "label": "mean company overlap (Jaccard) in the hiring lane over 10 queries; lowest 0.78",
+    "inline": "a mean company overlap (Jaccard) of 0.94 over 10 queries, lowest 0.78",
+    "source": "Neon v_bk_overlap; Bake-off Report L1",
+    "date": "2026-12-16",
+    "status": "verified"
+  },
+  {
+    "id": "B4",
+    "value": "0.767 vs 0.800",
+    "label": "precision in the hiring lane, Tapline vs Apify (30 labels each); $0.0022 vs $0.0088 per qualified company at list price",
+    "inline": "precision 0.767 for Tapline and 0.800 for Apify on 30 labels each, and $0.0022 vs $0.0088 per qualified company at list price; at pay as you go Tapline is about 13% dearer per job",
+    "source": "Bake-off Report L1 and hypothesis H1",
+    "date": "2026-12-16",
+    "status": "verified"
+  },
+  {
+    "id": "B5",
+    "value": "1.00",
+    "label": "precision of company LinkedIn posts as triggers (213 useful posts for $0.012, 3 of 6 known events); news searches 0.40 and 0.45",
+    "inline": "company LinkedIn posts at precision 1.00 (213 useful posts for $0.012, 3 of 6 known events), against 0.40 and 0.45 for the two news searches, which found 0 known events",
+    "source": "Bake-off Report L3 and hypothesis H5",
+    "date": "2026-12-16",
+    "status": "verified"
+  },
+  {
+    "id": "B6",
+    "value": "0.80 vs 0.48",
+    "label": "right person in the top 3, Apify vs Tapline (25 accounts with a known answer)",
+    "inline": "the right person in the top 3 for 0.80 of 25 known answers with Apify, against 0.48 with Tapline",
+    "source": "Bake-off Report L4 and hypothesis H4",
+    "date": "2026-12-16",
+    "status": "verified"
+  },
+  {
+    "id": "B7",
+    "value": "0.90",
+    "label": "job title match for Apify in the contact check; logged-out Tapline profiles returned no title (0); both caught every departure",
+    "inline": "an Apify title match of 0.90, while logged-out Tapline profiles returned no job title at all; both caught every departure",
+    "source": "Bake-off Report L5",
+    "date": "2026-12-16",
+    "status": "verified"
+  },
+  {
+    "id": "B8",
+    "value": "4 of 30",
+    "label": "bake-off companies written as accounts by the engine, all at 61, none at 65 or more",
+    "inline": "4 of the 30 promoted companies written as accounts, all at 61 and none at the 65 that gets a draft",
+    "source": "Neon v_bk_downstream; Bake-off Report section 5",
+    "date": "2026-12-16",
+    "status": "verified"
+  },
+  {
+    "id": "B9",
+    "value": "134",
+    "label": "labels written blind by Claude in two passes, accepted by me without an item-by-item check",
+    "inline": "134 labels, written blind by Claude in two passes and accepted by me without an item-by-item check",
+    "source": "Bake-off Report section 9; engine ADR-149",
+    "date": "2026-12-16",
+    "status": "verified"
+  },
+  {
+    "id": "B10",
+    "value": "7 of 8",
+    "label": "main Tapline runs where the meter matched the ledger exactly (one run 17 credits off, unexplained); Apify within $0.001 in every run",
+    "inline": "the Tapline meter matched the ledger exactly in 7 of 8 main runs (one run was 17 credits off, still unexplained), and Apify within $0.001 in every run",
+    "source": "Bake-off Report section 9; engine ADR-148",
+    "date": "2026-12-16",
+    "status": "verified"
+  },
+  {
+    "id": "B11",
+    "value": "81",
+    "label": "SQL checks on the bake-off schema, all passing",
+    "inline": "81 SQL checks on the bake-off schema, all passing",
+    "source": "Bake-off Report section 10",
+    "date": "2026-12-16",
+    "status": "verified"
+  },
+  {
     "id": "J1",
     "value": "11",
     "label": "active job sources, 12 wired (v1, Sep to Oct 2026)",
@@ -720,6 +936,24 @@
     "status": "verified"
   },
   {
+    "id": "J17",
+    "value": "1,039 to 1,637",
+    "label": "postings merged per run (36 completed runs)",
+    "inline": "1,039 to 1,637 postings merged per run across 36 completed runs",
+    "source": "Neon jr_runs.funnel.merged, 2026-10-30 to 2026-12-16",
+    "date": "2026-12-16",
+    "status": "verified"
+  },
+  {
+    "id": "J18",
+    "value": "123",
+    "label": "matches in 36 runs",
+    "inline": "123 matches in 36 runs, 16,835 postings stored and 16 config revisions",
+    "source": "Neon jr_matches, jr_postings, jr_config_versions",
+    "date": "2026-12-16",
+    "status": "verified"
+  },
+  {
     "id": "W1",
     "value": "6",
     "label": "B2B clients in Germany, the UK and the Czech Republic",
@@ -843,6 +1077,132 @@
     "inline": "13 acceptance tests, all passing in fixtures mode",
     "source": "signal-machine README and spec/SPEC.md section 9",
     "date": "2026-11-09",
+    "status": "verified"
+  },
+  {
+    "id": "S5",
+    "value": "49",
+    "label": "companies routed in the live run: 8 tier 1, 33 tier 2, 7 tier 3, 1 suppressed",
+    "inline": "49 companies routed: 8 tier 1, 33 tier 2, 7 tier 3 and 1 suppressed",
+    "source": "signal-machine README, last live run (n8n execution 637)",
+    "date": "2026-11-09",
+    "status": "verified"
+  },
+  {
+    "id": "S6",
+    "value": "38 of 49",
+    "label": "companies went to a person in the first live run, before the tier 1 rule",
+    "inline": "38 of 49 companies sent to a person in the first live run",
+    "source": "signal-machine README, decisions and what broke",
+    "date": "2026-11-09",
+    "status": "verified"
+  },
+  {
+    "id": "S7",
+    "value": "$0.20",
+    "label": "Apify cost per run (100 results at $0.002 each)",
+    "inline": "about $0.20 per run in Apify",
+    "source": "signal-machine README, last live run",
+    "date": "2026-11-09",
+    "status": "verified"
+  },
+  {
+    "id": "S8",
+    "value": "21 of 50",
+    "label": "free contact credits used on 3 tier 1 companies, 2 sales leaders found",
+    "inline": "2 sales leaders found for 3 tier 1 companies, using 21 of 50 free contact credits",
+    "source": "signal-machine README, contacts step",
+    "date": "2026-11-09",
+    "status": "verified"
+  },
+  {
+    "id": "P1",
+    "value": "564",
+    "label": "places from two Google Maps searches through Apify: 290 pharmacies and 274 EDEKA stores",
+    "inline": "564 places from two Google Maps searches: 290 pharmacies and 274 EDEKA stores",
+    "source": "take-home folder, maps_raw.json (searchString counts)",
+    "date": "2026-12-11",
+    "status": "verified"
+  },
+  {
+    "id": "P2",
+    "value": "150 of 245",
+    "label": "qualified Berlin pharmacies kept, the top ones by Google reviews (290 candidates)",
+    "inline": "290 pharmacy candidates, 245 qualified in Berlin and the top 150 by Google reviews kept",
+    "source": "take-home folder, _work/p1_filter_log.json",
+    "date": "2026-12-11",
+    "status": "verified"
+  },
+  {
+    "id": "P3",
+    "value": "150",
+    "label": "leads delivered, every one with a phone number; 100 with a company email",
+    "inline": "150 leads, every one with a phone number and 100 with a company email",
+    "source": "take-home folder, clay_export_berlin_150.csv",
+    "date": "2026-12-11",
+    "status": "verified"
+  },
+  {
+    "id": "P4",
+    "value": "120 of 150",
+    "label": "leads with a named owner; 70 of the 73 in tiers A and B",
+    "inline": "a named owner for 120 of 150 leads, and for 70 of the 73 in tiers A and B",
+    "source": "take-home folder, clay_export_berlin_150.csv",
+    "date": "2026-12-11",
+    "status": "verified"
+  },
+  {
+    "id": "P5",
+    "value": "29",
+    "label": "tier A leads (44 B, 77 C); A from 35 points, B from 22",
+    "inline": "29 tier A, 44 tier B and 77 tier C leads",
+    "source": "take-home folder, clay_export_berlin_150.csv; build guide E2",
+    "date": "2026-12-11",
+    "status": "verified"
+  },
+  {
+    "id": "P6",
+    "value": "18.9",
+    "label": "Clay data credits used (159 actions) on the free plan",
+    "inline": "18.9 Clay data credits and 159 actions",
+    "source": "Clay Build Guide G2 (copied from Clay Settings, Usage)",
+    "date": "2026-12-11",
+    "status": "self-reported"
+  },
+  {
+    "id": "P7",
+    "value": "147 of 150",
+    "label": "leads within 5 km of an EDEKA store, the brief's rule; 59 within 400 m",
+    "inline": "147 of 150 leads within 5 km of an EDEKA store, and 59 within 400 m",
+    "source": "take-home folder, clay_import_berlin_pharmacies_150.csv",
+    "date": "2026-12-11",
+    "status": "verified"
+  },
+  {
+    "id": "P8",
+    "value": "83",
+    "label": "owners found by a regex at no cost, before AI on the rows it missed and a web agent on 18 tier A and B rows",
+    "inline": "83 owners found by a regex at no cost, then AI on the rows it missed, then a web agent on 18 tier A and B rows",
+    "source": "Clay Build Guide D2 and D4b",
+    "date": "2026-12-11",
+    "status": "verified"
+  },
+  {
+    "id": "P9",
+    "value": "4 of 5",
+    "label": "owners correct in a spot check against the Impressum; 1 cut short by the regex and fixed by hand, 0 invented",
+    "inline": "a spot check of 5 owners against the Impressum: 4 correct, 1 cut short by the regex and fixed by hand, 0 invented",
+    "source": "Clay Build Guide D9",
+    "date": "2026-12-11",
+    "status": "verified"
+  },
+  {
+    "id": "P10",
+    "value": "29",
+    "label": "opening lines, tier A only, at most 20 words each",
+    "inline": "29 opening lines, tier A only, at most 20 words each",
+    "source": "take-home folder, clay_export_berlin_150.csv; build guide E3",
+    "date": "2026-12-11",
     "status": "verified"
   },
   {
