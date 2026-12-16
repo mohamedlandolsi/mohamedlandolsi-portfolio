@@ -641,7 +641,7 @@
   {
     "id": "G72",
     "value": "13",
-    "label": "Claude lead digest runs (70 calls: 63 inserted, 6 jobs routed, 1 rejected, 0 errors; 2 of the inserted sent back for a redraft)",
+    "label": "Claude lead digest runs (70 calls, 0 errors)",
     "inline": "13 runs and 70 calls: 63 inserted, 6 jobs routed, 1 rejected and 0 errors, with 44 accounts from the agent",
     "source": "Neon v_agent_ingest_runs (first call 2026-11-18, last 2026-12-12) and accounts where source = claude_digest",
     "date": "2026-12-16",
@@ -693,10 +693,37 @@
     "status": "self-reported"
   },
   {
+    "id": "G78",
+    "value": "11 of 36",
+    "label": "accounts where the news gate found a dated trigger (funding or launch) in its first live runs",
+    "inline": "a dated trigger (funding or launch) for 11 of 36 accounts",
+    "source": "Neon trigger_checks (first check 2026-12-01, last 2026-12-15)",
+    "date": "2026-12-16",
+    "status": "verified"
+  },
+  {
+    "id": "G79",
+    "value": "2 of 16",
+    "label": "Clay people checks that returned a result; 12 hit the workspace's 30-day search limit, 2 hit too many concurrent requests",
+    "inline": "2 of 16 Clay people checks returned a result (12 hit the workspace's 30-day search limit, 2 hit too many concurrent requests)",
+    "source": "Neon account_checks (status, note), 2026-12-01 to 2026-12-15",
+    "date": "2026-12-16",
+    "status": "verified"
+  },
+  {
+    "id": "G80",
+    "value": "1",
+    "label": "engine draft written in the 6 engine runs from 1 to 15 December 2026",
+    "inline": "1 draft in 6 runs from 1 to 15 December",
+    "source": "Neon ops (outreach_drafts_written), runs 2026-12-01 to 2026-12-15",
+    "date": "2026-12-16",
+    "status": "verified"
+  },
+  {
     "id": "B1",
     "value": "3 of 5",
     "label": "lanes won by Tapline (hiring signals, company facts, triggers); Apify won decision maker and contact check",
-    "inline": "Tapline won hiring signals (98.0 vs 77.1 with rich data; 92.7 vs 44.2 on posts only, no labels), company facts (96.4 vs 81.1) and triggers (LinkedIn posts 95.2, while both news searches fell under the precision floor at 30.2 and 27.9); Apify won decision maker (91.3 vs 62.5) and contact check (100 vs 50.7)",
+    "inline": "3 of 5 lanes for Tapline (hiring signals, company facts and triggers) and the other 2 for Apify (decision maker and contact check)",
     "source": "Neon v_bk_scorecard; Sprint 19 Bake-off Report section 2",
     "date": "2026-12-16",
     "status": "verified"
@@ -723,7 +750,7 @@
     "id": "B4",
     "value": "0.767 vs 0.800",
     "label": "precision in the hiring lane, Tapline vs Apify (30 labels each); $0.0022 vs $0.0088 per qualified company at list price",
-    "inline": "precision 0.767 for Tapline and 0.800 for Apify on 30 labels each, and $0.0022 vs $0.0088 per qualified company at list price; at pay as you go Tapline is about 13% dearer per job",
+    "inline": "precision 0.767 for Tapline and 0.800 for Apify, at $0.0022 vs $0.0088 per qualified company",
     "source": "Bake-off Report L1 and hypothesis H1",
     "date": "2026-12-16",
     "status": "verified"
@@ -732,7 +759,7 @@
     "id": "B5",
     "value": "1.00",
     "label": "precision of company LinkedIn posts as triggers (213 useful posts for $0.012, 3 of 6 known events); news searches 0.40 and 0.45",
-    "inline": "company LinkedIn posts at precision 1.00 (213 useful posts for $0.012, 3 of 6 known events), against 0.40 and 0.45 for the two news searches, which found 0 known events",
+    "inline": "precision 1.00 for company posts, against 0.40 and 0.45 for the two news searches",
     "source": "Bake-off Report L3 and hypothesis H5",
     "date": "2026-12-16",
     "status": "verified"
@@ -741,7 +768,7 @@
     "id": "B6",
     "value": "0.80 vs 0.48",
     "label": "right person in the top 3, Apify vs Tapline (25 accounts with a known answer)",
-    "inline": "the right person in the top 3 for 0.80 of 25 known answers with Apify, against 0.48 with Tapline",
+    "inline": "a top-3 hit rate of 0.80 against 0.48",
     "source": "Bake-off Report L4 and hypothesis H4",
     "date": "2026-12-16",
     "status": "verified"
@@ -750,7 +777,7 @@
     "id": "B7",
     "value": "0.90",
     "label": "job title match for Apify in the contact check; logged-out Tapline profiles returned no title (0); both caught every departure",
-    "inline": "an Apify title match of 0.90, while logged-out Tapline profiles returned no job title at all; both caught every departure",
+    "inline": "an Apify title match of 0.90",
     "source": "Bake-off Report L5",
     "date": "2026-12-16",
     "status": "verified"
@@ -759,7 +786,7 @@
     "id": "B8",
     "value": "4 of 30",
     "label": "bake-off companies written as accounts by the engine, all at 61, none at 65 or more",
-    "inline": "4 of the 30 promoted companies written as accounts, all at 61 and none at the 65 that gets a draft",
+    "inline": "4 of the 30 became accounts, all scored 61, under the 65 a draft needs",
     "source": "Neon v_bk_downstream; Bake-off Report section 5",
     "date": "2026-12-16",
     "status": "verified"
@@ -777,7 +804,7 @@
     "id": "B10",
     "value": "7 of 8",
     "label": "main Tapline runs where the meter matched the ledger exactly (one run 17 credits off, unexplained); Apify within $0.001 in every run",
-    "inline": "the Tapline meter matched the ledger exactly in 7 of 8 main runs (one run was 17 credits off, still unexplained), and Apify within $0.001 in every run",
+    "inline": "an exact match in 7 of 8 main Tapline runs and within $0.001 in every Apify run",
     "source": "Bake-off Report section 9; engine ADR-148",
     "date": "2026-12-16",
     "status": "verified"
@@ -788,6 +815,51 @@
     "label": "SQL checks on the bake-off schema, all passing",
     "inline": "81 SQL checks on the bake-off schema, all passing",
     "source": "Bake-off Report section 10",
+    "date": "2026-12-16",
+    "status": "verified"
+  },
+  {
+    "id": "B12",
+    "value": "98.0 vs 77.1",
+    "label": "hiring signals, Tapline vs Apify: Tapline won",
+    "inline": "a hiring-signal score of 98.0 for Tapline against 77.1 for Apify",
+    "source": "Neon v_bk_scorecard; Bake-off Report section 2",
+    "date": "2026-12-16",
+    "status": "verified"
+  },
+  {
+    "id": "B13",
+    "value": "96.4 vs 81.1",
+    "label": "company facts, Tapline vs Apify: Tapline won",
+    "inline": "a company-facts score of 96.4 for Tapline against 81.1 for Apify",
+    "source": "Neon v_bk_scorecard",
+    "date": "2026-12-16",
+    "status": "verified"
+  },
+  {
+    "id": "B14",
+    "value": "95.2",
+    "label": "triggers: Tapline's LinkedIn company posts won; both news searches fell under the precision floor",
+    "inline": "a trigger score of 95.2 for Tapline's LinkedIn company posts, with both news searches under the precision floor",
+    "source": "Neon v_bk_scorecard",
+    "date": "2026-12-16",
+    "status": "verified"
+  },
+  {
+    "id": "B15",
+    "value": "62.5 vs 91.3",
+    "label": "decision maker, Tapline vs Apify: Apify won",
+    "inline": "a decision-maker score of 91.3 for Apify against 62.5 for Tapline",
+    "source": "Neon v_bk_scorecard",
+    "date": "2026-12-16",
+    "status": "verified"
+  },
+  {
+    "id": "B16",
+    "value": "50.7 vs 100",
+    "label": "contact check, Tapline vs Apify: Apify won",
+    "inline": "a contact-check score of 100 for Apify against 50.7 for Tapline",
+    "source": "Neon v_bk_scorecard",
     "date": "2026-12-16",
     "status": "verified"
   },

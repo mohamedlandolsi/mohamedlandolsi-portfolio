@@ -85,6 +85,9 @@ Status values: `verified` (checked against a primary record), `self-reported` (M
 | G75 | Architecture decisions, GTM engine repo | 138 entries, ADR-001 to ADR-153 (numbers 007 to 012, 018 to 020 and 027 to 032 are not used) | repo `docs/ADR.md` at `5ddcbdf`, ADR headings | 2026-12-16 | verified |
 | G76 | n8n workflows | 12 production GTM workflows, plus 3 Lab workflows for the Sprint 19 bake-off, never published | n8n workflow list | 2026-12-16 | verified |
 | G77 | HubSpot reply pull | works: the 2 deals with a positive reply (both agencies) are moved to Replied by hand, and the stage pull marks their sent drafts as replied. The gig-post reply has no deal | Mohamed, 2026-12-16. Verify with `hubspot_links.deal_stage = 'presentationscheduled'` and `console_events` action `crm_reply` | 2026-12-16 | self-reported |
+| G78 | Sprint 16 trigger gate, live | 11 of 36 accounts checked got a dated trigger (funding or launch); first live check 2026-12-01, last 2026-12-15 | `trigger_checks` (`trigger_type`, `checked_at`) | 2026-12-16 | verified |
+| G79 | Sprint 16 Clay people check, live | 16 checks: 2 ok, 12 refused with HTTP 403 (workspace 30-day search limit reached), 2 refused with HTTP 429 (too many concurrent requests); 2026-12-01 to 2026-12-15 | `account_checks` (`status`, `note`) | 2026-12-16 | verified |
+| G80 | Engine drafts after the gates went live | 1 draft written over 6 engine runs (2026-12-01, three on 2026-12-14, two on 2026-12-15) | `ops.outreach_drafts_written` | 2026-12-16 | verified |
 
 Proven live since Sprint 13 (G36): notes, follow-up tasks and the move to Contacted, 13 of each after 13 real sends. Still not proven live: the reply pull (Sprint 13 test T9 waits for a real reply). The site says "built, awaiting first reply", never "working".
 
@@ -143,10 +146,10 @@ Source: `Sprints/Sprint 19 - Bake-off Report.md` (2026-12-15) and the Neon `v_bk
 
 | ID | Claim | Value | Source | Date | Status |
 |---|---|---|---|---|---|
-| B1 | Lane winners (score out of 100) | Hiring signals: Tapline 98.0 vs 77.1 (rich), 92.7 vs 44.2 (posts only, no labels). Company facts: Tapline 96.4 vs 81.1. Triggers: Tapline LinkedIn posts 95.2 (Tapline news 30.2, Apify news 27.9, both under the precision floor). Decision maker: Apify 91.3 vs 62.5. Contact check: Apify 100 vs 50.7 | `v_bk_scorecard`; Bake-off Report section 2 | 2026-12-16 | verified |
+| B1 | Lane winners (score out of 100) | Hiring signals: Tapline 98.0 vs 77.1 (full job data), 92.7 vs 44.2 (posts only, no labels). Company facts: Tapline 96.4 vs 81.1. Triggers: Tapline LinkedIn posts 95.2 (Tapline news 30.2, Apify news 27.9, both under the precision floor). Decision maker: Apify 91.3 vs 62.5. Contact check: Apify 100 vs 50.7 | `v_bk_scorecard`; Bake-off Report section 2 | 2026-12-16 | verified |
 | B2 | Spend | Apify $2.65 of a $3.00 cap (free plan); Tapline 1,344 of 2,500 credits ($0.52 at Starter list price, $2.42 at pay as you go). Tapline provided the credits; both totals include pilots and superseded calls | `v_bk_budget`; Bake-off Report sections 3 and 9 | 2026-12-16 | verified |
 | B3 | Company overlap in the hiring lane | Jaccard 0.94 on average over 10 queries, lowest 0.78 | `v_bk_overlap`; Bake-off Report L1 | 2026-12-16 | verified |
-| B4 | Hiring lane, rich bracket | precision 0.767 (Tapline) vs 0.800 (Apify), 30 labels each; per qualified company $0.0022 (Tapline) vs $0.0088 (Apify) at list price; per job at pay as you go Tapline about 13% dearer ($0.00229 vs $0.00202) | `v_bk_scorecard`; Bake-off Report L1, H1 | 2026-12-16 | verified |
+| B4 | Hiring lane, full job data | precision 0.767 (Tapline) vs 0.800 (Apify), 30 labels each; per qualified company $0.0022 (Tapline) vs $0.0088 (Apify) at list price; per job at pay as you go Tapline about 13% dearer ($0.00229 vs $0.00202) | `v_bk_scorecard`; Bake-off Report L1, H1 | 2026-12-16 | verified |
 | B5 | Triggers | company LinkedIn posts: precision 1.00, 213 useful posts for $0.012, 3 of 6 known events; news searches 0.40 (Tapline) and 0.45 (Apify), 0 known events | Bake-off Report L3, H5 | 2026-12-16 | verified |
 | B6 | Decision maker | hit@3 0.80 (Apify) vs 0.48 (Tapline), 25 accounts with a known answer | Bake-off Report L4, H4 | 2026-12-16 | verified |
 | B7 | Contact check | Apify title match 0.90 (31 known contacts); Tapline title match 0, because logged-out profiles return no title; both detected every departure | Bake-off Report L5 | 2026-12-16 | verified |
@@ -154,6 +157,11 @@ Source: `Sprints/Sprint 19 - Bake-off Report.md` (2026-12-15) and the Neon `v_bk
 | B9 | Labels | 134, written by Claude, blind, in two passes; accepted by Mohamed without an item-by-item check | Bake-off Report section 9, ADR-149 | 2026-12-16 | verified |
 | B10 | Meter reconciliation | Tapline exact in 7 of 8 main runs (the L4 run 17 credits off, unexplained); Apify within $0.001 in every main run | Bake-off Report section 9, ADR-148 | 2026-12-16 | verified |
 | B11 | Schema checks | 81 SQL checks pass | Bake-off Report section 10 | 2026-12-16 | verified |
+| B12 | Lane score, hiring signals (full job data) | Tapline 98.0, Apify 77.1 | `v_bk_scorecard` | 2026-12-16 | verified |
+| B13 | Lane score, company facts | Tapline 96.4, Apify 81.1 | `v_bk_scorecard` | 2026-12-16 | verified |
+| B14 | Lane score, triggers | Tapline posts 95.2 (Tapline news 30.2, Apify news 27.9, both under the precision floor) | `v_bk_scorecard` | 2026-12-16 | verified |
+| B15 | Lane score, decision maker | Tapline 62.5, Apify 91.3 | `v_bk_scorecard` | 2026-12-16 | verified |
+| B16 | Lane score, contact check | Tapline 50.7, Apify 100 | `v_bk_scorecard` | 2026-12-16 | verified |
 
 ## Job Radar
 
