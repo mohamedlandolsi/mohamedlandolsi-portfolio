@@ -62,8 +62,8 @@
   ],
   "about": [
     "I studied software engineering in Nabeul and spent my final six months at Wavess, a Berlin B2B SaaS startup, working on a platform that turns market signals into GTM actions for small B2B teams.",
-    "That internship taught me the part of GTM work nobody demos: most of the job is throwing away the wrong accounts, the wrong people and the wrong sentences before anything reaches a customer. Since then I have built two systems around that idea, both on free tiers, both running on my own data.",
-    "I write the decision down before I build the workflow. Every project here has its decision log, its telemetry and the bugs that changed it."
+    "That internship taught me the part of GTM work nobody demos: most of the job is throwing away the wrong accounts, the wrong people and the wrong sentences before anything reaches a customer. Since then I have built two systems around that idea, both on free tiers, both running on my own data. Two smaller builds apply it to briefs from others.",
+    "I write the decision down before I build the workflow. Every project here has its decision log and the bugs that changed it."
   ],
   "principles": [
     {

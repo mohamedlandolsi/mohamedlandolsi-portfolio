@@ -42,7 +42,7 @@ function Entry({ project, compact = false }: { project: Project; compact?: boole
           {(href || repo) && (
             <div className="work-links">
               {href && (
-                <Link href={href} className="project-link-btn">
+                <Link href={href} className={compact ? "project-link-text" : "project-link-btn"}>
                   Read the case study
                 </Link>
               )}

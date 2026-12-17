@@ -391,9 +391,9 @@
   },
   {
     "slug": "pharmacy-lead-table",
-    "title": "Pharmacy lead table (take-home)",
+    "title": "Pharmacy lead table",
     "one_liner": "A take-home assignment for a GTM agency: a scored, CRM-ready list of Berlin pharmacies with named owners, built on Clay's free plan, with free formulas first and paid AI only where they failed.",
-    "role": "Solo: take-home assignment",
+    "role": "Solo: design and build",
     "period": "December 2026",
     "status": "Submitted",
     "stack": [

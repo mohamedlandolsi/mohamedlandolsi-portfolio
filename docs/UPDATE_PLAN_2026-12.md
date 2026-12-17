@@ -111,6 +111,7 @@ One phase per request. Each ends with `npm run check:content`, `npm run build`, 
 - **Results row** (`MetricRow`) and "What's next" from the new claims.
 - Frontmatter `updated: 2026-12-xx`.
 - Diagram: none new. A small table for B1 is enough.
+- Done 2026-12-16 (`e4b383e`). Added G78 to G80 for the first live gate runs. The Sprint 19 metric row was cut after review; lane scores stay in ADR-153.
 
 ### Phase 14: Signal Machine page
 
@@ -118,6 +119,7 @@ One phase per request. Each ends with `npm run check:content`, `npm run build`, 
 - Sections in the case-study structure, kept short: the problem (signal tools that fire at everyone), how it works (redrawn flow: collect, volume check, normalize, free checks, score, merge, route), three decisions (free checks before paid calls; rules, not an LLM, for scoring; tier 1 needs 85 or more and a strong flag, which cut 38 of 49 to 8 of 49), results (S1 to S8), what is next.
 - Screenshots from `Project 3 - Signal Machine/signal-machine/docs/screenshots/` only after every company name is covered. No company names in text (claims rule for S rows).
 - Say it is my own take on a public job post's project description, as the README does. Do not name the company it was built for.
+- Done 2026-12-16 (`2e7aa51`). Two screenshots (run summary, signals tab); the workflow canvas was dropped as unreadable. ADR-SM-1 to ADR-SM-3 added.
 
 ### Phase 15: pharmacy lead table page
 
@@ -126,6 +128,7 @@ One phase per request. Each ends with `npm run check:content`, `npm run build`, 
 - Sections: the brief and what was wrong with the client's flow (paid steps before free filters, LinkedIn-based sources for owner-run shops, cold email under German law); what I built (sourcing outside Clay, the four column layers cfg/p1 to p4, the owner waterfall, one score formula, the export view); four decisions (walking distance instead of the 5 km rule, tiers from the list's own distribution, call plus letter as the channel, manual override columns that survive reruns); what broke (regex cut a name short, a shared group site gave a relative's name, an outdated Google listing, a wholesaler's email, Clay skipping AI when an input is blank); results (P1 to P10); scaling to another city.
 - Two redrawn diagrams: the four layers, and the owner waterfall with costs. No copies of the PDFs.
 - Never shown: owner names, pharmacy names, phone numbers, emails, place IDs. A Clay screenshot only with names and contact columns covered.
+- Done 2026-12-17 (`c6f6f56`). One diagram (the layers), not two: the owner waterfall is a numbered step. Two video frames, cropped to columns with no names or contacts and the cursor painted out; the video itself is not published. ADR-PH-1 to ADR-PH-4 added. Screenshots now never render wider than their file.
 
 ### Phase 16: home, CV, profile
 
@@ -133,6 +136,7 @@ One phase per request. Each ends with `npm run check:content`, `npm run build`, 
 - Home work list: the two new pages appear through `projects.json`.
 - `/cv`: refresh the GTM highlight numbers; add nothing that breaks the one-page A4 print.
 - OG images and sitemap pick up the new pages automatically; check them.
+- Done 2026-12-17. About mentions the two smaller builds in one short sentence and drops "telemetry" (the pharmacy build has none). The CV needed no change: its GTM lines were refreshed in Phase 12, and it still prints on one A4 page. OG images and sitemap entries checked for both new pages. Smaller builds link to their case study as text, not a button, so they stay quieter than the featured work.
 
 ## 4. Answers from Mohamed (2026-12-16)
 
