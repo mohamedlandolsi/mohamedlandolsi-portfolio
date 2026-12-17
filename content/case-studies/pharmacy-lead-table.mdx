@@ -1,0 +1,70 @@
+---
+slug: pharmacy-lead-table
+title: Pharmacy lead table
+page_title: Pharmacy lead table: a take-home Clay build on the free plan
+summary: A take-home assignment for a GTM agency, a scored and CRM-ready list of Berlin pharmacies with named owners, built on Clay's free plan with free formulas first and paid AI only where they failed.
+status: published
+published: 2026-12-17
+updated: 2026-12-17
+---
+
+<ProjectFacts slug="pharmacy-lead-table" />
+
+## The problem
+
+A GTM agency sent this as a take-home assignment in two parts: review a client's outbound flowchart, then build a qualified lead table in Clay. I chose German pharmacies as the audience for both, because the flow's own signals (patients, nearness to an EDEKA supermarket) pointed at local health retail.
+
+The flowchart was wired like a tech B2B stack, and three problems carried most of the cost and risk:
+
+- **Paid steps ran before free filters.** Enrichment and AI icebreakers happened before the compliance gate, and the audience gate had no criteria yet.
+- **The data sources did not fit.** Pharmacies are small, owner-run businesses. Tools that find companies through LinkedIn profiles, reverse IP or financial registers return little for them. Google Maps and the Impressum, the legal notice every German website must carry, reach almost all of them.
+- **Some channels were risky under German law.** Cold email and a newsletter for people who never opted in conflict with the UWG, and leads never expired.
+
+## What I built
+
+A Clay table built cheapest step first, on the free plan.
+
+<Diagram name="pharmacy-lead-table" alt="Six steps in a row. Apify scrapes Google Maps and crawls each pharmacy's site into an import file. In Clay, the p1 layer holds that raw data unedited, p2 cleans it with formulas only, p3 finds the owner and pays only where cheaper steps failed, and p4 sets score, tier and channel with formulas. The last step is my review: spot checks, fixes in override columns, then an export view for HubSpot. Under all steps, cfg columns hold the city and the walking distance." />
+
+1. **Source outside Clay.** Scraping inside Clay spends credits on every row, so Apify's Google Maps scraper did it instead: <Metric claim="P1" inline />. Filters kept real, open pharmacies with a phone number and their own website, merged branches that share one site (usually one owner), and ranked by reviews: <Metric claim="P2" inline />. A second crawl fetched each homepage and Impressum.
+2. **Four layers, left to right.** Each column's prefix names its layer, so the table reads like the pipeline: `p1` raw data that is never edited, `p2` cleanup by formula, `p3` the owner search, `p4` decisions. Settings such as the city sit in `cfg` columns, so no formula hard-codes Berlin.
+3. **The owner waterfall.** Each paid step runs only where the one before it failed: a regex on the Impressum first, then a cheap AI model on a short excerpt around "Inhaber", then Clay's web agent on the best rows still missing an owner. Together: <Metric claim="P8" inline />.
+4. **One score, then the export.** The score is one formula, the tier follows from it, and the channel is set per row. An export view maps the source columns straight to HubSpot properties: no copy columns.
+
+<Screenshot project="pharmacy-lead-table" id="agent-run-condition" />
+
+## Decisions that mattered
+
+<Decision id="ADR-PH-1" />
+<Decision id="ADR-PH-2" />
+<Decision id="ADR-PH-3" />
+<Decision id="ADR-PH-4" />
+
+## What broke, and what I changed
+
+**The regex cut a name short.** A spot check against each site's Impressum found <Metric claim="P9" inline />. The fix went into an override column, not the formula ([ADR-PH-4](/decisions#ADR-PH-4)).
+
+**A shared site gave the wrong person.** One pharmacy's Impressum sat on a page shared by a group of pharmacies, and the regex picked a relative of the owner from it. The override column holds the right name.
+
+**Google showed a previous owner.** One listing still named the owner before the current one. The Impressum, not Google, is the source for owners.
+
+**An email belonged to the wholesaler.** The only email in one Impressum was the wholesaler's, not the pharmacy's. A "-" in the email override forces that cell blank.
+
+**Clay skipped the AI on one row.** Clay does not run an AI column when a referenced column is empty, and one tier A row had no services listed, so it got no opening line. I wrote it by hand from the pharmacy's opening hours.
+
+## Results
+
+<MetricRow claims="P1,P3,P4,P5" />
+
+Every lead has a phone number, and every tier A lead has an opening line for the call: <Metric claim="P10" inline />. The brief's distance rule would have scored <Metric claim="P7" inline />. The whole build used <Metric claim="P6" inline />, read from Clay's usage page at build time.
+
+<Screenshot project="pharmacy-lead-table" id="score-tier-channel" />
+
+The walkthrough video I sent with the build shows owner names and contact details, so it is not published here. The screenshots are frames from it, cropped to columns that hold none.
+
+## What I would do next
+
+- Another city is a new Apify location, a copy of the table and one changed `cfg_city` cell. Brandenburg would be the first test of whether the scoring holds outside a dense city.
+- Replace the percentile tiers with cut-offs from real outcomes once calls and letters have produced some.
+
+<Links slug="pharmacy-lead-table" />

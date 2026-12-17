@@ -269,6 +269,8 @@ Source: the take-home folder (Clay export, import file, `maps_raw.json`, `_work/
 
 Never show owner names, pharmacy names, phone numbers, emails or place IDs, in text or in screenshots.
 
+Numbers quoted inside the pharmacy decisions ADR-PH-1 to ADR-PH-4 (source: Clay Build Guide C5, C6, E1, E2 and the Part 1 PDF, read 2026-12-17): the brief's EDEKA rule is 20 points within 5 km; my rule is 15 points within 400 m (`cfg_walk_m`); 147 of 150 and 59 of 150 are P7; tier A from 35 points (top 20%) and B from 22 (median), giving 29, 44 and 77, are P5; section 7(2) UWG is the law cited in Part 1.
+
 TODO (Mohamed): the Part 2 submission PDF says the Maps scrape cost about $2. The connected Apify account has no Google Maps run, so the cost has no record yet; it stays off the site until there is one. The same PDF says "about 80% fewer input tokens"; use it only after measuring the average Impressum length in the import file.
 
 ## Other

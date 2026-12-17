@@ -388,5 +388,59 @@
         "caption": "The signals tab: each routed company's score parts, tier, route and the reason for it. Cropped to the scoring columns; company, post and keyword columns are left out."
       }
     ]
+  },
+  {
+    "slug": "pharmacy-lead-table",
+    "title": "Pharmacy lead table (take-home)",
+    "one_liner": "A take-home assignment for a GTM agency: a scored, CRM-ready list of Berlin pharmacies with named owners, built on Clay's free plan, with free formulas first and paid AI only where they failed.",
+    "role": "Solo: take-home assignment",
+    "period": "December 2026",
+    "status": "Submitted",
+    "stack": [
+      "Apify (Google Maps)",
+      "Clay",
+      "HubSpot (import file)"
+    ],
+    "metrics": [
+      {
+        "claim": "P1",
+        "value": "564",
+        "label": "places scraped from Google Maps"
+      },
+      {
+        "claim": "P3",
+        "value": "150",
+        "label": "leads, each with a phone number"
+      },
+      {
+        "claim": "P4",
+        "value": "120 of 150",
+        "label": "with a named owner"
+      },
+      {
+        "claim": "P5",
+        "value": "29",
+        "label": "tier A leads, each with an opening line"
+      }
+    ],
+    "screenshots": [
+      {
+        "id": "score-tier-channel",
+        "file": "/screenshots/pharmacy-lead-table/score-tier-channel.png",
+        "alt": "Four columns of the Clay table: the opening line, filled only on tier A rows and marked run condition not met elsewhere, the score, the tier A, B or C, and the channel, call plus letter with no cold email, on every row.",
+        "caption": "The decision layer: score, tier and channel, with an opening line only for tier A. A frame from the walkthrough, cropped to these columns."
+      },
+      {
+        "id": "agent-run-condition",
+        "file": "/screenshots/pharmacy-lead-table/agent-run-condition.png",
+        "alt": "The run condition of the Clay web agent column: no regex owner, no AI owner, no manual owner, a domain, and a tier other than C, with the five referenced columns listed below it.",
+        "caption": "The web agent's run condition: it only runs on tier A and B rows that every cheaper step left without an owner. A frame from the walkthrough."
+      }
+    ],
+    "links": {},
+    "featured": false,
+    "smaller_build": true,
+    "order": 5,
+    "notes": "A take-home for a GTM agency; never name the agency. Never show owner names, pharmacy names, phone numbers, emails or place IDs. Screenshots are video frames cropped to columns without any of these. The walkthrough video itself is not published (it shows them)."
   }
 ]

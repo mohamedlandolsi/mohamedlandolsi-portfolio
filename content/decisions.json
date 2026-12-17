@@ -2209,5 +2209,49 @@
     "decision": "Recency now splits into 0 to 2, 3 to 7 and 8 to 30 days. Tier 1 needs 85 or more and a strong flag: phone-first, 2 or more sales posts in the run, or a GTM engineer role that mentions Clay. The live run of 9 November sent 8 of 49 to a person.",
     "tradeoffs": "A company at 85 with one generic SDR post stays in tier 2, however fresh the post. Some real buyers wait in the sequence queue instead of getting a person.",
     "source_internal": "signal-machine README (Key design decisions; What broke and how I fixed it); live run of 9 November 2026 (n8n execution 637)"
+  },
+  {
+    "id": "ADR-PH-1",
+    "project": "pharmacy-lead-table",
+    "title": "Walking distance to an EDEKA, not the brief's 5 km rule",
+    "status": "accepted",
+    "superseded_by": null,
+    "context": "The brief scores 20 points when an EDEKA store is within 5 km. In Berlin almost every pharmacy qualifies: 147 of 150 leads, so the rule adds the same points to nearly every row and separates nothing.",
+    "decision": "Keep the brief's column for comparison, and score 15 points only when the nearest EDEKA is within walking distance, 400 m, which lives in the cfg_walk_m setting. 59 of 150 leads qualify.",
+    "tradeoffs": "400 m is my assumption about shared footfall, not the client's. It is a setting, so a different radius is one cell, and the question of why EDEKA proximity matters went back to the client.",
+    "source_internal": "Clay Build Guide and Part 1 and Part 2 submission PDFs (take-home folder, 2026-12-09 to 2026-12-11); "
+  },
+  {
+    "id": "ADR-PH-2",
+    "project": "pharmacy-lead-table",
+    "title": "Tiers follow this list's own score distribution",
+    "status": "accepted",
+    "superseded_by": null,
+    "context": "The brief's fixed cut-offs assume a calibrated score. For owner-run pharmacies, size and revenue are mostly empty, so few leads could ever reach the top tier.",
+    "decision": "Tier A starts at 35 points, the top 20% of this list, and tier B at 22, its median. That gives 29 A, 44 B and 77 C.",
+    "tradeoffs": "The cut-offs move when the list changes. They should give way to cut-offs from conversion data once there is any.",
+    "source_internal": "Clay Build Guide and Part 1 and Part 2 submission PDFs (take-home folder, 2026-12-09 to 2026-12-11); "
+  },
+  {
+    "id": "ADR-PH-3",
+    "project": "pharmacy-lead-table",
+    "title": "Call plus letter as the channel, no cold email",
+    "status": "accepted",
+    "superseded_by": null,
+    "context": "Under section 7(2) UWG, email advertising needs prior express consent, in B2B too. The client's flow sent cold email and a newsletter to leads who never opted in.",
+    "decision": "Every row's channel is call plus letter. Email only after a reply or consent. The opening line is written for the call, and only for tier A.",
+    "tradeoffs": "A call and a letter cost more per touch than an email, and the company emails in the table stay unused until there is consent.",
+    "source_internal": "Clay Build Guide and Part 1 and Part 2 submission PDFs (take-home folder, 2026-12-09 to 2026-12-11); "
+  },
+  {
+    "id": "ADR-PH-4",
+    "project": "pharmacy-lead-table",
+    "title": "Manual override columns that survive reruns",
+    "status": "accepted",
+    "superseded_by": null,
+    "context": "Spot checks found owners the automation got wrong and an email that belonged to a wholesaler. A fix typed into a formula column is lost on the next run.",
+    "decision": "p3_owner_manual and p2_email_manual sit next to the automated columns. A filled value wins over the automation and survives reruns, and \"-\" forces a blank.",
+    "tradeoffs": "Manual values do not update when the source changes, so they need a recheck on a refresh. In return every fix is visible in its own column and auditable.",
+    "source_internal": "Clay Build Guide and Part 1 and Part 2 submission PDFs (take-home folder, 2026-12-09 to 2026-12-11); "
   }
 ]
