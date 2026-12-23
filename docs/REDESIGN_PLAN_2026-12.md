@@ -184,6 +184,8 @@ Result, measured on 23 December 2026 on production builds in Chromium:
 - Design review by the `design-critic` agent: 15 points, all worked in. The main ones: only the review ring of the sieve glows, the radar and the platform lost what was decoration, every model says what one object is, the scene colors match the charts, and nothing moves when 3D takes over.
 - Live pages: 40 captures (ten pages, two widths, both palettes) were compared with captures from before the phase. 34 are identical, and the other six differ in at most 16 points of edge smoothing. Two captures of the same build differ in the same way.
 
+After this phase Next.js went from 16.4.0 to 16.5.3 (security fixes, 23 December 2026). Every page has the same markup as before. The first load grew by up to 1.9 KB gzip, all of it framework: 140.4 KB on the home page, 145.3 KB on a case study, 140.8 KB on the decisions page. The 3D file is 146.2 KB. These are the numbers to compare the next phases with.
+
 ### Phase 18: home
 
 Accept when: at 1280 by 800 the headline, the sentence and both buttons are visible without scrolling; the first project starts no later than one screen down at 1440 by 900; LCP is under 2.0 s with the applied throttling of P-11, and the largest element is text or a still; CLS is under 0.05; no task of the site's own code is longer than 200 ms at 4 times CPU slowdown.
