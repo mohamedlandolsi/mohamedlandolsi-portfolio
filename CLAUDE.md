@@ -14,20 +14,20 @@ The site has one job: a hiring manager or a founder lands, understands in 10 sec
 | After building or changing a page | Invoke the `visual-qa` skill, then ask the `design-critic` subagent for a review. |
 | Deploying | Run `/ship` (manual only). |
 | Product scope and page specs | `docs/BRIEF.md` |
-| Phase-by-phase plan | `docs/BUILD_PLAN.md` |
+| Phase-by-phase plan | `docs/BUILD_PLAN.md`; the phases in progress (17 to 22, redesign) in `docs/REDESIGN_PLAN_2026-12.md` |
 | Why the stack is what it is | `docs/ADR.md` |
 
 ## Stack
 
 - Next.js 16 (App Router, TypeScript strict, React Server Components, every route statically generated)
 - Tailwind CSS v4 (CSS-first config: tokens live in `app/globals.css` under `@theme`)
-- `motion` (import from `motion/react`) only for the hero sieve and for user-triggered expand/collapse
+- `three` (pinned to 0.187.0) only in `lib/three/`, for 3D models of real data (ADR P-16). Pages use `<Model>` from `components/Model/`; its loader fetches three.js after the page
 - MDX for case studies via `@next/mdx`
 - Fonts via `next/font/google`: Space Grotesk (headings, numbers), IBM Plex Sans (text), IBM Plex Mono (labels, navigation, buttons). No other families (ADR P-10).
 - OG images via `next/og`
 - npm. No other package manager.
 
-Not allowed without an ADR entry in `docs/ADR.md`: UI kits (shadcn/ui, MUI, Chakra, DaisyUI), icon packs, animation libraries other than `motion`, CSS-in-JS, a CMS, a database, a contact form backend, client-side data fetching.
+Not allowed without an ADR entry in `docs/ADR.md`: UI kits (shadcn/ui, MUI, Chakra, DaisyUI), icon packs, animation libraries, 3D libraries other than `three`, CSS-in-JS, a CMS, a database, a contact form backend, client-side data fetching.
 
 ## Commands
 
@@ -35,7 +35,8 @@ Not allowed without an ADR entry in `docs/ADR.md`: UI kits (shadcn/ui, MUI, Chak
 npm run dev        # http://localhost:3000
 npm run build      # must pass with zero errors and zero type errors
 npm run lint
-npm run check:content   # validates content/*.json and scans for banned characters and claims (create this script in phase 1)
+npm run check:content   # validates content/ and scans for banned characters and claims
+npm run stills     # draws the still pictures of the 3D models again (needs npm run dev in another terminal)
 ```
 
 ## Content: single source of truth
@@ -51,7 +52,7 @@ npm run check:content   # validates content/*.json and scans for banned characte
 2. Never publish: phone number, home address, client names from the Wavess internship, names or LinkedIn URLs of prospects or their founders, outreach draft text addressed to a real person, screenshots with third-party company data. The only allowed prospect company name is "Twenty", and only in the search-ambiguity story.
 3. Images from the PFE report in `docs/reference/` are references for redrawing. Never copy them into `public/`.
 4. Accessibility floor: semantic landmarks, one `h1` per page, visible keyboard focus, color contrast AA (4.5:1 body, 3:1 large text), every interactive element reachable by keyboard, `prefers-reduced-motion` fully respected, text alternatives for every diagram.
-5. Performance budget per route: LCP under 2.0 s on a mid-range phone, CLS under 0.05, total JS under 120 KB gzip on content pages. The hero sieve is the only heavy client component and must not block LCP (render the static final state on the server, animate after hydration).
+5. Performance budget per route: LCP under 2.0 s on a mid-range phone, CLS under 0.05, and under 20 KB gzip of the site's own JS on top of the framework (ADR P-17). The 3D file is counted apart: at most 170 KB gzip, fetched after the page has loaded and only near a model, never part of a first load. A model must not block LCP: the server sends its still picture with the labels in place.
 6. Copy is sentence case in the source; mono tags and kickers may be uppercased by CSS only. No "→" appended to links, no emoji.
 7. Keep components small and server-first. A component is a client component only if it needs state or motion.
 
@@ -66,9 +67,15 @@ app/
   cv/page.tsx           print-friendly CV
   not-found.tsx
   globals.css           @theme tokens from the design-system skill
-components/             one folder per component; Sieve/ is the hero visual
-content/                facts (see above)
+  parts/page.dev.tsx    every model and chart on one page, /parts (development only)
+components/             one folder per component
+  Model/                3D models: figures (data and labels), stills, loader
+  charts/               unit rows, dot plot, bars, tool grid, timeline
+  Sieve/                the unit chart in the hero (until phase 18)
+content/                facts (see above); workflows/ is written by scripts/extract-workflow.mjs
 lib/content.ts          typed loaders for content/*.json
+lib/three/              the 3D stage and the shapes; the only place that imports three
+scripts/                check-content, extract-workflow, render-stills
 public/                 cv.pdf, og images, redacted screenshots only
 docs/                   brief, plan, ADRs, references (not deployed content)
 ```

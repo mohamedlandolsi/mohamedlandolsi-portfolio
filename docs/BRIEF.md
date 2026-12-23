@@ -16,18 +16,22 @@ The differentiator is not the tools (everyone lists n8n and Clay). It is the dis
 
 ## Concept: small batch
 
-Mohamed's systems screen hundreds of companies so that a few carefully reviewed messages go out, the opposite of mass outreach. The site looks like a quiet engineering console (see the design-system skill and ADR P-10): a dark navy page with a faint grid, bordered panels, mono labels, cyan for data and links, and amber reserved for status and human judgment (the review step).
+Mohamed's systems screen hundreds of companies so that a few carefully reviewed messages go out, the opposite of mass outreach. The site looks like a quiet engineering console (see the design-system skill and ADR P-10): a dark navy page with a faint grid, cyan for data and links, and amber reserved for status and human judgment (the review step).
 
-The one memorable element is the **sieve** in the hero: 377 real companies from one real run fall through real rule gates, and 23 move on, ending at a yellow "my review" mark. Everything else on the site is quiet.
+What people remember are the **models**: real runs and real workflows, drawn in 3D from their own data (ADR P-16). The first is the **sieve** in the hero: 377 real companies from one real run fall through real rule gates, and 23 move on, ending at an amber "my review" ring. Each project has one model of its own. Everything else on the site is quiet, and everything that has to be read exactly is flat.
+
+The site is rebuilt this way page by page: phases 17 to 22 in `docs/REDESIGN_PLAN_2026-12.md`. Where a page still has its older form, this brief says so.
 
 ## Sitemap
 
 | Route | Purpose | Content source |
 |---|---|---|
-| `/` | Hero with the sieve, work, how I work, decisions teaser, about, contact | `profile.json`, `projects.json`, `decisions.json` |
-| `/work/personal-gtm-engine` | Case study | `case-studies/personal-gtm-engine.mdx` |
+| `/` | Hero with one real run, work, tools by project, four rules, about, contact | `profile.json`, `projects.json`, `decisions.json` |
+| `/work/personal-gtm-engine` | Case study, with a video walkthrough at `/walkthrough` | `case-studies/personal-gtm-engine.mdx` |
 | `/work/job-radar` | Case study | `case-studies/job-radar.mdx` |
 | `/work/wavess` | Internship case study | `case-studies/wavess.mdx` |
+| `/work/signal-machine` | Case study of a prototype | `case-studies/signal-machine.mdx` |
+| `/work/pharmacy-lead-table` | Case study of a take-home assignment | `case-studies/pharmacy-lead-table.mdx` |
 | `/decisions` | Searchable decision log across projects, deep-linkable by ID | `decisions.json` |
 | `/cv` | One-page HTML CV, print-ready, plus a PDF download | `profile.json`, `experience.json`, `skills.json` |
 | `/404` | "This page did not pass the gates." plus links home and to work | |
@@ -36,22 +40,26 @@ No blog at launch. No `/about` page (about lives on the home page). No contact f
 
 ## Home page, in order
 
-1. **Header**: wordmark (name), links: Work, Decisions, CV, Contact (anchor). Nothing else.
-2. **Hero**: name, one headline (from `profile.hero_headline_options`, default index 0), one line of role and tools, availability in one short sentence. Then the sieve with its caption naming the run and date.
-3. **Work**: three full-width rows, not cards: title, one-liner, four metrics, stack in small condensed type. Whole row links to the case study.
-4. **How I work**: four short principles, each ending with a link to the decision that shows it in practice (deep link to `/decisions#ADR-...`). Not numbered: they are not a sequence.
+From phase 18 on. Until then the live page has its older order: the name first, the run as a unit chart, work, how I work, a decisions teaser, about, contact.
+
+1. **Header**: wordmark (name), links: Work, Decisions, CV, Contact (anchor), and the palette toggle. Nothing else.
+2. **Hero**: the headline at full size, one sentence, two buttons. Beside it the sieve, with a caption naming the run and its date.
+3. **Work**: the GTM Engine across the page with its real workflow as a model, then the other projects in pairs. Each one has its model, one sentence, two numbers and a link to the case study.
+4. **Tools by project**: a grid of which tool was used where. It replaces the list of tools under each project.
+5. **Four rules**: each with one sentence, one number and a link to the decision that shows it in practice (deep link to `/decisions#ADR-...`). Not numbered: they are not a sequence. After them, one line with the count from `decisions.json` and a link to the log.
    - Rules before models (ADR-004)
    - Every provider has a fallback (ADR-034 or ADR-072)
    - Telemetry before rewriting (ADR-JR-17)
    - A person approves what leaves (ADR-005)
-5. **Decisions teaser**: one sentence with the count from `decisions.json` and a link to the log.
-6. **About**: the three paragraphs from `profile.about`, languages, education in one line each, optional duotone photo.
+6. **About**: two short paragraphs, education and languages in one line each, beside a timeline. Optional photo.
 7. **Contact**: availability text, e-mail (copy button plus `mailto:`), LinkedIn, GitHub, CV.
 8. **Footer**: name and year. Source link to the site repo.
 
 ## Case study page
 
-Summary facts (role, period, status, stack, links) in a spec grid above the text. Then: the problem, what I built (with a redrawn diagram in the console style), decisions that mattered (embedded, expandable, linked to `/decisions`), what broke and what changed, results (metric row), what I would do next, links.
+From phase 19 (GTM Engine) and phase 20 (the others): a cover with the project's model and four facts, then a bar that stays in view with the reading depth (1 minute, 5 minutes, everything), the current section and the progress. Every section starts with a picture or a number. "Everything" holds today's full text: no sentence is removed.
+
+Until then: summary facts (role, period, status, stack, links) in a spec grid above the text. Then: the problem, what I built (with a redrawn diagram in the console style), decisions that mattered (embedded, expandable, linked to `/decisions`), what broke and what changed, results (metric row), what I would do next, links.
 
 ## Decision log
 
@@ -65,7 +73,8 @@ All decisions from `decisions.json`, grouped by project, newest project first. F
 | Every number on the site traces to `content/claims.json` | `npm run check:content` |
 | Looks unlike a template | `design-critic` review passes; nobody can name the template |
 | Fast | Lighthouse mobile: Performance 95+, Accessibility 100, Best Practices 100, SEO 100 |
-| Works without JavaScript | Home, case studies and CV readable with JS disabled; sieve shows its final state |
+| Works without JavaScript | Home, case studies and CV readable with JS disabled; charts and models show their final state |
+| Works without 3D | Without WebGL, with reduced motion or with Save-Data, every model leaves a picture with the same labels |
 | Prints | `/cv` prints to one A4 page |
 
 ## Open items for Mohamed

@@ -11,6 +11,9 @@
 //   9. a screenshot that is missing from public/screenshots/, has no alt or caption, or is used
 //      in MDX without an entry in content/projects.json
 //  10. a case study date (published, updated) that is not written as 2026-10-08
+//  11. a number in the data of a claim that its own text does not state
+//  12. a workflow in content/workflows/ that does not fit together, or that holds more than names,
+//      types and places
 
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { extname, join, relative } from "node:path";
@@ -188,6 +191,45 @@ for (const project of projects) {
   }
   for (const bin of rejected) {
     if (!bin.rule) fail("content/projects.json", `${project.slug} sieve bin "${bin.reason}" has no rule`);
+  }
+}
+
+// 11. The data of a claim repeats numbers from its text, so a chart cannot say more than the claim
+const NUMBER_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
+for (const { id, value, label, inline, data } of claims) {
+  if (!data) continue;
+  const text = `${value} ${label} ${inline}`;
+  const stated = new Set((text.match(/\d[\d,]*(\.\d+)?/g) ?? []).map((number) => Number(number.replaceAll(",", ""))));
+  NUMBER_WORDS.forEach((word, number) => {
+    if (new RegExp(`\\b${word}\\b`, "i").test(text)) stated.add(number);
+  });
+  for (const [name, number] of Object.entries(data)) {
+    if (typeof number !== "number") fail("content/claims.json", `${id} has ${name} = ${JSON.stringify(number)} in its data. It must be a number, without quotes`);
+    else if (!stated.has(number)) fail("content/claims.json", `${id} has ${name} = ${number} in its data, but its text does not state ${number}`);
+  }
+}
+
+// 12. Workflows: written by scripts/extract-workflow.mjs from the public exports
+const only = (object, keys) => Object.keys(object).join() === keys.join();
+for (const path of walk(join(root, "content", "workflows"))) {
+  const file = relative(root, path).replaceAll("\\", "/");
+  const workflow = JSON.parse(readFileSync(path, "utf8"));
+  const { source, end, lit, stages, nodes, links } = workflow;
+  if (!only(workflow, ["source", "end", "lit", "review", "stages", "nodes", "links"]) || !nodes.every((node) => only(node, ["name", "type", "stage", "x", "y"]))) {
+    fail(file, "holds other fields than scripts/extract-workflow.mjs writes. Nothing else from an export belongs here");
+  }
+  if (!source.startsWith(`${profile.links.github}/`)) fail(file, `source must be a file in one of my public repositories, found "${source}"`);
+  for (const name of [end, lit]) {
+    if (!nodes.some((node) => node.name === name)) fail(file, `node "${name}" does not exist`);
+  }
+  for (const { id, title } of stages) {
+    if (!nodes.some((node) => node.stage === id)) fail(file, `stage ${id} (${title}) has no nodes`);
+  }
+  for (const node of nodes) {
+    if (!stages.some((stage) => stage.id === node.stage)) fail(file, `node "${node.name}" is in stage ${node.stage}, which does not exist`);
+  }
+  for (const link of links) {
+    if (link.length !== 2 || !link.every((index) => nodes[index])) fail(file, `link [${link}] points at a node that does not exist`);
   }
 }
 

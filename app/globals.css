@@ -16,6 +16,11 @@
   --color-cyan: #6FE3C9;
   --color-line: rgba(232, 230, 222, 0.1);
   --color-line-strong: rgba(232, 230, 222, 0.18);
+  /* Filled marks in charts: passed, not passed, my review. The 3D palettes (lib/three) match them. */
+  --color-mark: #52D3B6;
+  --color-mark-off: #46526C;
+  --color-amber-mark: #FFB300;
+  --color-plate: #29354E; /* the plates of the 3D models, as the light leaves them */
 
   /* Older names, used by the sieve and shared components, mapped onto this palette. */
   --color-paper: var(--color-bg);
@@ -53,6 +58,10 @@
     --color-cyan: #0A6A5B;
     --color-line: rgba(23, 26, 34, 0.1);
     --color-line-strong: rgba(23, 26, 34, 0.18);
+    --color-mark: #0F8F79;
+    --color-mark-off: #B4B8B2;
+    --color-amber-mark: #B87400;
+    --color-plate: #ECEEE5;
     --color-ink-25: #C6C9C1;
     --glow-cyan: rgba(10, 106, 91, 0.08);
     --glow-amber: rgba(143, 86, 8, 0.06);
@@ -71,6 +80,10 @@
   --color-cyan: #0A6A5B;
   --color-line: rgba(23, 26, 34, 0.1);
   --color-line-strong: rgba(23, 26, 34, 0.18);
+  --color-mark: #0F8F79;
+  --color-mark-off: #B4B8B2;
+  --color-amber-mark: #B87400;
+  --color-plate: #ECEEE5;
   --color-ink-25: #C6C9C1;
   --glow-cyan: rgba(10, 106, 91, 0.08);
   --glow-amber: rgba(143, 86, 8, 0.06);
@@ -138,6 +151,8 @@
 
   /* Page frame */
   .shell { position: relative; z-index: 1; width: 100%; max-width: 920px; margin-inline: auto; padding-inline: var(--page-margin); }
+  /* Pages rebuilt since ADR P-18 add this one: 1240px of content. The others keep the narrow frame. */
+  .shell-wide { max-width: calc(1240px + 2 * var(--page-margin)); }
   .section { position: relative; z-index: 1; padding-block: 72px; border-bottom: 1px solid var(--color-line); }
   .section-last { border-bottom: 0; }
   /* The run sits right under the hero, so its numbers show on the first screen. */
@@ -427,6 +442,9 @@
     --color-amber: #6E4206 !important;
     --color-line: #d4d4d4 !important;
     --color-line-strong: #bbb !important;
+    --color-mark: #0A5A4D !important;
+    --color-mark-off: #bbb !important;
+    --color-amber-mark: #9A5F06 !important;
   }
   html, body { background: #fff; color: #111; }
   body::before, .bg-grid, .topnav, .foot-note, .skip-link, [data-print="hide"] { display: none !important; }

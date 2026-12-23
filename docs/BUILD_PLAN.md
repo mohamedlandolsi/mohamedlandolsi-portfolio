@@ -138,3 +138,11 @@ Still open: the report grants no publication permission and has no confidentiali
 ## Phase 11: footer and small effects
 
 Built on 9 October 2026. The footer no longer says "Built with Next.js." Four interaction effects were added (press, page switch, palette switch, copy confirmation): ADR P-13, listed in the design-system skill's `tokens.md`.
+
+## Phases 12 to 16: December results and two smaller builds
+
+Done in December 2026. Planned and recorded in `docs/UPDATE_PLAN_2026-12.md`.
+
+## Phases 17 to 22: redesign with 3D models and charts
+
+Started on 23 December 2026. The plan, what each phase has to pass, and the state are in `docs/REDESIGN_PLAN_2026-12.md`.

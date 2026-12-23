@@ -1,4 +1,4 @@
-const MONTHS = [
+export const MONTHS = [
   "January",
   "February",
   "March",
@@ -50,6 +50,11 @@ const SMALL_NUMBERS = ["zero", "one", "two", "three", "four", "five", "six", "se
 /** 3 becomes "three". Counts under ten are written as words in running text; larger ones stay digits. */
 export function countWord(count: number): string {
   return SMALL_NUMBERS[count] ?? String(count);
+}
+
+/** "moved on to scoring" becomes "Moved on to scoring". */
+export function upperFirst(text: string): string {
+  return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
 /** "https://github.com/mohamedlandolsi" becomes "github.com/mohamedlandolsi". For links that must read on paper. */

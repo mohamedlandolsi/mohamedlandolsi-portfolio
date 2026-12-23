@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Prototypes and screenshots, with a bundled copy of three.js. Not part of the site.
+    "qa/**",
   ]),
 ]);
 

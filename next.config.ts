@@ -9,6 +9,9 @@ const nextConfig: NextConfig = {
   // The footer year is fixed at build time: the site is fully static.
   env: { BUILD_YEAR: String(new Date().getFullYear()) },
   cacheComponents: true,
+  // app/parts/page.dev.tsx shows every model and chart with its real data. It is a page under
+  // `next dev`, and in a build only with PARTS=1, so it never reaches the live site.
+  pageExtensions: ["tsx", "ts", "jsx", "js", ...(process.env.NODE_ENV === "development" || process.env.PARTS === "1" ? ["dev.tsx"] : [])],
   // The old site served its own copy of the CV at this path, and it is linked from old
   // applications. It now points at the hosted PDF. Temporary, because that address may change.
   async redirects() {

@@ -139,6 +139,7 @@
     "value": "1.0",
     "label": "Clay credit per enriched account, with one structured AI call instead of three (was 2.8)",
     "inline": "one structured AI call per account at 1.0 credit, down from 2.8",
+    "data": { "now": 1.0, "before": 2.8 },
     "source": "clay_ops C0 and C1 rows, Clay History",
     "date": "2026-10-14",
     "status": "verified"
@@ -607,6 +608,7 @@
     "value": "3 of 59",
     "label": "sends got a positive reply, all to drafts the Claude agent wrote (2 agencies, 1 gig post); 0 from 39 sends to startups",
     "inline": "3 positive replies from 59 sends, all to drafts the Claude agent wrote (2 agencies and 1 gig post), and 0 from the 39 sends to startups",
+    "data": { "replies": 3, "sends": 59, "startup_replies": 0, "startup_sends": 39 },
     "source": "Neon outreach_replies and v_outreach_reply_stats (replies logged 2026-12-16 from Gmail and LinkedIn message notifications)",
     "date": "2026-12-16",
     "status": "verified"
@@ -616,6 +618,7 @@
     "value": "11 of 67",
     "label": "engine drafts approved after review (97 written, 30 superseded); sample list 18 of 19; other agent drafts 30 of 44",
     "inline": "11 of 67 reviewed engine drafts approved (97 written, 30 superseded), against 18 of 19 sample-list drafts and 30 of 44 other agent drafts",
+    "data": { "engine_approved": 11, "engine_reviewed": 67, "sample_approved": 18, "sample_reviewed": 19, "other_approved": 30, "other_reviewed": 44 },
     "source": "Neon outreach_queue by llm_provider and angle",
     "date": "2026-12-16",
     "status": "verified"
@@ -625,6 +628,7 @@
     "value": "3 of 30",
     "label": "other agent drafts got a positive reply; sample list 0 of 18; engine drafts 0 of 11 (1 out-of-office reply)",
     "inline": "0 replies from 18 sample-list sends, 0 from 11 engine sends (1 out-of-office reply) and 3 positive replies from 30 other agent sends",
+    "data": { "engine_replies": 0, "engine_sends": 11, "sample_replies": 0, "sample_sends": 18, "other_replies": 3, "other_sends": 30 },
     "source": "Neon v_outreach_reply_stats",
     "date": "2026-12-16",
     "status": "verified"
@@ -643,6 +647,7 @@
     "value": "13",
     "label": "Claude lead digest runs (70 calls, 0 errors)",
     "inline": "13 runs and 70 calls: 63 inserted, 6 jobs routed, 1 rejected and 0 errors, with 44 accounts from the agent",
+    "data": { "runs": 13, "calls": 70, "inserted": 63, "routed": 6, "rejected": 1, "errors": 0 },
     "source": "Neon v_agent_ingest_runs (first call 2026-11-18, last 2026-12-12) and accounts where source = claude_digest",
     "date": "2026-12-16",
     "status": "verified"
@@ -823,6 +828,7 @@
     "value": "98.0 vs 77.1",
     "label": "hiring signals, Tapline vs Apify: Tapline won",
     "inline": "a hiring-signal score of 98.0 for Tapline against 77.1 for Apify",
+    "data": { "tapline": 98.0, "apify": 77.1 },
     "source": "Neon v_bk_scorecard; Bake-off Report section 2",
     "date": "2026-12-16",
     "status": "verified"
@@ -832,6 +838,7 @@
     "value": "96.4 vs 81.1",
     "label": "company facts, Tapline vs Apify: Tapline won",
     "inline": "a company-facts score of 96.4 for Tapline against 81.1 for Apify",
+    "data": { "tapline": 96.4, "apify": 81.1 },
     "source": "Neon v_bk_scorecard",
     "date": "2026-12-16",
     "status": "verified"
@@ -841,6 +848,7 @@
     "value": "95.2",
     "label": "triggers: Tapline's LinkedIn company posts won; both news searches fell under the precision floor",
     "inline": "a trigger score of 95.2 for Tapline's LinkedIn company posts, with both news searches under the precision floor",
+    "data": { "tapline": 95.2 },
     "source": "Neon v_bk_scorecard",
     "date": "2026-12-16",
     "status": "verified"
@@ -850,6 +858,7 @@
     "value": "62.5 vs 91.3",
     "label": "decision maker, Tapline vs Apify: Apify won",
     "inline": "a decision-maker score of 91.3 for Apify against 62.5 for Tapline",
+    "data": { "tapline": 62.5, "apify": 91.3 },
     "source": "Neon v_bk_scorecard",
     "date": "2026-12-16",
     "status": "verified"
@@ -859,6 +868,7 @@
     "value": "50.7 vs 100",
     "label": "contact check, Tapline vs Apify: Apify won",
     "inline": "a contact-check score of 100 for Apify against 50.7 for Tapline",
+    "data": { "tapline": 50.7, "apify": 100 },
     "source": "Neon v_bk_scorecard",
     "date": "2026-12-16",
     "status": "verified"
@@ -1012,6 +1022,7 @@
     "value": "1,039 to 1,637",
     "label": "postings merged per run (36 completed runs)",
     "inline": "1,039 to 1,637 postings merged per run across 36 completed runs",
+    "data": { "smallest": 1039, "largest": 1637 },
     "source": "Neon jr_runs.funnel.merged, 2026-10-30 to 2026-12-16",
     "date": "2026-12-16",
     "status": "verified"
@@ -1021,6 +1032,7 @@
     "value": "123",
     "label": "matches in 36 runs",
     "inline": "123 matches in 36 runs, 16,835 postings stored and 16 config revisions",
+    "data": { "matches": 123, "runs": 36, "postings": 16835, "revisions": 16 },
     "source": "Neon jr_matches, jr_postings, jr_config_versions",
     "date": "2026-12-16",
     "status": "verified"
@@ -1039,6 +1051,7 @@
     "value": "4",
     "label": "platform parts: three services on one shared core library",
     "inline": "4 parts sharing one core library and one database",
+    "data": { "services": 3, "cores": 1, "databases": 1 },
     "source": "report p.52 to 54, p.65",
     "date": "2026",
     "status": "verified"
@@ -1057,6 +1070,7 @@
     "value": "6",
     "label": "LLM routes across 4 providers",
     "inline": "6 model routes across 4 providers, skipping a provider at 95% of its daily quota",
+    "data": { "routes": 6, "providers": 4 },
     "source": "report p.67 to 68",
     "date": "2026",
     "status": "verified"
@@ -1129,6 +1143,7 @@
     "value": "51",
     "label": "posts dropped before any paid step (29 no matching role, 14 duplicates, 8 excluded)",
     "inline": "51 of 100 posts dropped before any paid step",
+    "data": { "norole": 29, "duplicate": 14, "excluded": 8 },
     "source": "signal-machine README, last live run (n8n execution 637)",
     "date": "2026-11-09",
     "status": "verified"
@@ -1138,6 +1153,7 @@
     "value": "8",
     "label": "companies sent to a person as tier 1 (of 49 routed)",
     "inline": "8 of 49 routed companies sent to a person",
+    "data": { "person": 8, "routed": 49 },
     "source": "signal-machine README, last live run (n8n execution 637)",
     "date": "2026-11-09",
     "status": "verified"
@@ -1156,6 +1172,7 @@
     "value": "49",
     "label": "companies routed in the live run: 8 tier 1, 33 tier 2, 7 tier 3, 1 suppressed",
     "inline": "49 companies routed: 8 tier 1, 33 tier 2, 7 tier 3 and 1 suppressed",
+    "data": { "tier1": 8, "tier2": 33, "tier3": 7, "suppressed": 1 },
     "source": "signal-machine README, last live run (n8n execution 637)",
     "date": "2026-11-09",
     "status": "verified"
@@ -1165,6 +1182,7 @@
     "value": "38 of 49",
     "label": "companies went to a person in the first live run, before the tier 1 rule",
     "inline": "38 of 49 companies sent to a person in the first live run",
+    "data": { "person": 38, "routed": 49 },
     "source": "signal-machine README, decisions and what broke",
     "date": "2026-11-09",
     "status": "verified"
@@ -1228,6 +1246,7 @@
     "value": "29",
     "label": "tier A leads (44 B, 77 C); A from 35 points, B from 22",
     "inline": "29 tier A, 44 tier B and 77 tier C leads",
+    "data": { "A": 29, "B": 44, "C": 77 },
     "source": "take-home folder, clay_export_berlin_150.csv; build guide E2",
     "date": "2026-12-11",
     "status": "verified"

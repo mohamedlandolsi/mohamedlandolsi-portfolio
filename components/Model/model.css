@@ -1,0 +1,116 @@
+/* 3D models (ADR P-16). The page arrives with a picture of the model at rest and its labels in place.
+   When the 3D version is drawn, lib/three/view.ts sets [data-live] on .model and writes the place of
+   every label into --x, --y and --m. Until then these come from the still picture. */
+
+.model-figure { position: relative; container: model-figure / inline-size; }
+/* A model has the shape of its still picture, unless the page gives it another height. */
+.model { position: relative; container: model / size; width: 100%; aspect-ratio: var(--wide-ratio); }
+@container model-figure (max-width: 479.98px) { .model { aspect-ratio: var(--narrow-ratio); } }
+.model > canvas, .model-still { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.model > canvas { opacity: 0; transition: opacity 0.4s; }
+.model-still { object-fit: contain; transition: opacity 0.4s, visibility 0s 0.4s; }
+
+/* One picture per palette. The hidden one is never downloaded (loading="lazy"). */
+.model-stills[data-palette="light"], :root[data-theme="light"] .model-stills[data-palette="dark"] { display: none; }
+:root[data-theme="light"] .model-stills[data-palette="light"] { display: contents; }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .model-stills[data-palette="dark"] { display: none; }
+  :root:not([data-theme="dark"]) .model-stills[data-palette="light"] { display: contents; }
+}
+
+/* The area of the picture inside the box. The live model stays in it, and so do the labels: none of them
+   makes the page wider, not even in the moment a window gets smaller. The column of labels is a share of
+   its width, so it stands beside the model at every size: 156px or 104px of 480. */
+.model-fit {
+  --ratio: var(--wide-ratio);
+  --print: var(--wide-print);
+  --column: 32.5%;
+  position: absolute; inset: 0; margin: auto; container-type: size; overflow-x: clip;
+  width: min(100cqw, 100cqh * var(--ratio)); height: min(100cqh, 100cqw / var(--ratio));
+}
+.model-fit[data-slim] { --column: 21.67%; }
+/* No still picture yet, so no places either (only while a model is being made). */
+.model:not([data-live]) .model-fit[data-unplaced] { visibility: hidden; }
+
+/* Labels: HTML text at points of the model. */
+.model-label {
+  --still-x: var(--wide-x);
+  --still-y: var(--wide-y);
+  --still-m: var(--wide-m);
+  --from: var(--wide-from);
+  --x: var(--still-x);
+  --y: var(--still-y);
+  --m: var(--still-m);
+  position: absolute; top: 0; left: 0;
+  font-size: 0.875rem; line-height: 1.25; color: var(--color-dim);
+}
+.model-label b { display: block; font: 600 1rem/1.15 var(--font-display); color: var(--color-text); font-variant-numeric: tabular-nums; }
+.model-label[data-tone="pass"] b { color: var(--color-cyan); }
+.model-label[data-tone="human"] b { color: var(--color-amber); }
+
+.model-label[data-place="column"] { left: auto; right: 0; width: var(--column); text-wrap: balance; transform: translateY(calc(var(--y) - 50%)); }
+.model-label[data-place="column"] b { font-size: 1.5rem; line-height: 1.05; }
+.model-label[data-place="column"][data-big] { padding-bottom: 8px; }
+.model-label[data-place="column"][data-big] b { font-size: 2.125rem; }
+.model-fit[data-slim] .model-label[data-place="column"] b { font-size: 1.375rem; }
+
+/* Centred over their point, but never over the edge of the area. */
+.model-label[data-place="above"] {
+  width: max-content; white-space: nowrap; text-shadow: 0 0 5px var(--color-bg), 0 0 5px var(--color-bg), 0 0 2px var(--color-bg);
+  transform: translate(clamp(0px, var(--x) - 50%, 100cqw - 100%), calc(var(--y) - 100% - 6px));
+}
+
+/* Printed on a plate: one matrix lays the text into the scene. It grows and shrinks with the picture,
+   and is gone where it would be too small to read. The soft edge keeps it clear of the lines on the plate. */
+.model-label[data-place="plate"] {
+  overflow: clip; max-height: calc((100cqw - var(--from, 0px)) * 100); white-space: nowrap; color: var(--color-text);
+  text-shadow: 0 0 0.12em var(--color-plate), 0 0 0.12em var(--color-plate), 0 0 0.2em var(--color-plate), 0 0 0.2em var(--color-plate);
+  font: 500 var(--print)/1.3 var(--font-sans); transform-origin: 0 0; transform: translate(var(--x), var(--y)) matrix(var(--m)) translateY(-50%);
+}
+
+/* Thin lines from the labels of the column to their points. */
+.model-leads { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.model-leads path { fill: none; stroke: var(--color-text); stroke-opacity: 0.3; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.model:not([data-live]) .model-leads[data-live-leads] { display: none; }
+
+/* The live model takes over from the picture. */
+@media screen {
+  .model[data-live] > canvas { opacity: 1; }
+  .model[data-live] .model-still { opacity: 0; visibility: hidden; }
+  .model[data-live] .model-leads:not([data-live-leads]) { display: none; }
+}
+
+/* On a phone the model gets most of the width: the column has 122px or 104px of 320. Four labels beside a
+   small model need no lines. */
+.model [data-layout="narrow"] { display: none; }
+@container model (max-width: 479.98px) {
+  .model [data-layout="wide"] { display: none; }
+  .model [data-layout="narrow"] { display: block; }
+  .model-fit { --ratio: var(--narrow-ratio); --print: var(--narrow-print); --column: 38.13%; }
+  .model-fit[data-slim] { --column: 32.5%; }
+  .model-fit[data-slim] .model-leads { display: none; }
+  .model-label { --still-x: var(--narrow-x); --still-y: var(--narrow-y); --still-m: var(--narrow-m); --from: var(--narrow-from); font-size: 0.8125rem; }
+  .model-label[data-place="column"] b { font-size: 1.25rem; }
+  .model-label[data-place="column"][data-big] b { font-size: 1.625rem; }
+}
+
+.model-note { display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 0.9375rem; line-height: 1.45; color: var(--color-dim); }
+.model-note span { max-width: 32rem; text-wrap: pretty; }
+.model-button {
+  flex: none; min-height: 40px; padding: 0 14px; border: 1px solid var(--color-line-strong); border-radius: var(--radius);
+  background: color-mix(in srgb, var(--color-bg) 70%, transparent); color: var(--color-dim);
+  font: 500 0.875rem/1.2 var(--font-sans); cursor: pointer; transition: border-color 0.15s ease, color 0.15s ease;
+}
+.model-button:hover:not(:disabled) { border-color: var(--color-text); color: var(--color-text); }
+.model-button:disabled { cursor: progress; }
+.model-show { position: absolute; right: 0; bottom: 0; }
+/* The button keeps its place while there is nothing to run again yet. */
+.model-replay:not([data-ready]) { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { .model-replay { display: none; } }
+
+/* On paper: the light picture, with the labels in their places on it. */
+@media print {
+  .model > canvas, .model-button, .model-stills[data-palette="dark"], .model-leads[data-live-leads] { display: none !important; }
+  .model-stills[data-palette="light"] { display: contents !important; }
+  .model-label { --x: var(--still-x) !important; --y: var(--still-y) !important; --m: var(--still-m) !important; visibility: visible !important; }
+}

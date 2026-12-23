@@ -1,11 +1,13 @@
 ---
 name: design-system
-description: The visual system for mohamedlandolsi.tech (dark console style, Space Grotesk / IBM Plex Sans / IBM Plex Mono, cyan and amber, panels, the hero sieve). Use before any UI, layout, styling, typography, color or motion work, and before creating or editing any component or page.
+description: The visual system for mohamedlandolsi.tech (dark console style, Space Grotesk / IBM Plex Sans / IBM Plex Mono, cyan and amber, 3D models and charts drawn from real data). Use before any UI, layout, styling, typography, color or motion work, and before creating or editing any component or page.
 ---
 
 # Design system: engineering console
 
-The site looks like a quiet engineering console: a dark navy page with a faint grid and soft ambient light, bordered panels, mono labels, and two accents with fixed jobs. Cyan is data and links. Amber is status and human judgment (availability, the "My review" step). A light palette exists for readers whose system asks for it, and a toggle switches it for the visit. The memorable element is still the hero sieve: one real run of the GTM Engine.
+The site looks like a quiet engineering console: a dark navy page with a faint grid and soft ambient light, and two accents with fixed jobs. Cyan is data and links. Amber is status and human judgment (availability, the "My review" step). A light palette exists for readers whose system asks for it, and a toggle switches it for the visit.
+
+What people remember are the models: real runs and real workflows, drawn in 3D from their own data. **3D where the data has volume, flat where people read** (ADR P-16).
 
 This style comes from a reference page Mohamed supplied (ADR P-10 in `docs/ADR.md`). It replaced the earlier two-ink risograph system.
 
@@ -14,23 +16,39 @@ Read the reference that matches the task:
 | Task | Read |
 |---|---|
 | Colors, type, spacing, components, `globals.css` | `tokens.md` |
-| Building the hero sieve or any data diagram | `sieve.md` |
+| A 3D model, a chart or any other diagram | `models.md` |
 | Before finishing any page | `anti-patterns.md` |
+
+## Two layouts until phase 21
+
+The site is rebuilt page by page (`docs/REDESIGN_PLAN_2026-12.md`, ADR P-18). A page has one of these two layouts, never parts of both:
+
+| | Not rebuilt yet (P-10, P-15) | Rebuilt (P-18) |
+|---|---|---|
+| Pages | Every live page | None yet. Home is the first, in phase 18 |
+| Width | `.shell`: 920px | `.shell` with `.shell-wide`: 1240px |
+| Labels, table heads, buttons | Plex Mono. Tags and kickers are uppercased by CSS | Plex Sans, sentence case. Mono only for IDs and code |
+| Section head | Title left, mono tag right (`.sec-head`, `.sec-tag`) | A larger title, no tag |
+| Panels | Around instruments: the run, diagrams, decisions, spec grids | Only around things that open or hold input. Models and charts stand on the page |
+| Hero | The name, then the role in grey | The headline, at the size the name had |
+
+Update this table in the commit that rebuilds a page.
 
 ## The rules that matter most
 
-1. **Two accents with jobs.** Cyan (`--color-cyan`): links, numbers, data, anything that passed a check. Amber (`--color-amber`): status (availability chip, period badges, section kickers in panels) and the human step (the "My review" mark, the review step in diagrams, focus outlines). No third accent, no gradients on text or buttons. The only gradients are the ambient light behind the page and the halftone dots of the sieve.
-2. **Three families, three jobs.** Space Grotesk for headings and numbers. IBM Plex Sans for running text. IBM Plex Mono for labels, tags, navigation, chips, buttons and metadata. Never mono for paragraphs.
-3. **Panels for instruments, hairlines for text (ADR P-15).** Instruments sit in panels: the run, diagrams, decisions, spec grids (`--color-panel` fill, 1px `--color-line-strong` border, 3px radius; related cells share one panel separated by 1px lines). Editorial content (the Work entries, case study results) sits on hairlines, with no box around it and never a box inside a box. No shadows or glows except the soft amber glow on status elements.
-4. **Section scaffold.** Each home section: `.section` (72px block padding, 1px bottom line), a `.sec-head` with the title (Space Grotesk 600) left and a mono uppercase tag right. Width: `.shell`, 920px max with 28px gutters.
-5. **Sentence case in the source.** Mono tags, kickers and the hero eyebrow are uppercased by CSS (`text-transform`), never typed in capitals. Headings, buttons and copy stay sentence case.
-6. **Motion is small and optional.** The sieve plays once on load. The pulsing status dot, the soft glow on the availability chip and period badges, 1 to 2px lifts on hover, a CSS-only scroll reveal (`.reveal`, scroll-driven animation, visible without JS) and four short interaction effects (press, page switch, palette switch, copy confirmation; see `tokens.md`) are the only other motion. Everything stops under `prefers-reduced-motion`.
-7. **Numbers are data.** Metrics use Space Grotesk 700 in cyan over a short top hairline, with a sans label under them; in a row, numbers share one line and labels the next (subgrid), however a range wraps. Every number still comes from a claim ID (content-guard).
-8. **Quality floor.** Responsive from 360px, visible amber focus outline, AA contrast in both palettes (the faint grey and the light-mode accents are tuned for 4.5:1, see `tokens.md`), links inside running text underlined, no-JS readable.
+1. **Two accents with jobs.** Cyan (`--color-cyan`): links, numbers, data, anything that passed a check. Amber (`--color-amber`): status (availability chip, section kickers in panels) and the human step (the "My review" mark, the review step in diagrams, focus outlines). Filled shapes in charts take the mark colors (`--color-mark`, `--color-mark-off`, `--color-amber-mark`). No third accent, no gradients on text or buttons.
+2. **Three families, three jobs.** Space Grotesk for headings and numbers. IBM Plex Sans for running text. IBM Plex Mono for IDs and code, and for labels where the page is not rebuilt yet. Never mono for paragraphs.
+3. **A model or a chart is its data.** Every object in a model stands for one thing: a cube is a company, a pin is a lead. A model without data behind it is decoration and does not ship. Labels and numbers are HTML text, never part of the picture.
+4. **Width goes to pictures.** Running text stays at most 68 characters a line, on the wide shell too.
+5. **Hairlines for text, panels for things that open.** Editorial content (the Work entries, case study results) sits on hairlines, with no box around it and never a box inside a box. A panel is `--color-panel` with a 1px `--color-line-strong` border and a 3px radius; related cells share one panel, separated by 1px lines. No shadows or glows except the soft amber glow on status elements and on the review ring of the sieve.
+6. **Sentence case in the source.** Where a tag shows in capitals, CSS does it (`text-transform`). Headings, buttons and copy stay sentence case.
+7. **Motion is small and optional.** A model plays once, for under five seconds, when it is first seen, then rests. Scrolling is never taken over. The rest is listed in `tokens.md`: the pulsing status dot, the soft glow on status elements, 1 to 2px lifts on hover, a CSS-only scroll reveal (`.reveal`, visible without JS) and four short interaction effects. Everything stops under `prefers-reduced-motion`.
+8. **Numbers are data.** Metrics use Space Grotesk 700 in cyan over a short top hairline, with a sans label under them; in a row, numbers share one line and labels the next (subgrid), however a range wraps. Every number comes from a claim ID (content-guard), in charts and models through the claim's `data`.
+9. **Quality floor.** Responsive from 360px, visible amber focus outline, AA contrast in both palettes (the faint grey and the light-mode accents are tuned for 4.5:1, see `tokens.md`), links inside running text underlined, readable without JavaScript and without WebGL.
 
 ## Before you write code for a page
 
-State in a few lines: the sections, the components, the content files used, where amber appears and why (status or a human step), and whether anything moves.
+State in a few lines: which of the two layouts the page has, the sections, the components, the content files used, which model or chart carries which section, where amber appears and why (status or a human step), and what moves.
 
 ## After you build
 

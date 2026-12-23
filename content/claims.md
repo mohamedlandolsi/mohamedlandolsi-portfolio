@@ -4,6 +4,8 @@ Every number or factual claim shown on the site must have a row here. Components
 
 Status values: `verified` (checked against a primary record), `self-reported` (Mohamed's statement, no record attached), `target` (a design goal, never present it as a result).
 
+A claim that a chart or a 3D model draws has its numbers a second time in `claims.json`, by name, in the field `data`. Each of them has to stand in the text of the claim: `npm run check:content` compares the two.
+
 ## Personal GTM Engine
 
 | ID | Claim | Value | Source | Date | Status |

@@ -160,6 +160,8 @@ export interface Claim {
   value: string;
   label: string;
   inline: string;
+  /** The numbers of the claim by name, for charts and models. Each one also stands in its text. */
+  data?: Record<string, number>;
   source: string;
   date: string;
   status: ClaimStatus;
@@ -226,6 +228,21 @@ export function getClaim(id: string): Claim {
   const claim = claimsById.get(id);
   if (!claim) throw new Error(`Unknown claim "${id}" (content/claims.json)`);
   return claim;
+}
+
+/** Numbers of a claim by name, for a chart or a model. An unknown name fails the build. */
+export function getClaimData<Name extends string>(id: string, ...names: Name[]): Record<Name, number> {
+  const { data = {} } = getClaim(id);
+  const missing = names.filter((name) => data[name] === undefined);
+  if (missing.length > 0) throw new Error(`Claim "${id}" has no data for "${missing.join('", "')}" (content/claims.json)`);
+  return Object.fromEntries(names.map((name) => [name, data[name]])) as Record<Name, number>;
+}
+
+/** The value of a claim that is one plain number ("377", "1,039"). Anything else fails the build. */
+export function getClaimNumber(id: string): number {
+  const { value } = getClaim(id);
+  if (!/^\d[\d,]*(\.\d+)?$/.test(value)) throw new Error(`Claim "${id}" is not one number but "${value}" (content/claims.json)`);
+  return Number(value.replaceAll(",", ""));
 }
 
 /** The short label a project gives a claim in its metrics, or the claim's own label. */

@@ -14,10 +14,16 @@ The source of truth is `app/globals.css` (Tailwind v4, CSS-first `@theme`). This
 | `--color-faint` | `#838DA1` | `#585F6E` | Tags, labels under numbers, footnote, the sieve's source field |
 | `--color-cyan` | `#6FE3C9` | `#0A6A5B` | Links, numbers, data, passed companies |
 | `--color-amber` | `#FFB300` | `#865108` | Status, kickers, period badges, the human review step, focus outline |
+| `--color-mark` | `#52D3B6` | `#0F8F79` | Filled shapes in charts: passed |
+| `--color-mark-off` | `#46526C` | `#B4B8B2` | Filled shapes in charts: did not pass |
+| `--color-amber-mark` | `#FFB300` | `#B87400` | Filled shapes in charts: my review |
+| `--color-plate` | `#29354E` | `#ECEEE5` | The soft edge behind names printed on a plate of a 3D model |
 | `--color-line` | text at 10% | text at 10% | Section rules, rows inside panels, the background grid |
 | `--color-line-strong` | text at 18% | text at 18% | Panel borders, cell separators |
 
 Contrast notes: the reference page used `#5E6779` / `#767E8F` for faint text and `#B8730A` / `#0E7C6B` for light-mode amber and cyan. Those fail 4.5:1 for small text, so the values above are the same hues moved just far enough to pass on `bg`, `panel` and `panel-2` (dark faint was `#7C869B` until phase 7, when an axe sweep found it at 4.23:1 on `panel-2` under the spec labels). Check any new pairing before using it.
+
+Mark colors are for shapes, never for text. Color-blind readers can tell the three apart in both palettes (checked with the validator of the `dataviz` skill). `--color-mark-off` is quiet on purpose, 2.4:1 against the page in dark and 1.7:1 in light, so the number or name it stands for is always written next to it. The 3D scenes use the same three hues (`lib/three/palettes.ts`).
 
 Older token names (`--color-paper`, `--color-ink`, `--color-ink-85`, `--color-ink-55`, `--color-ink-25`, `--color-ink-12`, `--color-marker`, `--color-overprint`) are aliases onto this palette, kept for the sieve. New code uses the names above.
 
@@ -31,7 +37,7 @@ Loaded in `app/layout.tsx` with `next/font/google` (self-hosted at build time):
 |---|---|---|---|
 | Space Grotesk | `--font-display` | 500, 600, 700 | Headings, numbers, the nav mark |
 | IBM Plex Sans | `--font-sans` | 400, 500, 600 | Running text (body default) |
-| IBM Plex Mono | `--font-mono` | 400, 500 | Labels, tags, nav links, chips, buttons, code |
+| IBM Plex Mono | `--font-mono` | 400, 500 | Labels, tags, nav links, chips, buttons, code. On rebuilt pages only IDs and code |
 
 | Class | Spec |
 |---|---|
@@ -52,7 +58,7 @@ Body text is 1rem with line-height 1.55. Paragraph width: `.measure` (64ch) or t
 
 | Token | Value |
 |---|---|
-| Content width | `.shell`: 920px max, `--page-margin` 28px (20px under 400px) |
+| Content width | `.shell`: 920px max, `--page-margin` 28px (20px under 400px). Rebuilt pages add `.shell-wide`: 1240px (ADR P-18) |
 | Sections | `.section`: 72px block padding (56px under 720px), 1px `--color-line` bottom rule; the last one adds `.section-last` |
 | Hero | `.hero`: 88px top, 76px bottom (64 / 52 on phones) |
 | Radius | `--radius` 3px everywhere; 50% only for the status dot and the review mark |
@@ -78,6 +84,8 @@ Body text is 1rem with line-height 1.55. Paragraph width: `.measure` (64ch) or t
 | Decision log | In `components/DecisionLog/decision-log.css`: `.decision-tools` (search and filters), `.tool-input`, `.seg` + `.seg-option` (radio inputs drawn as chips, the chosen one filled cyan like the current nav link), `.decision-group`, `.decision-list` (a `.cells` panel of `.decision-row` rows), `.decision-status` (amber status tag on a superseded row), `[data-current]` (the row a link pointed at), `.decision-empty` |
 | CV | `.cv-section` (label column and rows), `.cv-entry`, `.cv-entry-head`, `.cv-period`, `.cv-meta`, `.cv-points`, `.cv-stack`, `.cv-rows`; print rules in `app/cv/cv.css` |
 | Reveal | `.reveal` (scroll-driven, CSS only, off under reduced motion) |
+| 3D models | In `components/Model/model.css`: `.model` (the box, `[data-live]` once the live model shows), `.model-still`, `.model-label` with `data-place`, `.model-leads` (lines), `.model-note`, `.model-button`. See `models.md` |
+| Charts | In `components/charts/charts.css`: `.units`, `.unit-rows`, `.unit-key`, `.dots`, `.bars`, `.tool-grid`, `.timeline` |
 
 ## Motion
 
@@ -92,6 +100,7 @@ Body text is 1rem with line-height 1.55. Paragraph width: `.measure` (64ch) or t
 | Page switch | `.page-enter` (from `app/template.tsx`): 0.28 s fade and 6px rise each time a route opens |
 | Palette switch | 0.28 s cross-fade of the whole page (View Transitions, where supported); the icon that appears fades in from 0.8 scale over the same 0.28 s |
 | Copy e-mail | `.label-swap`: the two labels cross-fade in place; `.copy-button[data-copied]` takes a cyan outline for two seconds. No pop |
-| Sieve | Once on load, see `sieve.md` |
+| 3D model | Fades in over its still in 0.4 s, plays once when 30% of it is on screen, under 5 s, then rests. A mouse tilts it by a few degrees. See `models.md` |
+| Unit chart in the hero (until phase 18) | Once, when 25% of it is on screen. See `models.md` |
 
 `prefers-reduced-motion: reduce` turns all of it off, including the ambient light.

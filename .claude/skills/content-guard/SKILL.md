@@ -9,7 +9,7 @@ The site's credibility is the product. One inflated number undoes every honest o
 
 ## Facts
 
-1. Facts come only from `content/`. Numbers come only from `content/claims.json`, rendered through the `<Metric>` / `<MetricRow>` components by claim ID. Never type a number into a component or an MDX sentence directly.
+1. Facts come only from `content/`. Numbers come only from `content/claims.json`, rendered through the `<Metric>` / `<MetricRow>` components by claim ID. Charts and 3D models read them from the `data` of the claim (`getClaimData` in `lib/content.ts`). Never type a number into a component or an MDX sentence directly.
 2. A claim with `status: "target"` is a goal. Render it with the word "goal" or "target" in the sentence or label. Never as a result.
 3. A claim with `status: "self-reported"` is allowed but never in the hero or a metric row.
 4. If a page needs a fact that is not in `content/`, stop, add a `TODO` in the content file, and tell Mohamed what is missing. Do not fill it from memory, the old site or the old CV. `content/claims.md` lists old CV phrases that are known to be wrong.
@@ -44,12 +44,12 @@ Banned words and patterns: passionate, seamless, cutting-edge, leverage, unlock,
 - [ ] Every number on the page is rendered from a claim ID, and `npm run check:content` passes.
 - [ ] No `TODO` remains on the page (drafts with TODOs stay unlinked and `noindex`).
 - [ ] No banned word, no em dash, no arrow suffix.
-- [ ] Alt text describes what a diagram shows, in one or two sentences, from the reader's point of view.
+- [ ] Alt text describes what a diagram shows, in one or two sentences, from the reader's point of view. For a 3D model it also names every number on its labels, in up to four sentences.
 - [ ] Page title and meta description are specific to the page (no "Portfolio | Mohamed Landolsi" on every page).
 
-## `check:content` script (create in phase 1)
+## `check:content` script
 
-`scripts/check-content.mjs` should fail with a clear message when:
+`scripts/check-content.mjs` fails with a clear message when one of these rules is broken. The full list stands at the top of the script.
 
 1. Any file in `content/`, `app/` or `components/` contains U+2014 or U+2013.
 2. A claim ID used in MDX or JSON (`claim="X1"`, `claims="X1,X2"`, `"claim": "X1"`, `"claims": ["X1"]`) is missing from `content/claims.json`.
@@ -57,3 +57,5 @@ Banned words and patterns: passionate, seamless, cutting-edge, leverage, unlock,
 4. The sieve counts do not add up.
 5. A banned word from the list above appears in `content/` or in JSX text.
 6. A published case study (frontmatter `status: published`) still contains `TODO`.
+7. A number in the `data` of a claim does not stand in the text of that claim.
+8. A file in `content/workflows/` does not fit together, or holds more of an n8n export than names, types and places.

@@ -9,6 +9,8 @@ Case studies live in `content/case-studies/<slug>.mdx` and render at `/work/<slu
 
 ## Page structure
 
+This is the structure of the pages as they are. Phases 19 and 20 of `docs/REDESIGN_PLAN_2026-12.md` replace it: a cover with the project's model, a choice of reading depth, a section list, and charts instead of number paragraphs. Do not add single parts of that to a page before its phase.
+
 1. Title (`.type-h1`) and the one-liner from `projects.json` (`.type-lead`).
 2. `<ProjectFacts slug>`: role, period, status, stack, links, as a spec grid under the title (the 920px console layout has no margin column). The page renders it; the tag in the MDX marks its place.
 3. **The problem**: one or two short paragraphs.
@@ -28,11 +30,13 @@ Case studies live in `content/case-studies/<slug>.mdx` and render at `/work/<slu
 | `MetricRow` | `claims` (comma-separated IDs) | 2 to 5 metrics in a row; 2 by 2 on mobile |
 | `Decision` | `id` | Collapsed: ID and title. Expanded: context, decision, trade-offs, and a link to `/decisions#<id>`. Uses `<details>` so it works without JS; animate height only on user action |
 | `Diagram` | `name`, `alt` | A drawing from `components/diagrams/<name>.tsx` (HTML and CSS, so text stays readable on a phone), wrapped in `<figure>` with the alt as the accessible name and a short visible caption |
-| `Sieve` | `project` | The hero sieve, final state only (no animation inside case studies) |
+| `Sieve` | `project` | The unit chart of the run, final state only (no animation inside case studies) |
 | `Screenshot` | `project`, `id` | A redacted screenshot from the project's `screenshots` list in `projects.json` (file under `public/screenshots/`, alt text, caption), in a panel with a link to the full-size file. Place it beside the text it supports. Cover every prospect name with a solid block and crop browser chrome before the file enters `public/` (ADR P-12) |
 | `Links` | `slug` | Repo, Loom, and related decisions. Hide any link whose value starts with `TODO` |
 
 Register them in `mdx-components.tsx` (required by `@next/mdx` in the App Router).
+
+3D models (`components/Model/`) and charts (`components/charts/`) exist and are described in the `design-system` skill (`models.md`). They are not registered for MDX yet: that comes with the first rebuilt page.
 
 ## Diagrams to draw
 
@@ -43,7 +47,7 @@ Register them in `mdx-components.tsx` (required by `@next/mdx` in the App Router
 | `wavess-architecture` | `docs/reference/wavess/p69-069.png` (Figure 2.13). Redraw: Portal, Tropicc, Oceanss on top; Wavess-Core below; shared PostgreSQL, Redis, workers and LLM chain at the bottom. No client names |
 | `wavess-llm-router` | Report section 3.2.2 and Table 3.2 (the three routing paths), with `docs/reference/wavess/p78-078.png` (Figure 2.18). Fallbacks are listed as a set: the report does not give their order |
 
-Style: see the `design-system` skill (`sieve.md`, last section).
+Style: see the `design-system` skill (`models.md`, last section).
 
 ## Publishing
 
