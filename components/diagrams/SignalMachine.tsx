@@ -1,22 +1,20 @@
 import { Flow } from "./Flow";
 
 // Redrawn from the signal-machine README ("How it works" flowchart and steps).
-export const caption = "Cheap checks first, a rule-based score, and one destination per company.";
-
 export function SignalMachine() {
   return (
     <Flow
       steps={[
-        { title: "Collect job posts", writes: "raw posts" },
-        { title: "Volume check" },
-        { title: "Normalize" },
-        { title: "Free checks", writes: "drops with a reason" },
-        { title: "Score and merge", writes: "one row per company" },
-        { title: "Route", writes: "four sheet tabs" },
+        { title: "Collect", body: "Two job searches, the past week." },
+        { title: "Volume check", body: "An empty search stops the run." },
+        { title: "Normalize", body: "Every post in one format." },
+        { title: "Free checks", body: "A drop keeps its reason." },
+        { title: "Score", body: "One row per company." },
+        { title: "Route", body: "One of four sheet tabs." },
         {
-          title: "Tier 1 reaches a person",
-          body: "A Slack alert with the score breakdown. Nothing is sent automatically.",
-          human: true,
+          title: "To a person",
+          body: "Tier 1 only: a Slack alert with the score breakdown. Nothing is sent automatically.",
+          tone: "human",
         },
       ]}
       base={{

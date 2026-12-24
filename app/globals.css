@@ -194,7 +194,7 @@
   .nav-links a:hover { color: var(--color-text); text-decoration: none; transform: translateY(-1px); }
   .nav-links a[aria-current="page"] { color: var(--color-bg); background: var(--color-cyan); }
   /* Press: whatever lifts on hover dips while it is held down. */
-  :is(.button, .project-link-btn, .theme-toggle, .nav-links a):active { transform: scale(0.98); transition-duration: 0.06s; }
+  :is(.button, .theme-toggle, .nav-links a):active { transform: scale(0.98); transition-duration: 0.06s; }
   /* Narrow phones: the links take a second row so all four stay visible. */
   @media (max-width: 479px) {
     .nav-inner { flex-wrap: wrap; height: auto; padding-block: 10px 6px; row-gap: 4px; }
@@ -253,27 +253,10 @@
   /* Panels: one surface, hairline borders. */
   .panel { border: 1px solid var(--color-line-strong); border-radius: var(--radius); background: var(--color-panel); }
 
-  /* Cells separated by 1px lines: number strips, spec grids, matrices. */
+  /* Cells separated by 1px lines. */
   .cells { display: grid; gap: 1px; overflow: hidden; border: 1px solid var(--color-line-strong); border-radius: var(--radius); background: var(--color-line-strong); }
   .cell { background: var(--color-panel); }
-  /* A single number in a panel (Metric block). Rows of numbers live in Fact/fact.css and mdx/metric-row.css. */
-  .proof-item { padding: 16px 18px; transition: transform 0.25s ease, background-color 0.25s ease; }
-  .proof-item:hover { background: var(--color-panel-2); }
-  .proof-num { display: block; font-family: var(--font-display); font-weight: 700; font-size: 1.6rem; line-height: 1.1; color: var(--color-cyan); text-wrap: balance; }
-  .proof-label { display: block; margin-top: 6px; font-family: var(--font-mono); font-size: 0.72rem; line-height: 1.4; letter-spacing: 0.03em; color: var(--color-faint); }
-  .spec-grid { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin-top: 14px; }
-  .spec-cell { padding: 18px 20px; background: var(--color-panel-2); }
   .spec-label { margin-bottom: 8px; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-faint); }
-  .spec-value { font-size: 0.92rem; color: var(--color-text); }
-  .project-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 24px; }
-  .project-link-btn {
-    display: inline-flex; align-items: center; gap: 7px; padding: 8px 16px; border-radius: var(--radius);
-    border: 1px solid var(--color-cyan); font-family: var(--font-mono); font-size: 0.82rem; color: var(--color-cyan);
-    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
-  }
-  .project-link-btn:hover { text-decoration: none; background: var(--color-cyan); color: var(--color-bg); transform: translateY(-1px); }
-  /* "466 to 617": the joining word stays small. */
-  .metric-word { font-family: var(--font-mono); font-size: 0.5em; font-weight: 400; color: var(--color-faint); }
 
   /* Buttons */
   .button-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 28px; }
@@ -313,12 +296,10 @@
   [data-tip-host]:is(:hover, :focus-visible) .tip { display: block; }
   .shell-wide .tip { font: 400 0.875rem/1.45 var(--font-sans); }
 
-  /* A number with a source: dotted, highlighted when the reader is on it. */
   /* A number from the ledger inside a sentence: the paragraph's own colour and a faint dotted
      underline, so a long claim does not read as a link. Hover or focus shows the source. */
   .metric-inline { text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: 0.25em; text-decoration-color: color-mix(in srgb, var(--color-faint) 70%, transparent); color: inherit; }
   .metric-inline:is(:hover, :focus-visible) { color: var(--color-cyan); }
-  .metric-block { outline-offset: 6px; }
 
   /* Decisions: collapsible panels, like the reference's artifacts. */
   .decision { margin-top: 12px; border: 1px solid var(--color-line-strong); border-radius: var(--radius); background: var(--color-panel); interpolate-size: allow-keywords; transition: border-color 0.2s ease; }
@@ -362,7 +343,7 @@
      Its own rule: a browser that does not know the selector must not drop the one above. */
   .decision::details-content { transition: none !important; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
-  :is(.button, .project-link-btn, .theme-toggle, .nav-links a):active, .seg-option:active span { transform: none; }
+  :is(.button, .theme-toggle, .nav-links a):active, .seg-option:active span { transform: none; }
   body::before { display: none; }
 }
 

@@ -5,13 +5,27 @@ page_title: Wavess GTM platform: internship case study
 summary: A multi-tenant SaaS platform that connects market signals to LinkedIn content and GTM actions for small B2B teams. My end-of-studies internship.
 status: published
 published: 2026-10-08
-updated: 2026-10-08
+updated: 2026-12-24
 review_note: Mohamed confirmed his share of the work on 8 October 2026 (analysis, architecture and implementation of all four parts, reviewed by the team). No client names, no product screenshots.
 ---
 
-<ProjectFacts slug="wavess" />
+<Part id="in-short" name="In short" title="In short" from="1">
 
-## The problem
+<Numbers
+  rows={[
+    { claim: "W1", label: "B2B clients in Germany, the UK and the Czech Republic" },
+    { claim: "W3", label: "requirements traced to user stories" },
+    { claim: "W8", label: "of the content service refactored or rebuilt" },
+  ]}
+/>
+
+<Brief
+  problem="Market intelligence and content live in different tools. Teams carry insights from one to the other by hand, so signals rarely become timely action."
+  built="A sign-in portal, a LinkedIn content service and a GTM intelligence engine. I did the analysis, the architecture and the code, under the CEO's supervision and with code review from the team."
+  happened="The content service and the GTM engine were in production use while I worked on them. One planned feature was cut so the GTM engine could ship."
+/>
+
+<Full id="the-problem" title="The problem, in full">
 
 Wavess is a Berlin B2B SaaS startup. Its customers are small B2B companies in Germany, the UK and the Czech Republic that want market signals to turn into LinkedIn content and sales actions.
 
@@ -19,43 +33,125 @@ The gap it works on: market intelligence and content execution live in different
 
 When I joined for my six-month end-of-studies internship there was one product, the content service, and only its basic post creation worked.
 
-## What I built
+<ProjectSetup slug="wavess" />
 
-Three product services on one shared library, one database and one set of background workers. I did the analysis, the architecture and the implementation, under the CEO's supervision and with code review from the team.
+</Full>
+
+</Part>
+
+<Part id="how-it-works" name="How it works" title="One library holds what all three services need" text="Each service still has its own schema and its own deployment." from="1">
 
 <Diagram name="wavess-architecture" alt="Three product services, Portal for identity and workspaces, Tropicc for LinkedIn content, and Oceanss for GTM intelligence, all depend on a shared core library that handles token verification, tenant resolution, access gating and LLM routing. They share one PostgreSQL database with a schema per service, a Redis queue and background workers." />
 
-The specification came first: <Metric claim="W3" inline />. I modelled the content and GTM flows as use cases and BPMN processes, and scored the priority of every requirement for the CEO to review. Delivery then ran in <Metric claim="W7" inline />, in three phases.
+<BuiltWith slug="wavess" />
 
-1. **Rebuild the content service (Tropicc).** It was partly working when I joined, and <Metric claim="W8" inline />: the content feed, organization settings, the generation pipeline and the LinkedIn integration. It writes posts in each client's brand voice, grounds product posts in the client's own documents, predicts engagement before publishing and schedules across timezones. A person approves every draft before it is scheduled.
+<Full id="what-i-built" title="What I built">
+
+Three product services on one shared library, one database and one set of background workers. I did the analysis, the architecture and the implementation, under the CEO's supervision and with code review from the team.
+
+Every request passes <Metric claim="W10" /> before it reaches business logic. Every model call goes through one router.
+
+</Full>
+
+</Part>
+
+<Part id="access" name="Access" title="Every request passes {W10} checks first" text="The checks live in the shared library that all three services import.">
+
+<Diagram name="wavess-access" alt="Five checks in a row, then the business logic. The token is verified, the caller is matched to an organization, the organization's access to the product is checked, then the user's own access, and a route guard checks the role." />
+
+</Part>
+
+<Part id="router" name="LLM router" title="One router for every LLM call" text="It routes by task type and estimated size, and skips a provider before its daily quota runs out.">
+
+<Diagram name="wavess-llm-router" alt="One router in the shared library serves all three services and has three paths. Short classification tasks start on Cerebras and fall back to Groq Fast. Requests with a long input start on Gemini Flash-Lite and fall back to Groq Scout or Gemini Flash. All other requests start on Groq Scout and fall back to Groq Fast or Gemini Flash-Lite. NVIDIA NIM is the last resort on every path. Daily usage per provider is counted in Redis." />
+
+<Full>
+
+### Quotas
+
+Only successful calls count against a quota. The design goal was <Metric claim="W5" />. That is a target from the requirements, and the report does not measure it.
+
+</Full>
+
+</Part>
+
+<Part id="specification" name="Specification" title="{W3} requirements before the build" text="A two-way matrix links them to {W3.stories} user stories. I scored their priority, and the CEO reviewed the scores." from="3">
+
+<Counts
+  claim="W3"
+  rows={[
+    { data: "functional", label: "functional" },
+    { data: "nonfunctional", label: "non-functional" },
+  ]}
+/>
+
+</Part>
+
+<Part id="delivery" name="Delivery" title="From one partly working product to three services in {W7} sprints" text="The work ran in three phases. At the start, only basic post creation worked.">
+
+<Rows
+  room="last"
+  heads={["Phase", "Part", "What came out"]}
+  rows={[
+    ["Rebuild", "The content service, Tropicc", "Posts in each client's voice, approved by a person before they are scheduled"],
+    ["Extract", "The shared core and the Portal", "One library in place of duplicated code, and one place to sign up and get access"],
+    ["Build", "The GTM engine, Oceanss", "Signals, unusual activity, account scores and a dashboard per client goal"],
+  ]}
+/>
+
+<Full>
+
+### How it was delivered
+
+The specification came first: <Metric claim="W3" />. I modelled the content and GTM flows as use cases and BPMN processes, and scored the priority of every requirement for the CEO to review. Delivery then ran in <Metric claim="W7" />, in three phases.
+
+1. **Rebuild the content service (Tropicc).** It was partly working when I joined, and <Metric claim="W8" />: the content feed, organization settings, the generation pipeline and the LinkedIn integration. It writes posts in each client's brand voice, grounds product posts in the client's own documents, predicts engagement before publishing and schedules across timezones. A person approves every draft before it is scheduled.
 2. **Extract the shared core and build the Portal.** Authentication, tenant handling and shared utilities had ended up duplicated or scattered. I moved them into one Python library that every service imports, and built the Portal as the one place where people sign up, organizations are created and product access is decided.
 3. **Build the GTM intelligence engine (Oceanss).** It collects hiring, media, feedback and financial signals, flags unusual activity against each company's own baseline, scores accounts by hiring intent and gives each client a dashboard built around the goal they chose.
 
-Every request passes <Metric claim="W10" inline /> before it reaches business logic. Every model call goes through one router.
+</Full>
 
-<Diagram name="wavess-llm-router" alt="One router in the shared library serves all three services and has three paths. General requests start on Groq Scout and fall back to Groq Fast or Gemini Flash-Lite. Short classification tasks start on Cerebras and fall back to Groq Fast. Requests with a long input start on Gemini Flash-Lite and fall back to Groq Scout or Gemini Flash. NVIDIA NIM is the last resort on every path. Daily usage per provider is counted in Redis." />
+</Part>
 
-Only successful calls count against a quota. The design goal was <Metric claim="W5" inline />. That is a target from the requirements, and the report does not measure it.
+<Part id="what-broke-and-what-i-changed" name="What broke" title="What broke, and what I changed">
 
-## Decisions that mattered
+<Stories>
 
-I proposed these and the CEO reviewed them. My report records the alternatives and the reasons for each.
+<Story name="Onboarding trusted the model too early" fix="What the model reads is a draft now, until the user confirms it." first>
 
-<Decision id="ADR-WV-01" />
+The Portal fills a new organization's profile from its website with an LLM, and the flow had to be revised once I saw what extracted profiles looked like in real use. The version that shipped stores the extraction as a draft. The user corrects and confirms it, and only then does it become the organization's record. Running the extraction again later shows a difference per field, and the user picks each change.
+
+</Story>
+
+<Story name="User keywords polluted competitor scans" fix="Competitor scans build their queries from the model's analysis alone." first>
+
+The hiring scan builds its search queries from keywords. In competitor scans, keywords typed by users tended to pollute the results, so those scans now build their queries from the model's analysis alone. Customer-profile scans still merge the user's keywords in.
+
+</Story>
+
+<Story name="One feature was cut to ship another" fix="A competitor generator waited so the GTM engine could reach production." first>
+
+A competitor generation system for the content service was planned for the last phase. It was deferred so the GTM engine could reach production.
+
+</Story>
+
+</Stories>
+
+</Part>
+
+<Part id="decisions-that-mattered" name="Decisions" title="Decisions that mattered" text="I proposed these and the CEO reviewed them. My report records the alternatives and the reasons for each.">
+
+<Decision id="ADR-WV-01" open />
 <Decision id="ADR-WV-04" />
 <Decision id="ADR-WV-11" />
 
-## What broke, and what I changed
+</Part>
 
-**Onboarding trusted the model too early.** The Portal fills a new organization's profile from its website with an LLM, and the flow had to be revised once I saw what extracted profiles looked like in real use. The version that shipped stores the extraction as a draft. The user corrects and confirms it, and only then does it become the organization's record. Running the extraction again later shows a difference per field, and the user picks each change.
+<Part id="results" name="Results" title="Results" from="3">
 
-**User keywords polluted competitor scans.** The hiring scan builds its search queries from keywords. In competitor scans, keywords typed by users tended to pollute the results, so those scans now build their queries from the model's analysis alone. Customer-profile scans still merge the user's keywords in.
+<Numbers claims="W1,W2,W3,W4" />
 
-**One feature was cut to ship another.** A competitor generation system for the content service was planned for the last phase. It was deferred so the GTM engine could reach production.
-
-## Results
-
-<MetricRow claims="W1,W2,W3,W4" />
+<Full>
 
 Both products were in production use while I worked on them.
 
@@ -63,9 +159,15 @@ What these numbers do not show: the tests I wrote run against mocked providers, 
 
 The router, the quota tracking and the approval step before anything reaches a customer are the patterns I rebuilt on free tools in the [Personal GTM Engine](/work/personal-gtm-engine) and [Job Radar](/work/job-radar).
 
-## What I would do next
+</Full>
+
+</Part>
+
+<Part id="what-i-would-do-next" name="Next" title="What I would do next">
 
 - Load tests and tests against live APIs, so behavior with many tenants at once is measured, not assumed.
 - Let the two products talk: signals from the GTM engine should suggest topics in the content service. The platform was designed around that link, and it is not built yet.
+
+</Part>
 
 <Links slug="wavess" />

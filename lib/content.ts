@@ -91,10 +91,12 @@ export interface ProjectHome {
 export interface ProjectCover {
   /** The 3D model, by its name in components/Model/figures.ts. */
   model: string;
+  /** What it is and what it is for, where the line of the home page (`home.text`) is too short to say both. */
+  text?: string;
   /** The same model follows in the next part, so a phone does not show it twice. */
   wide_only?: boolean;
-  /** One fact next to role and period. Its number comes from the claim. */
-  fact?: { label: string; claim: string; text: string };
+  /** One fact next to role and period. A number in it comes from the claim. */
+  fact?: { label: string; claim?: string; text: string };
 }
 
 export interface SieveBin {

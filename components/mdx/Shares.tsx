@@ -34,7 +34,7 @@ export function Shares({ heads, rows, tones }: Props) {
           {rows.map(({ name, note, shares }) => (
             <tr key={name} role="row">
               <th role="rowheader" scope="row">
-                {name}
+                {fillClaims(name)}
                 {note && <small>{fillClaims(note)}</small>}
               </th>
               {shares.map(({ claim, part, all, tone }, index) => {

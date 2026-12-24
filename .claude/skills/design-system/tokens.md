@@ -54,7 +54,6 @@ Loaded in `app/layout.tsx` with `next/font/google` (self-hosted at build time):
 | `.thesis`, `.lead` | Plex Sans 1.04 to 1.08rem, `--color-dim` |
 | `.type-meta` | Plex Mono 0.78rem, `--color-dim` |
 | `.sec-tag`, `.spec-label`, `.eyebrow` | Plex Mono 0.72 to 0.78rem, 0.08em tracking, uppercased by CSS |
-| `.proof-num` | Space Grotesk 700, cyan, 1.6rem |
 | `.role-line` | Plex Mono, cyan |
 
 Body text is 1rem with line-height 1.55. Paragraph width: `.measure` (64ch) or the component's own `max-width` (56 to 66ch).
@@ -85,12 +84,13 @@ Body text is 1rem with line-height 1.55. Paragraph width: `.measure` (64ch) or t
 | Section head, pages not rebuilt | `.sec-head`, `.sec-title`, `.sec-tag`; under 480px the tag always sits on its own line below the title, so a font swap cannot move it |
 | Head of the 404 page | `.hero`, `.eyebrow` + `.dot` |
 | Panels | `.panel` |
-| Cell grids | `.cells` + `.cell`, with `.proof-item` / `.proof-num` / `.proof-label` and `.spec-grid` / `.spec-cell` / `.spec-label` / `.spec-value` |
-| Case study results | `components/mdx/metric-row.css` (`.metric-row`, `.metric-fig`) |
-| Buttons | `.button`, `.button-primary` (cyan fill, one per group), `.button-row`, `.project-link-btn`. In `.shell-wide` a button is 48px tall, in the text face, and has no fill unless it is the primary one |
+| Cell grids | `.cells` + `.cell`, with `.spec-label` for a label in a cell |
+| Walkthrough | `app/work/[slug]/walkthrough/walkthrough.css`: `.walkthrough`, `.hero-video`. The player is `components/mdx/Video.tsx` with `video.css` |
+| Buttons | `.button`, `.button-primary` (cyan fill, one per group), `.button-row`. In `.shell-wide` a button is 48px tall, in the text face, and has no fill unless it is the primary one |
 | Footer | `.foot-note` |
 | Tooltips | `[data-tip-host]` + `.tip` (CSS only; Escape handled by `components/TooltipDismiss`) |
-| Case study | In `components/CaseStudy/case.css`: `.case` (the page), `.case-cover`, `.case-bar` with `.case-times` (the three depths, radio inputs), `.case-list` (the parts), `.case-part`, `.case-full` (the full text), `.case-numbers`, `.case-brief`, `.case-map` (model and steps), `.case-stories`, `.case-gallery`, `.case-zoom` (the large picture), `.case-pairs` (a label and its text) |
+| Case study | In `components/CaseStudy/case.css`: `.case` (the page), `.case-cover`, `.case-bar` with `.case-times` (the three depths, radio inputs), `.case-list` (the parts), `.case-part`, `.case-full` (the full text), `.case-numbers`, `.case-brief`, `.case-map` (model and steps), `.case-stories`, `.case-gallery`, `.case-zoom` (the large picture), `.case-pairs` (a label and its text), `.case-table` (`<Rows>`, with `data-room`), `.case-links` (the buttons at the end) |
+| Drawings | In `components/diagrams/diagrams.css`: `.dg-steps` with `.dg-st` (a flow), `.dg-lanes` (several flows under each other), `.dg-layers` with `.dg-core` (layers), `.dg-shared` (what the steps share), `.draw` (the SVG drawings) |
 | Decisions | `.decision` (details/summary panel; a row on a hairline in a rebuilt case study), `.decision-id` (amber mono), `.decision-title` (cyan mono), `.decision-content` |
 | Decision log | In `components/DecisionLog/decision-log.css`: `.decision-tools` (search and filters), `.tool-input`, `.seg` + `.seg-option` (radio inputs drawn as chips, the chosen one filled cyan like the current nav link), `.decision-group`, `.decision-list` (a `.cells` panel of `.decision-row` rows), `.decision-status` (amber status tag on a superseded row), `[data-current]` (the row a link pointed at), `.decision-empty` |
 | CV | `.cv-section` (label column and rows), `.cv-entry`, `.cv-entry-head`, `.cv-period`, `.cv-meta`, `.cv-points`, `.cv-stack`, `.cv-rows`; print rules in `app/cv/cv.css` |

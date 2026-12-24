@@ -1,58 +1,44 @@
+import { Shared } from "./Flow";
+
 // Redrawn from the end-of-studies report (section 3.2.2 and Table 3.2, the routing strategy;
 // Figure 2.18, the fallback chain), via docs/reference/wavess-facts.md. The report gives each
-// provider's role on a path, not the order of the fallbacks, so the fallbacks are listed as a set.
-export const caption = "The router's three paths. Redrawn from my end-of-studies report.";
+// provider's role on a path, not the order of the fallbacks, so "or" stands between them.
+const LAST_RESORT = "NVIDIA NIM";
 
 const paths = [
-  { title: "General", when: "Every other request.", primary: "Groq Scout", fallback: ["Groq Fast", "Gemini Flash-Lite"] },
-  { title: "Classification", when: "Short classification tasks.", primary: "Cerebras", fallback: ["Groq Fast"] },
-  { title: "Long context", when: "Requests with a long input.", primary: "Gemini Flash-Lite", fallback: ["Groq Scout", "Gemini Flash"] },
+  { title: "Classification", when: "Short classification tasks.", models: ["Cerebras", "Groq Fast", LAST_RESORT] },
+  { title: "Long context", when: "Requests with a long input.", models: ["Gemini Flash‑Lite", "Groq Scout or Gemini Flash", LAST_RESORT] },
+  { title: "General", when: "Every other request.", models: ["Groq Scout", "Groq Fast or Gemini Flash‑Lite", LAST_RESORT] },
 ];
-
-const LAST_RESORT = "NVIDIA NIM";
 
 export function WavessLlmRouter() {
   return (
-    <div className="dg dg-layers">
-      <p className="dg-step dg-core">
-        <span className="dg-title">One router in Wavess-Core</span>
-        <span className="dg-body">
-          Every model call from Portal, Tropicc and Oceanss, routed by task type and estimated size.
-        </span>
-      </p>
-      <ul className="dg-paths">
-        {paths.map((path) => (
-          <li key={path.title} className="dg-step">
-            <span className="dg-title">{path.title}</span>
-            <span className="dg-body">{path.when}</span>
-            <ul className="dg-chain">
-              <li>
-                <span className="dg-role">Primary</span>
-                <span className="dg-model">{path.primary}</span>
+    <div className="dg dg-lanes">
+      <div className="dg-band">
+        <span />
+        <p className="dg-steps dg-note" data-across="">
+          <span>First</span> <span>Then</span> <span>Last resort</span>
+        </p>
+      </div>
+      {paths.map(({ title, when, models }) => (
+        <div key={title} className="dg-band">
+          <p>
+            <span className="dg-title">{title}</span> <span className="dg-note">{when}</span>
+          </p>
+          <ol className="dg-steps" data-across="">
+            {models.map((model) => (
+              <li key={model} className="dg-st">
+                <span className="dg-mark" aria-hidden="true" />
+                <span className="dg-title">{model}</span>
               </li>
-              <li>
-                <span className="dg-role">Fallback</span>
-                <span>
-                  {path.fallback.map((model, index) => (
-                    <span key={model} className="dg-model">
-                      {model}
-                      {index < path.fallback.length - 1 && ", "}
-                    </span>
-                  ))}
-                </span>
-              </li>
-              <li>
-                <span className="dg-role">Last resort</span>
-                <span className="dg-model">{LAST_RESORT}</span>
-              </li>
-            </ul>
-          </li>
-        ))}
-      </ul>
-      <p className="dg-base">
-        <span className="dg-title">Quota counters in Redis</span>
-        <span className="dg-body">One per provider per day. A provider close to its daily cap is skipped before it starts refusing calls.</span>
-      </p>
+            ))}
+          </ol>
+        </div>
+      ))}
+      <Shared
+        title="Quota counters in Redis"
+        body="One per provider per day. A provider close to its daily cap is skipped before it starts refusing calls."
+      />
     </div>
   );
 }

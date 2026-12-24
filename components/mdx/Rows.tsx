@@ -1,9 +1,16 @@
 import { fillClaims } from "@/lib/content";
 
+interface Props {
+  heads: string[];
+  rows: string[][];
+  /** Which column takes the room: the last one, or the same for all, and then two stay side by side on a phone. Otherwise the middle one. */
+  room?: "last" | "same";
+}
+
 /** A small table. On a phone every row stands on its own, and each cell says what it is. The roles keep it a table there (case.css). */
-export function Rows({ heads, rows }: { heads: string[]; rows: string[][] }) {
+export function Rows({ heads, rows, room }: Props) {
   return (
-    <table role="table" className="case-table case-figure">
+    <table role="table" className="case-table case-figure" data-room={room}>
       <thead role="rowgroup">
         <tr role="row">
           {heads.map((head) => (

@@ -275,6 +275,15 @@
         }
       ]
     },
+    "cover": {
+      "model": "radar",
+      "text": "Reads job postings for my own job search every day. Rules drop most of them and keep the reason, and an LLM checks the best of the rest.",
+      "fact": {
+        "label": "Schedule",
+        "claim": "J15",
+        "text": "run a day"
+      }
+    },
     "role": "Solo: design, build, deployment",
     "period": "September 2026 to present",
     "status": "Version 2 since 31 October 2026. n8n runs on my laptop and checks every 30 minutes from 07:00 to 22:30 Tunis time, with 1 scheduled run a day. Neon Postgres is the source of truth, and the review console is on Vercel.",
@@ -353,6 +362,15 @@
         }
       ]
     },
+    "cover": {
+      "model": "platform",
+      "text": "Turns market signals into LinkedIn content and GTM actions for small B2B teams. Three services stand on one shared library.",
+      "fact": {
+        "label": "Delivered in",
+        "claim": "W7",
+        "text": "sprints"
+      }
+    },
     "role": "Software engineering intern: analysis, architecture, full-stack build",
     "period": "December 2025 to May 2026",
     "status": "Delivered; end-of-studies report defended",
@@ -413,6 +431,14 @@
           "label": "acceptance tests, all passing in fixtures mode"
         }
       ]
+    },
+    "cover": {
+      "model": "signals",
+      "text": "Reads public job posts to find companies that may soon need contact data. Free checks come first, and only the strongest matches go to a person.",
+      "fact": {
+        "label": "Status",
+        "text": "Prototype, not on a schedule"
+      }
     },
     "role": "Solo: design and build",
     "period": "November 2026",
@@ -485,6 +511,13 @@
           "label": "with a named owner"
         }
       ]
+    },
+    "cover": {
+      "model": "leads",
+      "fact": {
+        "label": "Made for",
+        "text": "A take-home assignment"
+      }
     },
     "role": "Solo: design and build",
     "period": "December 2026",

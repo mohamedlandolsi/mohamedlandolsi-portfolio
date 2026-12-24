@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useId, type ReactNode } from "react";
 import { InlineScript } from "@/components/InlineScript/InlineScript";
 import { figureNames, type FigureName } from "@/components/Model/figures";
 import { Model } from "@/components/Model/Model";
@@ -18,21 +18,26 @@ function CoverModel({ slug, cover }: { slug: string; cover: ProjectCover }) {
   if (!figure) throw new Error(`The cover of "${slug}" names a model that does not exist: "${cover.model}" (content/projects.json)`);
   return (
     <div className={cover.wide_only ? "case-cover-wide" : undefined}>
-      <Model figure={figure} first={cover.wide_only ? COVER_FROM : true} />
+      <Model figure={figure} first={cover.wide_only ? COVER_FROM : true} largest />
     </div>
   );
 }
 
 function CoverFact({ fact: { label, claim: id, text } }: { fact: NonNullable<ProjectCover["fact"]> }) {
-  const claim = getClaim(id);
+  const sourceId = useId();
+  const claim = id ? getClaim(id) : null;
   return (
     <div>
       <dt>{label}</dt>
       <dd>
-        <span tabIndex={0} data-tip-host="" aria-describedby="cover-fact">
-          {claim.value} {text}
-          <Source id="cover-fact" claim={claim} />
-        </span>
+        {claim ? (
+          <span tabIndex={0} data-tip-host="" aria-describedby={sourceId}>
+            {claim.value} {text}
+            <Source id={sourceId} claim={claim} />
+          </span>
+        ) : (
+          text
+        )}
       </dd>
     </div>
   );
@@ -45,7 +50,7 @@ function Cover({ slug, title }: { slug: string; title: string }) {
     <header className="case-cover">
       <div>
         <h1 className="type-display">{title}</h1>
-        <p className="case-lede">{home.text}</p>
+        <p className="case-lede">{cover?.text ?? home.text}</p>
         <dl className="case-facts">
           <div>
             <dt>Role</dt>

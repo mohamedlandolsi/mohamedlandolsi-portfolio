@@ -55,9 +55,9 @@ No blog at launch. No `/about` page (about lives on the home page). No contact f
 
 ## Case study page
 
-From phase 19 (GTM Engine) and phase 20 (the others): a cover with the project's model and four facts, then a bar that stays in view with the reading depth (1 minute, 5 minutes, everything), the current section and the progress. Every section starts with a picture or a number. "Everything" holds today's full text: no sentence is removed.
+A cover with the project's model and four facts, then a bar that stays in view with the reading depth (1 minute, 5 minutes, everything), the current section and the progress. Every section starts with a picture or a number. "Everything" holds the full text: no sentence of the older pages was removed.
 
-Until then: summary facts (role, period, status, stack, links) in a spec grid above the text. Then: the problem, what I built (with a redrawn diagram in the console style), decisions that mattered (embedded, expandable, linked to `/decisions`), what broke and what changed, results (metric row), what I would do next, links.
+The parts, in this order: in short, how it works (the project's model or drawing), the parts only this project has, what broke and what changed, decisions that mattered (embedded, expandable, linked to `/decisions`), results, what I would do next, links.
 
 ## Decision log
 

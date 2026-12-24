@@ -9,7 +9,7 @@ import { getProject, isTodo } from "@/lib/content";
 import { pageMetadata, siteUrl } from "@/lib/metadata";
 import { walkthroughGraph } from "@/lib/structured-data";
 import { getVideo, getVideoSlugs } from "@/lib/videos";
-import "../case-study.css";
+import "./walkthrough.css";
 
 // A walkthrough on a page of its own, so it can be shared without the whole case study around it.
 // Only projects with a video and a case study get one; any other slug reaches notFound() below.
@@ -48,9 +48,9 @@ export default async function Walkthrough({ params }: PageProps<"/work/[slug]/wa
         <h1 className="type-h1 max-w-[18em] text-balance">{video.title}</h1>
         <p className="thesis">{video.description}</p>
       </header>
-      <div className="case-body">
+      <div className="walkthrough">
         <Video project={slug} />
-        <div className="button-row walkthrough-actions">
+        <div className="button-row">
           <Link href={`/work/${slug}`} className="button">
             Read the case study
           </Link>

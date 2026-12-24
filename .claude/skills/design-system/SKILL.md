@@ -25,12 +25,12 @@ The site is rebuilt page by page (`docs/REDESIGN_PLAN_2026-12.md`, ADR P-18). A 
 
 | | Not rebuilt yet (P-10, P-15) | Rebuilt (P-18) |
 |---|---|---|
-| Pages | The other four case studies, the walkthrough, the decision log, the CV, the 404 page | Home, the GTM Engine case study |
+| Pages | The walkthrough, the decision log, the CV, the 404 page | Home, the five case studies |
 | Width | `.shell`: 920px | `.shell` with `.shell-wide`: 1240px |
 | Labels, table heads, buttons | Plex Mono. Tags and kickers are uppercased by CSS | Plex Sans, sentence case. Mono only for IDs and code |
 | Titles | `.type-h1` for the page. Title left, mono tag right for a section (`.sec-head`, `.sec-tag`) | `.type-display` for the headline, `.type-chapter` for a section, `.type-entry` for an entry. No tags |
-| Numbers | Cyan, weight 700 (`.metric-row`, `.proof-num`) | The text color, weight 600 (`components/Fact`). Cyan only for what passed, amber only for the human step |
-| Panels | Around instruments: the run, diagrams, decisions, spec grids | Only around things that open or hold input. Models and charts stand on the page |
+| Numbers | In running text only | The text color, weight 600 (`components/Fact`). Cyan only for what passed, amber only for the human step |
+| Panels | Around instruments: the decisions, the tools of the log | Only around things that open or hold input. Models, charts and drawings stand on the page |
 
 The header and the footer are the same on every page and already have the rebuilt look.
 

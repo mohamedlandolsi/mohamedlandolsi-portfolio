@@ -28,11 +28,12 @@ function placement({ at }: FigureLabel, still: Still | undefined): CSSProperties
  * The pictures are lazy, so the browser learns of the first one late. This names it in the head of the page, for the palette of the
  * system and for the layout: the wide one starts where a box between the page margins is 480px wide.
  */
-function preloadStill(still: Still, from: number) {
+function preloadStill(still: Still, from: number, largest?: boolean) {
   for (const palette of PALETTES) {
     const scheme = `(prefers-color-scheme: ${palette})`;
-    preload(still.wide[palette], { as: "image", media: `${scheme} and (min-width: ${Math.max(536, from)}px)` });
-    if (from < 536) preload(still.narrow[palette], { as: "image", media: `${scheme} and (max-width: 535.98px)` });
+    const options = { as: "image", fetchPriority: largest ? "high" : "auto" } as const;
+    preload(still.wide[palette], { ...options, media: `${scheme} and (min-width: ${Math.max(536, from)}px)` });
+    if (from < 536) preload(still.narrow[palette], { ...options, media: `${scheme} and (max-width: 535.98px)` });
   }
 }
 
@@ -61,6 +62,8 @@ interface ModelProps {
   replay?: boolean;
   /** The model of the first screen: its picture is fetched with the page. A number is the width from which the page shows it. */
   first?: boolean | number;
+  /** The picture is the largest thing on the first screen of a phone, so it goes ahead of the scripts. */
+  largest?: boolean;
 }
 
 /**
@@ -68,13 +71,13 @@ interface ModelProps {
  * its labels in place; the page is complete with that. The 3D version takes over when the model comes
  * near the screen. A model has the shape of its picture; the class name can give it another height.
  */
-export function Model({ figure: name, className = "", replay, first }: ModelProps) {
+export function Model({ figure: name, className = "", replay, first, largest }: ModelProps) {
   const figure = getFigure(name);
   const still = stills[name];
   if (still?.key !== figureKey(figure) && process.env.NODE_ENV === "production") {
     throw new Error(`The still pictures of "${name}" do not show its current data. Start the dev server and run: npm run stills`);
   }
-  if (still && first) preloadStill(still, first === true ? 0 : first);
+  if (still && first) preloadStill(still, first === true ? 0 : first, largest);
 
   const frame: Record<string, string | number> = {};
   for (const layout of LAYOUTS) {

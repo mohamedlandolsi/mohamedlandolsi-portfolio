@@ -1,0 +1,9 @@
+/* A walkthrough on its own page. Nothing sits under the title, so it meets the video without a rule, and the
+   actions stand in one row under the player (one full-width column on phones). */
+.hero-video { padding-bottom: 40px; border-bottom: 0; }
+.walkthrough { padding-bottom: 72px; }
+.walkthrough > .shot { margin-block: 1.5rem; }
+.walkthrough > .button-row { justify-content: flex-start; margin-top: 1.1rem; }
+@media (max-width: 479px) {
+  .walkthrough .button { flex: 1 1 100%; }
+}

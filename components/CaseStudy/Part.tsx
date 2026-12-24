@@ -13,8 +13,8 @@ interface PartProps {
   children: ReactNode;
 }
 
-/** A title of two sentences breaks between them, where both do not fit on one line. */
-function Title({ children }: { children: string }) {
+/** Two sentences break between them, where both do not fit on one line. */
+function Sentences({ children }: { children: string }) {
   const sentences = fillClaims(children).split(/(?<=[.]) /);
   if (sentences.length === 1) return sentences[0];
   return sentences.map((sentence, index) => (
@@ -34,9 +34,13 @@ export function Part({ id, title, text, from = "2", children }: PartProps) {
     <section id={id} className="case-part" data-from={from === "1" ? undefined : from}>
       <div>
         <h2 className="type-chapter">
-          <Title>{title}</Title>
+          <Sentences>{title}</Sentences>
         </h2>
-        {text && <p className="case-key">{fillClaims(text)}</p>}
+        {text && (
+          <p className="case-key">
+            <Sentences>{text}</Sentences>
+          </p>
+        )}
         {children}
       </div>
     </section>

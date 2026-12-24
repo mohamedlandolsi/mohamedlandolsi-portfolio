@@ -5,22 +5,46 @@ page_title: Signal Machine: job posts routed as sales signals
 summary: Turns public job posts into routed sales signals, with free checks first, rule-based scores, one destination per company, and nothing sent automatically.
 status: published
 published: 2026-12-16
-updated: 2026-12-16
+updated: 2026-12-24
 ---
 
-<ProjectFacts slug="signal-machine" />
+<Part id="in-short" name="In short" title="In short" from="1">
 
-## The problem
+<Numbers
+  rows={[
+    { claim: "S1", label: "job posts in one live run" },
+    { claim: "S7", label: "to collect the posts with Apify, the only cost" },
+    { claim: "S4", label: "acceptance tests, all passing in fixtures mode" },
+  ]}
+/>
+
+<Brief
+  problem="Signal tools often send every match to everyone. Reps stop trusting the alerts, customers and open deals get cold emails, and nobody can say why."
+  built="An n8n workflow that runs its free checks first, scores with rules and sends each company to exactly one place, with the reason saved."
+  happened="The first live run sent most companies to a person. A finer recency score and a second condition for tier 1 fixed it."
+/>
+
+<Full id="the-problem" title="The problem, in full">
 
 A lot of signal-based outreach fires everything at everyone. A tool spots a signal, such as a company hiring SDRs, and every match goes into the same sequence. Reps get so many alerts that they stop trusting them, customers and open deals get cold emails, one company is contacted twice for two signals, and nobody can say why a company got a message.
 
 This prototype is my own take on a project described in a public GTM engineer job post, not a copy of any company's system. It assumes a seller of contact data: a company hiring SDRs, or a GTM engineer who works in Clay, is about to need verified emails and mobile numbers, so its job post is a buying signal.
 
-## What I built
+<ProjectSetup slug="signal-machine" />
 
-An n8n workflow that does the opposite: the cheap checks run before anything costs money, each company goes to exactly one place, and every decision is saved with its reason.
+</Full>
+
+</Part>
+
+<Part id="how-it-works" name="How it works" title="Seven steps, and only tier 1 reaches a person" text="Free checks drop a post before a contact lookup can spend a credit on it." from="1">
 
 <Diagram name="signal-machine" alt="Seven steps in a row. Job posts are collected, a volume check stops the run if a search came back empty, posts are normalized, free checks drop posts with a reason, the rest are scored and merged into one row per company, and a router writes each company to one of four sheet tabs. Only tier 1 reaches a person, as a Slack alert; nothing is sent automatically. Under all steps, a memory table remembers each company and signal so later runs do not route it twice." />
+
+<BuiltWith slug="signal-machine" />
+
+<Full id="what-i-built" title="What I built">
+
+An n8n workflow that does the opposite: the cheap checks run before anything costs money, each company goes to exactly one place, and every decision is saved with its reason.
 
 1. **Collect.** Two Apify searches pull public LinkedIn job posts from the past week: SDR roles, and GTM engineer roles that mention Clay.
 2. **Volume check.** If a search returns nothing, a Slack warning goes out and the run stops. A broken scraper usually fails silently.
@@ -28,36 +52,122 @@ An n8n workflow that does the opposite: the cheap checks run before anything cos
 4. **Free checks.** Exclude list, old posts, duplicates, HubSpot customers and open deals, and companies already contacted.
 5. **Score and merge.** A score from rules, then one row per company: two signals from one company should lead to one better conversation, not two messages.
 6. **Route.** Each company lands in one tab with a `route_reason`: a person (tier 1, with a Slack alert), the sequence queue with a ready first line (tier 2), a held tab with a recheck date (tier 3), or suppressed with the reason.
-7. **Find the person.** A separate workflow, run by hand, looks up the sales leader at a few tier 1 companies and writes back a safe email and a mobile.
 
-## Decisions that mattered
+**Find the person.** A separate workflow, run by hand, looks up the sales leader at a few tier 1 companies and writes back a safe email and a mobile.
 
-<Decision id="ADR-SM-1" />
+</Full>
+
+</Part>
+
+<Part id="one-run" name="One run" title="{S1} job posts in, {S3} companies to a person" text="The live run of 9 November 2026. One square is one post, or one company.">
+
+<Counts
+  title="{S2} posts dropped by free checks"
+  claim="S2"
+  rows={[
+    { data: "norole", label: "no matching role" },
+    { data: "duplicate", label: "duplicates" },
+    { data: "excluded", label: "excluded" },
+  ]}
+/>
+
+<Counts
+  title="{S5} companies routed, each to one place"
+  claim="S5"
+  rows={[
+    { data: "tier1", label: "to a person, tier 1", tone: "human" },
+    { data: "tier2", label: "to the sequence queue, tier 2" },
+    { data: "tier3", label: "held for a recheck, tier 3" },
+    { data: "suppressed", label: "suppressed" },
+  ]}
+/>
+
+</Part>
+
+<Part id="tier-one" name="Tier 1" title="A score alone sent too many companies to a person" text="Tier 1 now also needs a strong flag, such as a phone-first team.">
+
+<Shares
+  heads={["What tier 1 asked for", "Companies sent to a person"]}
+  rows={[
+    { name: "A score alone", note: "the first live run", shares: [{ claim: "S6", part: "person", all: "routed", tone: "human" }] },
+    { name: "A score and a strong flag", note: "the live run of 9 November", shares: [{ claim: "S3", part: "person", all: "routed", tone: "human" }] },
+  ]}
+  tones={{ human: "to a person", off: "the rest" }}
+/>
+
+<Full>
+
+### Most companies went to a person
+
+Before the fix: <Metric claim="S6" />. Recency gave full points to the whole past week, and tier 1 was a score alone. A finer recency split and a strong-flag rule fixed it: <Metric claim="S3" /> in the live run of 9 November ([ADR-SM-3](/decisions#ADR-SM-3)).
+
+</Full>
+
+</Part>
+
+<Part id="what-broke-and-what-i-changed" name="What broke" title="What else broke, and what I changed">
+
+<Stories>
+
+<Story name="HubSpot refused the lookups" fix="One call per second with retries, and a failure stops the run." first>
+
+Searches hit HubSpot's rate limit. The calls now go one per second with retries, and a HubSpot failure stops the run instead of passing unchecked records through.
+
+</Story>
+
+<Story name="A vendor looked like its own buyer" fix="A match on the company's own name no longer counts." first>
+
+A dialer company's job posts named its own product, so they looked phone-first. A match on the company's own name no longer counts. A GTM tool vendor and recruiting agencies looked like buyers too, so they sit on an exclude list that runs first.
+
+</Story>
+
+<Story name="An undeliverable email was kept" fix="Only safe emails are stored. That contact is marked phone only." first>
+
+The contact step kept an undeliverable email for one contact. Only safe emails are stored now, and that case is marked phone only.
+
+</Story>
+
+</Stories>
+
+</Part>
+
+<Part id="decisions-that-mattered" name="Decisions" title="Decisions that mattered" text="What I chose, why, and what I gave up for it.">
+
+<Decision id="ADR-SM-1" open />
 <Decision id="ADR-SM-2" />
 <Decision id="ADR-SM-3" />
 
-## What broke, and what I changed
+</Part>
 
-**Most companies went to a person.** Before the fix: <Metric claim="S6" inline />. Recency gave full points to the whole past week, and tier 1 was a score alone. A finer recency split and a strong-flag rule fixed it: <Metric claim="S3" inline /> in the live run of 9 November ([ADR-SM-3](/decisions#ADR-SM-3)).
+<Part id="on-screen" name="On screen" title="Every routed company carries its reason" text="The same run on screen.">
 
-**HubSpot refused the lookups.** Searches hit HubSpot's rate limit. The calls now go one per second with retries, and a HubSpot failure stops the run instead of passing unchecked records through.
-
-**A vendor looked like its own buyer.** A dialer company's job posts named its own product, so they looked phone-first. A match on the company's own name no longer counts. A GTM tool vendor and recruiting agencies looked like buyers too, so they sit on an exclude list that runs first.
-
-**An undeliverable email was kept.** The contact step kept an undeliverable email for one contact. Only safe emails are stored now, and that case is marked phone only.
-
-## Results
-
-<MetricRow claims="S1,S2,S3,S4" />
-
-From the live run of 9 November 2026, with <Metric claim="S5" inline />. Every routed company carries its score parts and the reason for its route, and the run summary counts every drop by cause. Apify is the only cost, <Metric claim="S7" inline />; HubSpot, Google Sheets and Slack cost nothing. The contact step, run once by hand: <Metric claim="S8" inline />.
-
-<Screenshot project="signal-machine" id="run-summary" />
 <Screenshot project="signal-machine" id="signals-tab" />
 
-## What I would do next
+<Full>
+
+<Screenshot project="signal-machine" id="run-summary" />
+
+</Full>
+
+</Part>
+
+<Part id="results" name="Results" title="Results" from="3">
+
+<Numbers claims="S1,S2,S3,S4" />
+
+<Full>
+
+From the live run of 9 November 2026, with <Metric claim="S5" />. Every routed company carries its score parts and the reason for its route, and the run summary counts every drop by cause. Apify is the only cost, <Metric claim="S7" />; HubSpot, Google Sheets and Slack cost nothing. The contact step, run once by hand: <Metric claim="S8" />.
+
+</Full>
+
+</Part>
+
+<Part id="what-i-would-do-next" name="Next" title="What I would do next">
 
 - Tune the weights on reply and win data. Every row keeps its signal type and score parts, so that join is ready.
 - Add a second signal source, such as website visitors, and push the tier 2 queue to a sequencer after a human check. The daily schedule stays off until live runs are trusted.
+
+</Part>
 
 <Links slug="signal-machine" />

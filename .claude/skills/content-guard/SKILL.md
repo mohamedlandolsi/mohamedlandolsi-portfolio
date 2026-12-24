@@ -9,7 +9,7 @@ The site's credibility is the product. One inflated number undoes every honest o
 
 ## Facts
 
-1. Facts come only from `content/`. Numbers come only from `content/claims.json`, rendered through the `<Metric>` / `<MetricRow>` components by claim ID. Charts and 3D models read them from the `data` of the claim (`getClaimData` in `lib/content.ts`). Never type a number into a component or an MDX sentence directly.
+1. Facts come only from `content/`. Numbers come only from `content/claims.json`, rendered through the components `<Metric>` (in a sentence) and `<Numbers>` (in a row) by claim ID. Charts and 3D models read them from the `data` of the claim (`getClaimData` in `lib/content.ts`). Never type a number into a component or an MDX sentence directly.
 2. A claim with `status: "target"` is a goal. Render it with the word "goal" or "target" in the sentence or label. Never as a result.
 3. A claim with `status: "self-reported"` is allowed but never in the hero or a metric row.
 4. If a page needs a fact that is not in `content/`, stop, add a `TODO` in the content file, and tell Mohamed what is missing. Do not fill it from memory, the old site or the old CV. `content/claims.md` lists old CV phrases that are known to be wrong.

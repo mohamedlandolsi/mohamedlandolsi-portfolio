@@ -1,7 +1,6 @@
 import { Box, Draw, Note, Wire } from "./Draw";
 
 // The scheduled Claude agent and the one function it may write through (ADR-133, ADR-135).
-export const caption = "";
 
 const CHECKS = ["Recomputes the score from its parts", "Removes duplicates by domain, LinkedIn and email", "Rejects companies that sell sales tech"];
 

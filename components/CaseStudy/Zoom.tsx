@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 
 interface Shot {
   src: string;
@@ -9,7 +9,7 @@ interface Shot {
   height: number;
 }
 
-/** Shows a screenshot of the case study at its full size, over the page. Without scripts its link opens the file. */
+/** Shows a screenshot of the case study over the page, as large as the window allows and never larger than its file. Without scripts its link opens the file. */
 export function Zoom() {
   const dialog = useRef<HTMLDialogElement>(null);
   const [shot, setShot] = useState<Shot | null>(null);
@@ -24,7 +24,9 @@ export function Zoom() {
         const image = link?.querySelector("img");
         if (!link || !image) return;
         event.preventDefault();
-        setShot({ src: link.href, alt: image.alt, width: image.width, height: image.height });
+        // The attributes hold the size of the file, also while it is still loading.
+        const [width, height] = ["width", "height"].map((name) => Number(image.getAttribute(name)));
+        setShot({ src: link.href, alt: image.alt, width, height });
         dialog.current?.showModal();
       },
       { signal: controller.signal },
@@ -43,7 +45,7 @@ export function Zoom() {
       <div tabIndex={0} role="group" aria-label="The picture, which can be larger than the window">
         {shot && (
           // eslint-disable-next-line @next/next/no-img-element -- the file the page has already loaded
-          <img {...shot} alt={shot.alt} />
+          <img {...shot} alt={shot.alt} style={{ "--file": `${shot.width}px` } as CSSProperties} />
         )}
       </div>
     </dialog>

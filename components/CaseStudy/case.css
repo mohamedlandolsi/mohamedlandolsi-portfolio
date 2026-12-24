@@ -33,7 +33,8 @@
 .case-facts :is(dt, dd) { display: inline; }
 .case-facts dt { margin-right: 4px; color: var(--color-faint); }
 .case-cover figcaption { margin-top: 6px; }
-.case-cover .model-names { display: none; }
+/* Its stages have a list of their own further down the page. */
+.case-cover-wide .model-names { display: none; }
 .case-cover-wide { display: none; }
 @media (min-width: 1080px) {
   .case-cover:has(.model) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); }
@@ -98,23 +99,26 @@
 /* `--measure` is a line of about 70 characters. */
 .case-text { --label: max(9.5rem, 25cqw - 24px); --axis: calc(var(--label) + 32px); --measure: 50ch; }
 @container case-text (min-width: 640px) {
-  :is(.case-brief > div, .case-pairs > div, .case-tools, .case .decision-fields > div, .case .unit-rows > li, .case .dots-row, .case .bars > div) {
+  :is(.case-brief > div, .case-pairs > div, .case .decision-fields > div, .case .unit-rows > li, .case .dots-row, .case .bars > div) {
     display: grid; grid-template-columns: var(--label) minmax(0, 1fr); column-gap: 32px;
   }
-  .case-tools { grid-template-columns: var(--label) minmax(0, 52ch); }
+  .case-tools { display: grid; grid-template-columns: var(--label) minmax(0, 52ch); column-gap: 32px; }
   .case .dots-axis { margin-inline: calc(var(--axis) + 8px) 8px; }
 }
 
 /* ---- A part: a title, one idea, a picture ---- */
 .case-part > div { padding-top: var(--above); }
 .case-part .type-chapter { max-width: 22em; font-size: clamp(1.6rem, 1.15rem + 1.4vw, 2.35rem); }
-.case-part .type-chapter > span { display: inline-block; }
+.case-part :is(.type-chapter, .case-key) > span { display: inline-block; }
 .case-key, .case-part > div > h2 + p { max-width: var(--measure); margin-top: 14px; font-size: 1.125rem; line-height: 1.5; color: var(--color-dim); text-wrap: balance; }
 /* A line of the text itself, between two pictures or under the numbers. */
 .case-part > div > p:not([class], h2 + p) { max-width: var(--measure); margin-top: 26px; color: var(--color-dim); text-wrap: pretty; }
 .case-figure, .case-part .diagram, .case-stories, .case-gallery { margin-top: 30px; }
-.case-figure-title { margin-bottom: 14px; color: var(--color-dim); }
-.case-figure > figcaption:last-child, .case .diagram-caption { max-width: var(--measure); margin-top: 18px; font-size: 0.9375rem; line-height: 1.5; color: var(--color-dim); text-wrap: pretty; }
+/* A second figure has room above it, so it does not read as the last line of the drawing. */
+.case-part .diagram + .case-figure { margin-top: 56px; }
+.case-figure-title { margin-bottom: 14px; font-weight: 600; }
+.case-figure-title code { white-space: nowrap; }
+.case-figure > figcaption:last-child, .diagram > figcaption { max-width: var(--measure); margin-top: 18px; font-size: 0.9375rem; line-height: 1.5; color: var(--color-dim); text-wrap: pretty; }
 .case-figure > .unit-key { margin-top: 18px; }
 .case-part > div > .decision:first-of-type { margin-top: 26px; }
 
@@ -125,6 +129,7 @@
 .case-full h3 { font: 600 1.1875rem/1.3 var(--font-display); letter-spacing: -0.01em; text-wrap: balance; }
 .case-full > * + h3 { margin-top: 44px; }
 .case-full > h3 + * { margin-top: 12px; }
+.case-full > figure:not(.shot) + * { margin-top: 34px; }
 @container case-text (min-width: 640px) {
   .case-full { display: grid; grid-template-columns: var(--label) minmax(0, 1fr); column-gap: 32px; align-items: baseline; }
   .case-full > * { grid-column: 2; }
@@ -141,6 +146,7 @@
 .case-full li::marker { color: var(--color-faint); }
 .case-text strong { font-weight: 600; }
 .case-text a[href^="/decisions#ADR"] { white-space: nowrap; }
+.case-text .decision-superseded a { white-space: normal; }
 /* Code is not a link, so it does not have the color of one. */
 .case-text code { color: inherit; }
 .case-pairs > div { padding-block: 12px; border-top: 1px solid var(--color-line); }
@@ -148,12 +154,17 @@
 .case-pairs dd { max-width: var(--measure); color: var(--color-dim); }
 
 /* In short: the numbers, then the story in three texts. */
-.case-numbers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 32px; margin-top: 26px; padding-bottom: 26px; }
+.case-numbers { display: grid; margin-top: 26px; padding-bottom: 26px; }
+@container case-text (max-width: 639.98px) {
+  /* One under the other, each beside its label. */
+  .case-numbers { grid-template-columns: max-content minmax(0, 1fr); gap: 12px 20px; }
+  .case-numbers > .fact { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: baseline; }
+}
 .case-brief > div { align-items: baseline; padding-block: 18px; border-top: 1px solid var(--color-line); }
 .case-brief h3 { font-weight: 500; color: var(--color-dim); }
-.case-brief p { max-width: var(--measure); margin-top: 4px; font-size: 1.125rem; line-height: 1.5; text-wrap: balance; }
+.case-brief p { max-width: var(--measure); margin-top: 4px; font-size: 1.125rem; line-height: 1.5; text-wrap: pretty; }
 @container case-text (min-width: 640px) {
-  .case-numbers { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .case-numbers { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 32px; }
   .case-numbers:has(> :nth-child(5)) { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .case-brief p { margin-top: 0; }
 }
@@ -171,7 +182,7 @@
 :is(.case-stages, .case-stories) summary::-webkit-details-marker { display: none; }
 .case-stages summary > b { font: 600 1rem/1.4 var(--font-display); color: var(--color-faint); }
 .case-stages summary > span { font-weight: 500; }
-.case-stages p { padding: 0 1rem 14px 1.6rem; color: var(--color-dim); text-wrap: pretty; }
+.case-stages p { max-width: calc(var(--measure) + 2.6rem); padding: 0 1rem 14px 1.6rem; color: var(--color-dim); text-wrap: pretty; }
 .case-stages :is(details[open] > summary > b, summary:hover > span) { color: var(--color-cyan); }
 .case-stages [data-part="review"] > summary > b { width: 13px; height: 13px; border: 2.5px solid var(--color-amber-mark); border-radius: 50%; }
 .case-stages [data-part="review"] > summary > span { color: var(--color-amber); }
@@ -185,9 +196,14 @@
 .case-table thead th { padding-block: 0 12px; font-size: 0.9375rem; font-weight: 400; color: var(--color-dim); }
 .case-table tbody tr { border-top: 1px solid var(--color-line); }
 .case-table tbody th { width: var(--axis); font-weight: 600; }
+/* The middle column takes the room, or the last one, or all are the same. */
 .case-table td:last-child { width: 14rem; }
-.case-shares { table-layout: fixed; }
-.case-shares :is(thead, tbody) th:first-child { width: var(--axis); }
+@media (min-width: 760px) {
+  .case-table[data-room="last"] td:nth-child(2) { width: var(--axis); }
+  .case-table[data-room] td:last-child { width: auto; }
+}
+:is(.case-shares, .case-table[data-room="same"]) { table-layout: fixed; }
+:is(.case-shares, .case-table[data-room="same"]) thead th:first-child { width: var(--axis); }
 .case-shares tbody :is(th, td) { padding-block: 18px; }
 .case-shares tbody th { font-weight: 500; line-height: 1.3; text-wrap: balance; }
 .case-shares small { display: block; margin-top: 2px; font-size: 0.9375rem; font-weight: 400; color: var(--color-dim); }
@@ -218,7 +234,7 @@
 .case .decision > summary { display: grid; grid-template-columns: minmax(0, 1fr) 1.2rem; gap: 2px 32px; align-items: center; padding: 14px 0; background: none; }
 .case .decision > summary::after { grid-area: 1 / 2 / span 2; }
 .case .decision-id { font-size: 0.8125rem; letter-spacing: 0; color: var(--color-dim); }
-.case .decision-title { font: 500 1rem/1.4 var(--font-sans); color: var(--color-text); }
+.case .decision-title { font: 500 1rem/1.4 var(--font-sans); color: var(--color-text); text-wrap: pretty; }
 .case .decision > summary:hover .decision-title { color: var(--color-cyan); }
 .case .decision-content { padding: 0 0 24px; border: 0; }
 .case .decision-fields dt { font: 500 0.9375rem/1.4 var(--font-sans); letter-spacing: 0; text-transform: none; color: var(--color-dim); }
@@ -232,13 +248,15 @@
 
 /* ---- Pictures ---- */
 .case-gallery { display: grid; gap: 28px 24px; }
-.case .shot { margin: 0; border: 0; border-radius: 0; background: none; overflow: visible; }
-.case .shot > a { min-height: 24px; overflow: hidden; border: 1px solid var(--color-line-strong); border-radius: var(--radius); background: var(--color-panel-2); cursor: zoom-in; transition: border-color 0.15s ease; }
+.case .shot { margin: 0; }
+.case .shot > a { display: block; min-height: 24px; overflow: hidden; border: 1px solid var(--color-line-strong); border-radius: var(--radius); background: var(--color-panel-2); cursor: zoom-in; transition: border-color 0.15s ease; }
 .case .shot > a:hover { border-color: var(--color-cyan); }
-.case .shot figcaption { margin-top: 10px; padding: 0; border: 0; font-size: 0.9375rem; line-height: 1.45; color: var(--color-dim); text-wrap: pretty; }
+.case .shot img { display: block; width: 100%; height: auto; }
+.case .shot[data-upto] img { aspect-ratio: var(--shape); object-fit: cover; object-position: 0 0; }
+.case .shot figcaption { margin-top: 10px; font-size: 0.9375rem; line-height: 1.45; color: var(--color-dim); text-wrap: pretty; }
 .case .shot figcaption p + [data-from] p { margin-top: 6px; }
-.case .shot video { border: 1px solid var(--color-line-strong); border-radius: var(--radius); }
 .case-part > div > .shot, .case-full > .shot { margin-top: 26px; }
+.case-part > div > .case-figure + .shot { margin-top: 40px; }
 .case-full > .shot[data-tall] { width: min(100%, 27rem); }
 .case-full .shot figcaption { max-width: var(--measure); }
 @container case-text (min-width: 640px) {
@@ -252,22 +270,20 @@
   .case-gallery > .shot[data-near] img { width: 230%; max-width: none; }
 }
 
-.case-zoom { width: min(96vw, 1500px); max-width: none; max-height: 94dvh; margin: auto; padding: 14px; border: 1px solid var(--color-line-strong); border-radius: var(--radius); background: var(--color-panel); color: var(--color-text); }
+.case-zoom { width: fit-content; max-width: min(96vw, 1500px); max-height: 94dvh; margin: auto; padding: 14px; border: 1px solid var(--color-line-strong); border-radius: var(--radius); background: var(--color-panel); color: var(--color-text); }
 .case-zoom[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 12px; }
 .case-zoom::backdrop { background: rgb(5 8 14 / 0.78); }
 .case-zoom form { justify-self: end; }
 .case-zoom .button { min-height: 40px; }
 .case-zoom > div { overflow: auto; overscroll-behavior: contain; }
 /* A small screen shows it large enough to read, and scrolls. */
-.case-zoom img { width: max(100%, 860px); max-width: none; height: auto; }
+.case-zoom img { width: min(var(--file), max(100%, 860px)); max-width: none; height: auto; }
 
 /* ---- The end ---- */
 .case-part:last-of-type > div > ul { display: grid; gap: 14px; max-width: 56ch; margin-top: 24px; }
 .case-part:last-of-type > div > ul > li { position: relative; padding-left: 20px; font-size: 1.125rem; line-height: 1.5; }
 .case-part:last-of-type > div > ul > li::before { content: ""; position: absolute; top: 0.72em; left: 0; width: 8px; height: 2px; background: var(--color-cyan); }
-.case-text > .case-links { gap: 12px; margin-top: var(--above); }
-.case .project-link-btn { min-height: 48px; padding: 0 22px; border-color: var(--color-line-strong); font: 500 1rem/1.2 var(--font-sans); color: var(--color-text); }
-.case .project-link-btn:hover { border-color: var(--color-cyan); background: none; color: var(--color-cyan); }
+.case-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: var(--above); }
 
 @media (max-width: 759.98px) {
   /* One line, also in the wider font that stands in while this one loads. So nothing below it moves. */
@@ -287,7 +303,6 @@
   .case-list::backdrop { background: rgb(5 8 14 / 0.55); }
 
   .case-facts { grid-template-columns: minmax(0, 1fr); }
-  .case-numbers { column-gap: 24px; }
 
   /* Every row of a table stands on its own, and a cell says what it is. */
   .case-table { display: block; }
@@ -296,11 +311,14 @@
   .case-table tbody tr { padding-block: 16px 18px; }
   .case-table td { margin-top: 6px; }
   .case-table td::before { content: attr(data-head); display: block; font-size: 0.875rem; color: var(--color-faint); }
+  /* Two columns to compare stay side by side. */
+  .case-table[data-room="same"] tbody tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; }
+  .case-table[data-room="same"] tbody th { grid-column: 1 / -1; }
   .case-shares td { margin-top: 14px; }
   .case-shares td::before { margin-bottom: 6px; }
 
-  .case-text > .case-links { display: grid; }
-  .case .project-link-btn { justify-content: center; width: 100%; }
+  .case-links { display: grid; }
+  .case-links .button { width: 100%; }
 }
 
 /* On paper: the whole text, nothing to press. */
@@ -308,7 +326,7 @@
   .case [data-from] { display: block !important; content-visibility: visible !important; }
   .case details::details-content { block-size: auto !important; content-visibility: visible !important; }
   .case summary::after { display: none; }
-  :is(.case-ask, .case-bar, .case-list, .case-zoom), .case .button { display: none !important; }
+  :is(.case-ask, .case-bar, .case-list, .case-zoom), .case button.button { display: none !important; }
   .case-columns { display: block !important; }
   .case-gallery .shot img { height: auto !important; }
   .case :is(.shot, .diagram, .case-figure tr, h2, h3) { break-inside: avoid; }

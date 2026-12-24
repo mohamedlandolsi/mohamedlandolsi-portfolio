@@ -15,7 +15,7 @@ export function GtmEngineOverview() {
         {
           title: "My review",
           body: "I approve, edit or reject each draft in the console, and send it myself.",
-          human: true,
+          tone: "human",
         },
       ]}
       base={{

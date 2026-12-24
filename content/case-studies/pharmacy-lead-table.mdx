@@ -5,66 +5,191 @@ page_title: Pharmacy lead table: a take-home Clay build on the free plan
 summary: A take-home assignment for a GTM agency, a scored and CRM-ready list of Berlin pharmacies with named owners, built on Clay's free plan with free formulas first and paid AI only where they failed.
 status: published
 published: 2026-12-17
-updated: 2026-12-17
+updated: 2026-12-24
 ---
 
-<ProjectFacts slug="pharmacy-lead-table" />
+<Part id="in-short" name="In short" title="In short" from="1">
 
-## The problem
+<Numbers
+  rows={[
+    { claim: "P2", data: "candidates", label: "pharmacies found on Google Maps" },
+    { claim: "P3", label: "leads, each with a phone number" },
+    { claim: "P4", label: "leads with a named owner" },
+  ]}
+/>
+
+<Brief
+  problem="A GTM agency asked for two things: a review of a client's outbound flowchart, and a qualified lead table in Clay. I chose German pharmacies for both."
+  built="A Clay table that starts with free formulas, goes on to a cheap AI model, and sends a web agent only after the best rows that still miss an owner."
+  happened="Every lead has a phone number, and most have a named owner. A spot check found {P9} owners correct, one cut short and none invented."
+/>
+
+<Full id="the-problem" title="The assignment, in full">
 
 A GTM agency sent this as a take-home assignment in two parts: review a client's outbound flowchart, then build a qualified lead table in Clay. I chose German pharmacies as the audience for both, because the flow's own signals (patients, nearness to an EDEKA supermarket) pointed at local health retail.
 
-The flowchart was wired like a tech B2B stack, and three problems carried most of the cost and risk:
+<ProjectSetup slug="pharmacy-lead-table" />
 
-- **Paid steps ran before free filters.** Enrichment and AI icebreakers happened before the compliance gate, and the audience gate had no criteria yet.
-- **The data sources did not fit.** Pharmacies are small, owner-run businesses. Tools that find companies through LinkedIn profiles, reverse IP or financial registers return little for them. Google Maps and the Impressum, the legal notice every German website must carry, reach almost all of them.
-- **Some channels were risky under German law.** Cold email and a newsletter for people who never opted in conflict with the UWG, and leads never expired.
+</Full>
 
-## What I built
+</Part>
 
-A Clay table built cheapest step first, on the free plan.
+<Part id="how-it-works" name="How it works" title="Cheap steps first, and my review last" text="p1 to p4 are the column prefixes in Clay, so the table reads from left to right." from="1">
 
 <Diagram name="pharmacy-lead-table" alt="Six steps in a row. Apify scrapes Google Maps and crawls each pharmacy's site into an import file. In Clay, the p1 layer holds that raw data unedited, p2 cleans it with formulas only, p3 finds the owner and pays only where cheaper steps failed, and p4 sets score, tier and channel with formulas. The last step is my review: spot checks, fixes in override columns, then an export view for HubSpot. Under all steps, cfg columns hold the city and the walking distance." />
 
-1. **Source outside Clay.** Scraping inside Clay spends credits on every row, so Apify's Google Maps scraper did it instead: <Metric claim="P1" inline />. Filters kept real, open pharmacies with a phone number and their own website, merged branches that share one site (usually one owner), and ranked by reviews: <Metric claim="P2" inline />. A second crawl fetched each homepage and Impressum.
+<BuiltWith slug="pharmacy-lead-table" />
+
+<Full id="what-i-built" title="What I built">
+
+A Clay table built cheapest step first, on the free plan.
+
+1. **Source outside Clay.** Scraping inside Clay spends credits on every row, so Apify's Google Maps scraper did it instead: <Metric claim="P1" />. Filters kept real, open pharmacies with a phone number and their own website, merged branches that share one site (usually one owner), and ranked by reviews: <Metric claim="P2" />. A second crawl fetched each homepage and Impressum.
 2. **Four layers, left to right.** Each column's prefix names its layer, so the table reads like the pipeline: `p1` raw data that is never edited, `p2` cleanup by formula, `p3` the owner search, `p4` decisions. Settings such as the city sit in `cfg` columns, so no formula hard-codes Berlin.
-3. **The owner waterfall.** Each paid step runs only where the one before it failed: a regex on the Impressum first, then a cheap AI model on a short excerpt around "Inhaber", then Clay's web agent on the best rows still missing an owner. Together: <Metric claim="P8" inline />.
+3. **The owner waterfall.** Each paid step runs only where the one before it failed: a regex on the Impressum first, then a cheap AI model on a short excerpt around "Inhaber", then Clay's web agent on the best rows still missing an owner. Together: <Metric claim="P8" />.
 4. **One score, then the export.** The score is one formula, the tier follows from it, and the channel is set per row. An export view maps the source columns straight to HubSpot properties: no copy columns.
+
+</Full>
+
+</Part>
+
+<Part id="review" name="The flowchart" title="The client's flowchart paid for leads before it filtered them" text="It was wired like a tech B2B stack. Three problems carried most of the cost and risk.">
+
+<dl className="case-pairs case-figure">
+  <div>
+    <dt>Paid steps ran before free filters</dt>
+    <dd>Enrichment and AI icebreakers happened before the compliance gate, and the audience gate had no criteria yet.</dd>
+  </div>
+  <div>
+    <dt>The data sources did not fit</dt>
+    <dd>Pharmacies are small, owner-run businesses. Tools that find companies through LinkedIn profiles, reverse IP or financial registers return little for them. Google Maps and the Impressum, the legal notice every German website must carry, reach almost all of them.</dd>
+  </div>
+  <div>
+    <dt>Some channels were risky under German law</dt>
+    <dd>Cold email and a newsletter for people who never opted in conflict with the UWG, and leads never expired.</dd>
+  </div>
+</dl>
+
+</Part>
+
+<Part id="sourcing" name="Sourcing" title="{P2.candidates} pharmacies in, {P2.kept} leads out" text="Reading and filtering happened outside Clay, where a row costs no credits.">
+
+<Bars
+  title="Pharmacies left after each step"
+  claim="P2"
+  rows={[
+    { data: "candidates", label: "Found on Google Maps" },
+    { data: "qualified", label: "Qualified in Berlin" },
+    { data: "kept", label: "Kept, by Google reviews", lit: true },
+  ]}
+/>
+
+</Part>
+
+<Part id="owners" name="Owners" title="A free rule found most of the owners" text="It reads the Impressum, the legal notice of a German website. A paid step runs only where the one before it failed.">
+
+<Bars
+  title="Leads with a named owner, out of {P4.leads}"
+  full={{ claim: "P2", data: "candidates" }}
+  rows={[
+    { claim: "P8", data: "regex", label: "After the free rule" },
+    { claim: "P4", data: "named", label: "In the delivered table", lit: true },
+  ]}
+/>
+
+<Full>
 
 <Screenshot project="pharmacy-lead-table" id="agent-run-condition" />
 
-## Decisions that mattered
+</Full>
 
-<Decision id="ADR-PH-1" />
+</Part>
+
+<Part id="distance" name="Distance" title="The brief's distance rule let almost every lead through" text="So it separated nothing. I scored walking distance to the supermarket instead.">
+
+<Shares
+  heads={["An EDEKA store within", "Leads that pass"]}
+  rows={[
+    { name: "{P7.km} km", note: "the brief's rule", shares: [{ claim: "P7", part: "brief", all: "leads", tone: "pass" }] },
+    { name: "{P7.meters} m", note: "my rule", shares: [{ claim: "P7", part: "walk", all: "leads", tone: "pass" }] },
+  ]}
+  tones={{ pass: "passes", off: "the rest" }}
+/>
+
+</Part>
+
+<Part id="scoring" name="Scoring" title="One score decides who gets a call first" text="The tier follows from the score. Every row is a call plus a letter, never a cold email.">
+
+<Screenshot project="pharmacy-lead-table" id="score-tier-channel" upto={277} />
+
+</Part>
+
+<Part id="what-broke-and-what-i-changed" name="What broke" title="What broke, and what I changed">
+
+<Stories>
+
+<Story name="The regex cut a name short" fix="The fix went into an override column that survives reruns." first>
+
+I ran <Metric claim="P9" />. The fix went into an override column, not the formula ([ADR-PH-4](/decisions#ADR-PH-4)).
+
+</Story>
+
+<Story name="A shared site gave the wrong person" fix="The override column holds the right name." first>
+
+One pharmacy's Impressum sat on a page shared by a group of pharmacies, and the regex picked a relative of the owner from it. The override column holds the right name.
+
+</Story>
+
+<Story name="Google showed a previous owner" fix="The Impressum, not Google, is the source for owners.">
+
+One listing still named the owner before the current one. The Impressum, not Google, is the source for owners.
+
+</Story>
+
+<Story name="An email belonged to the wholesaler" fix='A "-" in the email override forces that cell blank.' first>
+
+The only email in one Impressum was the wholesaler's, not the pharmacy's. A "-" in the email override forces that cell blank.
+
+</Story>
+
+<Story name="Clay skipped the AI on one row" fix="I wrote that opening line by hand.">
+
+Clay does not run an AI column when a referenced column is empty, and one tier A row had no services listed, so it got no opening line. I wrote it by hand from the pharmacy's opening hours.
+
+</Story>
+
+</Stories>
+
+</Part>
+
+<Part id="decisions-that-mattered" name="Decisions" title="Decisions that mattered" text="What I chose, why, and what I gave up for it.">
+
+<Decision id="ADR-PH-1" open />
 <Decision id="ADR-PH-2" />
 <Decision id="ADR-PH-3" />
 <Decision id="ADR-PH-4" />
 
-## What broke, and what I changed
+</Part>
 
-**The regex cut a name short.** A spot check against each site's Impressum found <Metric claim="P9" inline />. The fix went into an override column, not the formula ([ADR-PH-4](/decisions#ADR-PH-4)).
+<Part id="results" name="Results" title="Results" from="3">
 
-**A shared site gave the wrong person.** One pharmacy's Impressum sat on a page shared by a group of pharmacies, and the regex picked a relative of the owner from it. The override column holds the right name.
+<Numbers claims="P1,P3,P4,P5" />
 
-**Google showed a previous owner.** One listing still named the owner before the current one. The Impressum, not Google, is the source for owners.
+<Full>
 
-**An email belonged to the wholesaler.** The only email in one Impressum was the wholesaler's, not the pharmacy's. A "-" in the email override forces that cell blank.
-
-**Clay skipped the AI on one row.** Clay does not run an AI column when a referenced column is empty, and one tier A row had no services listed, so it got no opening line. I wrote it by hand from the pharmacy's opening hours.
-
-## Results
-
-<MetricRow claims="P1,P3,P4,P5" />
-
-Every lead has a phone number, and every tier A lead has an opening line for the call: <Metric claim="P10" inline />. The brief's distance rule would have scored <Metric claim="P7" inline />. The whole build used <Metric claim="P6" inline />, read from Clay's usage page at build time.
-
-<Screenshot project="pharmacy-lead-table" id="score-tier-channel" />
+Every lead has a phone number, and every tier A lead has an opening line for the call: <Metric claim="P10" />. The brief's distance rule would have scored <Metric claim="P7" />. The whole build used <Metric claim="P6" />, read from Clay's usage page at build time.
 
 The walkthrough video I sent with the build shows owner names and contact details, so it is not published here. The screenshots are frames from it, cropped to columns that hold none.
 
-## What I would do next
+</Full>
+
+</Part>
+
+<Part id="what-i-would-do-next" name="Next" title="What I would do next">
 
 - Another city is a new Apify location, a copy of the table and one changed `cfg_city` cell. Brandenburg would be the first test of whether the scoring holds outside a dense city.
 - Replace the percentile tiers with cut-offs from real outcomes once calls and letters have produced some.
+
+</Part>
 
 <Links slug="pharmacy-lead-table" />

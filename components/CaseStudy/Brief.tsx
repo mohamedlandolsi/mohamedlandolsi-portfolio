@@ -1,12 +1,19 @@
 import { Fact } from "@/components/Fact/Fact";
-import { fillClaims, getMetricLabel } from "@/lib/content";
+import { fillClaims, getMetricLabel, type HomeNumber } from "@/lib/content";
+
+interface NumbersProps {
+  /** Claims, with the label the project gives them. */
+  claims?: string;
+  /** Or numbers with a label written for this place. */
+  rows?: HomeNumber[];
+}
 
 /** The numbers of a project in one row, each with its source on hover or focus. */
-export function Numbers({ claims }: { claims: string }) {
+export function Numbers({ claims = "", rows = claims.split(",").map((claim) => ({ claim, label: getMetricLabel(claim) })) }: NumbersProps) {
   return (
     <div className="case-numbers">
-      {claims.split(",").map((claim) => (
-        <Fact key={claim} number={{ claim, label: getMetricLabel(claim) }} />
+      {rows.map((number) => (
+        <Fact key={number.label} number={number} />
       ))}
     </div>
   );

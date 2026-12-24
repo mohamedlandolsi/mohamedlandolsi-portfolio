@@ -969,6 +969,7 @@
     "value": "23",
     "label": "job sources per run (22 on days a weekly source skips)",
     "inline": "23 sources per run: 11 job APIs and feeds, 9 job boards through one Jina Reader adapter, LinkedIn guest search (6 searches), Reddit through Tavily (15 subreddits), and the Greenhouse, Lever and Ashby APIs for 11 companies",
+    "data": { "feeds": 11, "boards": 9, "searches": 6, "subreddits": 15, "companies": 11 },
     "source": "Neon jr_runs.source_stats, active config v2-005; weekly sources (Cargo) skip some days, so a run can report 22",
     "date": "2026-11-27",
     "status": "verified"
@@ -1071,6 +1072,7 @@
     "value": "57",
     "label": "requirements traced to user stories",
     "inline": "46 functional and 11 non-functional requirements and 15 user stories, linked in a two-way traceability matrix",
+    "data": { "functional": 46, "nonfunctional": 11, "stories": 15 },
     "source": "report tables 2.5 to 2.9, A.3",
     "date": "2026",
     "status": "verified"
@@ -1229,6 +1231,7 @@
     "value": "150 of 245",
     "label": "qualified Berlin pharmacies kept, the top ones by Google reviews (290 candidates)",
     "inline": "290 pharmacy candidates, 245 qualified in Berlin and the top 150 by Google reviews kept",
+    "data": { "candidates": 290, "qualified": 245, "kept": 150 },
     "source": "take-home folder, _work/p1_filter_log.json",
     "date": "2026-12-11",
     "status": "verified"
@@ -1247,6 +1250,7 @@
     "value": "120 of 150",
     "label": "leads with a named owner; 70 of the 73 in tiers A and B",
     "inline": "a named owner for 120 of 150 leads, and for 70 of the 73 in tiers A and B",
+    "data": { "named": 120, "leads": 150 },
     "source": "take-home folder, clay_export_berlin_150.csv",
     "date": "2026-12-11",
     "status": "verified"
@@ -1275,6 +1279,7 @@
     "value": "147 of 150",
     "label": "leads within 5 km of an EDEKA store, the brief's rule; 59 within 400 m",
     "inline": "147 of 150 leads within 5 km of an EDEKA store, and 59 within 400 m",
+    "data": { "brief": 147, "walk": 59, "leads": 150, "km": 5, "meters": 400 },
     "source": "take-home folder, clay_import_berlin_pharmacies_150.csv",
     "date": "2026-12-11",
     "status": "verified"
@@ -1284,6 +1289,7 @@
     "value": "83",
     "label": "owners found by a regex at no cost, before AI on the rows it missed and a web agent on 18 tier A and B rows",
     "inline": "83 owners found by a regex at no cost, then AI on the rows it missed, then a web agent on 18 tier A and B rows",
+    "data": { "regex": 83 },
     "source": "Clay Build Guide D2 and D4b",
     "date": "2026-12-11",
     "status": "verified"

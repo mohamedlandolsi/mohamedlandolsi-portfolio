@@ -15,8 +15,8 @@
 //  11. a number in the data of a claim that its own text does not state
 //  12. a workflow in content/workflows/ that does not fit together, or that holds more than names,
 //      types and places
-//  13. a number of the home page that its claim does not hold, or a label with a number that the claim
-//      does not state
+//  13. a number of the home page that its claim does not hold, a label with a number that the claim
+//      does not state, or a number without a claim on the first screen of a case study
 
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { extname, join, relative } from "node:path";
@@ -246,6 +246,13 @@ for (const [file, where, { claim: id, data, of, label }] of homeNumbers) {
   const stated = statedBy(claim);
   for (const number of numbersIn(label)) {
     if (!stated.has(number)) fail(file, `${where} says ${number} in "${label}", but claim ${id} does not`);
+  }
+}
+
+for (const { slug, cover } of projects) {
+  if (cover?.text && /\b\d/.test(cover.text)) fail("content/projects.json", `${slug} has a number in the sentence of its cover, where no claim can stand behind it`);
+  if (cover?.fact && !cover.fact.claim && /\d/.test(cover.fact.text)) {
+    fail("content/projects.json", `${slug} says "${cover.fact.text}" on its first screen without a claim for the number`);
   }
 }
 

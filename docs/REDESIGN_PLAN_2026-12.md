@@ -1,6 +1,6 @@
 # Redesign plan, December 2026
 
-2026-12-22, updated 2026-12-24. How to make the site quick to scan and good to look at, with 3D and more visuals, one phase per request. **Status: approved on 23 December 2026 with hero A (the sieve) and three.js.** Phases 12 to 16 were done before, so this plan starts at 17. Phases 17 and 18 are done.
+2026-12-22, updated 2026-12-24. How to make the site quick to scan and good to look at, with 3D and more visuals, one phase per request. **Status: approved on 23 December 2026 with hero A (the sieve) and three.js.** Phases 12 to 16 were done before, so this plan starts at 17. Phases 17 to 20 are done: the home page and the five case studies.
 
 The prototype is in `qa/prototypes/redesign-2026-12/`. Open `dist/index.html` in a browser: home page with two hero options, the GTM Engine case study, every visual with its source, and a short version of this plan. It reads its text from `content/` and its numbers from the claims ledger, and nothing in the site imports it.
 
@@ -229,13 +229,30 @@ Result, measured on 24 December 2026 on production builds in Chromium, at 1440 b
 - What the review changed for the other four: one axis for all text (labels left, everything else on the second of four columns), titles that break between their sentences, and pictures that stand beside the text they prove.
 - Not tested: Safari and Firefox, a real phone, a screen reader.
 
-### Phase 20: the other four case studies
-
-Job Radar and Wavess first, then Signal Machine and the pharmacy lead table. This can be split into two requests.
+### Phase 20: the other four case studies (done on 24 December 2026)
 
 Accept when: each page passes the phase 19 checks, and every number in a chart comes from a claim.
 
 Known from phase 17: the Signal Machine model names three groups (dropped, routed, to a person). Its seven exact values (S2, S5) belong in a flat chart on the case study.
+
+Result, measured on 24 December 2026 like phase 19, in screens and in words a reader sees:
+
+| | Before | 1 minute | 5 minutes (at first) | Everything |
+|---|---|---|---|---|
+| Job Radar | 9.4 and 2,092 | 2.5 and 318 | 7.0 and 1,073 | 13.7 and 2,950 |
+| Wavess | 5.7 and 1,046 | 2.5 and 340 | 5.7 and 856 | 8.9 and 1,587 |
+| Signal Machine | 5.9 and 955 | 2.3 and 312 | 5.7 and 740 | 8.9 and 1,444 |
+| Pharmacy lead table | 6.3 and 1,054 | 2.3 and 296 | 6.5 and 872 | 9.5 and 1,561 |
+
+- The parts only one page has each start with their picture. Job Radar: the five stages on the model, the three gates with one real drop, the sources, how a rule is changed, and the two versions side by side. Wavess: the layers, the five access checks, the three paths of the LLM router, the phases, and the requirements in "Everything". Signal Machine: the seven steps, what one run did with its posts and companies, and tier 1 before and after the second rule. Pharmacy lead table: the six steps, the leads that were kept, how the owners were found, and the two distance rules.
+- The design review said "fix, then ship": the layout holds, the wording did not everywhere. Changed after it: a cover says what the project is for (`cover.text`), titles are clear when only they are read, a number at the top is the number of the chart below it, two bar charts in a row have one scale, the drawings have plain names on one line with the technical term under them, and two screenshots moved to "Everything" or show less until they are opened.
+- An opened picture is never larger than its file. Before, small ones were stretched up to 2.8 times and looked soft, also on the GTM Engine page.
+- Every sentence of the old pages is in "Everything". Gone are the labels of the old drawings, the captions that repeated the text above them, and the older counts of the Job Radar in the row of numbers (they have a sentence of their own now).
+- The section links that were online (four on Job Radar, six on each of the others) land on their heading at every depth, at 1440 and at 390 px.
+- The first screen on a phone was too slow at first: the picture on the cover waited behind the scripts, 1.6 to 2.2 s. It has priority now, and first and largest paint come together after 0.9 to 1.3 s (P-17 in the ADR).
+- axe finds nothing, nothing sticks out at 16 widths from 320 to 1920 px, and the lowest contrast of small text is 5.0 to 1. Print has the whole text on 8 to 14 pages.
+- All case studies share one template now. The old one and its classes are gone (`ProjectFacts`, `MetricRow`, `MetricValue`, the spec grid, the results row).
+- Not tested: Safari and Firefox, a real phone, a screen reader.
 
 ### Phase 21: decisions, link previews, page transitions
 
@@ -251,7 +268,7 @@ Decided on 23 December 2026: hero A (the sieve) and three.js; the order of the f
 
 Open:
 
-1. **The new short texts of the case studies**, before they go online: "In short", part titles, stage sentences, one line per fix, and the five plate names in the Job Radar workflow (Start, Sources, Merge, Rules, LLM check).
+1. **The new short texts of the five case studies**, before they go online: "In short", part titles, stage sentences, one line per fix, the notes in the drawings, and the five plate names in the Job Radar workflow (Start, Sources, Merge, Rules, LLM check).
 2. Optional: a photo for the About section.
 
 ## 11. Not proven yet

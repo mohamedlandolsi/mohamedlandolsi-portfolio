@@ -13,17 +13,17 @@ export function Links({ slug }: { slug: string }) {
 
   if (links.length === 0 && decisions === 0) return null;
   return (
-    <ul className="project-links case-links">
+    <ul className="case-links">
       {links.map((link) => (
         <li key={link.label}>
-          <a href={link.href} className="project-link-btn">
+          <a href={link.href} className="button">
             {link.label}
           </a>
         </li>
       ))}
       {decisions > 0 && (
         <li>
-          <Link href={`/decisions#${slug}`} className="project-link-btn">
+          <Link href={`/decisions#${slug}`} className="button">
             All {decisions} decisions for this project
           </Link>
         </li>

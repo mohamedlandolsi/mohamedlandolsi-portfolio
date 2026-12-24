@@ -1,0 +1,2 @@
+/* The player keeps the shape of its frames before the poster arrives. */
+.shot video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 1px solid var(--color-line-strong); border-radius: var(--radius); }

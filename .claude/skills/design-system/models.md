@@ -18,17 +18,17 @@ A model is built from files in `content/`, and every object in it stands for one
 |---|---|---|---|
 | `sieve` | One run of the GTM Engine: every company on the plate of the rule that rejected it | `projects.json` (`sieve`) | Home (hero) |
 | `engine-map` | The engine's n8n workflow, every node where it stands on the canvas | `workflows/personal-gtm-engine.json` | Home. GTM Engine: the cover, and the eight stages |
-| `radar-map` | The Job Radar workflow, drawn the same way | `workflows/job-radar.json` | Job Radar in phase 20 |
-| `radar` | The Job Radar: sources on the rim, the postings of one run inside, and in the middle the matches of all runs | J10, J12, J17, J18 | Home. Job Radar in phase 20 |
-| `platform` | The Wavess platform in three layers | W2, W4, the case study text | Home. Wavess in phase 20 |
-| `signals` | Where every job post of a Signal Machine run ended up | S1, S2, S3, S5 | Home. Signal Machine in phase 20 |
-| `leads` | The pharmacy leads, each as tall as its tier | P3, P5 | Home. Pharmacy in phase 20 |
+| `radar-map` | The Job Radar workflow, drawn the same way | `workflows/job-radar.json` | Job Radar, the five stages |
+| `radar` | The Job Radar: sources on the rim, the postings of one run inside, and in the middle the matches of all runs | J10, J12, J17, J18 | Home. Job Radar, the cover |
+| `platform` | The Wavess platform in three layers | W2, W4, the case study text | Home. Wavess, the cover |
+| `signals` | Where every job post of a Signal Machine run ended up | S1, S2, S3, S5 | Home. Signal Machine, the cover |
+| `leads` | The pharmacy leads, each as tall as its tier | P3, P5 | Home. Pharmacy, the cover |
 
 ```tsx
 <Model figure="radar" replay />
 ```
 
-A model is as wide as its column and has the shape of its still picture. A class name can limit its height (`max-h-[724px]`): the model gets smaller then and stays in the middle. `replay` adds the button "Run it again". `first` is for the model on the first screen: its picture is named in the head of the page, so it comes with the page and not after it. A number (`first={1080}`) does that only from this width on.
+A model is as wide as its column and has the shape of its still picture. A class name can limit its height (`max-h-[724px]`): the model gets smaller then and stays in the middle. `replay` adds the button "Run it again". `first` is for the model on the first screen: its picture is named in the head of the page, so it comes with the page and not after it. A number (`first={1080}`) does that only from this width on. Add `largest` where the picture is the largest thing on the first screen of a phone, as on the case study covers: it then comes before the scripts, which took the largest paint there from 2.2 to 1.1 s.
 
 A list beside a model can choose its parts: `tieParts(box, part, pick)` in `loader.ts` ties the two, and `components/CaseStudy/StageLink.tsx` uses it. The chosen part gets a lighter plate and the others step back, but every name stays readable (3:1 for large text, 4.5:1 for small). While the model plays, all of it shows; the chosen part comes forward when the run ends.
 
@@ -113,7 +113,8 @@ Redrawn in HTML or SVG, so their text stays text and readable on a phone. Never 
 | Part | Use it for |
 |---|---|
 | `Draw`, `Box`, `Wire`, `Note` (`Draw.tsx`) | States and paths. Every drawing exists twice: 960 units wide, and 350 for a phone, where it runs from top to bottom. Text keeps its size in both |
-| `Flow.tsx` | A pipeline: a small square per step on one line, left to right from 1024px and top to bottom below, with the name of the step and what it writes. The human step is a ring, amber like its name. Four steps stand on the columns of the page. State the steps share stands under a plain line |
-| `WavessArchitecture.tsx`, `WavessLlmRouter.tsx` | Layers and routes, in panels until phase 20 |
+| `Flow.tsx` | A pipeline: a small square per step on one line, left to right where the drawing has the room and top to bottom where it does not, with the name of the step and a short note (`body`). The name is in plain words and fits on one line, because one that wraps pushes every note down. A technical term belongs in the note. `writes` is for the real name of a table or tab, in mono. The human step is a ring, amber like its name. Four steps stand on the columns of the page. State the steps share stands under a plain line |
+| `WavessArchitecture.tsx` | Layers: three services, the shared library in a box, the infrastructure below, each on the columns of the page |
+| `WavessLlmRouter.tsx` | Several short flows under each other with the same columns |
 
 Three tones: green for what passed, amber for what I do by hand, plain for the rest. A box in a drawing is a state or a part of the system, never a frame around text.
