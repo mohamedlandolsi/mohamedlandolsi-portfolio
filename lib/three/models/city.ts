@@ -8,6 +8,7 @@ import {
   Matrix4,
   Mesh,
   MeshBasicMaterial,
+  type MeshStandardMaterial,
   Quaternion,
   Scene,
   SphereGeometry,
@@ -21,8 +22,8 @@ import { createRun, ease } from "../run";
 import type { CityData, Model, NodeShape, Palette, Point } from "../types";
 
 // A real n8n workflow standing up: every node of the public export at its place on the canvas, every link,
-// one plate per stage. Light runs through it in the order of execution. The main path stays green, and
-// where my review follows it, it ends at the amber ring.
+// one plate per stage. Light runs through it in the order of execution. The main path stays green, the rest
+// goes back to grey, and where my review follows it, the path ends at the amber ring.
 
 /** Canvas pixels per scene unit, and half the side of a node on the canvas. */
 const UNIT = 100;
@@ -32,6 +33,9 @@ const PLATE = 0.5;
 const MARGIN = 1.12;
 const LIP = 1.5;
 const NODE = 1.24;
+/** How far the rest steps back while one stage is chosen, and how much lighter its plate gets. */
+const BACK = 0.5;
+const FORWARD = 0.09;
 /** Seconds between two steps of the run, and seconds light needs for one link. */
 const STEP = 0.24;
 const TRAVEL = 0.42;
@@ -132,9 +136,15 @@ export function createCity(data: CityData): Model {
     const x1 = Math.max(...own.map((node) => node.x)) + MARGIN;
     const z0 = Math.min(...own.map((node) => node.z)) - MARGIN;
     const z1 = Math.max(...own.map((node) => node.z)) + MARGIN + LIP;
-    addPlate(scene, { x: (x0 + x1) / 2, z: (z0 + z1) / 2, width: x1 - x0, depth: z1 - z0, height: PLATE, radius: 0.42 }, materials.plate, materials.edge);
-    return { stage, x0, x1, z0, z1 };
+    // Its own copies of both materials, so one stage can be brought forward.
+    const plate: MeshStandardMaterial = materials.plate.clone();
+    const edge: MeshStandardMaterial = materials.edge.clone();
+    addPlate(scene, { x: (x0 + x1) / 2, z: (z0 + z1) / 2, width: x1 - x0, depth: z1 - z0, height: PLATE, radius: 0.42 }, plate, edge);
+    return { stage, name: `stage${stage}`, plate, edge, x0, x1, z0, z1 };
   });
+  /** The stage or the ring a reader chose. The others step back. */
+  let chosen: string | null = null;
+  const isBack = (...stages: number[]) => chosen !== null && !stages.some((stage) => `stage${stage}` === chosen);
 
   const matrix = new Matrix4();
   const meshes = (Object.keys(SHAPES) as NodeShape[]).map((shape) => {
@@ -211,17 +221,21 @@ export function createCity(data: CityData): Model {
       const resting = time >= length;
       for (const { shape, own, mesh } of meshes) {
         own.forEach((node, index) => {
-          mix.copy(colors[SHAPE_COLOR[shape]]);
+          const main = mainNodes.has(node);
+          mix.copy(main ? colors[SHAPE_COLOR[shape]] : colors.itemDim);
           // A node flashes when light reaches it. The main path keeps a part of it.
           const age = resting ? Infinity : time - depth[node] * STEP - TRAVEL * 0.8;
-          const kept = mainNodes.has(node) ? 0.24 : 0;
+          const kept = main ? 0.42 : 0;
           if (age > 0) mix.lerp(colors.pass, Math.max(Math.exp(-age * 2.6), kept));
+          if (isBack(nodes[node].stage)) mix.lerp(colors.plate, BACK);
           mesh.setColorAt(index, mix);
         });
       }
       links.forEach(({ curve, main, human, start }, index) => {
         mix.copy(colors.line);
         if (main && (resting || time > start + TRAVEL)) mix.lerp(human ? colors.human : colors.pass, 0.78);
+        // A link belongs to the stages at both of its ends, the last one to the ring.
+        if (human ? isBack(last.stage) && chosen !== "review" : isBack(...data.links[index].map((node) => nodes[node].stage))) mix.lerp(colors.plate, BACK);
         tubes.paint(index);
         const way = (time - start) / TRAVEL;
         const travels = !resting && way > 0 && way < 1;
@@ -232,16 +246,34 @@ export function createCity(data: CityData): Model {
       touch(sparks, ...meshes.map(({ mesh }) => mesh));
       const lit = resting ? 1 : ease.clamp((time - (depth[data.end] + 1) * STEP - TRAVEL) / 0.8);
       materials.human.emissiveIntensity = palette.humanEmit * (0.25 + 0.75 * lit);
+      materials.human.color.copy(colors.human);
+      if (isBack() && chosen !== "review") {
+        materials.human.emissiveIntensity *= 0.4;
+        materials.human.color.lerp(colors.plate, 0.4);
+      }
     },
     -0.2,
   );
 
+  function paintPlates() {
+    for (const { name, plate, edge } of plates) {
+      plate.color.copy(materials.plate.color);
+      edge.color.copy(materials.edge.color);
+      if (chosen === name) {
+        plate.color.lerp(colors.itemHi, FORWARD);
+        edge.color.lerp(colors.itemHi, 0.7);
+      } else if (chosen !== null) edge.color.lerp(colors.plate, BACK);
+    }
+  }
+
   const outline: Point[] = plates.flatMap(({ x0, x1, z0, z1 }) => [x0, x1].flatMap((x) => [z0, z1].flatMap((z): Point[] => [[x, 0.6, z], [x, -PLATE, z]])));
   const anchors: Record<string, Point> = {};
-  for (const { stage, x0, z1 } of plates) anchors[`stage${stage}`] = [x0 + 0.62, 0.01, z1 - LIP * 0.56];
+  for (const { name, x0, z1 } of plates) anchors[name] = [x0 + 0.62, 0.01, z1 - LIP * 0.56];
+  const parts = plates.map(({ name, x0, x1, z0, z1 }): { name: string; corners: Point[] } => ({ name, corners: [[x0, 0, z0], [x1, 0, z0], [x1, 0, z1], [x0, 0, z1]] }));
   if (review) {
     outline.push([review.x + 1.7, 0, review.z], [review.x, 2.5, review.z], [review.x, -PLATE, review.z + 1.7]);
     anchors.review = [review.x, 2.45, review.z];
+    parts.push({ name: "review", corners: [[review.x - 1.7, 0.6, review.z - 1.7], [review.x + 1.7, 0.6, review.z - 1.7], [review.x + 1.7, 0, review.z + 1.7], [review.x - 1.7, 0, review.z + 1.7]] });
   }
 
   return {
@@ -258,6 +290,13 @@ export function createCity(data: CityData): Model {
       light.apply(next);
       ground.apply(next);
       sparkMaterial.color.set(next.dark ? "#d8fff5" : next.pass);
+      paintPlates();
+      run.redraw();
+    },
+    parts,
+    highlight(part) {
+      chosen = part;
+      paintPlates();
       run.redraw();
     },
   };

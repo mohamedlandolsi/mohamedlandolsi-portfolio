@@ -66,6 +66,7 @@ Body text is 1rem with line-height 1.55. Paragraph width: `.measure` (64ch) or t
 | Content width | `.shell`: 920px max, `--page-margin` 28px (20px under 400px). The header, the footer and the rebuilt pages add `.shell-wide`: 1240px (ADR P-18) |
 | Sections | `.chapter`: 64 to 110px above, no line, no box; its title stands 32 to 56px over the content |
 | Columns | 56px between them. The home page uses halves and quarters of the wide shell |
+| Case study | From 1080px the list of parts (208px) stands beside the text (968px at full width). In the text everything stands on two lines: `--label` (labels, subheads, IDs, first table column) and `--axis` (what they belong to, 32px further), which is the second of four columns. Under 640px of text width both fall under each other. `--measure` (50ch, about 70 characters) limits running text. All in `components/CaseStudy/case.css` |
 | First screen | `app/home.css`. From 1100px words and model stand side by side and fill the window, up to 820px |
 | Radius | `--radius` 3px everywhere; 50% only for round marks |
 | Header | Sticky, `--nav-height` 57px (81px under 480px, where the links take a second row), `--nav-bg` (bg at 86%) with 10px backdrop blur, 1px bottom line. What a link jumps to lands below it (`scroll-margin-top`) |
@@ -89,7 +90,8 @@ Body text is 1rem with line-height 1.55. Paragraph width: `.measure` (64ch) or t
 | Buttons | `.button`, `.button-primary` (cyan fill, one per group), `.button-row`, `.project-link-btn`. In `.shell-wide` a button is 48px tall, in the text face, and has no fill unless it is the primary one |
 | Footer | `.foot-note` |
 | Tooltips | `[data-tip-host]` + `.tip` (CSS only; Escape handled by `components/TooltipDismiss`) |
-| Decisions | `.decision` (details/summary panel), `.decision-id` (amber mono), `.decision-title` (cyan mono), `.decision-content` |
+| Case study | In `components/CaseStudy/case.css`: `.case` (the page), `.case-cover`, `.case-bar` with `.case-times` (the three depths, radio inputs), `.case-list` (the parts), `.case-part`, `.case-full` (the full text), `.case-numbers`, `.case-brief`, `.case-map` (model and steps), `.case-stories`, `.case-gallery`, `.case-zoom` (the large picture), `.case-pairs` (a label and its text) |
+| Decisions | `.decision` (details/summary panel; a row on a hairline in a rebuilt case study), `.decision-id` (amber mono), `.decision-title` (cyan mono), `.decision-content` |
 | Decision log | In `components/DecisionLog/decision-log.css`: `.decision-tools` (search and filters), `.tool-input`, `.seg` + `.seg-option` (radio inputs drawn as chips, the chosen one filled cyan like the current nav link), `.decision-group`, `.decision-list` (a `.cells` panel of `.decision-row` rows), `.decision-status` (amber status tag on a superseded row), `[data-current]` (the row a link pointed at), `.decision-empty` |
 | CV | `.cv-section` (label column and rows), `.cv-entry`, `.cv-entry-head`, `.cv-period`, `.cv-meta`, `.cv-points`, `.cv-stack`, `.cv-rows`; print rules in `app/cv/cv.css` |
 | 3D models | In `components/Model/model.css`: `.model` (the box, `[data-live]` once the live model shows), `.model-still`, `.model-label` with `data-place`, `.model-leads` (lines), `.model-note`, `.model-button`. See `models.md` |

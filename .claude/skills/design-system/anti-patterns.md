@@ -13,6 +13,7 @@ Check every page against this list before calling it done. The console style use
 - Skill bars, language meters or percentages that are not in `content/claims.json`.
 - Parts of the two layouts mixed on one page (see the table in `SKILL.md`).
 - A border around text that cannot be clicked. It looks like one more button.
+- Text that starts at a third or fourth place from the left. A case study has two: labels, and what they belong to.
 - A row of numbers larger than the title they belong to, or a number that already stands in the model above it.
 
 ## 3D and charts
@@ -25,6 +26,7 @@ Check every page against this list before calling it done. The console style use
 - A chart whose values cannot be read without its colors, or a mark without a number or name beside it.
 - Bars over time without a scale at the top: they read as skill bars.
 - A part of a model that stands out for no reason the page gives.
+- Parts of a model that step back so far that their names cannot be read.
 
 ## Type and copy chrome
 

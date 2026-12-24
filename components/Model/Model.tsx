@@ -28,11 +28,11 @@ function placement({ at }: FigureLabel, still: Still | undefined): CSSProperties
  * The pictures are lazy, so the browser learns of the first one late. This names it in the head of the page, for the palette of the
  * system and for the layout: the wide one starts where a box between the page margins is 480px wide.
  */
-function preloadStill(still: Still) {
+function preloadStill(still: Still, from: number) {
   for (const palette of PALETTES) {
     const scheme = `(prefers-color-scheme: ${palette})`;
-    preload(still.wide[palette], { as: "image", media: `${scheme} and (min-width: 536px)` });
-    preload(still.narrow[palette], { as: "image", media: `${scheme} and (max-width: 535.98px)` });
+    preload(still.wide[palette], { as: "image", media: `${scheme} and (min-width: ${Math.max(536, from)}px)` });
+    if (from < 536) preload(still.narrow[palette], { as: "image", media: `${scheme} and (max-width: 535.98px)` });
   }
 }
 
@@ -44,10 +44,10 @@ function Names({ figure: { names, labels }, still }: { figure: Figure; still: St
   return (
     <p className="model-names" style={{ "--wide-from": from("wide"), "--narrow-from": from("narrow") } as CSSProperties} aria-hidden="true">
       <b>{names}</b>
-      {printed.map(({ at, text }) => (
+      {printed.map(({ at, value, text }) => (
         <Fragment key={at}>
           {" "}
-          <span>{text}</span>
+          <span>{[value, text].filter(Boolean).join(" ")}</span>
         </Fragment>
       ))}
     </p>
@@ -59,8 +59,8 @@ interface ModelProps {
   className?: string;
   /** Adds the button "Run it again". */
   replay?: boolean;
-  /** The model of the first screen: its picture is fetched with the page. */
-  first?: boolean;
+  /** The model of the first screen: its picture is fetched with the page. A number is the width from which the page shows it. */
+  first?: boolean | number;
 }
 
 /**
@@ -74,7 +74,7 @@ export function Model({ figure: name, className = "", replay, first }: ModelProp
   if (still?.key !== figureKey(figure) && process.env.NODE_ENV === "production") {
     throw new Error(`The still pictures of "${name}" do not show its current data. Start the dev server and run: npm run stills`);
   }
-  if (still && first) preloadStill(still);
+  if (still && first) preloadStill(still, first === true ? 0 : first);
 
   const frame: Record<string, string | number> = {};
   for (const layout of LAYOUTS) {
@@ -138,7 +138,7 @@ export function Model({ figure: name, className = "", replay, first }: ModelProp
             data-apart={label.apart || undefined}
             style={placement(label, still)}
           >
-            {label.value && <b>{label.value}</b>} {label.text}
+            {label.value && <b>{label.value}</b>} {label.text && <span>{label.text}</span>}
           </div>
         ))}
       </div>

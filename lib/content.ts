@@ -87,6 +87,16 @@ export interface ProjectHome {
   numbers: HomeNumber[];
 }
 
+/** The first screen of a case study, beside its title. */
+export interface ProjectCover {
+  /** The 3D model, by its name in components/Model/figures.ts. */
+  model: string;
+  /** The same model follows in the next part, so a phone does not show it twice. */
+  wide_only?: boolean;
+  /** One fact next to role and period. Its number comes from the claim. */
+  fact?: { label: string; claim: string; text: string };
+}
+
 export interface SieveBin {
   reason: string;
   /** Lower-case name used inside a sentence and on the 3D model ("rejected: timezone"). */
@@ -139,6 +149,8 @@ export interface Project {
   title: string;
   one_liner: string;
   home: ProjectHome;
+  /** Set once the case study is written in parts (components/CaseStudy). */
+  cover?: ProjectCover;
   role: string;
   period: string;
   status: string;
@@ -263,10 +275,15 @@ export function getClaimNumber(id: string): number {
   return Number(value.replaceAll(",", ""));
 }
 
-/** A number of the home page as text: "285", "354 of 377", "16,835". */
-export function getHomeNumber({ claim, data, of }: HomeNumber): string {
+/** A number as text: "285", "354 of 377", "16,835". */
+export function getHomeNumber({ claim, data, of }: Omit<HomeNumber, "label">): string {
   const value = data ? getClaimData(claim, data)[data].toLocaleString("en") : getClaim(claim).value;
   return of ? `${value} of ${getClaim(of).value}` : value;
+}
+
+/** Puts the numbers into a line of text: "{G1} companies in", "0 from {G68.startup_sends} sends". */
+export function fillClaims(text: string): string {
+  return text.replace(/\{([A-Z]+\d+)(?:\.(\w+))?\}/g, (_, claim: string, data?: string) => getHomeNumber({ claim, data }));
 }
 
 /** The short label a project gives a claim in its metrics, or the claim's own label. */

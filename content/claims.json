@@ -608,7 +608,7 @@
     "value": "3 of 59",
     "label": "sends got a positive reply, all to drafts the Claude agent wrote (2 agencies, 1 gig post); 0 from 39 sends to startups",
     "inline": "3 positive replies from 59 sends, all to drafts the Claude agent wrote (2 agencies and 1 gig post), and 0 from the 39 sends to startups",
-    "data": { "replies": 3, "sends": 59, "startup_replies": 0, "startup_sends": 39 },
+    "data": { "replies": 3, "sends": 59, "agency_replies": 2, "gig_replies": 1, "startup_replies": 0, "startup_sends": 39 },
     "source": "Neon outreach_replies and v_outreach_reply_stats (replies logged 2026-12-16 from Gmail and LinkedIn message notifications)",
     "date": "2026-12-16",
     "status": "verified"
@@ -666,6 +666,7 @@
     "value": "3",
     "label": "gig posts found by the Claude agent: 1 answered by email, and it got a positive reply",
     "inline": "3 gig posts found by the Claude agent; I answered 1 by email and it got a positive reply",
+    "data": { "found": 3, "answered": 1 },
     "source": "Neon gig_posts (status) and outreach_replies",
     "date": "2026-12-16",
     "status": "verified"

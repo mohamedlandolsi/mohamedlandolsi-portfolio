@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { CaseStudy } from "@/components/CaseStudy/CaseStudy";
 import { JsonLd } from "@/components/JsonLd/JsonLd";
 import { ProjectFacts } from "@/components/mdx/ProjectFacts";
 import { getCaseStudyMeta } from "@/lib/case-studies";
@@ -29,12 +30,24 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
   });
 }
 
-export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
+export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]">) {
   const { slug } = await params;
   const meta = getCaseStudyMeta(slug);
   if (!meta) notFound();
   const project = getProject(slug);
   const { default: Body } = await import(`@/content/case-studies/${slug}.mdx`);
+
+  // Written in parts (ADR P-18). The others follow in phase 20.
+  if (project.cover) {
+    return (
+      <article className="shell shell-wide case">
+        <JsonLd graph={caseStudyGraph(meta, project)} />
+        <CaseStudy slug={slug} title={meta.title}>
+          <Body />
+        </CaseStudy>
+      </article>
+    );
+  }
 
   return (
     <article className="shell">

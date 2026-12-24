@@ -73,6 +73,8 @@ export interface Model {
   setPalette(palette: Palette): void;
   /** Brings one part forward, or none. */
   highlight?(part: string | null): void;
+  /** The parts a reader can choose with the pointer: the corners of their upper side, in order around it. */
+  parts?: readonly { name: string; corners: readonly Point[] }[];
 }
 
 /* What each model is built from. The figures in components/Model/figures.ts fill these in from content/. */

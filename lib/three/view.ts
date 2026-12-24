@@ -21,6 +21,16 @@ interface Label {
 
 const dot = (a: Point, b: Point) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 
+/** Whether a point lies inside a polygon. */
+function isInside(x: number, y: number, corners: readonly (readonly [x: number, y: number])[]): boolean {
+  let inside = false;
+  corners.forEach(([ax, ay], index) => {
+    const [bx, by] = corners[(index + 1) % corners.length];
+    if (ay > y !== by > y && x < ((bx - ax) * (y - ay)) / (by - ay) + ax) inside = !inside;
+  });
+  return inside;
+}
+
 /**
  * One model on the page: its camera, the plain 2D canvas it is copied to, and its HTML labels. The still
  * picture is the layout. The live model is that picture in 3D, at the size the page gives it, so nothing
@@ -58,6 +68,11 @@ export class View {
   private readonly tilt = { x: 0, y: 0, toX: 0, toY: 0 };
   private readonly labels: Label[];
   private readonly leads: SVGSVGElement | null;
+  /** The part that stays forward, and who is told when the reader points at another one. */
+  private chosen: string | null = null;
+  private pick: ((part: string) => void) | null = null;
+  /** A run shows the whole model. The chosen part comes forward when it is over. */
+  private playing = false;
   private readonly listeners = new AbortController();
   private readonly scratch = new Vector3();
 
@@ -90,6 +105,47 @@ export class View {
 
   dispose(): void {
     this.listeners.abort();
+  }
+
+  /** Lets a reader choose a part of the model with the pointer, `part` to begin with. `pick` is told which one. */
+  tie(pick: (part: string) => void, part: string | null): void {
+    this.pick = pick;
+    this.chosen = part;
+  }
+
+  /** Runs the model from its start. */
+  play(rate: number): void {
+    this.rate = rate;
+    this.playing = true;
+    this.bring(null);
+    this.model.run.play();
+  }
+
+  /** The end of a run: the chosen part comes forward. */
+  rest(): void {
+    this.playing = false;
+    this.bring(this.chosen);
+  }
+
+  /** Brings a part forward, until another one is chosen. `null` brings the whole model back. */
+  choose(part: string | null): void {
+    this.chosen = part;
+    this.bring(part);
+  }
+
+  private bring(part: string | null): void {
+    this.model.highlight?.(part);
+    for (const { element, at } of this.labels) element.toggleAttribute("data-back", part !== null && at !== part);
+    this.dirty = true;
+    this.wake();
+  }
+
+  /** The part under the pointer. */
+  private partAt({ clientX, clientY }: MouseEvent): string | null {
+    const { left, top } = this.fit.getBoundingClientRect();
+    const x = (clientX - left) / this.zoom;
+    const y = (clientY - top) / this.zoom;
+    return this.model.parts?.find(({ corners }) => isInside(x, y, corners.map((corner) => this.project(...corner))))?.name ?? null;
   }
 
   /** Whether the box has got another size since the picture on the canvas was drawn. */
@@ -133,7 +189,9 @@ export class View {
       tilt.y += dy * share;
     }
     if (turning || this.dirty) this.aim();
-    return this.model.run.update(seconds * this.rate) || turning;
+    const running = this.model.run.update(seconds * this.rate);
+    if (this.playing && !running) this.rest();
+    return running || turning;
   }
 
   /** Copies the finished picture from the canvas of the stage, moves the labels to it, and the still picture steps back. */
@@ -153,6 +211,7 @@ export class View {
   /** Nothing can be drawn now, so the still picture is back. It shows the end of a run, so a run that was cut off ends too. */
   fallBack(): void {
     if (!this.model.run.done) this.model.run.finish();
+    if (this.playing) this.rest();
     if (this.live) this.setLive(false);
     this.dirty = true;
   }
@@ -314,14 +373,27 @@ export class View {
     );
 
     if (!this.model.highlight) return;
-    const show = (part: string | null) => {
-      this.model.highlight?.(part);
-      this.dirty = true;
-      this.wake();
+    // With a list beside it, the whole plate answers. Without one, only the labels do.
+    let under: string | null = null;
+    const enter = (part: string | null) => {
+      if (part === under) return;
+      under = part;
+      this.box.style.cursor = part ? "pointer" : "";
+      this.bring(part ?? (this.playing ? null : this.chosen));
     };
+    this.box.addEventListener("pointermove", (event) => this.pick && finePointer.matches && enter(this.partAt(event)), { signal, passive: true });
+    this.box.addEventListener("pointerleave", () => this.pick && enter(null), { signal });
+    this.box.addEventListener(
+      "click",
+      (event) => {
+        const part = this.pick && this.partAt(event);
+        if (part) this.pick?.(part);
+      },
+      { signal },
+    );
     for (const { element, at } of this.labels) {
-      element.addEventListener("pointerenter", () => show(at), { signal });
-      element.addEventListener("pointerleave", () => show(null), { signal });
+      element.addEventListener("pointerenter", () => this.pick || this.bring(at), { signal });
+      element.addEventListener("pointerleave", () => this.pick || this.bring(null), { signal });
     }
   }
 }

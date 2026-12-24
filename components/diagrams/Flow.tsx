@@ -1,8 +1,7 @@
 import type { CSSProperties } from "react";
 
-// A pipeline as a numbered stepper in the console style: a hairline track with a numbered node per
-// step, left to right from 1024px and top to bottom below. Machine steps show a title and what
-// they hand on; only the human step carries a sentence, and only it is amber.
+// A pipeline on a hairline track with a square per step, left to right from 1024px and top to bottom below.
+// Machine steps show a title and what they hand on; only the human step carries a sentence and an amber ring.
 
 export interface FlowStep {
   title: string;
@@ -22,16 +21,15 @@ export interface FlowBase {
 }
 
 export function Flow({ steps, base }: { steps: FlowStep[]; base?: FlowBase }) {
-  // The step where a person decides carries a sentence, so it gets a wider column.
-  const template = steps.map((step) => (step.human ? "minmax(0, 1.3fr)" : "minmax(0, 1fr)")).join(" ");
+  // Four steps stand on the columns of the page. With more, the step that carries a sentence gets a wider one.
+  const many = steps.length > 4;
+  const template = steps.map(({ human }) => (many && human ? "minmax(0, 1.3fr)" : "minmax(0, 1fr)")).join(" ");
   return (
-    <div className="dg" style={{ "--dg-steps": steps.length, "--dg-template": template } as CSSProperties}>
+    <div className="dg" style={{ "--dg-steps": steps.length, "--dg-template": template, "--dg-space": many ? "20px" : "32px" } as CSSProperties}>
       <ol className="dg-steps">
-        {steps.map((step, index) => (
+        {steps.map((step) => (
           <li key={step.title} className={step.human ? "dg-st dg-st-human" : "dg-st"}>
-            <span className="dg-num" aria-hidden="true">
-              {String(index + 1).padStart(2, "0")}
-            </span>
+            <span className="dg-mark" aria-hidden="true" />
             <span className="dg-st-title">{step.title}</span>
             {step.writes && (
               <span className="dg-st-writes">

@@ -71,7 +71,8 @@ app/
 components/             one folder per component
   Model/                3D models: figures (data and labels), stills, loader
   charts/               unit rows, dot plot, bars, tool grid, timeline
-  Sieve/                the unit chart in the GTM Engine case study (until phase 19)
+  CaseStudy/            the case study page: cover, reading depth, parts, stages, stories, pictures
+  diagrams/, mdx/       drawings, and what a case study can use in its MDX
 content/                facts (see above); workflows/ is written by scripts/extract-workflow.mjs
 lib/content.ts          typed loaders for content/*.json
 lib/three/              the 3D stage and the shapes; the only place that imports three

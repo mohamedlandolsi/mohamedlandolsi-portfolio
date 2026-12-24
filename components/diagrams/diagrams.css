@@ -1,6 +1,6 @@
-/* Case study diagrams in the console style: a panel with Space Grotesk titles and mono cyan notes,
-   amber only on the step where a person decides. HTML and CSS, so the text stays readable on a
-   phone. The caption sits under the panel, like the run's. */
+/* The diagrams of the case studies: titles in Space Grotesk, notes in Plex Sans, mono only for the names of
+   files and tables, amber only on the step where a person decides. HTML and CSS, so the text stays readable
+   on a phone. Drawings with lines in all directions are SVG (Draw.tsx), at the end of this file. */
 
 .diagram-panel { padding: 18px; border: 1px solid var(--color-line-strong); border-radius: var(--radius); background: var(--color-panel); }
 @media (min-width: 720px) { .diagram-panel { padding: 24px; } }
@@ -21,75 +21,63 @@
   background: var(--color-panel-2);
 }
 .dg-title { font-family: var(--font-display); font-weight: 600; font-size: 0.95rem; line-height: 1.3; color: var(--color-text); text-wrap: balance; }
-.dg-body { font-size: 0.82rem; line-height: 1.45; color: var(--color-dim); }
+.dg-body { font-size: 0.9375rem; line-height: 1.45; color: var(--color-dim); }
 .dg-writes { padding-top: 2px; font-family: var(--font-mono); font-size: 0.72rem; line-height: 1.4; color: var(--color-cyan); overflow-wrap: anywhere; }
 
 /* The human step: an amber border and title, no glow (the sieve's mark keeps that). */
 .dg-human { border: 2px solid var(--color-amber); }
 .dg-human .dg-title { color: var(--color-amber); }
 
-/* Pipeline (Flow): numbered steps on a hairline track. Square nodes for the machine steps (they
-   echo the run's squares); a ring only for the step where a person decides. A connector runs from
-   each step to the next and stops at the last one. Top to bottom below 1024px, left to right above. */
+/* Pipeline (Flow): steps on a hairline track. A square for the machine steps, a ring only for the step
+   where a person decides. A connector runs from each step to the next and stops at the last one. Top to
+   bottom below 1024px, left to right above. */
 .dg-steps { display: grid; gap: 18px; }
 .dg-st {
   position: relative;
   display: grid;
-  grid-template-columns: 34px minmax(0, 1fr);
-  column-gap: 14px;
+  grid-template-columns: 13px minmax(0, 1fr);
+  column-gap: 16px;
   align-content: start;
 }
 .dg-st:not(:last-child)::after {
   content: "";
   position: absolute;
-  left: 16.5px;
-  top: 40px;
-  bottom: -14px;
+  left: 6px;
+  top: 25px;
+  bottom: -16px;
   width: 1px;
   background: var(--color-line-strong);
 }
-.dg-num {
-  grid-row: span 3;
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border: 1px solid var(--color-line-strong);
-  border-radius: var(--radius);
-  background: var(--color-panel-2);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--color-dim);
-}
-.dg-st-title { padding-top: 7px; font-family: var(--font-display); font-weight: 600; font-size: 0.98rem; line-height: 1.3; color: var(--color-text); text-wrap: balance; }
-.dg-st-writes { margin-top: 5px; font-family: var(--font-mono); font-size: 0.7rem; line-height: 1.45; color: var(--color-faint); }
-.dg-st-what { display: block; color: var(--color-cyan); overflow-wrap: anywhere; }
-.dg-st-body { margin-top: 5px; font-size: 0.84rem; line-height: 1.5; color: var(--color-dim); }
+.dg-mark { grid-row: span 3; width: 13px; height: 13px; margin-top: 4px; border: 2px solid var(--color-faint); border-radius: var(--radius); }
+.dg-st-title { font-family: var(--font-display); font-weight: 600; font-size: 0.98rem; line-height: 1.3; color: var(--color-text); text-wrap: balance; }
+.dg-st-writes { margin-top: 5px; font-size: 0.875rem; line-height: 1.45; color: var(--color-dim); }
+.dg-st-what { display: block; font-family: var(--font-mono); font-size: 0.8125rem; color: var(--color-text); overflow-wrap: anywhere; }
+.dg-st-body { margin-top: 5px; font-size: 0.875rem; line-height: 1.5; color: var(--color-dim); }
 /* The human step: an amber ring and title, no glow. */
-.dg-st-human .dg-num { border: 2px solid var(--color-amber); border-radius: 50%; color: var(--color-amber); }
+.dg-st-human .dg-mark { border: 2.5px solid var(--color-amber-mark); border-radius: 50%; }
 .dg-st-human .dg-st-title { color: var(--color-amber); }
 @media (min-width: 1024px) {
   /* Each step spans three rows of the track (subgrid): titles, notes and bodies line up across. */
-  .dg-steps { grid-template-columns: var(--dg-template, repeat(var(--dg-steps), minmax(0, 1fr))); grid-template-rows: auto auto auto; gap: 0 20px; }
+  .dg-steps { grid-template-columns: var(--dg-template, repeat(var(--dg-steps), minmax(0, 1fr))); grid-template-rows: auto auto auto; gap: 0 var(--dg-space, 20px); }
   .dg-st { grid-template-columns: minmax(0, 1fr); grid-row: span 3; grid-template-rows: subgrid; }
-  .dg-st:not(:last-child)::after { left: 40px; right: -14px; top: 16.5px; bottom: auto; width: auto; height: 1px; }
-  .dg-num { grid-row: auto; }
+  .dg-st:not(:last-child)::after { left: 21px; right: -12px; top: 6px; bottom: auto; width: auto; height: 1px; }
+  .dg-mark { grid-row: auto; margin-top: 0; }
   .dg-st-title { padding-top: 14px; }
 }
 
-/* Shared state: a dashed cyan rule under the whole track. From 1024px its name sits under the
-   first step and what it holds under the rest, on the steps' own columns. */
+/* Shared state: a line under the whole track. From 1024px its name sits under the first step and what
+   it holds under the rest, on the steps' own columns. */
 .dg-shared {
   display: grid;
   gap: 6px 20px;
   margin: 24px 0 0;
   padding-top: 16px;
-  border-top: 1px dashed color-mix(in srgb, var(--color-cyan) 45%, transparent);
+  border-top: 1px solid var(--color-line-strong);
 }
-.dg-shared-title { font-family: var(--font-mono); font-size: 0.76rem; font-weight: 500; color: var(--color-cyan); }
-.dg-shared-body { font-size: 0.84rem; line-height: 1.5; color: var(--color-dim); }
+.dg-shared-title { font-size: 0.9375rem; font-weight: 600; color: var(--color-text); }
+.dg-shared-body { max-width: 52ch; font-size: 0.9375rem; line-height: 1.5; color: var(--color-dim); }
 @media (min-width: 1024px) {
-  .dg-shared { grid-template-columns: var(--dg-template, repeat(var(--dg-steps), minmax(0, 1fr))); }
+  .dg-shared { grid-template-columns: var(--dg-template, repeat(var(--dg-steps), minmax(0, 1fr))); column-gap: var(--dg-space, 20px); }
   .dg-shared-body { grid-column: 2 / -1; }
 }
 
@@ -114,8 +102,9 @@
 .dg-paths { display: grid; gap: 14px; }
 @media (min-width: 1024px) { .dg-paths { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; } }
 .dg-chain { display: grid; gap: 5px; margin-top: 6px; padding-top: 10px; border-top: 1px solid var(--color-line); }
-.dg-chain > li { display: grid; grid-template-columns: 7.2em minmax(0, 1fr); gap: 10px; align-items: baseline; font-size: 0.82rem; line-height: 1.4; color: var(--color-text); }
-.dg-role { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-faint); }
+.dg-chain > li { display: grid; grid-template-columns: 6.4em minmax(0, 1fr); gap: 10px; align-items: baseline; font-size: 0.9375rem; line-height: 1.4; color: var(--color-text); }
+.dg-role { color: var(--color-dim); }
+.dg-role::first-letter { text-transform: uppercase; }
 /* A model name stays on one line; a list of them wraps between names. */
 .dg-model { display: inline-block; white-space: nowrap; }
 /* The same 1px joins as between the service row and the core: router to paths, paths to the counters. */
@@ -124,4 +113,26 @@
   .dg-paths > .dg-step::after { content: ""; position: absolute; left: 50%; height: var(--dg-gap); border-left: 1px solid var(--color-line-strong); }
   .dg-paths > .dg-step::before { bottom: 100%; }
   .dg-paths > .dg-step::after { top: 100%; }
+}
+
+/* On a case study in parts a diagram stands on the page itself. */
+.case .diagram-panel { padding: 0; border: 0; background: none; }
+
+/* Drawings in SVG (Draw.tsx): the same picture twice, wide and narrow. */
+.draw { display: block; width: 100%; height: auto; }
+.draw text { font-family: var(--font-sans); font-size: 15px; fill: var(--color-text); }
+.draw .draw-note { font-size: 13.5px; fill: var(--color-dim); }
+.draw-box { fill: var(--color-panel); stroke: var(--color-line-strong); }
+.draw-wire { fill: none; stroke: var(--color-faint); stroke-width: 1.5; }
+.draw-tip { fill: var(--color-faint); }
+.draw-box[data-tone="pass"] { stroke: var(--color-mark); stroke-width: 1.5; }
+.draw-box[data-tone="human"] { stroke: var(--color-amber-mark); stroke-width: 1.5; }
+.draw-wire[data-tone="pass"] { stroke: var(--color-mark); stroke-width: 2; }
+.draw-wire[data-tone="human"] { stroke: var(--color-amber-mark); stroke-width: 2; }
+.draw-tip[data-tone="pass"] { fill: var(--color-mark); }
+.draw-tip[data-tone="human"] { fill: var(--color-amber-mark); }
+.draw[data-layout="narrow"] { display: none; }
+@media (max-width: 759.98px) {
+  .draw[data-layout="wide"] { display: none; }
+  .draw[data-layout="narrow"] { display: block; max-width: 440px; }
 }

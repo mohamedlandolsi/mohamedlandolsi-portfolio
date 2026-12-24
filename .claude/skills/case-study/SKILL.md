@@ -5,49 +5,79 @@ description: Structure, MDX components and review steps for project case study p
 
 # Case study pages
 
-Case studies live in `content/case-studies/<slug>.mdx` and render at `/work/<slug>`. The matching entry in `content/projects.json` holds the summary facts and metrics. Draft MDX files already exist: build the page around them, do not rewrite their facts.
+Case studies live in `content/case-studies/<slug>.mdx` and render at `/work/<slug>`. The matching entry in `content/projects.json` holds the summary facts, the cover and the links. The full text of a page is its source: short sentences and charts stand next to it, and nothing in it is dropped or changed for them.
+
+`personal-gtm-engine.mdx` is the pattern. The other four pages still have the structure from before phase 19 and move in phase 20 (`docs/REDESIGN_PLAN_2026-12.md`). A project with a `cover` in `projects.json` gets the new page, the others the old one. Never mix the two.
 
 ## Page structure
 
-This is the structure of the pages as they are. Phases 19 and 20 of `docs/REDESIGN_PLAN_2026-12.md` replace it: a cover with the project's model, a choice of reading depth, a section list, and charts instead of number paragraphs. Do not add single parts of that to a page before its phase.
+1. **Cover** (from `projects.json`): the title, the one-liner, role, period, status and links beside the project's model. `cover.wide_only` leaves the model out on a phone when the same model follows a screen later. `cover.fact` adds one more fact from a claim.
+2. **The bar**, which stays in view: "How much time do you have?" and the part being read. From 1080px the list of parts stands beside the text, on smaller screens it opens from the bar.
+3. **In short**: up to five numbers, then the problem, what I built and what happened, one or two sentences each.
+4. **How it works**: the project's model or drawing with its steps.
+5. The parts only this project has, one question each. The title of a part is its answer ("377 companies in, 23 out"), and under it stands one chart, drawing or table.
+6. What broke, and what I changed. Decisions that mattered. Results. What I would do next.
 
-1. Title (`.type-h1`) and the one-liner from `projects.json` (`.type-lead`).
-2. `<ProjectFacts slug>`: role, period, status, stack, links, as a spec grid under the title (the 920px console layout has no margin column). The page renders it; the tag in the MDX marks its place.
-3. **The problem**: one or two short paragraphs.
-4. **What I built**: one redrawn diagram, then a short numbered list (only if the steps are a real sequence, which they are for pipelines).
-5. **Decisions that mattered**: two or three `<Decision id>` blocks.
-6. **What broke, and what I changed**: one to three short stories: symptom, cause, fix, evidence.
-7. **Results**: `<MetricRow claims>`.
-8. **What I would do next**: two bullets.
-9. `<Links slug>`: repo, Loom, related decisions.
+### Three depths, one page
 
-## MDX components to build (in `components/mdx/`)
-
-| Component | Props | Renders |
+| Depth | Shows | In the MDX |
 |---|---|---|
-| `ProjectFacts` | `slug` | Definition list from `projects.json` |
-| `Metric` | `claim`, `inline?` | Block: `.type-metric` value with its label. Inline: the claim's `inline` phrase as text in the sentence, with a tooltip or footnote showing source and date |
-| `MetricRow` | `claims` (comma-separated IDs) | 2 to 5 metrics in a row; 2 by 2 on mobile |
-| `Decision` | `id` | Collapsed: ID and title. Expanded: context, decision, trade-offs, and a link to `/decisions#<id>`. Uses `<details>` so it works without JS; animate height only on user action |
-| `Diagram` | `name`, `alt` | A drawing from `components/diagrams/<name>.tsx` (HTML and CSS, so text stays readable on a phone), wrapped in `<figure>` with the alt as the accessible name and a short visible caption |
-| `Sieve` | `project` | The unit chart of the run. It does not move |
-| `Screenshot` | `project`, `id` | A redacted screenshot from the project's `screenshots` list in `projects.json` (file under `public/screenshots/`, alt text, caption), in a panel with a link to the full-size file. Place it beside the text it supports. Cover every prospect name with a solid block and crop browser chrome before the file enters `public/` (ADR P-12) |
-| `Links` | `slug` | Repo, Loom, and related decisions. Hide any link whose value starts with `TODO` |
+| 1 minute | In short, How it works | `<Part from="1">` |
+| 5 minutes (at first) | Every part with its chart | `<Part>` |
+| Everything | The full text inside the same parts | `<Full>`, `<Part from="3">` |
 
-Register them in `mdx-components.tsx` (required by `@next/mdx` in the App Router).
+The whole text is always in the page. Hidden text is `hidden="until-found"`, so find in page and links to a heading open it; print and a browser without JavaScript show everything. The choice is kept for the visit (`components/CaseStudy/depth.ts`, `Reader.tsx`).
 
-3D models (`components/Model/`) and charts (`components/charts/`) exist and are described in the `design-system` skill (`models.md`). They are not registered for MDX yet: that comes with the first rebuilt page.
+**Ids are links.** An `id` that was ever online stays: move it to the part or the `<Full>` that holds its text now.
 
-## Diagrams to draw
+## MDX components
+
+| Component | Use |
+|---|---|
+| `<Part id name title text? from?>` | A part. `name` stands in the list, so one to three words. `title` and `text` may hold numbers as `{G1}` or `{G68.startup_sends}` |
+| `<Full id? title?>` | The full text of a part |
+| `<Numbers claims>` | Up to five numbers with their labels |
+| `<Brief problem built happened>` | The three short answers |
+| `<ProjectSetup slug>` | Period, stack and related facts from `projects.json` |
+| `<Stages project figure texts review? open?>` | The steps of a workflow model. Choosing a step in the list or on the model shows its sentence. `project` needs a file in `content/workflows/` |
+| `<Stories>` with `<Story name fix first?>` | What broke: the symptom, the fix in one line, the story inside. `first` shows it from the start, the others stand behind "Show the other 7" |
+| `<Decision id open?>` | One decision from `decisions.json`, with a link into the log |
+| `<Metric claim inline>` | A number inside a sentence, as the claim's `inline` phrase, with its source on hover or focus |
+| `<Diagram name alt>` | A drawing from `components/diagrams/` with the alt as its name |
+| `<RuleChart project>`, `<RuleList project>` | The rules of a sieve as one square per company, and as text |
+| `<Shares heads rows tones>` | Parts of a whole in squares, several cases under each other |
+| `<Counts claim rows title?>` | Counts from one claim, one square per thing |
+| `<Scores names rows>` | One or two scores per line on a scale from 0 to 100 |
+| `<Bars title claim rows>` | One measure in two cases |
+| `<Rows heads rows>` | A small table. It becomes a list on a phone |
+| `<Screenshot project id near?>`, `<Gallery project ids near?>` | Redacted pictures from `projects.json` (`screenshots`). A click opens the picture large on the page. `near` shows its upper left part closer |
+| `<Video project>`, `<Links slug>` | The walkthrough; repo, Loom and related decisions. A link that starts with `TODO` is left out |
+
+They are registered in `mdx-components.tsx`. Numbers in a chart come from the `data` of a claim, never from the MDX. A table is `<Rows>`: Markdown tables are not supported.
+
+A screenshot covers every prospect name with a solid block and has no browser chrome before the file enters `public/` (ADR P-12).
+
+## Diagrams
 
 | Name | Draw from |
 |---|---|
 | `gtm-engine-overview` | `docs/reference/gtm-engine-architecture.md` (first Mermaid diagram and the run order table) |
-| `job-radar-overview` | `docs/reference/job-radar-spec.md` section 3 (as-built wiring) |
+| `approval-states` | The review function in the public schema of the engine's repository |
+| `agent-path` | The text of the case study, part "The agent" |
+| `job-radar-overview`, `job-radar-v2` | `docs/reference/job-radar-spec.md` section 3 (as-built wiring) |
 | `wavess-architecture` | `docs/reference/wavess/p69-069.png` (Figure 2.13). Redraw: Portal, Tropicc, Oceanss on top; Wavess-Core below; shared PostgreSQL, Redis, workers and LLM chain at the bottom. No client names |
 | `wavess-llm-router` | Report section 3.2.2 and Table 3.2 (the three routing paths), with `docs/reference/wavess/p78-078.png` (Figure 2.18). Fallbacks are listed as a set: the report does not give their order |
 
 Style: see the `design-system` skill (`models.md`, last section).
+
+## Check a page
+
+1. `npm run check:content`, `npm run build`, `npm run lint`.
+2. Compare the text of "Everything" with the live page. Every sentence of the old page is there.
+3. At each depth: every old link lands on its heading, below the header and the bar.
+4. The keyboard moves the choice of depth, the list, the steps, the stories and the pictures.
+5. Print has all the text. Without JavaScript everything is open. Without WebGL the model shows its picture and labels.
+6. Then `visual-qa` at 360, 768 and 1440 in both palettes, at "5 minutes" and at "Everything".
 
 ## Publishing
 

@@ -206,11 +206,28 @@ Result, measured on 24 December 2026 on production builds in Chromium:
 
 What changed on the other pages: the header and the footer have the new width and the text face everywhere, and the first page of a visit no longer fades in.
 
-### Phase 19: GTM Engine
+### Phase 19: GTM Engine (done on 24 December 2026)
 
 Accept when: every current section link still lands on its section, opening the text when the chosen depth hides it; the text in "Everything" matches today's text; the choice of depth is kept for the visit and works from the keyboard; find in page reaches hidden text in browsers that support it; printing shows everything.
 
 Known from phase 17: the names of the stages are printed on the plates only where they come out at 9 px or more, from about 780 px of width. So the page lists the stages as text, which is also how a reader picks one. The chosen stage gets a lighter plate, not a green one, and the other plates, the main path and the ring step back.
+
+Result, measured on 24 December 2026 on production builds in Chromium, at 1440 by 900:
+
+| | Before | 1 minute | 5 minutes (at first) | Everything |
+|---|---|---|---|---|
+| Length in screens | 21.2 | 2.5 | 10.0 | 26.3 |
+| Words a reader sees | 4,656 | 350 | 1,236 | 5,603 |
+
+- Every sentence of the old page is in "Everything". What is gone are the digits of the old stepper, the labels of the old unit chart (they are in the new one in other words) and the repeated link text under each screenshot.
+- The seven section links that were online land on their heading, below the header and the bar, at every depth and at 1440 and 390 px. The last part cannot reach the top of a tall window, because the page ends there. A link into hidden text opens it, a link to a piece of text opens "Everything", and the browser's search finds hidden text and opens it.
+- The choice of depth is kept for the visit, moves with the arrow keys and leaves the page when the reader opens another part of the site. Changing it keeps the heading being read in its place.
+- Speed with the throttling of P-11, six runs with the computer otherwise idle: first and largest paint together at 0.96 to 1.27 s, layout shift 0. First load 148.3 KB gzip, 13.9 KB of it the page's own. The 3D file (146.9 KB) is in no first load.
+- axe finds nothing in five cases. The lowest text contrast is 4.7 to 1 for small text, and 3.5 to 1 for the large number on a plate of the model. Nothing sticks out at 16 widths from 320 to 1920 px. No running text is longer than about 72 characters a line.
+- Without JavaScript the page is open from top to bottom. Without WebGL the models show their pictures and labels, and the list of stages still works. Print has the whole text on 25 pages.
+- Design review: "fix then ship". All points are done, two of them in another way than proposed: the numbers stay first in "In short", because they are the quickest part to scan, and the bright HubSpot picture is shown closer instead of darker.
+- What the review changed for the other four: one axis for all text (labels left, everything else on the second of four columns), titles that break between their sentences, and pictures that stand beside the text they prove.
+- Not tested: Safari and Firefox, a real phone, a screen reader.
 
 ### Phase 20: the other four case studies
 
@@ -234,7 +251,7 @@ Decided on 23 December 2026: hero A (the sieve) and three.js; the order of the f
 
 Open:
 
-1. **The new short texts of the case studies**, before phases 19 and 20: stage sentences, one line per fix, section headings, and the five plate names in the Job Radar workflow (Start, Sources, Merge, Rules, LLM check). They are in the prototype.
+1. **The new short texts of the case studies**, before they go online: "In short", part titles, stage sentences, one line per fix, and the five plate names in the Job Radar workflow (Start, Sources, Merge, Rules, LLM check).
 2. Optional: a photo for the About section.
 
 ## 11. Not proven yet

@@ -63,7 +63,7 @@ function workflow(slug: string, alt: (stages: string) => string, size: number): 
     alt: alt(stages.map(({ title }) => title).join(", ")),
     note: "One solid per node of the real n8n workflow. Green is the main path.",
     labels: [
-      ...stages.map(({ id, title }): FigureLabel => ({ at: `stage${id}`, place: "plate", size, text: `${id} ${title}` })),
+      ...stages.map(({ id, title }): FigureLabel => ({ at: `stage${id}`, place: "plate", size, value: String(id), text: title })),
       ...(review ? [{ at: "review", place: "above", value: "My review", tone: "human" } satisfies FigureLabel] : []),
     ],
     names: "Stages",

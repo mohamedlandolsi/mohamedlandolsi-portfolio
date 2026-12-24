@@ -3,7 +3,7 @@ import "@/components/diagrams/diagrams.css";
 
 /**
  * A redrawn diagram. It is presented as one image: the alt text is its accessible name, and the
- * caption under it says what to look at.
+ * caption under it says what the drawing leaves out.
  */
 export function Diagram({ name, alt }: { name: DiagramName; alt: string }) {
   const { Drawing, caption } = diagrams[name];
@@ -12,7 +12,7 @@ export function Diagram({ name, alt }: { name: DiagramName; alt: string }) {
       <div role="img" aria-label={alt} className="diagram-panel">
         <Drawing />
       </div>
-      <figcaption className="diagram-caption">{caption}</figcaption>
+      {caption && <figcaption className="diagram-caption">{caption}</figcaption>}
     </figure>
   );
 }

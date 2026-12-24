@@ -17,7 +17,7 @@ A model is built from files in `content/`, and every object in it stands for one
 | Figure | Shows | Data | Place |
 |---|---|---|---|
 | `sieve` | One run of the GTM Engine: every company on the plate of the rule that rejected it | `projects.json` (`sieve`) | Home (hero) |
-| `engine-map` | The engine's n8n workflow, every node where it stands on the canvas | `workflows/personal-gtm-engine.json` | Home. GTM Engine in phase 19 |
+| `engine-map` | The engine's n8n workflow, every node where it stands on the canvas | `workflows/personal-gtm-engine.json` | Home. GTM Engine: the cover, and the eight stages |
 | `radar-map` | The Job Radar workflow, drawn the same way | `workflows/job-radar.json` | Job Radar in phase 20 |
 | `radar` | The Job Radar: sources on the rim, the postings of one run inside, and in the middle the matches of all runs | J10, J12, J17, J18 | Home. Job Radar in phase 20 |
 | `platform` | The Wavess platform in three layers | W2, W4, the case study text | Home. Wavess in phase 20 |
@@ -28,7 +28,9 @@ A model is built from files in `content/`, and every object in it stands for one
 <Model figure="radar" replay />
 ```
 
-A model is as wide as its column and has the shape of its still picture. A class name can limit its height (`max-h-[724px]`): the model gets smaller then and stays in the middle. `replay` adds the button "Run it again". `first` is for the model on the first screen: its picture is named in the head of the page, so it comes with the page and not after it.
+A model is as wide as its column and has the shape of its still picture. A class name can limit its height (`max-h-[724px]`): the model gets smaller then and stays in the middle. `replay` adds the button "Run it again". `first` is for the model on the first screen: its picture is named in the head of the page, so it comes with the page and not after it. A number (`first={1080}`) does that only from this width on.
+
+A list beside a model can choose its parts: `tieParts(box, part, pick)` in `loader.ts` ties the two, and `components/CaseStudy/StageLink.tsx` uses it. The chosen part gets a lighter plate and the others step back, but every name stays readable (3:1 for large text, 4.5:1 for small). While the model plays, all of it shows; the chosen part comes forward when the run ends.
 
 A mouse tilts a model while it is over it. With `data-tilt-area` on a parent, over that parent: on the home page the sieve answers to the whole first screen.
 
@@ -100,14 +102,18 @@ Server components in HTML and CSS with one stylesheet, `charts.css`. The value a
 | `ToolGrid` | Which tool was used in which project (`lib/tools.ts`) |
 | `Timeline` | Periods from `experience.json` and `projects.json` (`lib/timeline.ts`) |
 
+In a case study these parts are used through the MDX components of the `case-study` skill (`RuleChart`, `Shares`, `Counts`, `Scores`, `Bars`, `Rows`).
+
 Numbers come from `getClaimData` and `getClaimNumber` in `lib/content.ts`, which fail the build when a name is missing. On a page, they get their source like every other number (`components/mdx/Source.tsx`).
 
-## The unit chart in the GTM Engine case study (until phase 19)
+## Diagrams (`components/diagrams/`)
 
-The run of the sieve as a flat chart: one square per company, a row per outcome, in one panel (`components/Sieve/`). It was the hero until phase 18 (ADR P-15) and is now only in the case study, where it does not move. The 23 that passed are the top row, cyan, followed by the next stages and the amber "My review" mark. Under a divider come the five rules, each with its count, its reason, the rule from the config and its squares.
+Redrawn in HTML or SVG, so their text stays text and readable on a phone. Never a screenshot of draw.io or a figure from a report. References to redraw from are in `docs/reference/`.
 
-It reads `content/projects.json` > `sieve`, and the build stops when the counts do not add up. Everything with meaning is text, and the squares are `aria-hidden`. Phase 19 replaces it.
+| Part | Use it for |
+|---|---|
+| `Draw`, `Box`, `Wire`, `Note` (`Draw.tsx`) | States and paths. Every drawing exists twice: 960 units wide, and 350 for a phone, where it runs from top to bottom. Text keeps its size in both |
+| `Flow.tsx` | A pipeline: a small square per step on one line, left to right from 1024px and top to bottom below, with the name of the step and what it writes. The human step is a ring, amber like its name. Four steps stand on the columns of the page. State the steps share stands under a plain line |
+| `WavessArchitecture.tsx`, `WavessLlmRouter.tsx` | Layers and routes, in panels until phase 20 |
 
-## Diagrams on the case studies (until phases 19 and 20)
-
-Case study diagrams are redrawn in the console language, in HTML and CSS so their text stays readable on a phone. Pipelines (`components/diagrams/Flow.tsx`) are numbered steppers: 36px numbered nodes on one hairline track (left to right from 1024px, top to bottom below), a Space Grotesk title under each node, "Writes" and the hand-off in mono cyan, and a sentence only on the human step, whose node and title are amber (no glow beyond a 4px halo). Shared state sits under the track behind a dashed cyan rule: its name in mono cyan beside what it holds. Layered diagrams (Wavess) keep panels: `--color-panel-2` boxes, 1px `--color-line-strong`, 3px radius. Never paste screenshots of draw.io or report figures. References to redraw from are in `docs/reference/`.
+Three tones: green for what passed, amber for what I do by hand, plain for the rest. A box in a drawing is a state or a part of the system, never a frame around text.

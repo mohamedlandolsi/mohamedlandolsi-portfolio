@@ -33,7 +33,14 @@ export interface MountedModel {
   release(): void;
 }
 
+/** What a list beside a model wants from it: the part it shows, and to hear which one a reader chose on the model. */
+interface Choice {
+  part: string | null;
+  pick: (part: string) => void;
+}
+
 const entries = new Map<Element, Entry>();
+const choices = new WeakMap<Element, Choice>();
 let stage: Stage | null = null;
 /** The entry whose model is being made. */
 let building: Entry | null = null;
@@ -98,6 +105,8 @@ async function build(entry: Entry): Promise<void> {
   const model = three.createModel(entry.spec);
   await nextStep();
   entry.view = stage.add(entry.box, model, entry.sizes, (live) => entry.onLive(live));
+  const choice = choices.get(entry.box);
+  if (choice) entry.view.tie(choice.pick, choice.part);
   // Waits at its first moment until it is seen. Under reduced motion it shows its end state right away.
   if (!isCalm()) model.run.hold(0);
   await stage.prepare(entry.view);
@@ -129,23 +138,16 @@ async function work(): Promise<void> {
   working = false;
 }
 
-function play(view: View, rate: number): void {
-  view.rate = rate;
-  view.model.run.play();
-  stage?.wake();
-}
-
 /** Plays a model once, as soon as it is both ready and on screen. */
 function start(entry: Entry): void {
   const { view } = entry;
   if (!view?.ready || !entry.seen || entry.played) return;
   entry.played = true;
   if (!isCalm()) {
-    play(view, Math.max(1, view.model.run.length / LONGEST_RUN));
-  } else if (!view.model.run.done) {
-    view.model.run.finish();
-    view.dirty = true;
-    stage?.wake();
+    view.play(Math.max(1, view.model.run.length / LONGEST_RUN));
+  } else {
+    if (!view.model.run.done) view.model.run.finish();
+    view.rest();
   }
 }
 
@@ -202,13 +204,27 @@ export function mountModel(box: HTMLElement, spec: ModelSpec, sizes: Sizes, onLi
       void work();
     },
     replay() {
-      if (mounted.view?.live) play(mounted.view, 1);
+      if (mounted.view?.live) mounted.view.play(1);
     },
     release() {
       watch.near.unobserve(box);
       watch.onScreen.unobserve(box);
       sweep();
     },
+  };
+}
+
+/**
+ * Ties a model to a list of its parts. `part` is the one the list shows: it comes forward when the model has
+ * run. `pick` hears which part a reader chose on the model. The function it returns brings a part forward.
+ */
+export function tieParts(box: Element, part: string | null, pick: (part: string) => void): (part: string | null) => void {
+  const choice: Choice = { part, pick };
+  choices.set(box, choice);
+  getView(box)?.tie(pick, part);
+  return (part) => {
+    choice.part = part;
+    getView(box)?.choose(part);
   };
 }
 

@@ -1,7 +1,8 @@
 // Content guard. Run with: npm run check:content
 // Fails when content/, app/ or components/ break a rule from the content-guard skill:
 //   1. an em dash or en dash anywhere
-//   2. a claim ID that is not in content/claims.json
+//   2. a claim ID that is not in content/claims.json, also inside a text ("{G1} companies in"), or a name
+//      ("{G68.sends}") that its data does not have
 //   3. a <Decision id> that is not in content/decisions.json
 //   4. sieve counts that do not add up, or an order of its rules that its claim does not state
 //   5. a banned word, an exclamation mark in copy, or an emoji
@@ -97,12 +98,20 @@ for (const path of files) {
     ...[...text.matchAll(/\bclaim=["']([^"']+)["']/g)].map((match) => match[1]),
     ...[...text.matchAll(/\bclaims=["']([^"']+)["']/g)].flatMap((match) => match[1].split(",")),
     ...[...text.matchAll(/"claim"\s*:\s*"([^"]+)"/g)].map((match) => match[1]),
+    ...[...text.matchAll(/\bclaim:\s*["']([^"']+)["']/g)].map((match) => match[1]),
     ...[...text.matchAll(/"claims"\s*:\s*\[([^\]]*)\]/g)].flatMap((match) =>
       [...match[1].matchAll(/"([^"]+)"/g)].map((inner) => inner[1]),
     ),
   ].map((id) => id.trim());
   for (const id of usedClaims) {
     if (!claimIds.has(id)) fail(file, `claim "${id}" is not in content/claims.json`);
+  }
+  if (ext === ".mdx" || ext === ".json") {
+    for (const [token, id, name] of text.matchAll(/\{([A-Z]+\d+)(?:\.(\w+))?\}/g)) {
+      const claim = claims.find((candidate) => candidate.id === id);
+      if (!claim) fail(file, `${token} names a claim that is not in content/claims.json`);
+      else if (name && claim.data?.[name] === undefined) fail(file, `${token} names "${name}", which the data of claim ${id} does not have`);
+    }
   }
 
   // 3. Decision IDs in MDX
@@ -141,9 +150,11 @@ for (const path of files) {
 
   // 9. Screenshots used in MDX must be listed in content/projects.json
   if (ext === ".mdx") {
-    for (const match of text.matchAll(/<Screenshot\s+project=["']([^"']+)["']\s+id=["']([^"']+)["']/g)) {
-      const listed = projects.find((project) => project.slug === match[1])?.screenshots?.some((shot) => shot.id === match[2]);
-      if (!listed) fail(file, `screenshot "${match[2]}" of "${match[1]}" is not in content/projects.json`);
+    for (const [, slug, ids] of text.matchAll(/<(?:Screenshot|Gallery)\s+project=["']([^"']+)["']\s+ids?=["']([^"']+)["']/g)) {
+      const listed = new Set(projects.find((project) => project.slug === slug)?.screenshots?.map((shot) => shot.id));
+      for (const id of ids.split(",")) {
+        if (!listed.has(id)) fail(file, `screenshot "${id}" of "${slug}" is not in content/projects.json`);
+      }
     }
   }
 

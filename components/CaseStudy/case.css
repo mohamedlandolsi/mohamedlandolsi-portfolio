@@ -1,0 +1,316 @@
+/* A case study in parts (ADR P-18). Everything is in the page. How much of it shows is set on <html> as
+   data-depth (components/CaseStudy/depth.ts), and a block that waits for a depth carries data-from. Such a
+   block has no space, line or box of its own: while it is hidden the browser keeps it as an empty block, so
+   its search can still find the text. The space around it belongs to the element inside. */
+
+.case {
+  --bar-height: 57px;
+  /* What covers the top of the window: the site header and the bar. */
+  --stuck: calc(var(--nav-height) + var(--bar-height));
+  --above: clamp(52px, 6vw, 84px);
+  padding-bottom: clamp(64px, 8vw, 112px);
+}
+@media (max-width: 759.98px) {
+  .case { --stuck: var(--bar-height); }
+  /* Two bars would take too much of a small screen. The one of the case study stays. */
+  :root[data-depth] .topnav { position: relative; }
+}
+
+/* Before the page is interactive. After that the blocks are hidden by their own attribute (Reader.tsx). */
+:root[data-depth="1"] .case :is([data-from="2"], [data-from="3"]):not([hidden], [data-shown]),
+:root[data-depth="2"] .case [data-from="3"]:not([hidden], [data-shown]) { display: none; }
+:root[data-depth="3"] .case-text:not([data-ready]) .case-story::details-content { content-visibility: visible; }
+
+/* What a link jumps to, and what the keyboard reaches, stops below the bars. */
+.case-text [id] { scroll-margin-top: calc(var(--stuck) + 20px); }
+.case-text .case-part { scroll-margin-top: calc(var(--stuck) + 28px - var(--above)); }
+.case-text :is(a, button, summary, .fact, [tabindex]) { scroll-margin-block: calc(var(--stuck) + 16px) 96px; }
+
+/* ---- The first screen ---- */
+.case-cover { display: grid; gap: 28px 32px; align-items: center; padding-block: clamp(36px, 4.6vw, 64px) clamp(28px, 3.4vw, 48px); }
+.case-lede { max-width: 48ch; margin-top: 18px; font-size: clamp(1.1875rem, 1rem + 0.7vw, 1.5rem); line-height: 1.42; color: var(--color-dim); text-wrap: pretty; }
+.case-facts { display: grid; grid-template-columns: repeat(2, auto); justify-content: start; gap: 8px 40px; margin-top: 22px; font-size: 0.9375rem; line-height: 1.45; }
+.case-facts :is(dt, dd) { display: inline; }
+.case-facts dt { margin-right: 4px; color: var(--color-faint); }
+.case-cover figcaption { margin-top: 6px; }
+.case-cover .model-names { display: none; }
+.case-cover-wide { display: none; }
+@media (min-width: 1080px) {
+  .case-cover:has(.model) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); }
+  .case-cover-wide { display: block; }
+}
+
+/* ---- The bar: how much time a reader has, and the way to the sections ---- */
+.case-ask, .case-bar { display: none; }
+:root[data-depth] .case-bar { position: sticky; top: calc(var(--nav-height) - 1px); z-index: 20; display: flex; align-items: center; gap: 16px; height: var(--bar-height); }
+/* From edge to edge, like the site header above it. */
+.case-bar::before {
+  content: ""; position: absolute; inset: 0 calc(50% - 50vw); z-index: -1; border-block: 1px solid var(--color-line);
+  background: var(--nav-bg); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+.case-times { display: flex; align-items: center; gap: 4px; font-size: 0.9375rem; line-height: 1; white-space: nowrap; }
+.case-times > span { margin-right: 14px; color: var(--color-dim); }
+.case-time { position: relative; display: flex; align-items: center; height: 40px; padding: 0 15px; border: 1px solid transparent; border-radius: var(--radius); font-weight: 500; color: var(--color-dim); transition: color 0.15s ease, border-color 0.15s ease; }
+.case-time input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.case-time:hover { border-color: var(--color-line-strong); color: var(--color-text); }
+:root[data-depth="1"] .case-time[data-time="1"], :root[data-depth="2"] .case-time[data-time="2"], :root[data-depth="3"] .case-time[data-time="3"] { border-color: var(--color-text); color: var(--color-text); }
+.case-time:has(:focus-visible) { outline: 2px solid var(--color-amber); outline-offset: 3px; }
+.case-short { display: none; }
+.case-sections { display: flex; align-items: center; gap: 10px; min-width: 0; height: 40px; margin-left: auto; font: 500 0.9375rem/1 var(--font-sans); color: var(--color-dim); cursor: pointer; }
+.case-sections:hover { color: var(--color-text); }
+.case-now { overflow: hidden; line-height: 1.3; text-overflow: ellipsis; white-space: nowrap; }
+/* How far down the page is. Drawn by the browser itself, where it can. */
+.case-line { position: absolute; bottom: 0; left: calc(50% - 50vw); width: 100vw; height: 2px; background: var(--color-cyan); transform: scaleX(0); transform-origin: 0 50%; }
+@supports (animation-timeline: scroll()) {
+  .case-line { animation: caseLine linear both; animation-timeline: scroll(root); }
+}
+@keyframes caseLine { to { transform: scaleX(1); } }
+
+/* The arrow of everything that opens. */
+:is(.case-sections, .case-stages summary, .case-story summary, .case .decision > summary)::after {
+  content: ""; flex: none; justify-self: end; width: 8px; height: 8px; margin: 0 3px 4px 0; border: solid var(--color-faint); border-width: 0 1.5px 1.5px 0;
+  background: none; transform: rotate(45deg); transition: transform 0.16s ease;
+}
+:is(.case-stages details[open], .case-story[open], .case .decision[open]) > summary::after { transform: translateY(4px) rotate(-135deg); }
+
+/* ---- The list of sections: a column beside the text, or a sheet that the bar opens ---- */
+.case-list { color: var(--color-dim); font-size: 0.9375rem; line-height: 1.3; }
+.case-list a { display: block; padding: 7px 0 7px 14px; border-left: 2px solid transparent; color: inherit; text-decoration: none; }
+.case-list a:hover { color: var(--color-text); }
+.case-list a[aria-current] { border-color: var(--color-cyan); color: var(--color-text); font-weight: 500; }
+@media (min-width: 1080px) {
+  .case-sections { display: none; }
+  .case-columns { display: grid; grid-template-columns: 208px minmax(0, 1fr); gap: 64px; align-items: start; }
+  .case-list {
+    position: sticky; inset: auto; top: calc(var(--stuck) + 32px); display: block; width: auto; max-height: calc(100dvh - var(--stuck) - 56px); margin: calc(var(--above) + 4px) 0 0; padding: 0; border: 0;
+    background: none; overflow-y: auto; scrollbar-width: none;
+  }
+  .case-list::-webkit-scrollbar { display: none; }
+}
+@media (max-width: 1079.98px) {
+  .case-list { inset: var(--under-bar, var(--stuck)) var(--page-margin) auto auto; width: 280px; max-height: calc(100dvh - var(--under-bar, var(--stuck)) - 16px); margin: 0; padding: 14px 18px; border: 1px solid var(--color-line-strong); border-radius: var(--radius); background: var(--color-panel); }
+  .case-list a { padding-block: 11px; }
+}
+.case-text { min-width: 0; container: case-text / inline-size; }
+
+/* One axis runs through the whole text. Labels, subheads and IDs stand left of it, and what they belong to
+   starts on it, at the second of four columns. A narrow screen has one column. */
+/* `--measure` is a line of about 70 characters. */
+.case-text { --label: max(9.5rem, 25cqw - 24px); --axis: calc(var(--label) + 32px); --measure: 50ch; }
+@container case-text (min-width: 640px) {
+  :is(.case-brief > div, .case-pairs > div, .case-tools, .case .decision-fields > div, .case .unit-rows > li, .case .dots-row, .case .bars > div) {
+    display: grid; grid-template-columns: var(--label) minmax(0, 1fr); column-gap: 32px;
+  }
+  .case-tools { grid-template-columns: var(--label) minmax(0, 52ch); }
+  .case .dots-axis { margin-inline: calc(var(--axis) + 8px) 8px; }
+}
+
+/* ---- A part: a title, one idea, a picture ---- */
+.case-part > div { padding-top: var(--above); }
+.case-part .type-chapter { max-width: 22em; font-size: clamp(1.6rem, 1.15rem + 1.4vw, 2.35rem); }
+.case-part .type-chapter > span { display: inline-block; }
+.case-key, .case-part > div > h2 + p { max-width: var(--measure); margin-top: 14px; font-size: 1.125rem; line-height: 1.5; color: var(--color-dim); text-wrap: balance; }
+/* A line of the text itself, between two pictures or under the numbers. */
+.case-part > div > p:not([class], h2 + p) { max-width: var(--measure); margin-top: 26px; color: var(--color-dim); text-wrap: pretty; }
+.case-figure, .case-part .diagram, .case-stories, .case-gallery { margin-top: 30px; }
+.case-figure-title { margin-bottom: 14px; color: var(--color-dim); }
+.case-figure > figcaption:last-child, .case .diagram-caption { max-width: var(--measure); margin-top: 18px; font-size: 0.9375rem; line-height: 1.5; color: var(--color-dim); text-wrap: pretty; }
+.case-figure > .unit-key { margin-top: 18px; }
+.case-part > div > .decision:first-of-type { margin-top: 26px; }
+
+/* The full text. A subhead stands beside its first paragraph, what is wide takes both columns. */
+.case-full { margin-top: 32px; padding-top: 26px; border-top: 1px solid var(--color-line); line-height: 1.62; }
+.case-full > * + * { margin-top: 18px; }
+.case-full > :is(p, ul, ol) { max-width: var(--measure); text-wrap: pretty; }
+.case-full h3 { font: 600 1.1875rem/1.3 var(--font-display); letter-spacing: -0.01em; text-wrap: balance; }
+.case-full > * + h3 { margin-top: 44px; }
+.case-full > h3 + * { margin-top: 12px; }
+@container case-text (min-width: 640px) {
+  .case-full { display: grid; grid-template-columns: var(--label) minmax(0, 1fr); column-gap: 32px; align-items: baseline; }
+  .case-full > * { grid-column: 2; }
+  .case-full > h3 { grid-column: 1; }
+  .case-full > h3 + * { margin-top: 0; }
+  .case-full > * + h3 + * { margin-top: 44px; }
+  .case-full > :is(dl, table, figure:not(.shot), .case-gallery, h3:has(+ :is(dl, table, figure:not(.shot), .case-gallery))) { grid-column: 1 / -1; }
+  .case-full > h3 + :is(dl, table, figure:not(.shot), .case-gallery) { margin-top: 16px; }
+  .case-full > figure:not(.shot) > figcaption:last-child { margin-left: var(--axis); }
+}
+.case-full > :is(ol, ul) { display: grid; gap: 12px; padding-left: 1.3em; }
+.case-full > ol { list-style: decimal; }
+.case-full > ul { list-style: disc; }
+.case-full li::marker { color: var(--color-faint); }
+.case-text strong { font-weight: 600; }
+.case-text a[href^="/decisions#ADR"] { white-space: nowrap; }
+/* Code is not a link, so it does not have the color of one. */
+.case-text code { color: inherit; }
+.case-pairs > div { padding-block: 12px; border-top: 1px solid var(--color-line); }
+.case-pairs dt { font-weight: 500; }
+.case-pairs dd { max-width: var(--measure); color: var(--color-dim); }
+
+/* In short: the numbers, then the story in three texts. */
+.case-numbers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 32px; margin-top: 26px; padding-bottom: 26px; }
+.case-brief > div { align-items: baseline; padding-block: 18px; border-top: 1px solid var(--color-line); }
+.case-brief h3 { font-weight: 500; color: var(--color-dim); }
+.case-brief p { max-width: var(--measure); margin-top: 4px; font-size: 1.125rem; line-height: 1.5; text-wrap: balance; }
+@container case-text (min-width: 640px) {
+  .case-numbers { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .case-numbers:has(> :nth-child(5)) { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .case-brief p { margin-top: 0; }
+}
+
+/* ---- The workflow and its stages ---- */
+.case-map { display: grid; gap: 24px 28px; align-items: start; margin-top: 24px; }
+@container case-text (min-width: 860px) { .case-map { grid-template-columns: minmax(0, 1fr) 316px; } }
+/* The list names the stages, so the plates only carry their numbers, at every size. */
+.case-model .model-names, .case-model .model-label[data-place="plate"] > span { display: none; }
+.case-model .model-label[data-place="plate"] { --from: 0px; font-size: calc(var(--print) * 1.7); font-weight: 600; font-family: var(--font-display); }
+.case-shapes { display: flex; flex-wrap: wrap; gap: 2px 18px; margin-top: 8px; font-size: 0.9375rem; color: var(--color-dim); }
+.case-stages { font-size: 0.9375rem; line-height: 1.42; }
+.case-stages details + details { border-top: 1px solid var(--color-line); }
+.case-stages summary { display: grid; grid-template-columns: 1.6rem minmax(0, 1fr) 1rem; align-items: center; min-height: 43px; padding-block: 8px; cursor: pointer; list-style: none; }
+:is(.case-stages, .case-stories) summary::-webkit-details-marker { display: none; }
+.case-stages summary > b { font: 600 1rem/1.4 var(--font-display); color: var(--color-faint); }
+.case-stages summary > span { font-weight: 500; }
+.case-stages p { padding: 0 1rem 14px 1.6rem; color: var(--color-dim); text-wrap: pretty; }
+.case-stages :is(details[open] > summary > b, summary:hover > span) { color: var(--color-cyan); }
+.case-stages [data-part="review"] > summary > b { width: 13px; height: 13px; border: 2.5px solid var(--color-amber-mark); border-radius: 50%; }
+.case-stages [data-part="review"] > summary > span { color: var(--color-amber); }
+.case-tools { margin-top: 26px; font-size: 0.9375rem; line-height: 1.55; color: var(--color-dim); }
+.case-tools b { margin-right: 4px; font-weight: 500; color: var(--color-text); }
+
+/* ---- Tables ---- */
+.case-table { width: 100%; border-collapse: collapse; line-height: 1.45; }
+.case-table :is(th, td) { padding: 14px 24px 14px 0; text-align: left; text-wrap: pretty; vertical-align: top; }
+.case-table :is(th, td):last-child { padding-right: 0; }
+.case-table thead th { padding-block: 0 12px; font-size: 0.9375rem; font-weight: 400; color: var(--color-dim); }
+.case-table tbody tr { border-top: 1px solid var(--color-line); }
+.case-table tbody th { width: var(--axis); font-weight: 600; }
+.case-table td:last-child { width: 14rem; }
+.case-shares { table-layout: fixed; }
+.case-shares :is(thead, tbody) th:first-child { width: var(--axis); }
+.case-shares tbody :is(th, td) { padding-block: 18px; }
+.case-shares tbody th { font-weight: 500; line-height: 1.3; text-wrap: balance; }
+.case-shares small { display: block; margin-top: 2px; font-size: 0.9375rem; font-weight: 400; color: var(--color-dim); }
+.case-shares td:last-child { width: auto; }
+.case-shares td > p { margin-bottom: 10px; font-size: 0.9375rem; line-height: 1; color: var(--color-dim); }
+.case-shares td b { font: 600 1.375rem/1 var(--font-display); color: var(--color-text); font-variant-numeric: tabular-nums; }
+
+/* ---- What broke, and the decisions ---- */
+/* What broke on the left, what I changed on the right, with the story under it. */
+.case-story { border-top: 1px solid var(--color-line); }
+.case-story > summary { display: grid; grid-template-columns: minmax(0, 1fr) 1.2rem; gap: 4px 32px; align-items: center; padding-block: 14px; line-height: 1.4; cursor: pointer; list-style: none; }
+.case-story > summary > b { font-weight: 600; text-wrap: balance; }
+.case-story > summary > span { grid-row: 2; color: var(--color-dim); text-wrap: pretty; }
+.case-story > summary::after { grid-area: 1 / 2; }
+.case-story > summary:hover > b { color: var(--color-cyan); }
+.case-story > div { max-width: var(--measure); padding-bottom: 22px; line-height: 1.62; text-wrap: pretty; }
+@container case-text (min-width: 640px) {
+  .case-story > summary { grid-template-columns: calc(50cqw - 16px) minmax(0, 1fr) 1.2rem; }
+  .case-story > summary > span { grid-row: auto; }
+  .case-story > summary::after { grid-area: auto; }
+  .case-story > div { max-width: none; margin-left: calc(50cqw + 16px); }
+}
+.case-stories > .button { margin-top: 22px; }
+:root:not([data-depth="2"]) .case [data-show-rest] { display: none; }
+
+.case .decision { margin-top: 0; border: 0; border-top: 1px solid var(--color-line); border-radius: 0; background: none; }
+.case .decision:last-of-type { border-bottom: 1px solid var(--color-line); }
+.case .decision > summary { display: grid; grid-template-columns: minmax(0, 1fr) 1.2rem; gap: 2px 32px; align-items: center; padding: 14px 0; background: none; }
+.case .decision > summary::after { grid-area: 1 / 2 / span 2; }
+.case .decision-id { font-size: 0.8125rem; letter-spacing: 0; color: var(--color-dim); }
+.case .decision-title { font: 500 1rem/1.4 var(--font-sans); color: var(--color-text); }
+.case .decision > summary:hover .decision-title { color: var(--color-cyan); }
+.case .decision-content { padding: 0 0 24px; border: 0; }
+.case .decision-fields dt { font: 500 0.9375rem/1.4 var(--font-sans); letter-spacing: 0; text-transform: none; color: var(--color-dim); }
+.case .decision-fields dd { max-width: var(--measure); font-size: 1rem; color: var(--color-text); }
+.case .decision-content .type-meta { font: 400 0.9375rem/1.4 var(--font-sans); letter-spacing: 0; }
+@container case-text (min-width: 640px) {
+  .case .decision > summary { grid-template-columns: var(--label) minmax(0, 1fr) 1.2rem; }
+  .case .decision > summary::after { grid-area: auto; }
+  .case .decision-content > :not(dl) { margin-left: var(--axis); }
+}
+
+/* ---- Pictures ---- */
+.case-gallery { display: grid; gap: 28px 24px; }
+.case .shot { margin: 0; border: 0; border-radius: 0; background: none; overflow: visible; }
+.case .shot > a { min-height: 24px; overflow: hidden; border: 1px solid var(--color-line-strong); border-radius: var(--radius); background: var(--color-panel-2); cursor: zoom-in; transition: border-color 0.15s ease; }
+.case .shot > a:hover { border-color: var(--color-cyan); }
+.case .shot figcaption { margin-top: 10px; padding: 0; border: 0; font-size: 0.9375rem; line-height: 1.45; color: var(--color-dim); text-wrap: pretty; }
+.case .shot figcaption p + [data-from] p { margin-top: 6px; }
+.case .shot video { border: 1px solid var(--color-line-strong); border-radius: var(--radius); }
+.case-part > div > .shot, .case-full > .shot { margin-top: 26px; }
+.case-full > .shot[data-tall] { width: min(100%, 27rem); }
+.case-full .shot figcaption { max-width: var(--measure); }
+@container case-text (min-width: 640px) {
+  /* Two pictures in a row, or two and then three. Each shows its upper left part until it is opened. */
+  .case-gallery { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .case-gallery > .shot { grid-column: span 3; }
+  .case-gallery > .shot:nth-child(n + 3) { grid-column: span 2; }
+  .case-gallery .shot img { height: 250px; object-fit: cover; object-position: 0 0; }
+  .case-gallery > .shot:nth-child(n + 3) img { height: 190px; }
+  /* A picture with much empty space shows only its start, closer. */
+  .case-gallery > .shot[data-near] img { width: 230%; max-width: none; }
+}
+
+.case-zoom { width: min(96vw, 1500px); max-width: none; max-height: 94dvh; margin: auto; padding: 14px; border: 1px solid var(--color-line-strong); border-radius: var(--radius); background: var(--color-panel); color: var(--color-text); }
+.case-zoom[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 12px; }
+.case-zoom::backdrop { background: rgb(5 8 14 / 0.78); }
+.case-zoom form { justify-self: end; }
+.case-zoom .button { min-height: 40px; }
+.case-zoom > div { overflow: auto; overscroll-behavior: contain; }
+/* A small screen shows it large enough to read, and scrolls. */
+.case-zoom img { width: max(100%, 860px); max-width: none; height: auto; }
+
+/* ---- The end ---- */
+.case-part:last-of-type > div > ul { display: grid; gap: 14px; max-width: 56ch; margin-top: 24px; }
+.case-part:last-of-type > div > ul > li { position: relative; padding-left: 20px; font-size: 1.125rem; line-height: 1.5; }
+.case-part:last-of-type > div > ul > li::before { content: ""; position: absolute; top: 0.72em; left: 0; width: 8px; height: 2px; background: var(--color-cyan); }
+.case-text > .case-links { gap: 12px; margin-top: var(--above); }
+.case .project-link-btn { min-height: 48px; padding: 0 22px; border-color: var(--color-line-strong); font: 500 1rem/1.2 var(--font-sans); color: var(--color-text); }
+.case .project-link-btn:hover { border-color: var(--color-cyan); background: none; color: var(--color-cyan); }
+
+@media (max-width: 759.98px) {
+  /* One line, also in the wider font that stands in while this one loads. So nothing below it moves. */
+  .case-cover h1 { font-size: min(2.3rem, 8.3vw); }
+
+  :root[data-depth] .case-ask { display: block; margin-bottom: 10px; color: var(--color-dim); }
+  :root[data-depth] .case-bar { top: 0; gap: 10px; }
+  .case-times { gap: 2px; margin-left: -1px; }
+  .case-times > span, .case-long { display: none; }
+  .case-short { display: inline; }
+  .case-time { padding: 0 11px; }
+
+  /* The list of sections comes up from the bottom, where a thumb is. */
+  .case-list { inset: auto 0 0; width: auto; max-height: 80dvh; padding: 18px var(--page-margin) calc(18px + env(safe-area-inset-bottom)); border-width: 1px 0 0; border-radius: 0; font-size: 1rem; }
+  .case-list ol { columns: 2; column-gap: 20px; }
+  .case-list li { break-inside: avoid; }
+  .case-list::backdrop { background: rgb(5 8 14 / 0.55); }
+
+  .case-facts { grid-template-columns: minmax(0, 1fr); }
+  .case-numbers { column-gap: 24px; }
+
+  /* Every row of a table stands on its own, and a cell says what it is. */
+  .case-table { display: block; }
+  .case-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .case-table :is(tbody, tr, th, td), .case-table tbody th:first-child, .case-table td:last-child { display: block; width: auto; padding: 0; }
+  .case-table tbody tr { padding-block: 16px 18px; }
+  .case-table td { margin-top: 6px; }
+  .case-table td::before { content: attr(data-head); display: block; font-size: 0.875rem; color: var(--color-faint); }
+  .case-shares td { margin-top: 14px; }
+  .case-shares td::before { margin-bottom: 6px; }
+
+  .case-text > .case-links { display: grid; }
+  .case .project-link-btn { justify-content: center; width: 100%; }
+}
+
+/* On paper: the whole text, nothing to press. */
+@media print {
+  .case [data-from] { display: block !important; content-visibility: visible !important; }
+  .case details::details-content { block-size: auto !important; content-visibility: visible !important; }
+  .case summary::after { display: none; }
+  :is(.case-ask, .case-bar, .case-list, .case-zoom), .case .button { display: none !important; }
+  .case-columns { display: block !important; }
+  .case-gallery .shot img { height: auto !important; }
+  .case :is(.shot, .diagram, .case-figure tr, h2, h3) { break-inside: avoid; }
+  .case :is(h2, h3) { break-after: avoid; }
+}

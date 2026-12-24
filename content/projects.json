@@ -22,6 +22,15 @@
         }
       ]
     },
+    "cover": {
+      "model": "engine-map",
+      "wide_only": true,
+      "fact": {
+        "label": "Running cost",
+        "claim": "G54",
+        "text": "per month"
+      }
+    },
     "role": "Solo: design, build, operation",
     "period": "September to December 2026",
     "status": "The engine runs on demand on my laptop (n8n in Docker), and the scheduled Claude agent runs on Monday, Wednesday and Friday. The review console is on Vercel. Approved accounts sync to HubSpot Free CRM every 30 minutes while n8n runs.",

@@ -26,7 +26,8 @@
 /* Screenshots: the file fills the panel edge to edge, the caption sits under a rule. Wide ones
    take the column, a tall one (a chat card) stays narrow so it does not fill the screen. */
 .case-body > .shot { overflow: hidden; margin-top: 1.5rem; margin-bottom: 1.5rem; }
-.case-body > .shot-narrow { max-width: 27rem; }
+.case-body > .shot[data-tall] { width: min(100%, 27rem); }
+.case-body > .shot figcaption :is(p, div) { display: inline; }
 .shot > a { display: block; }
 .shot img { display: block; width: 100%; height: auto; }
 /* The walkthrough keeps its frame shape before the poster arrives. */
@@ -49,11 +50,6 @@
 .case-body > .decision:first-of-type { border-radius: var(--radius) var(--radius) 0 0; }
 .case-body > .decision:last-of-type { border-radius: 0 0 var(--radius) var(--radius); }
 .case-body > .decision + .decision > summary { border-top: 1px solid var(--color-line-strong); }
-
-/* The sieve gets the full column on phones (its labels need the width), a panel from 640px. */
-@media (min-width: 640px) {
-  .case-sieve { padding: 28px; border: 1px solid var(--color-line-strong); border-radius: var(--radius); background: var(--color-panel); --sieve-bg: var(--color-panel); }
-}
 
 /* Steps of a pipeline: faint mono numbers. Other lists: the reference's arrow bullets. One indent. */
 .case-body > ol { counter-reset: step; }
