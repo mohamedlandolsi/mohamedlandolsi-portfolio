@@ -1,5 +1,6 @@
-import { getProfile, isTodo } from "@/lib/content";
 import { CopyButton } from "@/components/CopyButton/CopyButton";
+import { getProfile, isTodo } from "@/lib/content";
+import "./contact.css";
 
 export function Contact() {
   const { availability, links } = getProfile();
@@ -9,25 +10,25 @@ export function Contact() {
   ].filter((link) => !isTodo(link.href));
 
   return (
-    <section id="contact" className="shell section section-last contact" aria-labelledby="contact-title">
-      <h2 id="contact-title" className="contact-title">
-        Contact
+    <section id="contact" className="shell shell-wide chapter contact" aria-labelledby="contact-title">
+      <h2 id="contact-title" className="type-chapter">
+        {availability.short}
       </h2>
       <p className="contact-note">
-        {availability.text} {availability.relocation}
+        {availability.hours} {availability.relocation}
       </p>
-      <div className="button-row">
-        <a href={`mailto:${links.email}`} className="button button-primary [overflow-wrap:anywhere]">
-          {links.email}
-        </a>
-        <CopyButton text={links.email} label="Copy e-mail" status="E-mail address copied" />
+      <p className="contact-mail">
+        <a href={`mailto:${links.email}`}>{links.email}</a>
+      </p>
+      <div className="contact-actions">
+        <CopyButton text={links.email} label="Copy e-mail" status="E-mail address copied" primary />
         {profiles.map((link) => (
           <a key={link.label} href={link.href} className="button">
             {link.label}
           </a>
         ))}
         <a href={links.cv_pdf} className="button">
-          CV (PDF)
+          Download CV (PDF)
         </a>
       </div>
     </section>

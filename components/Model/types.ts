@@ -14,6 +14,8 @@ export interface FigureLabel {
   tone?: "pass" | "human";
   /** For the first and the last number of a column. */
   big?: boolean;
+  /** Stands further from the label above it, because it counts something else. */
+  apart?: boolean;
   /** Height of printed text, in scene units. */
   size?: number;
 }
@@ -25,6 +27,8 @@ export interface Figure {
   /** The line under the model. It says what one object is. */
   note: string;
   labels: FigureLabel[];
+  /** What the printed names name. Where the picture is too small to print them, they stand under the note after this word. */
+  names?: string;
   /**
    * Size of the still pictures in pixels, which is also the shape of the model on the page. The labels of a
    * column keep their type size, so a figure with one is drawn at the smallest size it is shown at. On a

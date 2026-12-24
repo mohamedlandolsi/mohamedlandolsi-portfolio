@@ -6,21 +6,25 @@ Check every page against this list before calling it done. The console style use
 
 - Panels with different radii, shadows or border colors. One panel style: `--color-panel`, 1px `--color-line-strong`, 3px radius.
 - Drop shadows, glassmorphism or blur anywhere except the sticky nav.
-- Glowing borders or neon outlines. Amber glow is reserved for status elements and stays soft.
+- Glowing borders or neon outlines. The only glow is the review ring in the sieve.
 - A bento grid of feature tiles, or sections that all repeat "heading, paragraph, three cards".
 - A "tech stack" wall of logo icons, or icon packs (Lucide, Heroicons). The only icons are the inline moon and sun on the theme toggle.
 - Pill-shaped buttons or chips (radius stays 3px).
 - Skill bars, language meters or percentages that are not in `content/claims.json`.
 - Parts of the two layouts mixed on one page (see the table in `SKILL.md`).
+- A border around text that cannot be clicked. It looks like one more button.
+- A row of numbers larger than the title they belong to, or a number that already stands in the model above it.
 
 ## 3D and charts
 
 - 3D with nothing behind it: floating shapes, particles, globes, blobs, a turning logo, a device mockup. Every object in a model is a thing in the data.
 - 3D where people compare values: bars, pies or axes in perspective. Those are flat charts.
 - A model that loops, turns by itself, follows the scroll position or takes over scrolling.
-- Glass, chrome, neon edges or bloom. Surfaces are matt, and the only glow is my review ring in the sieve.
+- Glass, chrome, neon edges or bloom. Surfaces are matt.
 - Text or numbers drawn into a picture. Labels are HTML.
 - A chart whose values cannot be read without its colors, or a mark without a number or name beside it.
+- Bars over time without a scale at the top: they read as skill bars.
+- A part of a model that stands out for no reason the page gives.
 
 ## Type and copy chrome
 
@@ -40,8 +44,8 @@ Check every page against this list before calling it done. The console style use
 
 ## Motion
 
-- Motion beyond the list in `tokens.md`: parallax, cursor followers, magnetic buttons, marquees, count-up animations outside the unit chart.
-- A reveal that depends on JavaScript (content must be visible without it).
+- Motion beyond the list in `tokens.md`: parallax, cursor followers, magnetic buttons, marquees, count-up animations, text that appears on scroll.
+- A page that is empty until a script runs, or that fades in on the first visit (the headline paints first).
 - Anything that keeps moving under `prefers-reduced-motion: reduce`.
 
 ## Content

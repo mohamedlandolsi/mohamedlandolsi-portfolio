@@ -1,6 +1,6 @@
 # Redesign plan, December 2026
 
-2026-12-22, updated 2026-12-23. How to make the site quick to scan and good to look at, with 3D and more visuals, one phase per request. **Status: approved on 23 December 2026 with hero A (the sieve) and three.js.** Phases 12 to 16 are done, so this plan starts at 17.
+2026-12-22, updated 2026-12-24. How to make the site quick to scan and good to look at, with 3D and more visuals, one phase per request. **Status: approved on 23 December 2026 with hero A (the sieve) and three.js.** Phases 12 to 16 were done before, so this plan starts at 17. Phases 17 and 18 are done.
 
 The prototype is in `qa/prototypes/redesign-2026-12/`. Open `dist/index.html` in a browser: home page with two hero options, the GTM Engine case study, every visual with its source, and a short version of this plan. It reads its text from `content/` and its numbers from the claims ledger, and nothing in the site imports it.
 
@@ -186,16 +186,25 @@ Result, measured on 23 December 2026 on production builds in Chromium:
 
 After this phase Next.js went from 16.4.0 to 16.5.3 (security fixes, 23 December 2026). Every page has the same markup as before. The first load grew by up to 1.9 KB gzip, all of it framework: 140.4 KB on the home page, 145.3 KB on a case study, 140.8 KB on the decisions page. The 3D file is 146.2 KB. These are the numbers to compare the next phases with.
 
-### Phase 18: home
+### Phase 18: home (done on 24 December 2026)
 
-Accept when: at 1280 by 800 the headline, the sentence and both buttons are visible without scrolling; the first project starts no later than one screen down at 1440 by 900; LCP is under 2.0 s with the applied throttling of P-11, and the largest element is text or a still; CLS is under 0.05; no task of the site's own code is longer than 200 ms at 4 times CPU slowdown.
+Accept when: at 1280 by 800 the headline, the sentence and both buttons are visible without scrolling; the first project starts no later than one screen down at 1440 by 900; LCP is under 2.0 s with the applied throttling of P-11, and the largest element is text or a still; CLS is under 0.05; no task of the site's own code is longer than 200 ms at 4 times CPU slowdown, except the steps of the 3D code, which may take 300 ms after the page has loaded (P-17).
 
-Known from phase 17:
+Result, measured on 24 December 2026 on production builds in Chromium:
 
-- On a first visit the steps of the 3D code sit around the last line: up to 300 ms, after the page has loaded. Starting three.js cannot be cut into pieces. So that line needs an exception for the 3D code (section 10).
-- The sieve is as tall as the window allows, or "My review" falls below the first screen on a small laptop: `min(calc(100svh - 176px), 760px)`, at least 560 px. In one column (under 1080 px) it is 640 px high, on phones 540 px, and at most about 620 px wide.
-- Its still is probably the largest element of the page there. It then has to load at once and not lazily.
-- Numbers in charts and in the work entries get their source like every other number on the site (`components/mdx/Metric.tsx`, `Source.tsx`).
+- First screen at 1280 by 800: the headline ends at 501 px, the sentence at 580, the buttons at 656 and my availability at 702.
+- At 1440 by 900 the work section starts 0.97 screens down. Before, it was 1.7, measured the same way. The page is 6.3 screens long (6.7) and has about 840 visible words (1,042), 125 of them labels in the models.
+- Speed with the throttling of P-11, twelve runs with the computer otherwise idle: first and largest paint together at 1.62 to 1.96 s, one disturbed run at 2.20 s, and the largest element is the headline. The CV page, for comparison: 1.25 to 1.44 s. Layout shift 0. Before the page switch was left out on the first page of a visit, the headline came after 2.4 to 2.8 s (P-17).
+- Longest step of the 3D code, processor slowed four times, a new browser for each run: 252 to 273 ms, after the page has loaded.
+- Size: the first load is 140.9 KB gzip, 134.4 KB of it the framework. The 3D file is 146.2 KB and in no first load.
+- Still pictures against live models, 24 comparisons (six models, two widths, both palettes): at most 0.2% of the points differ clearly, and no label moves.
+- No JavaScript, no WebGL, Save-Data, a lost WebGL context, a palette switch, leaving and coming back, reduced motion, a window dragged from 1440 to 400 px, print: every model keeps its picture and all its labels.
+- Keyboard: 43 stops, each with a visible ring, and every tooltip fits in the window. axe finds nothing in nine cases. The lowest text contrast is 4.9 to 1. Nothing sticks out at 16 widths from 360 to 1920 px.
+- Design review: "fix then ship", 17 points. All are done, three of them in another way than proposed. The review wanted the two numbers under Signal Machine gone, because both are labels in its model: one number that is not in the model took their place (13 acceptance tests, already on the old home page). The space above the 123 in the Job Radar is 18 px instead of 24. And the headline breaks after "and", not before it.
+- What the review changed for the next pages: the names of the plates stand under a model as text where they are too small to print, numbers are smaller than the title of their entry, a scale stands over the bars of the timeline, and text that cannot be clicked has no border. These rules are in the design-system skill.
+- Not tested: Safari and Firefox (not on the computer this was built on), a real phone, a screen reader.
+
+What changed on the other pages: the header and the footer have the new width and the text face everywhere, and the first page of a visit no longer fades in.
 
 ### Phase 19: GTM Engine
 
@@ -221,19 +230,17 @@ Real phones (one mid-range Android, one iPhone), keyboard, a screen reader, both
 
 ## 10. What needs Mohamed's OK
 
-Decided on 23 December 2026: hero A (the sieve) and three.js. The script budget (P-17) is recorded in phase 17 and can still be changed.
+Decided on 23 December 2026: hero A (the sieve) and three.js; the order of the five rules in the sieve (inactive, no website, duplicate, team size, timezone; now claim G81); the short texts of the home page and the labels of the models; 3D steps of up to 300 ms (P-17).
 
-Open, needed before phase 18:
+Open:
 
-1. **The order of the five rules** in the sieve: inactive, no website, duplicate, team size, timezone. It was read in the code of the public engine repository and needs a row in the claims ledger before it is published.
-2. **The new short texts:** project sentences, stage sentences, one line per fix, section headings, and the five plate names in the Job Radar workflow (Start, Sources, Merge, Rules, LLM check). They are in the prototype. The labels of the models and the line under each one are newer: they are on `/parts`.
-3. **An exception to the 200 ms line** of phase 18 for the 3D code. Its steps run once, after the page has loaded, and take up to 300 ms on a processor slowed four times.
-4. Optional: a photo for the About section.
+1. **The new short texts of the case studies**, before phases 19 and 20: stage sentences, one line per fix, section headings, and the five plate names in the Job Radar workflow (Start, Sources, Merge, Rules, LLM check). They are in the prototype.
+2. Optional: a photo for the About section.
 
 ## 11. Not proven yet
 
 - The phone numbers above come from a desktop browser with its CPU slowed down 4 times. No real phone has run the prototype.
-- The prototype was checked in Chromium only. Safari and Firefox come in phase 18.
+- Everything so far was checked in Chromium only. Safari and Firefox are open: they were not on the computer used in phase 18.
 - No reader has been timed. The 10-second and 5-minute goals are tested in phase 22.
 - The prototype is one HTML file, so its page change is not a real route change. The transition is rebuilt with React in phase 21.
 

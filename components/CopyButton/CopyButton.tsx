@@ -9,13 +9,15 @@ interface CopyButtonProps {
   label: string;
   /** Read out by screen readers once the copy worked. */
   status: string;
+  /** The one main action of its section. */
+  primary?: boolean;
 }
 
 /**
  * Copies the text and confirms with "Copied" for two seconds. Both labels sit in the same
  * place, so the button keeps its width while one fades into the other.
  */
-export function CopyButton({ text, label, status }: CopyButtonProps) {
+export function CopyButton({ text, label, status, primary }: CopyButtonProps) {
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -35,7 +37,7 @@ export function CopyButton({ text, label, status }: CopyButtonProps) {
 
   return (
     <>
-      <button type="button" className="button copy-button" onClick={copy} data-copied={copied ? "" : undefined} data-print="hide">
+      <button type="button" className={`button copy-button${primary ? " button-primary" : ""}`} onClick={copy} data-copied={copied ? "" : undefined} data-print="hide">
         <span className="label-swap">
           <span aria-hidden={copied}>{label}</span>
           <span aria-hidden={!copied}>Copied</span>

@@ -30,7 +30,7 @@ This is the structure of the pages as they are. Phases 19 and 20 of `docs/REDESI
 | `MetricRow` | `claims` (comma-separated IDs) | 2 to 5 metrics in a row; 2 by 2 on mobile |
 | `Decision` | `id` | Collapsed: ID and title. Expanded: context, decision, trade-offs, and a link to `/decisions#<id>`. Uses `<details>` so it works without JS; animate height only on user action |
 | `Diagram` | `name`, `alt` | A drawing from `components/diagrams/<name>.tsx` (HTML and CSS, so text stays readable on a phone), wrapped in `<figure>` with the alt as the accessible name and a short visible caption |
-| `Sieve` | `project` | The unit chart of the run, final state only (no animation inside case studies) |
+| `Sieve` | `project` | The unit chart of the run. It does not move |
 | `Screenshot` | `project`, `id` | A redacted screenshot from the project's `screenshots` list in `projects.json` (file under `public/screenshots/`, alt text, caption), in a panel with a link to the full-size file. Place it beside the text it supports. Cover every prospect name with a solid block and crop browser chrome before the file enters `public/` (ADR P-12) |
 | `Links` | `slug` | Repo, Loom, and related decisions. Hide any link whose value starts with `TODO` |
 

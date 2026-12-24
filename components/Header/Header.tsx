@@ -8,7 +8,7 @@ export function Header() {
 
   return (
     <header className="topnav">
-      <nav aria-label="Main" className="shell nav-inner">
+      <nav aria-label="Main" className="shell shell-wide nav-inner">
         <Link href="/" className="nav-mark">
           {name}
         </Link>

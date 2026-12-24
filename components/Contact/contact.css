@@ -1,0 +1,7 @@
+.contact { padding-bottom: clamp(56px, 6vw, 88px); }
+.contact .type-chapter { max-width: 18em; margin-bottom: 18px; }
+.contact-note { font-size: 1.125rem; color: var(--color-dim); }
+.contact-mail { margin-top: 28px; font: 600 clamp(1.15rem, 0.9rem + 1.4vw, 1.75rem)/1.3 var(--font-display); letter-spacing: -0.01em; overflow-wrap: anywhere; }
+.contact-mail a { color: inherit; }
+.contact-mail a:hover { color: var(--color-cyan); }
+.contact-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }

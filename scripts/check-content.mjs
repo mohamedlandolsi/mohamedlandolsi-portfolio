@@ -3,7 +3,7 @@
 //   1. an em dash or en dash anywhere
 //   2. a claim ID that is not in content/claims.json
 //   3. a <Decision id> that is not in content/decisions.json
-//   4. sieve counts that do not add up
+//   4. sieve counts that do not add up, or an order of its rules that its claim does not state
 //   5. a banned word, an exclamation mark in copy, or an emoji
 //   6. a published case study that still contains TODO
 //   7. a project metric whose value differs from its claim (claims.json is the ledger)
@@ -14,6 +14,8 @@
 //  11. a number in the data of a claim that its own text does not state
 //  12. a workflow in content/workflows/ that does not fit together, or that holds more than names,
 //      types and places
+//  13. a number of the home page that its claim does not hold, or a label with a number that the claim
+//      does not state
 
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { extname, join, relative } from "node:path";
@@ -180,7 +182,7 @@ for (const project of projects) {
     if (!shot.alt?.trim() || !shot.caption?.trim()) fail("content/projects.json", `${project.slug} screenshot "${shot.id}" needs alt text and a caption`);
   }
   if (!project.sieve) continue;
-  const { input, rejected, passed, claim } = project.sieve;
+  const { input, rejected, order, passed, claim } = project.sieve;
   const rejectedSum = rejected.reduce((sum, bin) => sum + bin.count, 0);
   if (rejectedSum + passed.value !== input.value) {
     fail("content/projects.json", `${project.slug} sieve does not add up: ${rejectedSum} rejected + ${passed.value} passed is not ${input.value}`);
@@ -192,20 +194,47 @@ for (const project of projects) {
   for (const bin of rejected) {
     if (!bin.rule) fail("content/projects.json", `${project.slug} sieve bin "${bin.reason}" has no rule`);
   }
+  if (order.rules.toSorted().join() !== rejected.map((bin) => bin.short).toSorted().join()) {
+    fail("content/projects.json", `${project.slug} sieve order must name every rule once, by its short name`);
+  }
+  const orderClaim = claims.find((candidate) => candidate.id === order.claim);
+  if (orderClaim && !orderClaim.label.includes(order.rules.join(", "))) {
+    fail("content/projects.json", `${project.slug} sieve order is not the one claim ${order.claim} states`);
+  }
 }
 
 // 11. The data of a claim repeats numbers from its text, so a chart cannot say more than the claim
 const NUMBER_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
-for (const { id, value, label, inline, data } of claims) {
-  if (!data) continue;
+const numbersIn = (text) => (text.match(/\d[\d,]*(\.\d+)?/g) ?? []).map((number) => Number(number.replaceAll(",", "")));
+/** Every number in the text of a claim, also those written as words. */
+function statedBy({ value, label, inline }) {
   const text = `${value} ${label} ${inline}`;
-  const stated = new Set((text.match(/\d[\d,]*(\.\d+)?/g) ?? []).map((number) => Number(number.replaceAll(",", ""))));
-  NUMBER_WORDS.forEach((word, number) => {
-    if (new RegExp(`\\b${word}\\b`, "i").test(text)) stated.add(number);
-  });
+  const words = NUMBER_WORDS.flatMap((word, number) => (new RegExp(`\\b${word}\\b`, "i").test(text) ? [number] : []));
+  return new Set([...numbersIn(text), ...words]);
+}
+for (const claim of claims) {
+  const { id, data } = claim;
+  if (!data) continue;
+  const stated = statedBy(claim);
   for (const [name, number] of Object.entries(data)) {
     if (typeof number !== "number") fail("content/claims.json", `${id} has ${name} = ${JSON.stringify(number)} in its data. It must be a number, without quotes`);
     else if (!stated.has(number)) fail("content/claims.json", `${id} has ${name} = ${number} in its data, but its text does not state ${number}`);
+  }
+}
+
+// 13. Numbers on the home page: the value comes from the claim, the label is written for the page
+const homeNumbers = [
+  ...projects.flatMap(({ slug, home }) => home.numbers.map((number) => ["content/projects.json", slug, number])),
+  ...profile.principles.map(({ title, proof }) => ["content/profile.json", title, proof]),
+];
+for (const [file, where, { claim: id, data, of, label }] of homeNumbers) {
+  const claim = claims.find((candidate) => candidate.id === id);
+  if (!claim) continue; // reported by check 2
+  if (data && claim.data?.[data] === undefined) fail(file, `${where} shows "${data}" of claim ${id}, which has no data by that name`);
+  if (of && !claimIds.has(of)) fail(file, `claim "${of}" is not in content/claims.json`);
+  const stated = statedBy(claim);
+  for (const number of numbersIn(label)) {
+    if (!stated.has(number)) fail(file, `${where} says ${number} in "${label}", but claim ${id} does not`);
   }
 }
 
@@ -214,14 +243,12 @@ const only = (object, keys) => Object.keys(object).join() === keys.join();
 for (const path of walk(join(root, "content", "workflows"))) {
   const file = relative(root, path).replaceAll("\\", "/");
   const workflow = JSON.parse(readFileSync(path, "utf8"));
-  const { source, end, lit, stages, nodes, links } = workflow;
-  if (!only(workflow, ["source", "end", "lit", "review", "stages", "nodes", "links"]) || !nodes.every((node) => only(node, ["name", "type", "stage", "x", "y"]))) {
+  const { source, end, stages, nodes, links } = workflow;
+  if (!only(workflow, ["source", "end", "review", "stages", "nodes", "links"]) || !nodes.every((node) => only(node, ["name", "type", "stage", "x", "y"]))) {
     fail(file, "holds other fields than scripts/extract-workflow.mjs writes. Nothing else from an export belongs here");
   }
   if (!source.startsWith(`${profile.links.github}/`)) fail(file, `source must be a file in one of my public repositories, found "${source}"`);
-  for (const name of [end, lit]) {
-    if (!nodes.some((node) => node.name === name)) fail(file, `node "${name}" does not exist`);
-  }
+  if (!nodes.some((node) => node.name === end)) fail(file, `node "${end}" does not exist`);
   for (const { id, title } of stages) {
     if (!nodes.some((node) => node.stage === id)) fail(file, `stage ${id} (${title}) has no nodes`);
   }

@@ -2,11 +2,13 @@ import { About } from "@/components/About/About";
 import { Contact } from "@/components/Contact/Contact";
 import { Hero } from "@/components/Hero/Hero";
 import { JsonLd } from "@/components/JsonLd/JsonLd";
-import { Principles } from "@/components/Principles/Principles";
-import { WorkRows } from "@/components/WorkRows/WorkRows";
+import { Rules } from "@/components/Rules/Rules";
+import { Tools } from "@/components/Tools/Tools";
+import { Work } from "@/components/Work/Work";
 import { getProfile } from "@/lib/content";
 import { pageMetadata } from "@/lib/metadata";
 import { homeGraph } from "@/lib/structured-data";
+import "./home.css";
 
 const profile = getProfile();
 
@@ -18,8 +20,9 @@ export default function Home() {
       {/* schema.org: the site, this profile page and the person, from profile.json only. */}
       <JsonLd graph={homeGraph()} />
       <Hero />
-      <WorkRows />
-      <Principles />
+      <Work />
+      <Tools />
+      <Rules />
       <About />
       <Contact />
     </>

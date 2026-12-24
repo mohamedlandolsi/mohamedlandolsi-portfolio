@@ -1,40 +1,37 @@
-import { SectionHead } from "@/components/SectionHead/SectionHead";
-import { Sieve } from "@/components/Sieve/Sieve";
-import { getProfile, getProjects } from "@/lib/content";
-import { formatShortDate } from "@/lib/format";
+import { Model } from "@/components/Model/Model";
+import { getProfile } from "@/lib/content";
 
-/** Name and role, the one-line thesis, location and availability; then one real run of the engine. */
+/** The last word before a comma or an "and" stays with the word before it, so every promise in the headline reads as one. */
+const keepPairs = (headline: string) => headline.replace(/ (\S+)(?=,| and )/g, "\u00a0$1");
+
+/** What I build, in one headline and one sentence, beside one real run of the engine. */
 export function Hero() {
-  const profile = getProfile();
-  const headline = profile.hero_headline_options[profile.hero_headline_default];
-  const sieveProject = getProjects().find((project) => project.sieve);
-
+  const { role, tools, hero_headline_options, hero_headline_default, hero_text, availability, location, timezone, links } = getProfile();
   return (
-    <>
-      <section className="shell hero" aria-labelledby="hero-title">
+    // The sieve turns a little towards the mouse anywhere in this section.
+    <section className="shell shell-wide home-hero" aria-labelledby="hero-title" data-tilt-area="">
+      <div>
+        <p className="home-role">
+          {role} <span>{tools.join(", ")}</span>
+        </p>
         <h1 id="hero-title" className="type-display">
-          {profile.name}
-          <br />
-          <span className="hero-faint">{profile.role}</span>
+          {keepPairs(hero_headline_options[hero_headline_default])}
         </h1>
-        <p className="role-line">{profile.tools.join(", ")}</p>
-        <p className="thesis">{headline}</p>
-        <div className="hero-meta">
-          <span className="chip">
-            {profile.location} ({profile.timezone})
-          </span>
-          <span className="chip chip-status">{profile.availability.short}</span>
-          <a href={profile.links.cv_pdf} className="cv-link">
+        <p className="home-promise">{hero_text}</p>
+        <div className="home-actions">
+          <a href="#work" className="button button-primary">
+            See the work
+          </a>
+          <a href={links.cv_pdf} className="button">
             Download CV (PDF)
           </a>
         </div>
-      </section>
-      {sieveProject?.sieve && (
-        <section className="shell section section-run" aria-labelledby="run-title">
-          <SectionHead id="run-title" title="One real run" tag={`YC directory, ${formatShortDate(sieveProject.sieve.date)}`} />
-          <Sieve slug={sieveProject.slug} />
-        </section>
-      )}
-    </>
+        <p className="home-status">{availability.short}</p>
+        <p className="home-place">
+          {location} ({timezone})
+        </p>
+      </div>
+      <Model figure="sieve" className="home-sieve" replay first />
+    </section>
   );
 }

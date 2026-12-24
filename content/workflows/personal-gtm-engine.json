@@ -1,7 +1,6 @@
 {
   "source": "https://github.com/mohamedlandolsi/personal-gtm-engine/blob/main/workflows/personal_gtm_engine.json",
   "end": "Append Outreach Queue",
-  "lit": "Draft Outreach",
   "review": true,
   "stages": [
     {"id":1,"title":"Config"},

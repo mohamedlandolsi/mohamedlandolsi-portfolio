@@ -46,7 +46,7 @@ export default function Cv() {
           ))}
         </ul>
         <p className="cv-availability">
-          {availability.text} {availability.relocation}
+          {availability.short} {availability.hours} {availability.relocation}
         </p>
         <div className="cv-actions" data-print="hide">
           <a className="button button-primary" href={links.cv_pdf}>

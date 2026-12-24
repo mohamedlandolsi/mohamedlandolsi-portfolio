@@ -1,42 +1,43 @@
-import { SectionHead } from "@/components/SectionHead/SectionHead";
+import { Fragment } from "react";
+import { Timeline } from "@/components/charts/Timeline";
 import { getProfile } from "@/lib/content";
+import { withoutNote } from "@/lib/format";
+import { getTimeline } from "@/lib/timeline";
+import "./about.css";
 
+/** Two paragraphs, education and languages, beside the work since June 2025. */
 export function About() {
-  const { about, languages, education } = getProfile();
-
+  const { about, education, languages } = getProfile();
   return (
-    <section id="about" className="shell section" aria-labelledby="about-title">
-      <SectionHead id="about-title" title="About" tag="Background" />
-      <div className="lead mb-10 space-y-4">
+    <section id="about" className="shell shell-wide chapter about" aria-labelledby="about-title">
+      <div>
+        <h2 id="about-title" className="type-chapter">
+          About
+        </h2>
         {about.map((paragraph) => (
-          <p key={paragraph.slice(0, 32)}>{paragraph}</p>
+          <p key={paragraph.slice(0, 32)} className="about-text">
+            {paragraph}
+          </p>
         ))}
-      </div>
-      <div className="cells reveal md:grid-cols-2">
-        <div className="cell bg-panel">
-          <h3 className="bg-kicker">Education</h3>
-          {education.map((entry) => (
-            <div key={entry.school} className="edu-item">
-              <p className="edu-degree">{entry.degree}</p>
-              <p className="edu-school">{entry.school}</p>
-              <p className="edu-period">
-                {entry.start} to {entry.end}
-              </p>
-            </div>
+        <ul className="about-facts">
+          {education.map(({ school, degree, start, end }) => (
+            <li key={school}>
+              {withoutNote(degree)}, {withoutNote(school)}, {start} to {end}
+            </li>
           ))}
-        </div>
-        <div className="cell bg-panel">
-          <h3 className="bg-kicker">Languages</h3>
-          <dl>
-            {languages.map((language) => (
-              <div key={language.name} className="lang-row">
-                <dt className="lang-name">{language.name}</dt>
-                <dd className="lang-level">{language.level}</dd>
-              </div>
+          <li>
+            {languages.map(({ name, level }, index) => (
+              <Fragment key={name}>
+                {index > 0 && ", "}
+                <span className="inline-block">
+                  {name} ({level.toLowerCase()})
+                </span>
+              </Fragment>
             ))}
-          </dl>
-        </div>
+          </li>
+        </ul>
       </div>
+      <Timeline rows={getTimeline()} />
     </section>
   );
 }

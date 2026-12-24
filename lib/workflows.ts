@@ -5,9 +5,8 @@ import personalGtmEngine from "@/content/workflows/personal-gtm-engine.json";
 export interface Workflow {
   /** The export it was read from, in the project's public repository. */
   source: string;
-  /** Names of the node that ends the main path, and of the one on the way that stands out. */
+  /** Name of the node that ends the main path. */
   end: string;
-  lit: string;
   /** Whether my review follows the end of the main path. */
   review: boolean;
   stages: { id: number; title: string }[];

@@ -17,9 +17,8 @@ const GITHUB = "https://github.com/mohamedlandolsi";
 const WORKFLOWS = {
   "personal-gtm-engine": {
     source: `${GITHUB}/personal-gtm-engine/blob/main/workflows/personal_gtm_engine.json`,
-    // The main path ends at `end`. `lit` is the node on the way that stands out. Then comes my review.
+    // The main path ends at `end`. Then comes my review.
     end: "Append Outreach Queue",
-    lit: "Draft Outreach",
     review: true,
     // The stages are the numbered notes on the canvas. These four nodes lie outside their note.
     outside: {
@@ -40,7 +39,6 @@ const WORKFLOWS = {
   "job-radar": {
     source: `${GITHUB}/job-radar/blob/main/n8n/workflows/job-radar-v2.json`,
     end: "Finish Run",
-    lit: "LLM Router",
     review: false,
     // This canvas has no notes, so its nodes are grouped here by what they do. Every node that is not
     // listed is part of a source. "Merge New" is one of those: it stands between the sources it joins.
@@ -65,7 +63,7 @@ if (!plan || !file) {
 const workflow = JSON.parse(readFileSync(file, "utf8"));
 const isNote = (node) => node.type.endsWith(".stickyNote");
 const missing = (names) => names.filter((name) => !workflow.nodes.some((node) => node.name === name));
-const unknown = missing([plan.end, plan.lit, ...Object.keys(plan.outside ?? {}), ...Object.keys(plan.shifts).filter((key) => !/^\d+$/.test(key)), ...(plan.stages ?? []).flatMap((stage) => stage.nodes ?? [])]);
+const unknown = missing([plan.end, ...Object.keys(plan.outside ?? {}), ...Object.keys(plan.shifts).filter((key) => !/^\d+$/.test(key)), ...(plan.stages ?? []).flatMap((stage) => stage.nodes ?? [])]);
 if (unknown.length) throw new Error(`Not in the export any more, so change the plan above: ${unknown.join(", ")}`);
 
 /** The numbered notes of a canvas, "## 3 · Gate, score, dedupe", with the area they cover. */
@@ -132,7 +130,6 @@ writeFileSync(
   `{
   "source": ${JSON.stringify(plan.source)},
   "end": ${JSON.stringify(plan.end)},
-  "lit": ${JSON.stringify(plan.lit)},
   "review": ${plan.review},
   "stages": ${list(stages)},
   "nodes": ${list(nodes)},

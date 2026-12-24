@@ -90,6 +90,7 @@ A claim that a chart or a 3D model draws has its numbers a second time in `claim
 | G78 | Sprint 16 trigger gate, live | 11 of 36 accounts checked got a dated trigger (funding or launch); first live check 2026-12-01, last 2026-12-15 | `trigger_checks` (`trigger_type`, `checked_at`) | 2026-12-16 | verified |
 | G79 | Sprint 16 Clay people check, live | 16 checks: 2 ok, 12 refused with HTTP 403 (workspace 30-day search limit reached), 2 refused with HTTP 429 (too many concurrent requests); 2026-12-01 to 2026-12-15 | `account_checks` (`status`, `note`) | 2026-12-16 | verified |
 | G80 | Engine drafts after the gates went live | 1 draft written over 6 engine runs (2026-12-01, three on 2026-12-14, two on 2026-12-15) | `ops.outreach_drafts_written` | 2026-12-16 | verified |
+| G81 | Order of the rules in the YC directory source | inactive, no website, duplicate, team size, timezone. A company counts for the first rule that rejects it | node `YC Directory Source` in `workflows/personal_gtm_engine.json` of the public repo: the same order in the version of the run (`5e00792`, 2026-10-08) and in the current one (`299fd1b`, 2026-12-18) | 2026-10-08 | verified; Mohamed approved showing the order on 2026-12-23 |
 
 Proven live since Sprint 13 (G36): notes, follow-up tasks and the move to Contacted, 13 of each after 13 real sends. Still not proven live: the reply pull (Sprint 13 test T9 waits for a real reply). The site says "built, awaiting first reply", never "working".
 

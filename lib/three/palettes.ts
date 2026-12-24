@@ -36,7 +36,7 @@ export const PALETTES: Record<Theme, Palette> = {
     item: "#8c918e",
     itemDim: "#aaaea8",
     itemHi: "#585f6e",
-    itemAlt: "#9a9f9b",
+    itemAlt: "#6e7475",
     pass: "#0c7866",
     passEmit: 0.12,
     human: "#ae7300",

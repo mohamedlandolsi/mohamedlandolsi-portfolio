@@ -1,0 +1,13 @@
+/* The rules I build by: one line each across four columns, on hairlines. */
+.rules > li { display: grid; gap: 8px 56px; align-items: baseline; padding: 20px 0; border-top: 1px solid var(--color-line); }
+.rules h3 { font: 600 1.25rem/1.25 var(--font-display); letter-spacing: -0.018em; text-wrap: balance; }
+.rules p { color: var(--color-dim); line-height: 1.5; }
+.rules .fact { font-size: 1rem; }
+.rules .fact b { margin: 0; font-size: 1.5rem; line-height: 1.15; }
+.rules-link { padding-block: 8px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
+.rules-link span { font-size: 0.94em; }
+.rules-log { padding-top: 22px; border-top: 1px solid var(--color-line-strong); font-size: 1.0625rem; color: var(--color-dim); }
+.rules-log b { font: 600 1.25rem/1 var(--font-display); color: var(--color-text); }
+@media (max-width: 699px) { .rules .fact { padding-top: 6px; } }
+@media (min-width: 700px) { .rules > li { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .rules > li { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

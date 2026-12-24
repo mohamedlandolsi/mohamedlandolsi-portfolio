@@ -40,8 +40,6 @@ No blog at launch. No `/about` page (about lives on the home page). No contact f
 
 ## Home page, in order
 
-From phase 18 on. Until then the live page has its older order: the name first, the run as a unit chart, work, how I work, a decisions teaser, about, contact.
-
 1. **Header**: wordmark (name), links: Work, Decisions, CV, Contact (anchor), and the palette toggle. Nothing else.
 2. **Hero**: the headline at full size, one sentence, two buttons. Beside it the sieve, with a caption naming the run and its date.
 3. **Work**: the GTM Engine across the page with its real workflow as a model, then the other projects in pairs. Each one has its model, one sentence, two numbers and a link to the case study.

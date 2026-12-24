@@ -112,8 +112,6 @@ export interface CityData {
   links: (readonly [from: number, to: number])[];
   /** The node where the main path ends. */
   end: number;
-  /** A node that stays lit together with the main path. */
-  lit: number;
   /** Whether my review follows the end of the main path, as an amber ring. */
   review: boolean;
 }

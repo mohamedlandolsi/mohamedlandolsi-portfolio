@@ -10,7 +10,7 @@ const NAV = [
   { href: "/#contact", label: "Contact" },
 ];
 
-/** Mono links; the page you are on is filled in cyan. */
+/** The page you are on is filled in cyan. */
 export function NavLinks() {
   const pathname = usePathname();
   return (

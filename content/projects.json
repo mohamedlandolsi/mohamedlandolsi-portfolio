@@ -3,6 +3,25 @@
     "slug": "personal-gtm-engine",
     "title": "Personal GTM Engine",
     "one_liner": "An outbound engine that finds B2B startups, GTM agencies and gig posts, with a scheduled Claude agent as a second lead source, enriches them in Clay, drafts a grounded first message, waits for my approval in a private console and syncs approved accounts into HubSpot.",
+    "home": {
+      "short_name": "GTM Engine",
+      "text": "Finds companies, rejects most of them with plain rules, drafts a message from verified facts and waits for my approval.",
+      "note": "Solo, design to operation",
+      "numbers": [
+        {
+          "claim": "G65",
+          "label": "accounts, each with a score and breakdown"
+        },
+        {
+          "claim": "G68",
+          "label": "sends got a positive reply"
+        },
+        {
+          "claim": "G9",
+          "label": "messages sent without my approval"
+        }
+      ]
+    },
     "role": "Solo: design, build, operation",
     "period": "September to December 2026",
     "status": "The engine runs on demand on my laptop (n8n in Docker), and the scheduled Claude agent runs on Monday, Wednesday and Friday. The review console is on Vercel. Approved accounts sync to HubSpot Free CRM every 30 minutes while n8n runs.",
@@ -103,7 +122,7 @@
         },
         {
           "reason": "Team size outside 2 to 150",
-          "short": "size",
+          "short": "team size",
           "count": 27,
           "rule": "Team size between 2 and 150 people"
         },
@@ -120,6 +139,16 @@
           "rule": "A website is required: accounts are keyed by their domain"
         }
       ],
+      "order": {
+        "claim": "G81",
+        "rules": [
+          "inactive",
+          "no website",
+          "duplicate",
+          "team size",
+          "timezone"
+        ]
+      },
       "passed": {
         "value": 23,
         "label": "moved on to scoring"
@@ -221,6 +250,22 @@
     "slug": "job-radar",
     "title": "Job Radar",
     "one_liner": "A daily job-search pipeline that pulls postings from job APIs, job boards, LinkedIn, Reddit and company career pages, drops most of them with explainable rules that keep the reason and the evidence, has an LLM check the best of the rest, and puts the matches in a console where every search rule is versioned config.",
+    "home": {
+      "short_name": "Job Radar",
+      "text": "Reads job postings every day, drops most of them with rules that keep their reason, and has an LLM check the best of the rest.",
+      "note": "Solo, still running",
+      "numbers": [
+        {
+          "claim": "J18",
+          "data": "postings",
+          "label": "postings stored"
+        },
+        {
+          "claim": "J13",
+          "label": "automated tests, all passing"
+        }
+      ]
+    },
     "role": "Solo: design, build, deployment",
     "period": "September 2026 to present",
     "status": "Version 2 since 31 October 2026. n8n runs on my laptop and checks every 30 minutes from 07:00 to 22:30 Tunis time, with 1 scheduled run a day. Neon Postgres is the source of truth, and the review console is on Vercel.",
@@ -285,6 +330,20 @@
     "slug": "wavess",
     "title": "Wavess GTM platform (internship)",
     "one_liner": "A multi-tenant SaaS platform that connects market signals to LinkedIn content and GTM actions for small B2B teams.",
+    "home": {
+      "short_name": "Wavess",
+      "text": "Three services on one shared core library, turning market signals into LinkedIn content and GTM actions for small B2B teams.",
+      "numbers": [
+        {
+          "claim": "W1",
+          "label": "B2B clients in Germany, the UK and the Czech Republic"
+        },
+        {
+          "claim": "W4",
+          "label": "LLM routes across 4 providers"
+        }
+      ]
+    },
     "role": "Software engineering intern: analysis, architecture, full-stack build",
     "period": "December 2025 to May 2026",
     "status": "Delivered; end-of-studies report defended",
@@ -335,6 +394,17 @@
     "slug": "signal-machine",
     "title": "Signal Machine (prototype)",
     "one_liner": "Turns public job posts into routed sales signals: free checks first, rule-based scores, one destination per company, and nothing sent automatically.",
+    "home": {
+      "short_name": "Signal Machine",
+      "text": "Turns public job posts into routed sales signals. Free checks come first, and only tier 1 goes to a person.",
+      "note": "Prototype",
+      "numbers": [
+        {
+          "claim": "S4",
+          "label": "acceptance tests, all passing in fixtures mode"
+        }
+      ]
+    },
     "role": "Solo: design and build",
     "period": "November 2026",
     "status": "Prototype. The daily schedule stays off until live runs are trusted.",
@@ -371,7 +441,6 @@
       "repo": "https://github.com/mohamedlandolsi/signal-machine"
     },
     "featured": false,
-    "smaller_build": true,
     "order": 4,
     "notes": "No company names from its data (job posters, agencies, tools on its exclude list). Numbers are from the README run of 9 November 2026 (S1 to S4). Screenshots: the signals tab is cropped to the scoring columns (the keyword column names a vendor); the workflow canvas is not used.",
     "screenshots": [
@@ -393,6 +462,21 @@
     "slug": "pharmacy-lead-table",
     "title": "Pharmacy lead table",
     "one_liner": "A take-home assignment for a GTM agency: a scored, CRM-ready list of Berlin pharmacies with named owners, built on Clay's free plan, with free formulas first and paid AI only where they failed.",
+    "home": {
+      "short_name": "Pharmacy",
+      "text": "A scored list of Berlin pharmacies with named owners. Free formulas first, paid AI only where they failed.",
+      "note": "Take-home assignment",
+      "numbers": [
+        {
+          "claim": "P3",
+          "label": "leads, each with a phone number"
+        },
+        {
+          "claim": "P4",
+          "label": "with a named owner"
+        }
+      ]
+    },
     "role": "Solo: design and build",
     "period": "December 2026",
     "status": "Submitted",
@@ -439,7 +523,6 @@
     ],
     "links": {},
     "featured": false,
-    "smaller_build": true,
     "order": 5,
     "notes": "A take-home for a GTM agency; never name the agency. Never show owner names, pharmacy names, phone numbers, emails or place IDs. Screenshots are video frames cropped to columns without any of these. The walkthrough video itself is not published (it shows them)."
   }

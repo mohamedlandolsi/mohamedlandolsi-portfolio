@@ -1,0 +1,40 @@
+/* Work on the home page. The lead project goes across the page, the others stand in pairs. No boxes: a line
+   over each of the pairs, and the models on the page itself. */
+
+.work-head { display: grid; gap: 10px; align-content: start; }
+.work-head a { color: inherit; }
+.work-head a:hover { color: var(--color-cyan); text-decoration: none; }
+.work-head p { max-width: 52ch; font-size: 1.0625rem; line-height: 1.6; color: var(--color-dim); text-wrap: pretty; }
+/* The padding makes it easy to hit with a thumb. In a line of text it moves nothing. */
+.work-link { padding-block: 10px; font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
+
+.work-facts { display: grid; gap: 14px; }
+/* On a phone every number has a line of its own, with its label beside it. The widest number sets the column. */
+@media (max-width: 599px) {
+  .work-facts { grid-template-columns: max-content minmax(0, 1fr); gap: 12px 18px; }
+  .work-facts > li, .work-facts .fact { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: baseline; }
+}
+
+.work-lead { display: grid; gap: 22px 56px; }
+@media (min-width: 600px) and (max-width: 1179px) { .work-lead .work-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; } }
+/* Its words in the first of four columns, its workflow across the other three. */
+@media (min-width: 1180px) {
+  .work-lead { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: auto auto 1fr; }
+  .work-lead .type-entry { font-size: 2.25rem; }
+  .work-lead .model-figure { grid-column: 2 / -1; grid-row: 1 / -1; }
+}
+
+.work-pairs { display: grid; gap: 0 56px; margin-top: 64px; }
+.work-entry { display: grid; gap: 18px; align-content: start; padding: 22px 0 60px; border-top: 1px solid var(--color-line-strong); }
+.work-entry:last-child { padding-bottom: 0; }
+/* The space above keeps the note with its picture. */
+@media (min-width: 600px) { .work-entry .work-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 56px; margin-top: 14px; } }
+/* Side by side, the parts of two entries stand on the same lines. */
+@media (min-width: 901px) {
+  .work-pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .work-entry { grid-row: span 4; grid-template-rows: subgrid; }
+  .work-entry:nth-last-child(2) { padding-bottom: 0; }
+}
+
+/* The tooltip of the last number in a row opens to the left, so it stays on the page. */
+@media (min-width: 600px) { .work-facts > li:last-child .tip { right: 0; left: auto; } }

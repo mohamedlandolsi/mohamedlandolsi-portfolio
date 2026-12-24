@@ -1,7 +1,5 @@
-/* The hero run, as a unit chart: one square per company, a row per outcome. The final state is the
-   default. [data-sieve="armed"] is the start state, set before the first paint (every square in
-   the same ink, counts hidden); [data-sieve="play"] hides the real squares while play.ts sorts a
-   mixed field into the rows on a canvas, then the final state returns. */
+/* One real run as a unit chart: one square per company, a row per outcome. In the case study of the
+   GTM Engine until phase 19. */
 
 .sieve { --run-label: 18rem; }
 .sieve figcaption { font-family: var(--font-sans); font-size: 0.8rem; letter-spacing: 0; }
@@ -27,7 +25,6 @@
   background: color-mix(in srgb, var(--color-panel) 85%, transparent);
   overflow: hidden;
 }
-.run-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .run-rejected { margin: 0; padding: 0; list-style: none; }
 .run-group {
   display: grid;
@@ -61,7 +58,6 @@
   --run-off-b: color-mix(in srgb, var(--color-faint) 42%, var(--color-panel));
 }
 
-/* The companies that passed: cyan, with a soft light, and the lane on to my review. */
 /* The companies that passed: a flat cyan tint on the row, cyan count and squares. No glow. */
 .run-pass { background: color-mix(in srgb, var(--color-cyan) 6%, transparent); }
 .run-pass .run-count { color: var(--color-cyan); }
@@ -139,26 +135,7 @@
 @media (max-width: 720px) {
   .run-lane { flex-direction: column; align-items: flex-start; gap: 12px; padding-left: calc(2.6rem + 10px); }
   .run-lane li + li::before { right: auto; left: 14px; top: auto; bottom: 100%; width: 1px; height: 12px; background-image: linear-gradient(180deg, color-mix(in srgb, var(--color-cyan) 70%, transparent) 50%, transparent 50%); background-size: 1px 6px; }
-  .run-head { grid-template-columns: auto minmax(0, 1fr); column-gap: 28px; }
-  .run-gate { display: none; }
   .run-group { grid-template-columns: minmax(0, 1fr); padding: 14px 16px; }
   .run-divider { padding-inline: 16px; }
   .run-label { grid-template-columns: 2.6rem minmax(0, 1fr); }
-}
-
-/* Start state: one mixed field in the same ink, counts and the lane not there yet. */
-.sieve[data-sieve="armed"] .run-dot { background: var(--color-dim); box-shadow: none; }
-.sieve[data-sieve="armed"] :is(.run-count, .run-lane) { opacity: 0; }
-
-/* The one play */
-.sieve[data-sieve="play"] .run-dot { visibility: hidden; }
-.sieve[data-sieve="play"] .run-count { animation: run-show 1ms linear 150ms both; }
-.sieve[data-sieve="play"] .run-lane li { animation: run-show 350ms ease-out both; animation-delay: calc(1900ms + var(--i) * 140ms); }
-
-@keyframes run-show { from { opacity: 0; } to { opacity: 1; } }
-
-/* Paper shows the result, whatever state the screen was in. */
-@media print {
-  .sieve .run-dot { visibility: visible !important; }
-  .sieve :is(.run-count, .run-lane, .run-lane li) { opacity: 1 !important; animation: none !important; }
 }

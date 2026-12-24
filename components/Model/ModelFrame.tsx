@@ -14,6 +14,8 @@ interface Props {
   sizes: Sizes;
   alt: string;
   note: string;
+  /** The printed names as text, from the server. */
+  names: ReactNode;
   className: string;
   /** The shape of the picture and the size of its printed text, for both layouts. */
   style: CSSProperties;
@@ -26,7 +28,7 @@ interface Props {
  * The part of a model that needs the browser: an empty canvas over the still picture, which the loader
  * fills once three.js has arrived, and the buttons. The description covers the picture and its labels.
  */
-export function ModelFrame({ name, spec, sizes, alt, note, className, style, replay = false, children }: Props) {
+export function ModelFrame({ name, spec, sizes, alt, note, names, className, style, replay = false, children }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const mounted = useRef<MountedModel>(null);
   const [live, setLive] = useState(false);
@@ -56,13 +58,16 @@ export function ModelFrame({ name, spec, sizes, alt, note, className, style, rep
           Show in 3D
         </button>
       )}
-      <figcaption className="model-note">
-        <span>{note}</span>
-        {replay && (
-          <button type="button" className="model-button model-replay" data-ready={live || undefined} onClick={() => mounted.current?.replay()}>
-            Run it again
-          </button>
-        )}
+      <figcaption>
+        <div className="model-note">
+          <span>{note}</span>
+          {replay && (
+            <button type="button" className="model-button model-replay" data-ready={live || undefined} onClick={() => mounted.current?.replay()}>
+              Run it again
+            </button>
+          )}
+        </div>
+        {names}
       </figcaption>
     </figure>
   );

@@ -51,6 +51,7 @@
 .model-label[data-place="column"] { left: auto; right: 0; width: var(--column); text-wrap: balance; transform: translateY(calc(var(--y) - 50%)); }
 .model-label[data-place="column"] b { font-size: 1.5rem; line-height: 1.05; }
 .model-label[data-place="column"][data-big] { padding-bottom: 8px; }
+.model-label[data-place="column"][data-apart] { padding-top: 18px; }
 .model-label[data-place="column"][data-big] b { font-size: 2.125rem; }
 .model-fit[data-slim] .model-label[data-place="column"] b { font-size: 1.375rem; }
 
@@ -96,6 +97,15 @@
 
 .model-note { display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 0.9375rem; line-height: 1.45; color: var(--color-dim); }
 .model-note span { max-width: 32rem; text-wrap: pretty; }
+/* The names of the plates, where the picture is too small to print them: the rule of the printed text, turned around. */
+.model-names {
+  --from: var(--wide-from);
+  display: flex; flex-wrap: wrap; column-gap: 14px; overflow: clip; max-height: calc((var(--from) - 100cqw + 1px) * 100);
+  font-size: 0.9375rem; line-height: 1.45; color: var(--color-dim);
+}
+.model-names > * { margin-top: 6px; }
+.model-names b { font-weight: 500; color: var(--color-text); }
+@container model-figure (max-width: 479.98px) { .model-names { --from: var(--narrow-from); } }
 .model-button {
   flex: none; min-height: 40px; padding: 0 14px; border: 1px solid var(--color-line-strong); border-radius: var(--radius);
   background: color-mix(in srgb, var(--color-bg) 70%, transparent); color: var(--color-dim);

@@ -12,24 +12,10 @@ import type { Figure, FigureLabel } from "./types";
 /** The models that stand side by side on the home page have the same size there. */
 const PAIR = [480, 289] as const;
 
-/** The rules of the engine in the order they run, by their short name in projects.json. */
-const RULES: Record<string, string> = {
-  inactive: "inactive",
-  "no website": "no website",
-  duplicate: "duplicate",
-  size: "team size",
-  timezone: "timezone",
-};
-
-/** One real run of the engine: every cube is a company, every plate a rule. */
+/** One real run of the engine: every cube is a company, every plate a rule, in the order the rules run. */
 function sieve(): Figure {
-  const { date, input, rejected, passed } = getSieve("personal-gtm-engine");
-  const levels = Object.entries(RULES).map(([key, name]) => {
-    const bin = rejected.find(({ short }) => short === key);
-    if (!bin) throw new Error(`The sieve has no rule "${key}" (content/projects.json)`);
-    return { key, name, count: bin.count, reason: bin.reason };
-  });
-  if (levels.length !== rejected.length) throw new Error("The sieve has a rule without a place in RULES (components/Model/figures.ts)");
+  const { date, input, rejected, order, passed } = getSieve("personal-gtm-engine");
+  const levels = order.rules.flatMap((key) => rejected.filter(({ short }) => short === key).map(({ count, reason }) => ({ key, count, reason })));
   return {
     spec: { kind: "sieve", data: { levels: levels.map(({ key, count }) => ({ key, count })), passed: passed.value } },
     alt: `${upperFirst(countWord(levels.length))} stacked plates, one per rule. ${input.value} cubes fall through a hole in each plate. ${levels
@@ -39,7 +25,7 @@ function sieve(): Figure {
     note: `One cube per company. One real run, ${formatDate(date).replaceAll(" ", "\u00a0")}.`,
     labels: [
       { at: "input", place: "column", value: String(input.value), text: input.label, big: true },
-      ...levels.map(({ key, name, count }): FigureLabel => ({ at: key, place: "column", value: String(count), text: `rejected: ${name}` })),
+      ...levels.map(({ key, count }): FigureLabel => ({ at: key, place: "column", value: String(count), text: `rejected: ${key}` })),
       { at: "passed", place: "column", value: String(passed.value), text: passed.label, big: true, tone: "pass" },
       { at: "review", place: "column", value: "My review", text: "before anything is sent", tone: "human" },
     ],
@@ -64,13 +50,12 @@ const SHAPES: Record<string, NodeShape> = {
 
 /** A real n8n workflow: every node stands where it stands on the canvas, on the plate of its stage. */
 function workflow(slug: string, alt: (stages: string) => string, size: number): Figure {
-  const { end, lit, review, stages, nodes, links } = getWorkflow(slug);
+  const { end, review, stages, nodes, links } = getWorkflow(slug);
   const indexOf = (name: string) => nodes.findIndex((node) => node.name === name);
   const data: CityData = {
     nodes: nodes.map(({ x, y, stage, type }) => ({ x, y, stage, shape: SHAPES[type] ?? "code" })),
     links,
     end: indexOf(end),
-    lit: indexOf(lit),
     review,
   };
   return {
@@ -81,6 +66,7 @@ function workflow(slug: string, alt: (stages: string) => string, size: number): 
       ...stages.map(({ id, title }): FigureLabel => ({ at: `stage${id}`, place: "plate", size, text: `${id} ${title}` })),
       ...(review ? [{ at: "review", place: "above", value: "My review", tone: "human" } satisfies FigureLabel] : []),
     ],
+    names: "Stages",
     sizes: { wide: [1240, 640], narrow: [350, 226] },
   };
 }
@@ -100,9 +86,9 @@ function radar(): Figure {
       { at: "sources", place: "column", value: String(sources), text: "sources" },
       { at: "postings", place: "column", value: postings, text: "postings in the smallest run" },
       { at: "toModel", place: "column", value: String(toModel), text: "at most reach the LLM per run" },
-      { at: "matches", place: "column", value: String(matches), text: `matches from all ${runs} runs`, tone: "pass" },
+      { at: "matches", place: "column", value: String(matches), text: `matches from all ${runs} runs`, tone: "pass", apart: true },
     ],
-    sizes: { wide: PAIR, narrow: [320, 244] },
+    sizes: { wide: PAIR, narrow: [320, 256] },
     slim: true,
   };
 }
@@ -121,6 +107,7 @@ function platform(): Figure {
       { at: "coreRow", place: "column", value: String(cores), text: "shared core library: tokens, tenants, access, LLM routing" },
       { at: "baseRow", place: "column", text: `${upperFirst(countWord(databases))} database, a job queue and ${providers} LLM providers` },
     ],
+    names: "Services",
     sizes: { wide: PAIR, narrow: [320, 222] },
     slim: true,
   };
@@ -138,7 +125,7 @@ function signals(): Figure {
     labels: [
       { at: "dropped", place: "column", value: getClaim("S2").value, text: "dropped by free checks" },
       { at: "routed", place: "column", value: String(routed), text: "routed" },
-      { at: "person", place: "column", value: String(person), text: "to a person", tone: "human" },
+      { at: "person", place: "column", value: String(person), text: "of these, to a person", tone: "human" },
     ],
     sizes: { wide: PAIR, narrow: [320, 186] },
     slim: true,

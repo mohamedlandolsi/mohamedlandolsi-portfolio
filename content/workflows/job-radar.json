@@ -1,7 +1,6 @@
 {
   "source": "https://github.com/mohamedlandolsi/job-radar/blob/main/n8n/workflows/job-radar-v2.json",
   "end": "Finish Run",
-  "lit": "LLM Router",
   "review": false,
   "stages": [
     {"id":1,"title":"Start"},

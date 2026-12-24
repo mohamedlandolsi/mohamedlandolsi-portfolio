@@ -1,0 +1,23 @@
+/* The first screen of the home page: the words on the left, one real run of the engine on the right. */
+.home-hero { display: grid; gap: 28px 56px; padding-block: 36px 28px; }
+.home-role { font-size: 1.0625rem; line-height: 1.6; color: var(--color-text); }
+.home-role span { display: block; color: var(--color-dim); }
+.home-hero h1 { max-width: 15em; margin: 18px 0 22px; }
+.home-promise { max-width: 46ch; font-size: 1.0625rem; line-height: 1.5; color: var(--color-dim); text-wrap: pretty; }
+.home-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 24px; }
+/* Both buttons in one line on the narrowest phones. */
+@media (max-width: 380px) { .home-actions .button { padding-inline: 14px; } }
+/* Amber is status: whether I am available. Plain text, so it does not look like a third button. */
+.home-status { font-size: 0.9375rem; line-height: 1.45; color: var(--color-amber); text-wrap: pretty; }
+.home-place { margin-top: 4px; font-size: 0.9375rem; color: var(--color-faint); }
+
+.home-hero .model-figure { max-width: 620px; }
+.home-sieve { max-height: 640px; }
+
+@media (min-width: 760px) { .home-promise { font-size: 1.1875rem; } }
+/* Side by side, the hero fills the first screen, and the next section starts right under it. */
+@media (min-width: 1100px) {
+  .home-hero { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; min-height: min(calc(100svh - var(--nav-height)), 820px); padding-block: 0 28px; }
+  .home-hero .model-figure { max-width: none; }
+  .home-sieve { max-height: max(560px, min(100svh - 176px, 760px)); }
+}

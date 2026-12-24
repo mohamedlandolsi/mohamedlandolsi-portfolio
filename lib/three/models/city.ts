@@ -212,9 +212,9 @@ export function createCity(data: CityData): Model {
       for (const { shape, own, mesh } of meshes) {
         own.forEach((node, index) => {
           mix.copy(colors[SHAPE_COLOR[shape]]);
-          // A node flashes when light reaches it. The main path keeps a part of it, its last node all of it.
+          // A node flashes when light reaches it. The main path keeps a part of it.
           const age = resting ? Infinity : time - depth[node] * STEP - TRAVEL * 0.8;
-          const kept = node === data.end || node === data.lit ? 1 : mainNodes.has(node) ? 0.24 : 0;
+          const kept = mainNodes.has(node) ? 0.24 : 0;
           if (age > 0) mix.lerp(colors.pass, Math.max(Math.exp(-age * 2.6), kept));
           mesh.setColorAt(index, mix);
         });

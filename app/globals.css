@@ -39,10 +39,8 @@
   --text-meta: 0.78rem;
   --text-small: 0.92rem;
   --text-body: 1rem;
-  --text-lead: 1.08rem;
   --text-h3: 1.4rem;
   --text-h2: 1.5rem;
-  --text-h1: 4rem;
 }
 
 /* Light palette: follows the system unless the toggle chose dark; the toggle can also force it. */
@@ -94,10 +92,15 @@
 :root {
   --radius: 3px;
   --page-margin: 28px;
+  --nav-height: 57px;
   --glow-cyan: rgba(111, 227, 201, 0.08);
   --glow-amber: rgba(255, 179, 0, 0.06);
   --nav-bg: rgba(14, 20, 32, 0.86);
   color-scheme: dark;
+}
+/* The header has two rows here (.nav-inner). */
+@media (max-width: 479px) {
+  :root { --nav-height: 81px; }
 }
 @media (max-width: 400px) {
   :root { --page-margin: 20px; }
@@ -133,7 +136,8 @@
   :is(p, figcaption, li, dd) > a:not([class]) { text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); text-underline-offset: 0.2em; }
   :focus-visible { outline: 2px solid var(--color-amber); outline-offset: 3px; }
 
-  [id] { scroll-margin-top: 72px; }
+  /* What a link jumps to lands below the header. */
+  [id] { scroll-margin-top: calc(var(--nav-height) + 15px); }
   code { font-family: var(--font-mono); font-size: 0.88em; padding: 0 0.3em; border-radius: var(--radius); background: var(--color-panel-2); color: var(--color-cyan); }
   /* Escape dismisses tooltips (components/TooltipDismiss). */
   html[data-tip="off"] [role="tooltip"] { display: none !important; }
@@ -151,23 +155,22 @@
 
   /* Page frame */
   .shell { position: relative; z-index: 1; width: 100%; max-width: 920px; margin-inline: auto; padding-inline: var(--page-margin); }
-  /* Pages rebuilt since ADR P-18 add this one: 1240px of content. The others keep the narrow frame. */
+  /* The header, the footer and the pages rebuilt since ADR P-18: 1240px of content. The other pages keep the narrow frame. */
   .shell-wide { max-width: calc(1240px + 2 * var(--page-margin)); }
-  .section { position: relative; z-index: 1; padding-block: 72px; border-bottom: 1px solid var(--color-line); }
-  .section-last { border-bottom: 0; }
-  /* The run sits right under the hero, so its numbers show on the first screen. */
-  .section-run { padding-top: 44px; }
-  .section-run .sec-head { margin-bottom: 28px; }
-  @media (max-width: 720px) { .section { padding-block: 56px; } }
+  /* A part of a rebuilt page: a title, then its content on the page itself, with no line and no box around it. */
+  .chapter { --above: clamp(64px, 7.6vw, 110px); padding-top: var(--above); scroll-margin-top: calc(var(--nav-height) + 40px - var(--above)); }
+  .chapter > .type-chapter { margin-bottom: clamp(32px, 4vw, 56px); }
 
   /* Type roles */
-  .type-display { font-family: var(--font-display); font-weight: 700; font-size: clamp(2.4rem, 5.6vw, var(--text-h1)); line-height: 1.04; letter-spacing: -0.02em; }
+  /* Rebuilt pages: the headline of the page, the title of a part, the title of an entry in it. */
+  .type-display { font: 600 clamp(2.3rem, 1rem + 3.7vw, 4.1rem)/1.04 var(--font-display); letter-spacing: -0.03em; text-wrap: balance; }
+  .type-chapter { font: 600 clamp(1.75rem, 1.15rem + 1.9vw, 2.75rem)/1.1 var(--font-display); letter-spacing: -0.018em; text-wrap: balance; }
+  .type-entry   { font: 600 clamp(1.4rem, 1.15rem + 0.8vw, 1.9rem)/1.15 var(--font-display); letter-spacing: -0.018em; text-wrap: balance; }
+  /* The others. */
   .type-h1      { font-family: var(--font-display); font-weight: 700; font-size: clamp(2rem, 6vw, 3.35rem); line-height: 1.08; letter-spacing: -0.02em; }
   .type-h2      { font-family: var(--font-display); font-weight: 600; font-size: var(--text-h2); line-height: 1.2; letter-spacing: -0.01em; text-wrap: balance; }
   .type-h3      { font-family: var(--font-display); font-weight: 600; font-size: 1.12rem; line-height: 1.3; text-wrap: balance; }
-  .type-lead    { font-size: var(--text-lead); line-height: 1.6; color: var(--color-dim); }
   .type-meta    { font-family: var(--font-mono); font-size: var(--text-meta); line-height: 1.45; letter-spacing: 0.02em; color: var(--color-dim); }
-  .type-metric  { font-family: var(--font-display); font-weight: 700; font-size: 1.6rem; line-height: 1; color: var(--color-cyan); font-variant-numeric: tabular-nums; }
   .measure      { max-width: 64ch; }
 
   /* Navigation: sticky, blurred, one hairline. */
@@ -185,13 +188,13 @@
   .nav-links::-webkit-scrollbar { display: none; }
   .nav-links a {
     display: block; padding: 8px 12px; border-radius: var(--radius);
-    font-family: var(--font-mono); font-size: 0.76rem; letter-spacing: 0.03em; white-space: nowrap;
+    font-size: 0.9375rem; white-space: nowrap;
     color: var(--color-dim); transition: color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
   }
   .nav-links a:hover { color: var(--color-text); text-decoration: none; transform: translateY(-1px); }
   .nav-links a[aria-current="page"] { color: var(--color-bg); background: var(--color-cyan); }
   /* Press: whatever lifts on hover dips while it is held down. */
-  :is(.button, .project-link-btn, .cv-link, .theme-toggle, .nav-links a):active { transform: scale(0.98); transition-duration: 0.06s; }
+  :is(.button, .project-link-btn, .theme-toggle, .nav-links a):active { transform: scale(0.98); transition-duration: 0.06s; }
   /* Narrow phones: the links take a second row so all four stay visible. */
   @media (max-width: 479px) {
     .nav-inner { flex-wrap: wrap; height: auto; padding-block: 10px 6px; row-gap: 4px; }
@@ -199,8 +202,6 @@
     .nav-links { margin-left: -10px; }
     .nav-links a { padding: 6px 10px; }
     .nav-mark { order: 0; }
-    /* The two-row header is taller, so anchored targets land below it. */
-    [id] { scroll-margin-top: 96px; }
   }
   .theme-toggle {
     flex-shrink: 0; margin-left: 14px; width: 34px; height: 34px;
@@ -223,7 +224,7 @@
 
   .skip-link {
     position: absolute; left: var(--page-margin); top: 8px; z-index: 60; padding: 6px 12px; border-radius: var(--radius);
-    font-family: var(--font-mono); font-size: var(--text-meta); background: var(--color-amber); color: var(--color-bg);
+    font-size: 0.9375rem; background: var(--color-amber); color: var(--color-bg);
     transform: translateY(-160%);
   }
   .skip-link:focus { transform: none; }
@@ -236,28 +237,8 @@
     font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-dim);
   }
   .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--color-cyan); box-shadow: 0 0 0 4px var(--glow-cyan); animation: pulseDot 3.2s ease-in-out infinite; }
-  .hero-faint { color: var(--color-faint); }
   .role-line { margin-top: 18px; font-family: var(--font-mono); font-size: 1rem; letter-spacing: 0.02em; color: var(--color-cyan); }
   .thesis { max-width: 64ch; margin-top: 22px; font-size: 1.08rem; color: var(--color-dim); }
-  .hero-meta { display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px; margin-top: 30px; }
-  .chip {
-    display: inline-flex; align-items: center; gap: 10px; padding: 7px 12px;
-    border: 1px solid var(--color-line-strong); border-radius: var(--radius); background: var(--color-panel);
-    font-family: var(--font-mono); font-size: 0.78rem; color: var(--color-text);
-  }
-  .chip-status {
-    max-width: 300px; padding: 9px 14px; line-height: 1.35; color: var(--color-amber);
-    border-color: color-mix(in srgb, var(--color-amber) 35%, transparent);
-    animation: softPulse 4.5s ease-in-out infinite;
-  }
-  .cv-link {
-    display: inline-flex; align-items: center; padding: 9px 16px; border-radius: var(--radius);
-    border: 1px solid var(--color-cyan);
-    font-family: var(--font-mono); font-size: 0.82rem; color: var(--color-cyan);
-    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
-  }
-  /* A download is an action, not a status: cyan like the other buttons, not amber. */
-  .cv-link:hover { text-decoration: none; transform: translateY(-1px); background: var(--color-cyan); color: var(--color-bg); }
 
   /* Section heading: title on the left, a mono tag on the right. */
   .sec-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px; margin-bottom: 42px; }
@@ -269,17 +250,13 @@
   .sec-tag { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-faint); white-space: nowrap; }
   .lead { max-width: 64ch; margin-bottom: 32px; font-size: 1.04rem; color: var(--color-dim); }
 
-  /* Panels: one surface, hairline borders, a 1px lift on hover. */
+  /* Panels: one surface, hairline borders. */
   .panel { border: 1px solid var(--color-line-strong); border-radius: var(--radius); background: var(--color-panel); }
-  .lift { transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease; }
-  .lift:hover { transform: translateY(-2px); }
-
-  /* Project cards */
 
   /* Cells separated by 1px lines: number strips, spec grids, matrices. */
   .cells { display: grid; gap: 1px; overflow: hidden; border: 1px solid var(--color-line-strong); border-radius: var(--radius); background: var(--color-line-strong); }
   .cell { background: var(--color-panel); }
-  /* A single number in a panel (Metric block). Rows of numbers live in WorkRows/work.css and mdx/metric-row.css. */
+  /* A single number in a panel (Metric block). Rows of numbers live in Fact/fact.css and mdx/metric-row.css. */
   .proof-item { padding: 16px 18px; transition: transform 0.25s ease, background-color 0.25s ease; }
   .proof-item:hover { background: var(--color-panel-2); }
   .proof-num { display: block; font-family: var(--font-display); font-weight: 700; font-size: 1.6rem; line-height: 1.1; color: var(--color-cyan); text-wrap: balance; }
@@ -295,39 +272,10 @@
     transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
   }
   .project-link-btn:hover { text-decoration: none; background: var(--color-cyan); color: var(--color-bg); transform: translateY(-1px); }
-  /* A second link beside the button: text only, so the button stays the one primary action. */
-  .project-link-text { padding: 8px 0; font-family: var(--font-mono); font-size: 0.82rem; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); text-underline-offset: 0.2em; }
   /* "466 to 617": the joining word stays small. */
   .metric-word { font-family: var(--font-mono); font-size: 0.5em; font-weight: 400; color: var(--color-faint); }
 
-  /* Matrix: two columns of cells with a mono kicker each. */
-  .matrix { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  @media (max-width: 720px) { .matrix { grid-template-columns: 1fr; } }
-  .matrix-col { padding: 24px 26px; transition: transform 0.25s ease, background-color 0.25s ease; }
-  .matrix-col:hover { background: var(--color-panel-2); }
-  .matrix-head { display: block; margin-bottom: 14px; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.07em; text-transform: uppercase; color: var(--color-amber); }
-  .matrix-text { font-size: 0.94rem; color: var(--color-dim); }
-  .evidence-link { display: inline-block; margin-top: 14px; font-family: var(--font-mono); font-size: 0.74rem; color: var(--color-cyan); }
-
-  /* Background: education and languages side by side. */
-  .bg-panel { padding: 26px 24px; }
-  .bg-kicker { display: block; margin-bottom: 18px; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-amber); }
-  .edu-item { padding-bottom: 18px; border-bottom: 1px solid var(--color-line); }
-  .edu-item + .edu-item { padding-top: 18px; }
-  .edu-item:last-child { padding-bottom: 0; border-bottom: 0; }
-  .edu-degree { font-weight: 600; font-size: 0.98rem; line-height: 1.45; color: var(--color-text); }
-  .edu-school { margin-top: 6px; font-size: 0.88rem; color: var(--color-dim); }
-  .edu-period { margin-top: 8px; font-family: var(--font-mono); font-size: 0.76rem; color: var(--color-faint); }
-  .lang-row { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--color-line); font-size: 0.92rem; }
-  .lang-row:first-child { padding-top: 0; }
-  .lang-row:last-child { border-bottom: 0; padding-bottom: 0; }
-  .lang-name { font-weight: 500; color: var(--color-text); }
-  .lang-level { max-width: 200px; font-family: var(--font-mono); font-size: 0.74rem; line-height: 1.3; text-align: right; color: var(--color-dim); }
-
-  /* Contact and footer: centered, buttons in a row. */
-  .contact { text-align: center; }
-  .contact-title { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: -0.02em; margin-bottom: 20px; }
-  .contact-note { max-width: 56ch; margin-inline: auto; color: var(--color-dim); }
+  /* Buttons */
   .button-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 28px; }
   .button {
     display: inline-flex; align-items: center; justify-content: center; padding: 11px 20px; border-radius: var(--radius);
@@ -338,12 +286,17 @@
   .button:hover { text-decoration: none; border-color: var(--color-cyan); color: var(--color-cyan); transform: translateY(-1px); }
   .button-primary { border-color: var(--color-cyan); background: var(--color-cyan); color: var(--color-bg); }
   .button-primary:hover { color: var(--color-bg); }
+  /* On a rebuilt page: the text face, no fill, and tall enough for a thumb. */
+  .shell-wide .button { min-height: 48px; padding: 0 22px; font: 500 1rem/1.2 var(--font-sans); }
+  .shell-wide .button:not(.button-primary) { background: none; }
   /* Two labels in one place: the button keeps its width while one fades into the other. */
   .label-swap { display: inline-grid; justify-items: center; }
   .label-swap > span { grid-area: 1 / 1; transition: opacity 0.18s ease, transform 0.18s ease; }
   .label-swap > [aria-hidden="true"] { opacity: 0; visibility: hidden; transform: translateY(4px); transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s 0.18s; }
-  .copy-button[data-copied] { border-color: var(--color-cyan); color: var(--color-cyan); }
-  .foot-note { padding-block: 40px 56px; text-align: center; font-family: var(--font-mono); font-size: 0.72rem; color: var(--color-faint); }
+  .copy-button[data-copied]:not(.button-primary) { border-color: var(--color-cyan); color: var(--color-cyan); }
+
+  /* Footer: one line on a hairline, as wide as the header. */
+  .foot-note { margin-top: 24px; padding-block: 24px 40px; border-top: 1px solid var(--color-line); font-size: 0.9375rem; color: var(--color-faint); }
 
   /* Tooltips: CSS only, shown while their host ([data-tip-host]) has hover or focus. */
   [data-tip-host] { position: relative; }
@@ -358,6 +311,7 @@
   /* Bridges the gap, so the pointer can move onto the tooltip without losing it. */
   .tip::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 8px; }
   [data-tip-host]:is(:hover, :focus-visible) .tip { display: block; }
+  .shell-wide .tip { font: 400 0.875rem/1.45 var(--font-sans); }
 
   /* A number with a source: dotted, highlighted when the reader is on it. */
   /* A number from the ledger inside a sentence: the paragraph's own colour and a faint dotted
@@ -385,19 +339,11 @@
   .decision-fields dd { max-width: 64ch; font-size: 0.92rem; color: var(--color-dim); }
   .decision-superseded { margin-top: 12px; font-size: 0.92rem; }
 
-  /* Page switch: app/template.tsx mounts this again on every route, so each page fades in. */
+  /* Page switch: app/template.tsx mounts again on every route, so each page after the first fades in. */
   /* No fill mode: once it has played, the wrapper carries no transform at all. */
   .page-enter { animation: pageEnter 0.28s ease-out; }
-
-  /* Entrance on scroll, CSS only: content is visible without JS or where unsupported. */
-  @supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-      .reveal { animation: revealLift linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
-    }
-  }
 }
 
-@keyframes revealLift { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @keyframes pageEnter { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @keyframes iconIn { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: none; } }
 
@@ -406,14 +352,6 @@
 @keyframes pulseDot {
   0%, 100% { transform: scale(1); box-shadow: 0 0 0 4px var(--glow-cyan); }
   50% { transform: scale(1.08); box-shadow: 0 0 0 8px var(--glow-cyan); }
-}
-@keyframes softPulse {
-  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-amber) 12%, transparent); }
-  50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--color-amber) 4%, transparent); }
-}
-@keyframes badgeGlow {
-  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-amber) 6%, transparent); }
-  50% { box-shadow: 0 8px 24px color-mix(in srgb, var(--color-amber) 8%, transparent); }
 }
 @keyframes ambientShift { from { transform: translate3d(-1.5%, -1%, 0) scale(1); } to { transform: translate3d(1.5%, 1%, 0) scale(1.04); } }
 
@@ -424,7 +362,7 @@
      Its own rule: a browser that does not know the selector must not drop the one above. */
   .decision::details-content { transition: none !important; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
-  :is(.button, .project-link-btn, .cv-link, .theme-toggle, .nav-links a):active, .seg-option:active span { transform: none; }
+  :is(.button, .project-link-btn, .theme-toggle, .nav-links a):active, .seg-option:active span { transform: none; }
   body::before { display: none; }
 }
 
@@ -435,6 +373,7 @@
     --color-bg: #fff !important;
     --color-panel: #fff !important;
     --color-panel-2: #fff !important;
+    --color-plate: #ECEEE5 !important;
     --color-text: #111 !important;
     --color-dim: #333 !important;
     --color-faint: #555 !important;

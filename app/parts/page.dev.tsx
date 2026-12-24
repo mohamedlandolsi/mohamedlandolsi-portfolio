@@ -118,7 +118,7 @@ export default function PartsPage() {
         />
       </Part>
       <Part title="Tool grid">
-        <ToolGrid projects={getProjects().map(({ title }) => title.replace(/ \(.+\)$/, ""))} tools={getToolUse()} />
+        <ToolGrid projects={getProjects().map(({ home }) => home.short_name)} tools={getToolUse()} />
       </Part>
       <Part title="Timeline">
         <div className="max-w-[600px]">

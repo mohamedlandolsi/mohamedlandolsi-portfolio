@@ -16,9 +16,12 @@ export interface Profile {
   tools: string[];
   hero_headline_options: string[];
   hero_headline_default: number;
+  /** The one sentence under the headline. */
+  hero_text: string;
   location: string;
   timezone: string;
-  availability: { status: string; short: string; text: string; relocation: string };
+  /** `short` is the headline of the contact section; `hours` and `relocation` follow it. */
+  availability: { status: string; short: string; hours: string; relocation: string };
   links: {
     email: string;
     linkedin: string;
@@ -31,8 +34,8 @@ export interface Profile {
   languages: { name: string; level: string }[];
   education: { school: string; degree: string; start: string; end: string }[];
   about: string[];
-  /** "How I work" on the home page: each ends with a link to the decision that shows it. */
-  principles: { title: string; text: string; decision: string }[];
+  /** The rules on the home page: one sentence, the number that shows it and the decision behind it. */
+  principles: { title: string; text: string; proof: HomeNumber; decision: string }[];
   never_publish: string[];
 }
 
@@ -64,9 +67,29 @@ export interface ProjectMetric {
   label: string;
 }
 
+/** A number on the home page, with the few words it needs there. The number itself always comes from the claim. */
+export interface HomeNumber {
+  claim: string;
+  /** A number from the data of the claim, by its name, in place of the claim's value. */
+  data?: string;
+  /** The claim that holds the total: "354 of 377". */
+  of?: string;
+  label: string;
+}
+
+/** What the home page says about a project. The full account is in its case study. */
+export interface ProjectHome {
+  /** For the columns of the tool grid. */
+  short_name: string;
+  text: string;
+  /** What kind of work it was, for the timeline. A project from a job stands under the job there. */
+  note?: string;
+  numbers: HomeNumber[];
+}
+
 export interface SieveBin {
   reason: string;
-  /** Lower-case name used inside a sentence ("timezone 234"). */
+  /** Lower-case name used inside a sentence and on the 3D model ("rejected: timezone"). */
   short: string;
   count: number;
   rule: string;
@@ -77,7 +100,10 @@ export interface Sieve {
   date: string;
   input: { value: number; label: string };
   gate_label: string;
+  /** Largest first. */
   rejected: SieveBin[];
+  /** The rules in the order they run, by the short names of `rejected`. A claim of its own. */
+  order: { claim: string; rules: string[] };
   passed: { value: number; label: string };
   next: string[];
   caption: string;
@@ -112,6 +138,7 @@ export interface Project {
   slug: string;
   title: string;
   one_liner: string;
+  home: ProjectHome;
   role: string;
   period: string;
   status: string;
@@ -123,9 +150,8 @@ export interface Project {
   screenshots?: Screenshot[];
   video?: Video;
   links: { repo?: string; loom?: string };
+  /** On the CV. The home page shows every project. */
   featured: boolean;
-  /** A small build shown as one line under the work cards on the home page, with no case study. */
-  smaller_build?: boolean;
   order: number;
   notes?: string;
 }
@@ -191,14 +217,6 @@ export function getProjects(): Project[] {
   return projects;
 }
 
-export function getFeaturedProjects(): Project[] {
-  return projects.filter((project) => project.featured);
-}
-
-export function getSmallerBuilds(): Project[] {
-  return projects.filter((project) => project.smaller_build && !project.featured);
-}
-
 export function getProject(slug: string): Project {
   const project = projects.find((candidate) => candidate.slug === slug);
   if (!project) throw new Error(`Unknown project "${slug}" (content/projects.json)`);
@@ -245,6 +263,12 @@ export function getClaimNumber(id: string): number {
   return Number(value.replaceAll(",", ""));
 }
 
+/** A number of the home page as text: "285", "354 of 377", "16,835". */
+export function getHomeNumber({ claim, data, of }: HomeNumber): string {
+  const value = data ? getClaimData(claim, data)[data].toLocaleString("en") : getClaim(claim).value;
+  return of ? `${value} of ${getClaim(of).value}` : value;
+}
+
 /** The short label a project gives a claim in its metrics, or the claim's own label. */
 export function getMetricLabel(id: string): string {
   for (const project of projects) {
@@ -254,7 +278,7 @@ export function getMetricLabel(id: string): string {
   return getClaim(id).label;
 }
 
-/** The sieve data of a project. Fails the build if the counts do not add up. */
+/** The sieve data of a project. Fails the build if the counts do not add up or a rule has no place in the order. */
 export function getSieve(slug: string): Sieve {
   const { sieve } = getProject(slug);
   if (!sieve) throw new Error(`Project "${slug}" has no sieve (content/projects.json)`);
@@ -263,6 +287,10 @@ export function getSieve(slug: string): Sieve {
     throw new Error(
       `Sieve counts for "${slug}" do not add up: ${rejected} rejected + ${sieve.passed.value} passed is not ${sieve.input.value}`,
     );
+  }
+  const names = sieve.rejected.map(({ short }) => short);
+  if (names.toSorted().join() !== sieve.order.rules.toSorted().join()) {
+    throw new Error(`The order of the sieve for "${slug}" does not name every rule once (content/projects.json)`);
   }
   return sieve;
 }

@@ -24,7 +24,7 @@ The Playwright MCP server is configured in `.mcp.json`. The dev server must be r
 5. **Accessibility snapshot**: one `h1`, headings in order, landmarks present (`header`, `nav`, `main`, `footer`), every image and SVG diagram has a name.
 6. **Console**: no errors or hydration warnings.
 7. **Without motion, JavaScript or 3D** (every page with a model, a chart or the unit chart): with reduced motion everything shows its end state at once and nothing moves. Without JavaScript, and without WebGL, every model shows its still picture with all labels, and three.js is not requested.
-8. **Both palettes**: emulate `prefers-color-scheme: dark` and `light`, screenshot the page at 1440 in each, and check contrast and the accents. Content marked `.reveal` stays hidden below the fold until scrolled into view, so disable that animation (or scroll) before taking full-page captures.
+8. **Both palettes**: emulate `prefers-color-scheme: dark` and `light`, screenshot the page at 1440 in each, and check contrast and the accents.
 9. **Print** (`/cv` only): if the tool can save a PDF, confirm it fits on one A4 page.
 
 ## Pages with 3D models

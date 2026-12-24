@@ -14,23 +14,23 @@ A model is built from files in `content/`, and every object in it stands for one
 
 ## The models
 
-| Figure | Shows | Data | Planned for |
+| Figure | Shows | Data | Place |
 |---|---|---|---|
 | `sieve` | One run of the GTM Engine: every company on the plate of the rule that rejected it | `projects.json` (`sieve`) | Home (hero) |
-| `engine-map` | The engine's n8n workflow, every node where it stands on the canvas | `workflows/personal-gtm-engine.json` | Home, GTM Engine |
-| `radar-map` | The Job Radar workflow, drawn the same way | `workflows/job-radar.json` | Job Radar |
-| `radar` | The Job Radar: sources on the rim, the postings of one run inside, and in the middle the matches of all runs | J10, J12, J17, J18 | Home, Job Radar |
-| `platform` | The Wavess platform in three layers | W2, W4, the case study text | Home, Wavess |
-| `signals` | Where every job post of a Signal Machine run ended up | S1, S2, S3, S5 | Home, Signal Machine |
-| `leads` | The pharmacy leads, each as tall as its tier | P3, P5 | Home, pharmacy |
-
-No live page uses one yet. Phase 18 starts with the home page.
+| `engine-map` | The engine's n8n workflow, every node where it stands on the canvas | `workflows/personal-gtm-engine.json` | Home. GTM Engine in phase 19 |
+| `radar-map` | The Job Radar workflow, drawn the same way | `workflows/job-radar.json` | Job Radar in phase 20 |
+| `radar` | The Job Radar: sources on the rim, the postings of one run inside, and in the middle the matches of all runs | J10, J12, J17, J18 | Home. Job Radar in phase 20 |
+| `platform` | The Wavess platform in three layers | W2, W4, the case study text | Home. Wavess in phase 20 |
+| `signals` | Where every job post of a Signal Machine run ended up | S1, S2, S3, S5 | Home. Signal Machine in phase 20 |
+| `leads` | The pharmacy leads, each as tall as its tier | P3, P5 | Home. Pharmacy in phase 20 |
 
 ```tsx
 <Model figure="radar" replay />
 ```
 
-A model is as wide as its column and has the shape of its still picture. A class name can limit its height (`max-h-[724px]`): the model gets smaller then and stays in the middle. `replay` adds the button "Run it again".
+A model is as wide as its column and has the shape of its still picture. A class name can limit its height (`max-h-[724px]`): the model gets smaller then and stays in the middle. `replay` adds the button "Run it again". `first` is for the model on the first screen: its picture is named in the head of the page, so it comes with the page and not after it.
+
+A mouse tilts a model while it is over it. With `data-tilt-area` on a parent, over that parent: on the home page the sieve answers to the whole first screen.
 
 ## Files
 
@@ -68,8 +68,8 @@ The still picture is the layout. The live model repeats its proportions at every
 ## Labels
 
 - HTML text at a named point of the model (its `anchors`). Three places: `column` (beside the model, with a thin line to the point), `above`, and `plate` (printed on a plate, in its perspective).
-- `value` is a number from the data or a name; `text` says what it is. `tone` marks only what passed (cyan) and the human step (amber).
-- Two layouts: `wide`, and `narrow` for a box under 480px. Printed text that would come out under 9px is left out. A page that needs those names on a phone lists them as text.
+- `value` is a number from the data or a name; `text` says what it is, and whether it is a part of the number above it ("of these, to a person"). `apart` keeps a number that counts something else away from the others. `tone` marks only what passed (cyan) and the human step (amber).
+- Two layouts: `wide`, and `narrow` for a box under 480px. Printed text that would come out under 9px is left out. The names then stand under the note as text (`names` in `figures.ts` is the word before them: "Stages").
 - Under every model stands one line (`note`) that says what one object is: "One cube per company."
 - The description replaces the labels for a screen reader, because `role="img"` hides what is inside. So it names every number: up to four sentences.
 
@@ -102,35 +102,11 @@ Server components in HTML and CSS with one stylesheet, `charts.css`. The value a
 
 Numbers come from `getClaimData` and `getClaimNumber` in `lib/content.ts`, which fail the build when a name is missing. On a page, they get their source like every other number (`components/mdx/Source.tsx`).
 
-## The unit chart in the hero (live until phase 18)
+## The unit chart in the GTM Engine case study (until phase 19)
 
-A data visual of one real run, drawn as a unit chart: one square per company, sorted into a row per outcome inside one panel. The 23 companies that passed are the top row, cyan with a soft light, followed by a lane of the next stages that ends in the amber "My review" mark. Under a divider ("Rejected by rules, before any AI call" and 354) come the five rules, each with its count, its reason, the rule from the config and its squares. It replaced the field-gate-bins drawing and then a Sankey flow on 28 November 2026 (ADR P-14, P-15).
+The run of the sieve as a flat chart: one square per company, a row per outcome, in one panel (`components/Sieve/`). It was the hero until phase 18 (ADR P-15) and is now only in the case study, where it does not move. The 23 that passed are the top row, cyan, followed by the next stages and the amber "My review" mark. Under a divider come the five rules, each with its count, its reason, the rule from the config and its squares.
 
-### Data
-
-Read everything from `content/projects.json` > `projects[slug=personal-gtm-engine].sieve`. Never hard-code counts. Assert at build time that `sum(rejected.count) + passed.value === input.value` and fail the build if not. The figure shows no number that is not in the data: 354 is the sum of the rejected counts and is claim G3.
-
-### Composition (`components/Sieve/Sieve.tsx`, `sieve.css`)
-
-- **Head:** 377 (`--color-text`) and 23 (cyan, with a soft cyan text light) in Space Grotesk 700, with "Rules, no AI" in a mono uppercase tag and a fading hairline between them. On phones the tag is hidden and the two numbers sit side by side.
-- **Board:** one panel (`--color-panel` at 85%, 1px `--color-line-strong`, 4px radius). Each row is a grid: an 18rem label column (count in Space Grotesk 600, reason in sans, rule in 0.72rem mono faint) and the squares. Squares are 9px with a 2px radius and a 4px gap; the rejected rows alternate two quiet tints mixed from `--color-faint` and the panel, so neighbouring rows stay apart.
-- **The passed row:** a faint cyan wash from the left, cyan count, cyan squares with an 8px glow. The lane sits on its own line under the row, aligned with the reasons: stops in 3px-radius chips joined by short dashed cyan links, ending in the amber review chip with its 4px amber halo. It is the only amber in the figure. On phones the lane is a vertical list.
-- **Caption** below: `sieve.caption` ("One square per company."), sans 0.8rem, plus "How the gates work" on the home page.
-- **In a case study** the same component renders inside a panel, final state only (`animate={false}`).
-
-Everything with meaning is text in the HTML, so the figure reads the same to a screen reader and without JavaScript. The squares are `aria-hidden`.
-
-### Motion (plays once per page view, when 25% of the figure is on screen)
-
-| Time | What happens |
-|---|---|
-| Before first paint | If motion is allowed, an inline script sets the start state: every square in the same ink (`--color-dim`), counts and the lane hidden. It reads as one mixed field. If the client code never arrives, the final state comes back after 4 s. |
-| 0 ms | The figure reaches 25% in view (IntersectionObserver), and the play starts. The real squares hide; a canvas draws them in the same places. |
-| 150 to 2300 ms | Each company moves from a shuffled slot to its own slot (650 to 1000 ms each, starts spread over 1.3 s), taking its final colour halfway. Each row's count shows how many of its companies have landed: the counter is the data. |
-| 1900 to 2460 ms | The lane's stops and the review chip fade in, in order. |
-| 2500 ms | The canvas is removed; the real squares, with the cyan glow, return. |
-
-`prefers-reduced-motion: reduce`, no JavaScript and print all show the final state. Pause nothing, loop nothing. No replay button.
+It reads `content/projects.json` > `sieve`, and the build stops when the counts do not add up. Everything with meaning is text, and the squares are `aria-hidden`. Phase 19 replaces it.
 
 ## Diagrams on the case studies (until phases 19 and 20)
 

@@ -1,0 +1,6 @@
+/* A number and its label. The number stands out, but stays smaller than the name of its project. The label is running text. */
+.fact { font-size: 0.9375rem; line-height: 1.35; color: var(--color-dim); outline-offset: 6px; }
+/* Reached with the keyboard, it stops far enough from both edges for its tooltip to fit. */
+.fact { scroll-margin-block: calc(var(--nav-height) + 16px) 120px; }
+.fact b { display: block; margin-bottom: 4px; font: 600 clamp(1.375rem, 1.2rem + 0.6vw, 1.625rem)/1.15 var(--font-display); color: var(--color-text); font-variant-numeric: tabular-nums; }
+.fact > span:not(.tip) { display: block; text-wrap: pretty; }

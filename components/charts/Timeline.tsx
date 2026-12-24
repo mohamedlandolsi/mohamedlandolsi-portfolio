@@ -17,6 +17,15 @@ export function Timeline({ rows }: { rows: Stretch[] }) {
   const januaries = Array.from({ length: span }, (_, index) => first + index).filter((month) => month % 12 === 0 && month > first && month < last);
   return (
     <div className="timeline">
+      <p className="timeline-axis" aria-hidden="true">
+        <span>{monthName(first)}</span>
+        {januaries.map((month) => (
+          <span key={month} style={{ left: percent((month - first) / span) }}>
+            {monthName(month)}
+          </span>
+        ))}
+        <span className="timeline-end">{monthName(last)}</span>
+      </p>
       <ul>
         {rows.map(({ name, note, start, end }) => {
           const until = end ? formatMonth(end) : "present";
@@ -35,15 +44,6 @@ export function Timeline({ rows }: { rows: Stretch[] }) {
           );
         })}
       </ul>
-      <p className="timeline-axis" aria-hidden="true">
-        <span>{monthName(first)}</span>
-        {januaries.map((month) => (
-          <span key={month} style={{ left: percent((month - first) / span) }}>
-            {monthName(month)}
-          </span>
-        ))}
-        <span className="timeline-end">{monthName(last)}</span>
-      </p>
     </div>
   );
 }

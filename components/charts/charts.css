@@ -52,25 +52,32 @@
 .bars [data-lit] i { background: var(--color-mark); }
 
 /* Tools by project. */
-.tool-grid { width: 100%; border-collapse: collapse; }
+.tool-grid { width: 100%; max-width: 916px; border-collapse: collapse; }
 .tool-grid th, .tool-grid td { padding: 0; font-weight: 400; text-align: center; }
 .tool-grid thead th { padding: 0 6px 14px; vertical-align: bottom; font-size: 0.9375rem; line-height: 1.25; color: var(--color-dim); }
 .tool-grid tbody tr { border-top: 1px solid var(--color-line); }
 .tool-grid tbody tr:hover { background: color-mix(in srgb, var(--color-text) 4%, transparent); }
 .tool-grid tbody th { padding: 7px 16px 7px 0; font-weight: 500; text-align: left; }
 .tool-grid tbody td::before { content: ""; display: inline-block; width: 5px; height: 5px; border-radius: 50%; vertical-align: middle; background: var(--color-mark-off); }
-.tool-grid td[data-used]::before { width: 16px; height: 16px; border-radius: var(--radius); background: var(--color-mark); }
+.tool-grid td[data-used]::before { width: 12px; height: 12px; border-radius: var(--radius); background: var(--color-mark); }
+/* The projects share what the tool names leave, so their marks stand at even distances. */
+@media (min-width: 761px) {
+  .tool-grid { table-layout: fixed; }
+  .tool-grid thead td { width: 14.5rem; }
+}
 
-/* Work by month. */
+/* Work by month. The scale stands over the bars, so they read as periods. */
+.timeline-axis { position: relative; height: 28px; font-size: 0.875rem; line-height: 1.3; color: var(--color-faint); }
+.timeline-axis span { position: absolute; }
+.timeline-end { right: 0; }
 .timeline li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 16px; padding: 10px 0 12px; border-top: 1px solid var(--color-line); font-size: 0.9375rem; line-height: 1.35; }
+.timeline li:first-child { border-top-color: var(--color-line-strong); }
+.timeline li > p:first-child { text-wrap: balance; }
 .timeline b { margin-right: 6px; font-weight: 600; }
 .timeline li span, .timeline-when { color: var(--color-dim); }
 .timeline-when { font-variant-numeric: tabular-nums; }
 .timeline-track { position: relative; grid-column: 1 / -1; height: 8px; margin-top: 9px; }
 .timeline-track i { position: absolute; top: 0; left: var(--start); width: var(--length); height: 8px; border-radius: var(--radius); background: var(--color-mark); }
-.timeline-axis { position: relative; height: 26px; padding-top: 8px; border-top: 1px solid var(--color-line-strong); font-size: 0.875rem; line-height: 1.3; color: var(--color-faint); }
-.timeline-axis span { position: absolute; }
-.timeline-end { right: 0; }
 
 @media (max-width: 760px) {
   .units > div { --cell: 9px; }
@@ -87,10 +94,12 @@
 @media (max-width: 520px) {
   .tool-grid, .tool-grid :is(thead, tbody) { display: block; }
   .tool-grid tr { display: grid; grid-template-columns: repeat(var(--projects), minmax(0, 1fr)); align-items: end; }
-  .tool-grid thead { position: sticky; top: 56px; z-index: 1; padding-top: 10px; background: var(--color-bg); }
+  /* The surface of the site header, from edge to edge, so the two read as one while the table passes. */
+  .tool-grid thead {
+    position: sticky; top: calc(var(--nav-height) - 1px); z-index: 1; margin-inline: calc(-1 * var(--page-margin)); padding: 10px var(--page-margin) 0;
+    background: var(--nav-bg); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  }
   .tool-grid thead td { display: none; }
   .tool-grid tbody tr { row-gap: 4px; padding-block: 7px 8px; }
   .tool-grid tbody th { grid-column: 1 / -1; padding: 0; }
 }
-/* Here the site header has two rows (globals.css). */
-@media (max-width: 479px) { .tool-grid thead { top: 80px; } }

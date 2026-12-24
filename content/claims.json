@@ -725,6 +725,15 @@
     "status": "verified"
   },
   {
+    "id": "G81",
+    "value": "5",
+    "label": "rules in this order: inactive, no website, duplicate, team size, timezone",
+    "inline": "5 rules in a fixed order: inactive, no website, duplicate, team size, timezone",
+    "source": "node \"YC Directory Source\" in workflows/personal_gtm_engine.json of the public personal-gtm-engine repo",
+    "date": "2026-10-08",
+    "status": "verified"
+  },
+  {
     "id": "B1",
     "value": "3 of 5",
     "label": "lanes won by Tapline (hiring signals, company facts, triggers); Apify won decision maker and contact check",
