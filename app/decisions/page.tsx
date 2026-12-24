@@ -1,5 +1,6 @@
 import { DecisionLog, type DecisionGroup } from "@/components/DecisionLog/DecisionLog";
 import { InlineScript } from "@/components/InlineScript/InlineScript";
+import { Opening } from "@/components/Opening/Opening";
 import { isPublished } from "@/lib/case-studies";
 import { getDecision, getDecisions, getProjects } from "@/lib/content";
 import { countWord } from "@/lib/format";
@@ -60,6 +61,7 @@ export default function Decisions() {
           choice and what it cost. A superseded decision stays in the log and links to what replaced it.
         </p>
       </header>
+      <Opening parts={groups.map((group) => `#${group.slug}`)} />
       {/* Search and filters need JavaScript. Without it the rows still open and close. */}
       <noscript>
         <style>{`.decision-tools{display:none}`}</style>

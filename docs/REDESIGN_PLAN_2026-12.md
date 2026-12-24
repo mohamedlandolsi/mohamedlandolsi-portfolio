@@ -274,7 +274,7 @@ Open: a photo for the About section (optional).
 ## 11. Not proven yet
 
 - The phone numbers above come from a desktop browser with its CPU slowed down 4 times. No real phone has run the prototype.
-- The speed of the live site. On 24 December 2026, with the throttling of P-11, the first and largest paint of the home page came after 2.6 to 3.3 s, and after 2.3 to 2.9 s on three other pages, the unchanged decisions page among them. The computer was busy with other work. A local copy of the home page needed 2.4 to 2.5 s in the same minutes, and 1.6 to 2.0 s on a calm computer (phase 18), so the connection adds about a quarter of a second. The limit is 2.0 s: measure it again on a calm computer, and with PageSpeed in phase 22.
+- The speed of the live site after the fix. On 24 December 2026, with the throttling of P-11 and a calm computer, the live home page was painted after 2.50 to 3.06 s, the decision log after 2.08 to 2.34 s, Wavess after 2.02 s and the GTM Engine after 1.67 s. The limit is 2.0 s. The cause is found and fixed for the home page and the decision log (P-19): in pairs on a busy local computer their first paint came 41 to 47% earlier. Measure the live site again on a calm computer once the fix is online, and with PageSpeed in phase 22.
 - Everything so far was checked in Chromium only. Safari and Firefox are open: they were not on the computer used in phase 18.
 - No reader has been timed. The 10-second and 5-minute goals are tested in phase 22.
 - The prototype is one HTML file, so its page change is not a real route change. The transition is rebuilt with React in phase 21.

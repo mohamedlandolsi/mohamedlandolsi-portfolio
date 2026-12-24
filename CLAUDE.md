@@ -72,6 +72,7 @@ components/             one folder per component
   Model/                3D models: figures (data and labels), stills, loader
   charts/               unit rows, dot plot, bars, tool grid, timeline
   CaseStudy/            the case study page: cover, reading depth, parts, stages, stories, pictures
+  Opening/              stands after the first screen of a long page, so that is painted first (ADR P-19)
   diagrams/, mdx/       drawings, and what a case study can use in its MDX
 content/                facts (see above); workflows/ is written by scripts/extract-workflow.mjs
 lib/content.ts          typed loaders for content/*.json

@@ -2,6 +2,7 @@ import { About } from "@/components/About/About";
 import { Contact } from "@/components/Contact/Contact";
 import { Hero } from "@/components/Hero/Hero";
 import { JsonLd } from "@/components/JsonLd/JsonLd";
+import { Opening } from "@/components/Opening/Opening";
 import { Rules } from "@/components/Rules/Rules";
 import { Tools } from "@/components/Tools/Tools";
 import { Work } from "@/components/Work/Work";
@@ -20,6 +21,7 @@ export default function Home() {
       {/* schema.org: the site, this profile page and the person, from profile.json only. */}
       <JsonLd graph={homeGraph()} />
       <Hero />
+      <Opening parts={[".work-lead", ".work-pairs", "#work + .chapter", "#how-i-work", "#about", "#contact"]} />
       <Work />
       <Tools />
       <Rules />
