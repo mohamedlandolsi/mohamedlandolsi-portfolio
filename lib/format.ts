@@ -37,6 +37,14 @@ export function formatMonth(iso: string): string {
   return `${MONTHS[month - 1].slice(0, 3)} ${year}`;
 }
 
+/** Two months as one period: "Nov 2026", "Sep to Dec 2026", "Dec 2025 to May 2026". Without an end, "Sep 2026 to present". */
+export function formatPeriod(start: string, end: string | null): string {
+  if (start === end) return formatMonth(start);
+  if (!end) return `${formatMonth(start)} to present`;
+  const sameYear = parts(start).year === parts(end).year;
+  return `${sameYear ? formatMonth(start).slice(0, 3) : formatMonth(start)} to ${formatMonth(end)}`;
+}
+
 const SMALL_NUMBERS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
 
 /** 3 becomes "three". Counts under ten are written as words in running text; larger ones stay digits. */

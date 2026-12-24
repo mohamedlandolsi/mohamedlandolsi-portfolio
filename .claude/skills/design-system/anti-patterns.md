@@ -24,7 +24,7 @@ Check every page against this list before calling it done. The console style use
 - Glass, chrome, neon edges or bloom. Surfaces are matt.
 - Text or numbers drawn into a picture. Labels are HTML.
 - A chart whose values cannot be read without its colors, or a mark without a number or name beside it.
-- Bars over time without a scale at the top: they read as skill bars.
+- Bars over time on a line of their own, or far from their dates: they read as skill bars. The dates stand in text, and the months right under them (`Timeline`).
 - A part of a model that stands out for no reason the page gives.
 - Parts of a model that step back so far that their names cannot be read.
 

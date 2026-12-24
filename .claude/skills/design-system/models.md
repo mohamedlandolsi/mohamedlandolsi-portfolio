@@ -92,7 +92,7 @@ Rules for the look:
 
 ## Charts (`components/charts/`)
 
-Server components in HTML and CSS with one stylesheet, `charts.css`. The value always stands in text beside its shape, because the quiet mark color is too faint to carry a meaning alone.
+Server components in HTML and CSS with one stylesheet, `charts.css`. The value always stands in text beside its shape, because the quiet mark color is too faint to carry a meaning alone. The first rule of the stylesheet lists every mark that keeps its color on paper and in a high contrast theme: add a new one there.
 
 | Part | Use it for |
 |---|---|
@@ -100,7 +100,7 @@ Server components in HTML and CSS with one stylesheet, `charts.css`. The value a
 | `DotPlot` | One or two scores per line, on a scale from 0 to 100 |
 | `BarPair` | One measure in two cases, mostly before and after |
 | `ToolGrid` | Which tool was used in which project (`lib/tools.ts`) |
-| `Timeline` | Periods from `experience.json` and `projects.json` (`lib/timeline.ts`) |
+| `Timeline` | Jobs and projects by month, in two groups (`lib/timeline.ts`): the name with its role on the left, the dates on the right, and right under them a square for every month of work and a dot for the others. The months have a column exactly as wide as their squares, at four sizes |
 
 In a case study these parts are used through the MDX components of the `case-study` skill (`RuleChart`, `Shares`, `Counts`, `Scores`, `Bars`, `Rows`).
 

@@ -37,7 +37,7 @@ export function About() {
           </li>
         </ul>
       </div>
-      <Timeline rows={getTimeline()} />
+      <Timeline groups={getTimeline()} />
     </section>
   );
 }

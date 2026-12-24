@@ -122,7 +122,7 @@ export default function PartsPage() {
       </Part>
       <Part title="Timeline">
         <div className="max-w-[600px]">
-          <Timeline rows={getTimeline()} />
+          <Timeline groups={getTimeline()} />
         </div>
       </Part>
     </div>

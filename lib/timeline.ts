@@ -9,6 +9,11 @@ export interface Stretch {
   end: string | null;
 }
 
+export interface StretchGroup {
+  name: string;
+  rows: Stretch[];
+}
+
 const MONTH = `(${MONTHS.join("|")})`;
 const PERIOD = new RegExp(`^${MONTH}(?: (\\d{4}))?(?: to (?:${MONTH} (\\d{4})|(present)))?$`);
 
@@ -22,13 +27,17 @@ export function parsePeriod(period: string): Pick<Stretch, "start" | "end"> {
   return { start, end: present ? null : last ? iso(last, lastYear) : start };
 }
 
-/** Jobs and own projects in one list, newest first. A project from a job stands under the job. */
-export function getTimeline(): Stretch[] {
+/** Jobs, then own projects. What still runs or ended last comes first, and of two that ended together the longer one. A project from a job stands under the job. */
+export function getTimeline(): StretchGroup[] {
   const experience = getExperience().filter((job) => job.show_on_home !== false);
   const jobs = experience.map(({ company, title, start, end }) => ({ name: company, note: title, start, end }));
   const projects = getProjects()
     .filter(({ slug }) => !experience.some((job) => job.case_study === slug))
     .map(({ title, home, role, period }) => ({ name: withoutNote(title), note: home.note ?? role, ...parsePeriod(period) }));
   const still = "9999";
-  return [...projects, ...jobs].toSorted((a, b) => b.start.localeCompare(a.start) || (b.end ?? still).localeCompare(a.end ?? still));
+  const latestFirst = (a: Stretch, b: Stretch) => (b.end ?? still).localeCompare(a.end ?? still) || a.start.localeCompare(b.start);
+  return [
+    { name: "Experience", rows: jobs.toSorted(latestFirst) },
+    { name: "Projects", rows: projects.toSorted(latestFirst) },
+  ];
 }

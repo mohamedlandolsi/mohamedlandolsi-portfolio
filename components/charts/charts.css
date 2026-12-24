@@ -1,7 +1,7 @@
 /* Charts in plain HTML and CSS. Every value also stands in text beside its mark. Three mark colors:
    grey did not pass, green passed, amber was my own step (tokens in app/globals.css). */
 
-.units i, .bars i, .dots-dot, .timeline-track i, .tool-grid td::before, .unit-key i { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.units i, .bars i, .dots-dot, .timeline-months i, .tool-grid td::before, .unit-key i { print-color-adjust: exact; -webkit-print-color-adjust: exact; forced-color-adjust: none; }
 
 /* Unit squares. A line holds 10, 20, 30, 40 or 50 of them, whatever fits. */
 .units { container-type: inline-size; }
@@ -66,18 +66,43 @@
   .tool-grid thead td { width: 14.5rem; }
 }
 
-/* Work by month. The scale stands over the bars, so they read as periods. */
-.timeline-axis { position: relative; height: 28px; font-size: 0.875rem; line-height: 1.3; color: var(--color-faint); }
-.timeline-axis span { position: absolute; }
-.timeline-end { right: 0; }
-.timeline li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 16px; padding: 10px 0 12px; border-top: 1px solid var(--color-line); font-size: 0.9375rem; line-height: 1.35; }
-.timeline li:first-child { border-top-color: var(--color-line-strong); }
-.timeline li > p:first-child { text-wrap: balance; }
-.timeline b { margin-right: 6px; font-weight: 600; }
-.timeline li span, .timeline-when { color: var(--color-dim); }
-.timeline-when { font-variant-numeric: tabular-nums; }
-.timeline-track { position: relative; grid-column: 1 / -1; height: 8px; margin-top: 9px; }
-.timeline-track i { position: absolute; top: 0; left: var(--start); width: var(--length); height: 8px; border-radius: var(--radius); background: var(--color-mark); }
+/* Work by month: the dates in text, and under them a square for every month of work and a dot for the others, like in the tool
+   grid. The squares have a column of their own, exactly as wide as they are, and the space decides how large that is: with
+   19 months a square is 6, 9, 11 or 15px, and every further month makes it a little smaller. */
+.timeline { container-type: inline-size; }
+.timeline table {
+  --chart: 152px; --gap: 2px; --break: 2px;
+  --cell: calc((var(--chart) - (var(--months) - 1) * var(--gap) - var(--breaks) * var(--break)) / var(--months));
+  width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 0.875rem; line-height: 1.35;
+}
+.timeline :is(th, td) { padding: 10px 0; font-weight: 400; text-align: left; vertical-align: baseline; }
+.timeline th { padding-right: 8px; }
+.timeline td { width: var(--chart); color: var(--color-dim); font-variant-numeric: tabular-nums; }
+.timeline tr + tr { border-top: 1px solid var(--color-line); }
+.timeline tr:first-child + tr { border-top-color: var(--color-line-strong); }
+.timeline [scope="row"] { font-size: 0.9375rem; font-weight: 600; text-wrap: balance; }
+.timeline [scope="row"] > span { display: block; margin-top: 2px; font-size: 0.875rem; font-weight: 400; text-wrap: wrap; color: var(--color-dim); }
+/* What a role adds in parentheses goes to the next line as a whole. */
+.timeline [scope="row"] > span > span { display: inline-block; text-wrap: balance; }
+.timeline-months { display: flex; gap: var(--gap); margin-top: 7px; }
+.timeline-months i { width: var(--cell); height: var(--cell); border-radius: 2px; background: var(--color-mark); }
+.timeline-months i:not([data-on]) { background: var(--color-mark-off); clip-path: circle(20%); }
+.timeline-months i[data-january] { margin-left: var(--break); }
+/* The first line of a group: its name, and the first month of each year over its square. On a phone only the year has room. */
+.timeline tr:first-child > * { padding-top: 0; padding-bottom: 7px; }
+.timeline tbody + tbody tr:first-child > * { padding-top: 26px; }
+.timeline [scope="rowgroup"] { font: 600 1.25rem/1.25 var(--font-display); letter-spacing: -0.018em; }
+.timeline-years { display: flex; font-size: 0.875rem; color: var(--color-faint); }
+.timeline-years > span:not(:last-child) { width: calc(var(--count) * (var(--cell) + var(--gap)) + var(--break)); }
+.timeline-years > span > span { display: none; }
+@container (min-width: 470px) {
+  .timeline table { --chart: 229px; --gap: 3px; --break: 4px; font-size: 0.9375rem; }
+  .timeline [scope="row"] { font-size: 1rem; }
+  .timeline [scope="row"] > span { font-size: 0.9375rem; }
+  .timeline-years > span > span { display: inline; }
+}
+@container (min-width: 560px) { .timeline table { --chart: 268px; --break: 5px; } }
+@container (min-width: 680px) { .timeline table { --chart: 364px; --gap: 4px; --break: 7px; } }
 
 @media (max-width: 760px) {
   .units > div { --cell: 9px; }
@@ -86,7 +111,6 @@
   .dots-axis { margin-inline: 8px; }
   .tool-grid thead th { padding-inline: 2px; font-size: 0.8125rem; }
   .tool-grid tbody th { padding-right: 6px; font-size: 0.875rem; line-height: 1.3; }
-  .timeline b { display: block; }
 }
 
 /* On a phone the name of a tool stands above its marks, so no name wraps, and the project names stay in view
