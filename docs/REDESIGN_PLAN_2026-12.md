@@ -267,14 +267,14 @@ Real phones (one mid-range Android, one iPhone), keyboard, a screen reader, both
 
 Decided on 23 December 2026: hero A (the sieve) and three.js; the order of the five rules in the sieve (inactive, no website, duplicate, team size, timezone; now claim G81); the short texts of the home page and the labels of the models; 3D steps of up to 300 ms (P-17).
 
-Open:
+Decided on 24 December 2026: the new short texts of the five case studies are online as they are.
 
-1. **The new short texts of the five case studies**, before they go online: "In short", part titles, stage sentences, one line per fix, the notes in the drawings, and the five plate names in the Job Radar workflow (Start, Sources, Merge, Rules, LLM check).
-2. Optional: a photo for the About section.
+Open: a photo for the About section (optional).
 
 ## 11. Not proven yet
 
 - The phone numbers above come from a desktop browser with its CPU slowed down 4 times. No real phone has run the prototype.
+- The speed of the live site. On 24 December 2026, with the throttling of P-11, the first and largest paint of the home page came after 2.6 to 3.3 s, and after 2.3 to 2.9 s on three other pages, the unchanged decisions page among them. The computer was busy with other work. A local copy of the home page needed 2.4 to 2.5 s in the same minutes, and 1.6 to 2.0 s on a calm computer (phase 18), so the connection adds about a quarter of a second. The limit is 2.0 s: measure it again on a calm computer, and with PageSpeed in phase 22.
 - Everything so far was checked in Chromium only. Safari and Firefox are open: they were not on the computer used in phase 18.
 - No reader has been timed. The 10-second and 5-minute goals are tested in phase 22.
 - The prototype is one HTML file, so its page change is not a real route change. The transition is rebuilt with React in phase 21.
