@@ -257,9 +257,13 @@ Result, measured on 24 December 2026 like phase 19, in screens and in words a re
 
 ### Phase 21: decisions, link previews, page transitions
 
+Replaced on 25 December 2026 by phases 21 to 26 of `CINEMATIC_PLAN_2026-12.md`. Do not build it from here.
+
 Accept when: search, filters and deep links on `/decisions` work as before; every page has its own link preview; the transition from a project to its case study is off under reduced motion.
 
 ### Phase 22: final check
+
+Replaced on 25 December 2026 by phases 21 to 26 of `CINEMATIC_PLAN_2026-12.md`. Do not build it from here.
 
 Real phones (one mid-range Android, one iPhone), keyboard, a screen reader, both palettes, print, PageSpeed on the preview deploy, and the 10-second test from the brief with two people. Then Mohamed runs `/ship`.
 
