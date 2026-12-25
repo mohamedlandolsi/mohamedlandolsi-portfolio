@@ -4,32 +4,32 @@
 @media (max-width: 720px) { .cv-head { padding-bottom: 40px; } }
 .cv-contact {
   display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 24px;
-  font-family: var(--font-mono); font-size: 0.8rem; color: var(--color-dim);
+  font-size: 0.9375rem; color: var(--color-dim);
 }
 .cv-contact li:first-child { flex-basis: 100%; }
-.cv-availability { max-width: 64ch; margin-top: 14px; font-size: 0.92rem; color: var(--color-dim); }
+.cv-availability { max-width: 64ch; margin-top: 14px; font-size: 0.9375rem; color: var(--color-dim); }
 .cv-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
 
 .cv-section { display: grid; gap: 18px 40px; padding-block: 44px; border-bottom: 1px solid var(--color-line); }
 .cv-section:last-child { border-bottom: 0; padding-bottom: 72px; }
 @media (min-width: 768px) { .cv-section { grid-template-columns: 150px minmax(0, 1fr); } }
 /* Section names are labels, like the spec grid's, so the entry titles carry the hierarchy. */
-.cv-section > h2 { padding-top: 0.2em; font-family: var(--font-mono); font-size: 0.74rem; font-weight: 400; letter-spacing: 0.08em; line-height: 1.5; text-transform: uppercase; color: var(--color-faint); }
+.cv-section > h2 { font-size: 1.0625rem; font-weight: 400; line-height: 1.4; color: var(--color-dim); }
 
 .cv-entry + .cv-entry { margin-top: 26px; padding-top: 26px; border-top: 1px solid var(--color-line); }
 .cv-entry-tight + .cv-entry-tight { margin-top: 18px; padding-top: 18px; }
 .cv-entry-head { display: grid; gap: 2px; }
 @media (min-width: 640px) { .cv-entry-head { grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; column-gap: 20px; } }
-.cv-entry-title { font-family: var(--font-display); font-size: 1.06rem; font-weight: 600; line-height: 1.4; color: var(--color-text); text-wrap: balance; }
+.cv-entry-title { font-size: 1.0625rem; font-weight: 550; line-height: 1.4; color: var(--color-text); text-wrap: balance; }
 .cv-org { color: var(--color-dim); }
-.cv-period { font-family: var(--font-mono); font-size: 0.76rem; color: var(--color-faint); white-space: nowrap; }
-.cv-meta { margin-top: 4px; font-size: 0.88rem; color: var(--color-faint); }
-.cv-text { max-width: 66ch; margin-top: 10px; color: var(--color-dim); text-wrap: pretty; }
-.cv-points { max-width: 66ch; margin-top: 10px; color: var(--color-dim); }
+.cv-period { font-size: 0.9375rem; color: var(--color-faint); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cv-meta { margin-top: 4px; font-size: 0.9375rem; color: var(--color-faint); }
+.cv-text { max-width: 66ch; margin-top: 10px; text-wrap: pretty; }
+.cv-points { max-width: 66ch; margin-top: 10px; }
 .cv-points li { position: relative; padding-left: 18px; text-wrap: pretty; }
 .cv-points li + li { margin-top: 6px; }
 .cv-points li::before { content: ""; position: absolute; left: 2px; top: 0.78em; width: 7px; height: 1px; background: var(--color-faint); }
-.cv-stack { margin-top: 10px; font-family: var(--font-mono); font-size: 0.76rem; line-height: 1.6; color: var(--color-faint); }
+.cv-stack { margin-top: 10px; font-size: 0.9375rem; line-height: 1.5; color: var(--color-faint); }
 .cv-print-only { display: none; }
 
 .cv-rows { display: grid; gap: 14px; }
@@ -43,10 +43,10 @@
 @page { size: A4; margin: 10mm 12mm; }
 @media print {
   /* A dark color scheme would also darken the page margins. */
-  html:has(.cv) { color-scheme: light; font-size: 7.8pt; }
+  html:has(.cv) { color-scheme: light; font-size: 7.4pt; }
   .cv { max-width: none; padding-inline: 0; line-height: 1.3; }
   .cv-head { padding-block: 0 9pt; }
-  .cv-head .type-h1 { font-size: 19pt; }
+  .cv-head .type-display { font-size: 19pt; }
   .cv-head .role-line { margin-top: 2pt; font-size: 9.5pt; }
   .cv-head .thesis { max-width: none; margin-top: 6pt; font-size: 8.8pt; line-height: 1.4; }
   .cv-contact { gap: 1pt 10pt; margin-top: 6pt; font-size: 7.4pt; }

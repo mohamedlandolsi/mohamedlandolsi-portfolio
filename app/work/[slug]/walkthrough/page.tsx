@@ -45,7 +45,7 @@ export default async function Walkthrough({ params }: PageProps<"/work/[slug]/wa
     <article className="shell">
       <JsonLd graph={walkthroughGraph(video, project)} />
       <header className="hero hero-video">
-        <h1 className="type-h1 max-w-[18em] text-balance">{video.title}</h1>
+        <h1 className="type-display">{video.title}</h1>
         <p className="thesis">{video.description}</p>
       </header>
       <div className="walkthrough">

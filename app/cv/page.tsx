@@ -32,7 +32,7 @@ export default function Cv() {
   return (
     <article className="shell cv">
       <header className="hero cv-head">
-        <h1 className="type-h1">{name}</h1>
+        <h1 className="type-display">{name}</h1>
         <p className="role-line">{role}</p>
         <p className="thesis">{positioning}</p>
         <ul className="cv-contact">
@@ -104,7 +104,7 @@ export default function Cv() {
             return (
               <div key={project.slug} className="cv-entry">
                 <div className="cv-entry-head">
-                  <h3 className="cv-entry-title">{href ? <Link href={href}>{project.title}</Link> : project.title}</h3>
+                  <h3 className="cv-entry-title">{href ? <Link href={href} className="link">{project.title}</Link> : project.title}</h3>
                   <p className="cv-period">{project.period}</p>
                 </div>
                 <p className="cv-meta">{project.role}</p>

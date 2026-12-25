@@ -35,7 +35,7 @@ function Entry({ project: { slug, title, home }, className }: { project: Project
       </ul>
       {href && (
         <p>
-          <Link href={href} className="work-link">
+          <Link href={href} className="link work-link">
             Read the case study<span className="sr-only">: {title}</span>
           </Link>
         </p>

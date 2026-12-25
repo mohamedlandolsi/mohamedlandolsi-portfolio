@@ -51,9 +51,9 @@ export const stills: Partial<Record<string, Still>> = {
     narrow: { dark: radarNarrowDark.src, light: radarNarrowLight.src, labels: {"sources":{"y":9.58},"postings":{"y":30.87},"toModel":{"y":55.48},"matches":{"y":83.61}}, leads: "M184.1 111.7H188.0L206.0 79.0M147.7 122.8H188.0L206.0 142.0M112.2 129.9H188.0L206.0 214.0" },
   },
   "platform": {
-    key: "4278a8e42cee",
-    wide: { dark: platformWideDark.src, light: platformWideLight.src, labels: {"service1":{"y":14.63,"x":12.33,"matrix":"1.0701, 0.1906, -0.6038, 0.4306, 0, 0","from":495},"service2":{"y":20.22,"x":31.23,"matrix":"1.1345, 0.2021, -0.5482, 0.4567, 0, 0","from":495},"service3":{"y":26.15,"x":51.28,"matrix":"1.2049, 0.2146, -0.4845, 0.4851, 0, 0","from":495},"topRow":{"y":23.7},"coreRow":{"y":49.53},"baseRow":{"y":77.21}}, leads: "M339.4 68.5H348.0L366.0 68.5M336.5 145.7H348.0L366.0 143.1M330.6 220.6H348.0L366.0 223.1" },
-    narrow: { dark: platformNarrowDark.src, light: platformNarrowLight.src, labels: {"service1":{"y":20.27,"x":6.87,"matrix":"0.7124, 0.1294, -0.3896, 0.2922, 0, 0","from":497},"service2":{"y":25.19,"x":25.68,"matrix":"0.7491, 0.1361, -0.3577, 0.3073, 0, 0","from":497},"service3":{"y":30.37,"x":45.46,"matrix":"0.7888, 0.1433, -0.3218, 0.3236, 0, 0","from":497},"topRow":{"y":18.44},"coreRow":{"y":50.2},"baseRow":{"y":84.21}}, leads: "" },
+    key: "fdd6ee8ba0d4",
+    wide: { dark: platformWideDark.src, light: platformWideLight.src, labels: {"service1":{"y":14.63,"x":12.33,"matrix":"0.9069, 0.1615, -0.5117, 0.3650, 0, 0","from":584},"service2":{"y":20.22,"x":31.23,"matrix":"0.9615, 0.1713, -0.4646, 0.3870, 0, 0","from":584},"service3":{"y":26.15,"x":51.28,"matrix":"1.0211, 0.1819, -0.4106, 0.4111, 0, 0","from":584},"topRow":{"y":23.7},"coreRow":{"y":49.53},"baseRow":{"y":77.21}}, leads: "M339.4 68.5H348.0L366.0 68.5M336.5 145.7H348.0L366.0 143.1M330.6 220.6H348.0L366.0 223.1" },
+    narrow: { dark: platformNarrowDark.src, light: platformNarrowLight.src, labels: {"service1":{"y":20.27,"x":6.87,"matrix":"0.6037, 0.1097, -0.3302, 0.2476, 0, 0","from":587},"service2":{"y":25.19,"x":25.68,"matrix":"0.6349, 0.1153, -0.3031, 0.2604, 0, 0","from":587},"service3":{"y":30.37,"x":45.46,"matrix":"0.6685, 0.1214, -0.2727, 0.2742, 0, 0","from":587},"topRow":{"y":18.44},"coreRow":{"y":50.2},"baseRow":{"y":84.21}}, leads: "" },
   },
   "signals": {
     key: "642e832eceb6",

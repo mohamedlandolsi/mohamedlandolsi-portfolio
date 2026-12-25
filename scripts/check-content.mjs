@@ -17,9 +17,12 @@
 //      types and places
 //  13. a number of the home page that its claim does not hold, a label with a number that the claim
 //      does not state, or a number without a claim on the first screen of a case study
+//  14. a rendered picture or clip (components/Film/) that is missing or was drawn from other facts than
+//      content/ holds now
 
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { extname, join, relative } from "node:path";
+import { dataKey, films, RECORD } from "./film/films.mjs";
 
 const root = process.cwd();
 const SCAN_DIRS = ["content", "app", "components"];
@@ -275,6 +278,17 @@ for (const path of walk(join(root, "content", "workflows"))) {
   }
   for (const link of links) {
     if (link.length !== 2 || !link.every((index) => nodes[index])) fail(file, `link [${link}] points at a node that does not exist`);
+  }
+}
+
+// 14. Rendered pictures: scripts/film/film.mjs writes down which facts it drew
+const rendered = existsSync(join(root, RECORD)) ? readJson(RECORD) : {};
+for (const name of Object.keys(films)) {
+  if (rendered[name]?.data !== dataKey(name, readJson)) {
+    fail(RECORD, `the pictures of "${name}" do not show the current facts. On a computer with a graphics card, run: npm run film`);
+  }
+  for (const clip of Object.keys(rendered[name]?.clips ?? {})) {
+    if (!existsSync(join(root, "public", "film", `${clip}.mp4`))) fail(RECORD, `public/film/${clip}.mp4 does not exist. Run: npm run film`);
   }
 }
 

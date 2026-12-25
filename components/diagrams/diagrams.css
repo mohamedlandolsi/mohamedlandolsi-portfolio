@@ -1,11 +1,11 @@
-/* The drawings of the case studies: names in Space Grotesk, notes in Plex Sans, mono only for the names of
+/* The drawings of the case studies: names and notes in the text face, mono only for the names of
    files and tables, amber only on the step where a person decides. HTML and CSS, so the text stays readable
    on a phone. They stand on the page itself, on the columns of its text (`--label` in case.css). Drawings
    with lines in all directions are SVG (Draw.tsx), at the end of this file. */
 
 .dg { --dg-space: 32px; container: dg / inline-size; }
 .dg :is(ol, ul) { list-style: none; margin: 0; padding: 0; }
-.dg-title { display: block; font-family: var(--font-display); font-weight: 600; font-size: 0.98rem; line-height: 1.3; color: var(--color-text); text-wrap: balance; }
+.dg-title { display: block; font-weight: 500; line-height: 1.3; color: var(--color-text); text-wrap: balance; }
 .dg-note { display: block; font-size: 0.9375rem; line-height: 1.5; color: var(--color-dim); text-wrap: pretty; }
 .dg-title + .dg-note { margin-top: 4px; }
 
@@ -19,8 +19,8 @@
 .dg-st > .dg-title { padding-top: 14px; }
 .dg-writes, .dg-body { max-width: 52ch; margin-top: 5px; font-size: 0.875rem; line-height: 1.5; color: var(--color-dim); }
 .dg-writes > span { display: block; font-family: var(--font-mono); font-size: 0.8125rem; color: var(--color-text); overflow-wrap: anywhere; }
-.dg-st[data-tone="human"] > .dg-mark { border: 2.5px solid var(--color-amber-mark); border-radius: 50%; }
-.dg-st[data-tone="human"] > .dg-title { color: var(--color-amber); }
+.dg-st[data-tone="human"] > .dg-mark { border: 2.5px solid var(--color-human-mark); border-radius: 50%; }
+.dg-st[data-tone="human"] > .dg-title { color: var(--color-human); }
 .dg-st[data-tone="pass"] > .dg-mark { border-color: var(--color-mark); background: var(--color-mark); }
 
 /* Too narrow for that: from top to bottom. A track of three (`data-across`) fits everywhere. */
@@ -35,7 +35,7 @@
 
 /* State that all steps share: a line under the whole drawing. */
 .dg-shared { display: grid; gap: 4px 32px; margin: 26px 0 0; padding-top: 16px; border-top: 1px solid var(--color-line-strong); }
-.dg-shared-title { font-size: 0.9375rem; font-weight: 600; line-height: 1.5; color: var(--color-text); }
+.dg-shared-title { font-size: 0.9375rem; font-weight: 500; line-height: 1.5; color: var(--color-text); }
 .dg-shared > .dg-note { max-width: 52ch; }
 
 /* Layers and lanes (Wavess): a name in the column of the labels, the parts on the three columns beside it. */
@@ -43,13 +43,15 @@
 .dg-band + .dg-band { margin-top: 30px; }
 .dg-parts { display: grid; gap: 16px 32px; }
 /* The shared part is the only one with a body, and lines tie the others to it. */
-.dg-core { position: relative; padding: 14px 16px 16px; border: 1px solid var(--color-line-strong); border-radius: var(--radius); background: var(--color-panel); }
+.dg-core { position: relative; padding: 14px 16px 16px; border: 1px solid var(--color-line-strong); border-radius: var(--radius-panel); background: var(--color-panel); }
 @container dg (max-width: 639.98px) { .dg-lanes .dg-steps { --dg-space: 20px; } }
 .dg-lanes > .dg-band:first-child + .dg-band { margin-top: 12px; }
 @container dg (min-width: 640px) {
   .dg-band, .dg-shared { grid-template-columns: var(--label) minmax(0, 1fr); }
   .dg-parts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .dg-core { margin-left: -16px; }
+  /* The name of a layer stands on the line of what it names, also beside the part with a body. */
+  .dg-layers > .dg-band { align-items: first baseline; }
   .dg-parts > li { position: relative; }
   .dg-layers > .dg-band:first-child li::after, .dg-layers > .dg-band:last-child li::before { content: ""; position: absolute; left: 0; width: 1px; height: 24px; background: var(--color-faint); }
   .dg-layers > .dg-band:first-child li::after { top: calc(100% + 6px); }
@@ -64,11 +66,11 @@
 .draw-wire { fill: none; stroke: var(--color-faint); stroke-width: 1.5; }
 .draw-tip { fill: var(--color-faint); }
 .draw-box[data-tone="pass"] { stroke: var(--color-mark); stroke-width: 1.5; }
-.draw-box[data-tone="human"] { stroke: var(--color-amber-mark); stroke-width: 1.5; }
+.draw-box[data-tone="human"] { stroke: var(--color-human-mark); stroke-width: 1.5; }
 .draw-wire[data-tone="pass"] { stroke: var(--color-mark); stroke-width: 2; }
-.draw-wire[data-tone="human"] { stroke: var(--color-amber-mark); stroke-width: 2; }
+.draw-wire[data-tone="human"] { stroke: var(--color-human-mark); stroke-width: 2; }
 .draw-tip[data-tone="pass"] { fill: var(--color-mark); }
-.draw-tip[data-tone="human"] { fill: var(--color-amber-mark); }
+.draw-tip[data-tone="human"] { fill: var(--color-human-mark); }
 .draw[data-layout="narrow"] { display: none; }
 @media (max-width: 759.98px) {
   .draw[data-layout="wide"] { display: none; }

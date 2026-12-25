@@ -8,76 +8,19 @@
 // after a change in lib/three/, in components/Model/ or in the data of a model. A build stops when a
 // picture does not show the current data.
 
-import { spawn } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { openBrowser, wait } from "./browser.mjs";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const site = process.argv[2] ?? "http://localhost:3000";
 const target = path.join(root, "components", "Model", "stills");
-const profile = path.join(root, "node_modules", ".cache", "stills-browser");
-
-const browsers = [
-  process.env.CHROME_PATH,
-  ...[process.env.PROGRAMFILES, process.env["PROGRAMFILES(X86)"], process.env.LOCALAPPDATA].flatMap((folder) =>
-    folder ? [path.join(folder, "Google/Chrome/Application/chrome.exe"), path.join(folder, "Microsoft/Edge/Application/msedge.exe")] : [],
-  ),
-  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
-  "/usr/bin/google-chrome",
-  "/usr/bin/chromium",
-];
-const browser = browsers.find((file) => file && existsSync(file));
-if (!browser) throw new Error("No Chrome or Edge found. Set CHROME_PATH to one");
 
 /** Pixels per CSS pixel. Small pictures are also shown larger, and on phones, which have denser screens. */
 const density = (width) => (width > 900 ? 1.5 : 2);
-const wait = (time) => new Promise((resolve) => setTimeout(resolve, time));
 
-/** Starts the browser and connects to its page over the DevTools protocol. */
-async function open() {
-  mkdirSync(profile, { recursive: true });
-  const portFile = path.join(profile, "DevToolsActivePort");
-  rmSync(portFile, { force: true });
-  const child = spawn(browser, ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profile}`, "--no-first-run", "--no-default-browser-check", "--hide-scrollbars", "about:blank"], { stdio: "ignore" });
-  for (let tries = 0; !existsSync(portFile); tries++) {
-    if (tries > 100) throw new Error(`${browser} did not start`);
-    await wait(100);
-  }
-  await wait(100);
-  const port = readFileSync(portFile, "utf8").split("\n")[0].trim();
-  const pages = await (await fetch(`http://127.0.0.1:${port}/json/list`)).json();
-  const socket = new WebSocket(pages.find(({ type }) => type === "page").webSocketDebuggerUrl);
-  await new Promise((resolve, reject) => {
-    socket.onopen = resolve;
-    socket.onerror = () => reject(new Error("The browser refused the connection"));
-  });
-
-  let last = 0;
-  const waiting = new Map();
-  socket.onmessage = ({ data }) => {
-    const { id, result, error } = JSON.parse(data);
-    if (!waiting.has(id)) return;
-    const { resolve, reject } = waiting.get(id);
-    waiting.delete(id);
-    if (error) reject(new Error(error.message));
-    else resolve(result);
-  };
-  const send = (method, params = {}) =>
-    new Promise((resolve, reject) => {
-      const id = ++last;
-      waiting.set(id, { resolve, reject });
-      socket.send(JSON.stringify({ id, method, params }));
-    });
-  const run = async (expression) => {
-    const { result, exceptionDetails } = await send("Runtime.evaluate", { expression, awaitPromise: true, returnByValue: true });
-    if (exceptionDetails) throw new Error(exceptionDetails.exception?.description ?? exceptionDetails.text);
-    return result.value;
-  };
-  return { send, run, close: () => send("Browser.close").catch(() => child.kill()) };
-}
-
-const { send, run, close } = await open();
+const { send, run, close } = await openBrowser("stills-browser");
 const stills = {};
 const files = [];
 try {

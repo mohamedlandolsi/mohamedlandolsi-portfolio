@@ -10,7 +10,7 @@ export interface DotRow {
 
 const format = (score: number) => (score === 100 ? "100" : score.toFixed(1));
 
-/** Two results per line on one scale. The better one is filled, and both carry their name and number. */
+/** Two results per line on one scale. The better one is the stronger dot, with its name above the line. Both carry their name and number. */
 export function DotPlot({ rows }: { rows: DotRow[] }) {
   return (
     <div className="dots">
@@ -42,7 +42,7 @@ export function DotPlot({ rows }: { rows: DotRow[] }) {
         <span>50</span>
         <span>100</span>
       </p>
-      <p className="dots-key">Green scored higher.</p>
+      <p className="dots-key">The higher score stands above the line.</p>
     </div>
   );
 }

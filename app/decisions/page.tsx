@@ -55,7 +55,7 @@ export default function Decisions() {
   return (
     <div className="shell">
       <header className="hero decision-hero">
-        <h1 className="type-h1">Decision log</h1>
+        <h1 className="type-display">Decision log</h1>
         <p className="thesis">
           {total} decisions from {countWord(groups.length)} projects, each with its context, the
           choice and what it cost. A superseded decision stays in the log and links to what replaced it.

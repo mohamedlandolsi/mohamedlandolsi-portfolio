@@ -75,6 +75,9 @@ function createTubes(curves: { curve: CubicBezierCurve3; radius: number }[]) {
         index.push(a, a + SIDES, b, b, a + SIDES, b + SIDES);
       }
     }
+    // The far end is closed. The way to my review ends in the open.
+    const end = (item + 1) * PER_CURVE - SIDES;
+    for (let corner = 2; corner < SIDES; corner++) index.push(end, end + corner, end + corner - 1);
   });
   const geometry = new BufferGeometry();
   const color = new Float32BufferAttribute(position.length, 3);
@@ -223,9 +226,9 @@ export function createCity(data: CityData): Model {
         own.forEach((node, index) => {
           const main = mainNodes.has(node);
           mix.copy(main ? colors[SHAPE_COLOR[shape]] : colors.itemDim);
-          // A node flashes when light reaches it. The main path keeps a part of it.
+          // A node flashes when light reaches it. The main path keeps a part of it, and on pale plates nearly all.
           const age = resting ? Infinity : time - depth[node] * STEP - TRAVEL * 0.8;
-          const kept = main ? 0.42 : 0;
+          const kept = !main ? 0 : palette.dark ? 0.42 : 0.9;
           if (age > 0) mix.lerp(colors.pass, Math.max(Math.exp(-age * 2.6), kept));
           if (isBack(nodes[node].stage)) mix.lerp(colors.plate, BACK);
           mesh.setColorAt(index, mix);

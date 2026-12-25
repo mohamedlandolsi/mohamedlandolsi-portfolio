@@ -1,219 +1,143 @@
 @import "tailwindcss";
 
-/* Design style from the reference page (dark navy, grid texture, Space Grotesk, IBM Plex Sans and
-   Plex Mono, cyan for links and data, amber for status and human review). See ADR P-10. */
+/* Black glass in the dark palette, morning light in the light one (ADR P-20). Light means yes: `pass` is for what passed a
+   check, and for the main button under the pointer. `human` is for the person: my review, and the reader's own focus and
+   selection. Nothing else has a color. Glow, blur and grain exist in pictures only. */
 
 @theme {
   --color-*: initial;
-  --color-bg: #0E1420;
-  --color-panel: #151C2C;
-  --color-panel-2: #1B2438;
-  --color-text: #E8E6DE;
-  --color-dim: #8D96AA;
-  /* Reference #5E6779, lightened to reach 4.5:1 for small text. */
-  --color-faint: #838DA1;
-  --color-amber: #FFB300;
-  --color-cyan: #6FE3C9;
-  --color-line: rgba(232, 230, 222, 0.1);
-  --color-line-strong: rgba(232, 230, 222, 0.18);
-  /* Filled marks in charts: passed, not passed, my review. The 3D palettes (lib/three) match them. */
-  --color-mark: #52D3B6;
-  --color-mark-off: #46526C;
-  --color-amber-mark: #FFB300;
-  --color-plate: #29354E; /* the plates of the 3D models, as the light leaves them */
+  --color-bg: #040608;
+  --color-panel: #0b0f13; /* what opens, or holds input */
+  --color-panel-2: #141a20;
+  --color-text: #eff4f7;
+  --color-dim: #a9b5bf;
+  --color-faint: #8b97a2;
+  --color-pass: #93f4da;
+  --color-human: #ffc463;
+  --color-line: rgb(255 255 255 / 0.13);
+  --color-line-strong: rgb(255 255 255 / 0.28);
+  /* Filled marks in charts: passed, not passed, my step. What only counts has the color of the text. The 3D palettes (lib/three) match them. */
+  --color-mark: #93f4da;
+  --color-mark-off: #5a6671;
+  --color-human-mark: #ffc463;
+  --color-plate: #232b33; /* the plates of the 3D models, as the light leaves them */
 
-  /* Older names, used by the sieve and shared components, mapped onto this palette. */
-  --color-paper: var(--color-bg);
-  --color-ink: var(--color-text);
-  --color-ink-85: var(--color-dim);
-  --color-ink-55: var(--color-faint);
-  --color-ink-25: #2C3549;
-  --color-ink-12: var(--color-panel);
-  --color-marker: var(--color-amber);
-  --color-overprint: var(--color-bg);
-
-  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
-
-  --text-meta: 0.78rem;
-  --text-small: 0.92rem;
-  --text-body: 1rem;
-  --text-h3: 1.4rem;
-  --text-h2: 1.5rem;
+  --font-sans: var(--font-geist), Arial, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
 /* Light palette: follows the system unless the toggle chose dark; the toggle can also force it. */
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) {
-    --color-bg: #EEEFEA;
-    --color-panel: #E4E6DF;
-    --color-panel-2: #D9DBD3;
-    --color-text: #171A22;
-    --color-dim: #4C5364;
-    --color-faint: #585F6E;
-    --color-amber: #865108;
-    --color-cyan: #0A6A5B;
-    --color-line: rgba(23, 26, 34, 0.1);
-    --color-line-strong: rgba(23, 26, 34, 0.18);
-    --color-mark: #0F8F79;
-    --color-mark-off: #B4B8B2;
-    --color-amber-mark: #B87400;
-    --color-plate: #ECEEE5;
-    --color-ink-25: #C6C9C1;
-    --glow-cyan: rgba(10, 106, 91, 0.08);
-    --glow-amber: rgba(143, 86, 8, 0.06);
-    --nav-bg: rgba(238, 239, 234, 0.86);
+    --color-bg: #d3cfca;
+    --color-panel: #dedbd6;
+    --color-panel-2: #c7c2bc;
+    --color-text: #13181c;
+    --color-dim: #454c52;
+    --color-faint: #4a5157;
+    --color-pass: #054b38;
+    --color-human: #573600;
+    --color-line: rgb(19 24 28 / 0.2);
+    --color-line-strong: rgb(19 24 28 / 0.42);
+    --color-mark: #0a6b52;
+    --color-mark-off: #8d877f;
+    --color-human-mark: #9a6200;
+    --color-plate: #dcd8d2;
     color-scheme: light;
   }
 }
 :root[data-theme="light"] {
-  --color-bg: #EEEFEA;
-  --color-panel: #E4E6DF;
-  --color-panel-2: #D9DBD3;
-  --color-text: #171A22;
-  --color-dim: #4C5364;
-  --color-faint: #585F6E;
-  --color-amber: #865108;
-  --color-cyan: #0A6A5B;
-  --color-line: rgba(23, 26, 34, 0.1);
-  --color-line-strong: rgba(23, 26, 34, 0.18);
-  --color-mark: #0F8F79;
-  --color-mark-off: #B4B8B2;
-  --color-amber-mark: #B87400;
-  --color-plate: #ECEEE5;
-  --color-ink-25: #C6C9C1;
-  --glow-cyan: rgba(10, 106, 91, 0.08);
-  --glow-amber: rgba(143, 86, 8, 0.06);
-  --nav-bg: rgba(238, 239, 234, 0.86);
+  --color-bg: #d3cfca;
+  --color-panel: #dedbd6;
+  --color-panel-2: #c7c2bc;
+  --color-text: #13181c;
+  --color-dim: #454c52;
+  --color-faint: #4a5157;
+  --color-pass: #054b38;
+  --color-human: #573600;
+  --color-line: rgb(19 24 28 / 0.2);
+  --color-line-strong: rgb(19 24 28 / 0.42);
+  --color-mark: #0a6b52;
+  --color-mark-off: #8d877f;
+  --color-human-mark: #9a6200;
+  --color-plate: #dcd8d2;
   color-scheme: light;
 }
 
 :root {
-  --radius: 3px;
-  --page-margin: 28px;
-  --nav-height: 57px;
-  --glow-cyan: rgba(111, 227, 201, 0.08);
-  --glow-amber: rgba(255, 179, 0, 0.06);
-  --nav-bg: rgba(14, 20, 32, 0.86);
+  --radius: 3px; /* marks and bars */
+  --radius-panel: 12px; /* panels, fields, pictures */
+  --page-margin: clamp(20px, 5vw, 72px);
+  --nav-height: 84px;
   color-scheme: dark;
 }
-/* The header has two rows here (.nav-inner). */
-@media (max-width: 479px) {
-  :root { --nav-height: 81px; }
-}
-@media (max-width: 400px) {
-  :root { --page-margin: 20px; }
+@media (max-width: 759.98px) {
+  :root { --nav-height: 64px; }
 }
 
 @layer base {
   html { background: var(--color-bg); color: var(--color-text); scroll-behavior: smooth; }
   body {
     position: relative;
-    font-family: var(--font-sans);
-    font-size: var(--text-body);
-    line-height: 1.55;
+    font: 400 1.0625rem/1.55 var(--font-sans);
+    letter-spacing: -0.006em;
     -webkit-font-smoothing: antialiased;
     overflow-x: clip;
-    transition: background-color 0.25s ease, color 0.25s ease;
+    transition: background-color 0.35s ease, color 0.35s ease;
   }
-  /* Ambient light behind the page. */
-  body::before {
-    content: ""; position: fixed; inset: -20vmax; z-index: 0; pointer-events: none;
-    background:
-      radial-gradient(circle at 20% 20%, var(--glow-cyan), transparent 32%),
-      radial-gradient(circle at 80% 10%, var(--glow-amber), transparent 28%),
-      radial-gradient(circle at 50% 80%, var(--glow-cyan), transparent 34%);
-    filter: blur(18px);
-    opacity: 0.8;
-    animation: ambientShift 22s ease-in-out infinite alternate;
+  ::selection { background: var(--color-human); color: var(--color-bg); }
+
+  /* A link has the color of its text. A thin line says that it is one, and it gets stronger under the pointer. */
+  a { color: inherit; text-decoration: none; }
+  :is(p, figcaption, li, dd) > a:not([class]), .link {
+    text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.28em; text-decoration-color: color-mix(in srgb, currentColor 50%, transparent);
+    transition: text-decoration-color 0.2s ease;
   }
-  ::selection { background: var(--color-amber); color: var(--color-bg); }
+  :is(p, figcaption, li, dd) > a:not([class]):hover, .link:hover { text-decoration-color: currentColor; }
+  :focus-visible { outline: 2px solid var(--color-human); outline-offset: 3px; border-radius: 2px; }
 
-  a { color: var(--color-cyan); text-decoration: none; }
-  a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
-  /* Inside running text a link also needs more than colour to stand out (WCAG 1.4.1). */
-  :is(p, figcaption, li, dd) > a:not([class]) { text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); text-underline-offset: 0.2em; }
-  :focus-visible { outline: 2px solid var(--color-amber); outline-offset: 3px; }
-
-  /* What a link jumps to lands below the header. */
-  [id] { scroll-margin-top: calc(var(--nav-height) + 15px); }
-  code { font-family: var(--font-mono); font-size: 0.88em; padding: 0 0.3em; border-radius: var(--radius); background: var(--color-panel-2); color: var(--color-cyan); }
+  /* What a link jumps to lands a little below the edge of the window. */
+  [id] { scroll-margin-top: 24px; }
+  code { padding: 0.1em 0.35em; border-radius: 4px; background: var(--color-panel-2); font-family: var(--font-mono); font-size: 0.88em; letter-spacing: 0; }
   /* Escape dismisses tooltips (components/TooltipDismiss). */
   html[data-tip="off"] [role="tooltip"] { display: none !important; }
   main:focus { outline: none; }
 }
 
 @layer components {
-  /* Background grid texture, fading out down the page. */
-  .bg-grid {
-    position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.5;
-    background-image: linear-gradient(var(--color-line) 1px, transparent 1px), linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
-    background-size: 64px 64px;
-    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 85%);
-  }
+  /* Page frame: 1360px of content for the header, the footer and the wide pages, 864px for the pages that are only read. */
+  .shell { position: relative; width: 100%; max-width: calc(864px + 2 * var(--page-margin)); margin-inline: auto; padding-inline: var(--page-margin); }
+  .shell-wide { max-width: calc(1360px + 2 * var(--page-margin)); }
+  /* A part of a wide page: a title, then its content on the page itself, with no line and no box around it. */
+  .chapter { --above: clamp(72px, 9vw, 136px); padding-top: var(--above); scroll-margin-top: calc(40px - var(--above)); }
+  .chapter > .type-chapter { margin-bottom: clamp(32px, 4vw, 60px); }
 
-  /* Page frame */
-  .shell { position: relative; z-index: 1; width: 100%; max-width: 920px; margin-inline: auto; padding-inline: var(--page-margin); }
-  /* The header, the footer and the pages rebuilt since ADR P-18: 1240px of content. The other pages keep the narrow frame. */
-  .shell-wide { max-width: calc(1240px + 2 * var(--page-margin)); }
-  /* A part of a rebuilt page: a title, then its content on the page itself, with no line and no box around it. */
-  .chapter { --above: clamp(64px, 7.6vw, 110px); padding-top: var(--above); scroll-margin-top: calc(var(--nav-height) + 40px - var(--above)); }
-  .chapter > .type-chapter { margin-bottom: clamp(32px, 4vw, 56px); }
+  /* Type roles: the headline of a page, the title of a part, the title of an entry, a number that stands on its own. */
+  .type-display { font: 440 clamp(2.5rem, 1.4rem + 4vw, 4.75rem)/1 var(--font-sans); letter-spacing: -0.045em; text-wrap: balance; }
+  .type-chapter { font: 440 clamp(2.375rem, 1.5rem + 3.4vw, 4.5rem)/1 var(--font-sans); letter-spacing: -0.045em; text-wrap: balance; }
+  .type-entry   { font: 460 clamp(1.5rem, 1.3rem + 0.7vw, 1.875rem)/1.12 var(--font-sans); letter-spacing: -0.035em; text-wrap: balance; }
+  .type-number  { font: 420 clamp(2.5rem, 1.6rem + 2.7vw, 4.125rem)/1 var(--font-sans); letter-spacing: -0.055em; }
+  .type-meta    { font-size: 0.9375rem; line-height: 1.45; color: var(--color-dim); }
 
-  /* Type roles */
-  /* Rebuilt pages: the headline of the page, the title of a part, the title of an entry in it. */
-  .type-display { font: 600 clamp(2.3rem, 1rem + 3.7vw, 4.1rem)/1.04 var(--font-display); letter-spacing: -0.03em; text-wrap: balance; }
-  .type-chapter { font: 600 clamp(1.75rem, 1.15rem + 1.9vw, 2.75rem)/1.1 var(--font-display); letter-spacing: -0.018em; text-wrap: balance; }
-  .type-entry   { font: 600 clamp(1.4rem, 1.15rem + 0.8vw, 1.9rem)/1.15 var(--font-display); letter-spacing: -0.018em; text-wrap: balance; }
-  /* The others. */
-  .type-h1      { font-family: var(--font-display); font-weight: 700; font-size: clamp(2rem, 6vw, 3.35rem); line-height: 1.08; letter-spacing: -0.02em; }
-  .type-h2      { font-family: var(--font-display); font-weight: 600; font-size: var(--text-h2); line-height: 1.2; letter-spacing: -0.01em; text-wrap: balance; }
-  .type-h3      { font-family: var(--font-display); font-weight: 600; font-size: 1.12rem; line-height: 1.3; text-wrap: balance; }
-  .type-meta    { font-family: var(--font-mono); font-size: var(--text-meta); line-height: 1.45; letter-spacing: 0.02em; color: var(--color-dim); }
-  .measure      { max-width: 64ch; }
-
-  /* Navigation: sticky, blurred, one hairline. */
-  .topnav {
-    position: sticky; top: 0; z-index: 30;
-    background: var(--nav-bg);
-    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--color-line);
-  }
-  .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 56px; }
-  .nav-mark { flex-shrink: 0; margin-right: 16px; font-family: var(--font-display); font-weight: 700; font-size: 1rem; letter-spacing: -0.01em; color: var(--color-text); white-space: nowrap; }
-  .nav-mark:hover { text-decoration: none; color: var(--color-cyan); }
-  .nav-right { display: flex; align-items: center; min-width: 0; }
-  .nav-links { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
-  .nav-links::-webkit-scrollbar { display: none; }
-  .nav-links a {
-    display: block; padding: 8px 12px; border-radius: var(--radius);
-    font-size: 0.9375rem; white-space: nowrap;
-    color: var(--color-dim); transition: color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
-  }
-  .nav-links a:hover { color: var(--color-text); text-decoration: none; transform: translateY(-1px); }
-  .nav-links a[aria-current="page"] { color: var(--color-bg); background: var(--color-cyan); }
-  /* Press: whatever lifts on hover dips while it is held down. */
-  :is(.button, .theme-toggle, .nav-links a):active { transform: scale(0.98); transition-duration: 0.06s; }
-  /* Narrow phones: the links take a second row so all four stay visible. */
-  @media (max-width: 479px) {
-    .nav-inner { flex-wrap: wrap; height: auto; padding-block: 10px 6px; row-gap: 4px; }
-    .nav-right { width: 100%; justify-content: space-between; }
-    .nav-links { margin-left: -10px; }
-    .nav-links a { padding: 6px 10px; }
-    .nav-mark { order: 0; }
-  }
+  /* Header: the name, four links and the palette. It stands on the page, or on the picture of its first screen, without a
+     line or a ground of its own, and scrolls away with it. */
+  .topnav { position: relative; z-index: 30; }
+  .nav-inner { display: flex; align-items: center; height: var(--nav-height); }
+  .nav-mark { margin-right: auto; padding-block: 10px; font-weight: 550; letter-spacing: -0.015em; white-space: nowrap; }
+  .nav-links { display: flex; gap: 34px; }
+  .nav-links a { display: block; padding-block: 10px; color: var(--color-dim); transition: color 0.2s ease; }
+  .nav-links a:is(:hover, [aria-current="page"]) { color: var(--color-text); }
+  .nav-links a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.45em; }
   .theme-toggle {
-    flex-shrink: 0; margin-left: 14px; width: 34px; height: 34px;
-    display: flex; align-items: center; justify-content: center;
-    border: 1px solid var(--color-line-strong); border-radius: var(--radius);
-    background: var(--color-panel); color: var(--color-dim); cursor: pointer;
-    transition: color 0.15s ease, border-color 0.15s ease, background-color 0.25s ease, transform 0.15s ease;
+    position: relative; flex: none; display: grid; place-items: center; width: 40px; height: 40px; margin-left: 30px;
+    border: 1px solid var(--color-line-strong); border-radius: 50%; color: var(--color-text); cursor: pointer; transition: border-color 0.2s ease;
   }
-  .theme-toggle:hover { color: var(--color-cyan); border-color: var(--color-cyan); }
-  .theme-toggle svg { width: 16px; height: 16px; }
+  /* 44px for a thumb. */
+  .theme-toggle::before { content: ""; position: absolute; inset: -3px; }
+  .theme-toggle:hover { border-color: var(--color-text); }
+  .theme-toggle svg { width: 17px; height: 17px; }
   /* After a click, the icon that appears fades in. Not on load: the attribute is set by the click. */
-  .theme-toggle[data-switched] svg { animation: iconIn 0.28s ease-out; }
+  .theme-toggle[data-switched] svg { animation: iconIn 0.35s ease-out; }
   .theme-toggle .icon-sun { display: none; }
   :root[data-theme="light"] .theme-toggle .icon-moon { display: none; }
   :root[data-theme="light"] .theme-toggle .icon-sun { display: block; }
@@ -222,119 +146,128 @@
     :root:not([data-theme="dark"]) .theme-toggle .icon-sun { display: block; }
   }
 
-  .skip-link {
-    position: absolute; left: var(--page-margin); top: 8px; z-index: 60; padding: 6px 12px; border-radius: var(--radius);
-    font-size: 0.9375rem; background: var(--color-amber); color: var(--color-bg);
-    transform: translateY(-160%);
+  /* On a phone the four links are one full-screen menu. Its first line is the line of the header, so the button that
+     closes it is where the one that opened it was, and the palette stays beside it. */
+  .menu, .menu-button { display: none; }
+  @media (max-width: 759.98px) {
+    .topnav .nav-links { display: none; }
+    .menu-button { display: block; min-height: 44px; margin-right: -8px; padding: 0 8px; font-weight: 500; cursor: pointer; }
+    .topnav .menu-button { margin-left: 12px; }
+    .menu:popover-open {
+      position: fixed; inset: 0; display: flex; flex-direction: column; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0 var(--page-margin) 0; border: 0;
+      background: var(--color-bg); color: var(--color-text); overflow-y: auto; overscroll-behavior: contain;
+    }
+    .menu-top { flex: none; display: flex; align-items: center; height: var(--nav-height); font-weight: 550; letter-spacing: -0.015em; }
+    .menu-top > span { margin-right: auto; }
+    .menu ul { margin-block: auto calc(36px + env(safe-area-inset-bottom)); }
+    .menu ul a { display: block; padding-block: 7px; font: 440 2.75rem/1.18 var(--font-sans); letter-spacing: -0.05em; text-decoration: none; }
+    .menu ul a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.16em; }
+    /* The page behind the menu stays where it is. */
+    :root:has(.menu:popover-open) { overflow: hidden; }
   }
+  /* A browser that cannot open it keeps the links in the header. */
+  @supports not selector(:popover-open) {
+    .topnav .nav-links { display: flex; gap: 16px; }
+    .menu-button { display: none; }
+  }
+
+  .skip-link { position: absolute; left: var(--page-margin); top: 10px; z-index: 60; padding: 12px 18px; border-radius: 99px; background: var(--color-text); color: var(--color-bg); transform: translateY(-160%); }
   .skip-link:focus { transform: none; }
 
-  /* Hero */
-  .hero { padding-block: 80px 48px; border-bottom: 1px solid var(--color-line); }
-  @media (max-width: 720px) { .hero { padding-block: 60px 44px; } }
-  .eyebrow {
-    display: flex; align-items: center; gap: 10px; margin-bottom: 28px;
-    font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-dim);
-  }
-  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--color-cyan); box-shadow: 0 0 0 4px var(--glow-cyan); animation: pulseDot 3.2s ease-in-out infinite; }
-  .role-line { margin-top: 18px; font-family: var(--font-mono); font-size: 1rem; letter-spacing: 0.02em; color: var(--color-cyan); }
-  .thesis { max-width: 64ch; margin-top: 22px; font-size: 1.08rem; color: var(--color-dim); }
+  /* The top of a page that is only read: its title, one line, one sentence. */
+  .hero { padding-block: clamp(36px, 5vw, 72px) 48px; border-bottom: 1px solid var(--color-line); }
+  .eyebrow { margin-bottom: 22px; color: var(--color-dim); }
+  .role-line { margin-top: 16px; font-size: 1.1875rem; }
+  .thesis { max-width: 60ch; margin-top: 22px; font-size: 1.1875rem; line-height: 1.5; color: var(--color-dim); text-wrap: pretty; }
 
-  /* Section heading: title on the left, a mono tag on the right. */
+  /* The title of a group with its count on the right. */
   .sec-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px; margin-bottom: 42px; }
-  /* On phones the tag always takes its own line. Left to wrap, it would sit beside the title in
+  /* On phones the count always takes its own line. Left to wrap, it would sit beside the title in
      one font and drop below it in the other, and the swap from fallback to web font would shift
      everything under the heading. */
   @media (max-width: 479px) { .sec-head { flex-direction: column; align-items: flex-start; } }
-  .sec-title { font-family: var(--font-display); font-weight: 600; font-size: var(--text-h2); letter-spacing: -0.01em; text-wrap: balance; }
-  .sec-tag { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-faint); white-space: nowrap; }
-  .lead { max-width: 64ch; margin-bottom: 32px; font-size: 1.04rem; color: var(--color-dim); }
+  .sec-title { font: 440 clamp(1.75rem, 1.5rem + 1vw, 2.375rem)/1.1 var(--font-sans); letter-spacing: -0.04em; text-wrap: balance; }
+  .sec-tag { font-size: 0.9375rem; color: var(--color-dim); white-space: nowrap; }
 
-  /* Panels: one surface, hairline borders. */
-  .panel { border: 1px solid var(--color-line-strong); border-radius: var(--radius); background: var(--color-panel); }
+  /* Panels: for what opens or holds input. */
+  .panel { border: 1px solid var(--color-line-strong); border-radius: var(--radius-panel); background: var(--color-panel); }
 
   /* Cells separated by 1px lines. */
-  .cells { display: grid; gap: 1px; overflow: hidden; border: 1px solid var(--color-line-strong); border-radius: var(--radius); background: var(--color-line-strong); }
-  .cell { background: var(--color-panel); }
-  .spec-label { margin-bottom: 8px; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-faint); }
+  .cells { display: grid; gap: 1px; overflow: hidden; border: 1px solid var(--color-line); border-radius: var(--radius-panel); background: var(--color-line); }
+  .cell { background: var(--color-bg); }
+  .spec-label { margin-bottom: 8px; font-size: 0.9375rem; font-weight: 500; line-height: 1.4; color: var(--color-dim); }
 
-  /* Buttons */
-  .button-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 28px; }
+  /* Buttons. The main one is filled with the color of the text, and turns to the color of a yes under the pointer. */
+  .button-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
   .button {
-    display: inline-flex; align-items: center; justify-content: center; padding: 11px 20px; border-radius: var(--radius);
-    border: 1px solid var(--color-line-strong); background: var(--color-panel);
-    font-family: var(--font-mono); font-size: 0.85rem; color: var(--color-text); cursor: pointer;
-    transition: border-color 0.15s ease, color 0.15s ease, transform 0.2s ease, background-color 0.2s ease;
+    display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 26px;
+    border: 1px solid var(--color-line-strong); border-radius: 99px; font: 500 1rem/1.2 var(--font-sans); letter-spacing: -0.012em; color: var(--color-text); cursor: pointer;
+    transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease;
   }
-  .button:hover { text-decoration: none; border-color: var(--color-cyan); color: var(--color-cyan); transform: translateY(-1px); }
-  .button-primary { border-color: var(--color-cyan); background: var(--color-cyan); color: var(--color-bg); }
-  .button-primary:hover { color: var(--color-bg); }
-  /* On a rebuilt page: the text face, no fill, and tall enough for a thumb. */
-  .shell-wide .button { min-height: 48px; padding: 0 22px; font: 500 1rem/1.2 var(--font-sans); }
-  .shell-wide .button:not(.button-primary) { background: none; }
+  /* So that the two buttons of the first screen stand side by side on a phone. */
+  @media (max-width: 479.98px) { .button { padding-inline: 21px; } }
+  .button:hover { border-color: var(--color-text); }
+  .button-primary { border-color: var(--color-text); background: var(--color-text); color: var(--color-bg); }
+  .button-primary:hover { border-color: var(--color-pass); background: var(--color-pass); }
+  /* Press: a button gives a little while it is held down. */
+  :is(.button, .theme-toggle):active { scale: 0.98; }
   /* Two labels in one place: the button keeps its width while one fades into the other. */
   .label-swap { display: inline-grid; justify-items: center; }
-  .label-swap > span { grid-area: 1 / 1; transition: opacity 0.18s ease, transform 0.18s ease; }
-  .label-swap > [aria-hidden="true"] { opacity: 0; visibility: hidden; transform: translateY(4px); transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s 0.18s; }
-  .copy-button[data-copied]:not(.button-primary) { border-color: var(--color-cyan); color: var(--color-cyan); }
+  .label-swap > span { grid-area: 1 / 1; transition: opacity 0.18s ease; }
+  .label-swap > [aria-hidden="true"] { opacity: 0; visibility: hidden; transition: opacity 0.18s ease, visibility 0s 0.18s; }
+  .copy-button[data-copied]:not(.button-primary) { border-color: var(--color-pass); color: var(--color-pass); }
 
-  /* Footer: one line on a hairline, as wide as the header. */
-  .foot-note { margin-top: 24px; padding-block: 24px 40px; border-top: 1px solid var(--color-line); font-size: 0.9375rem; color: var(--color-faint); }
+  /* Footer: who and when, and the four links once more, because the header is far away at the end of a page. */
+  .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 40px; margin-top: 24px; padding-block: 26px 40px; border-top: 1px solid var(--color-line); font-size: 0.9375rem; color: var(--color-dim); }
+  .foot .nav-links { flex-wrap: wrap; gap: 0 26px; }
 
   /* Tooltips: CSS only, shown while their host ([data-tip-host]) has hover or focus. */
   [data-tip-host] { position: relative; }
   .tip {
     display: none; position: absolute; left: 0; top: calc(100% + 6px); z-index: 20;
     width: max-content; max-width: min(20rem, calc(100vw - 2 * var(--page-margin)));
-    padding: 6px 10px; border: 1px solid var(--color-line-strong); border-radius: var(--radius);
+    padding: 9px 13px; border: 1px solid var(--color-line-strong); border-radius: var(--radius-panel);
     background: var(--color-panel-2); color: var(--color-text);
-    font-family: var(--font-mono); font-size: 0.74rem; line-height: 1.45; font-weight: 400;
-    text-align: left; text-wrap: pretty; text-decoration: none; letter-spacing: 0;
+    font: 400 0.875rem/1.45 var(--font-sans); letter-spacing: 0; text-align: left; text-wrap: pretty; text-decoration: none;
   }
   /* Bridges the gap, so the pointer can move onto the tooltip without losing it. */
   .tip::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 8px; }
   [data-tip-host]:is(:hover, :focus-visible) .tip { display: block; }
-  .shell-wide .tip { font: 400 0.875rem/1.45 var(--font-sans); }
 
   /* A number from the ledger inside a sentence: the paragraph's own colour and a faint dotted
      underline, so a long claim does not read as a link. Hover or focus shows the source. */
   .metric-inline { text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: 0.25em; text-decoration-color: color-mix(in srgb, var(--color-faint) 70%, transparent); color: inherit; }
-  .metric-inline:is(:hover, :focus-visible) { color: var(--color-cyan); }
+  .metric-inline:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
 
-  /* Decisions: collapsible panels, like the reference's artifacts. */
-  .decision { margin-top: 12px; border: 1px solid var(--color-line-strong); border-radius: var(--radius); background: var(--color-panel); interpolate-size: allow-keywords; transition: border-color 0.2s ease; }
-  .decision:hover { border-color: color-mix(in srgb, var(--color-cyan) 35%, transparent); }
-  .decision > summary { display: flex; gap: 14px; align-items: baseline; padding: 13px 18px; cursor: pointer; list-style: none; }
+  /* Decisions: a row that opens. */
+  .decision { margin-top: 12px; border: 1px solid var(--color-line-strong); border-radius: var(--radius-panel); background: var(--color-panel); interpolate-size: allow-keywords; }
+  .decision > summary { display: flex; gap: 14px; align-items: baseline; padding: 15px 20px; cursor: pointer; list-style: none; }
   .decision > summary::-webkit-details-marker { display: none; }
-  .decision > summary:hover { background: var(--color-panel-2); }
+  .decision > summary:hover::after { border-color: var(--color-text); }
   /* Wide enough for the longest ID (ADR-S10-2, ADR-WV-01), so titles line up in a list of mixed IDs. */
-  .decision-id { flex: none; min-width: 11ch; font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.06em; color: var(--color-amber); }
-  .decision-title { flex: 1; font-family: var(--font-mono); font-size: 0.82rem; color: var(--color-cyan); }
-  /* The reference's chevron, drawn in CSS (text presentation, not an emoji). */
-  .decision > summary::after { content: "\25B6\FE0E"; flex: none; width: 1em; height: 1em; line-height: 1; text-align: center; font-size: 0.7rem; color: var(--color-faint); transition: transform 0.2s ease; }
-  .decision[open] > summary::after { transform: rotate(90deg); }
-  .decision-content { padding: 6px 18px 22px; border-top: 1px solid var(--color-line); }
+  .decision-id { flex: none; min-width: 11ch; font-family: var(--font-mono); font-size: 0.8125rem; letter-spacing: 0; color: var(--color-dim); }
+  .decision-title { flex: 1; font-weight: 500; line-height: 1.4; text-wrap: pretty; }
+  .decision > summary::after {
+    content: ""; flex: none; align-self: center; width: 8px; height: 8px; margin: 0 3px 4px 0; border: solid var(--color-faint); border-width: 0 1.5px 1.5px 0;
+    transform: rotate(45deg); transition: transform 0.16s ease;
+  }
+  .decision[open] > summary::after { transform: translateY(4px) rotate(-135deg); }
+  .decision-content { padding: 6px 20px 24px; }
   .decision::details-content { block-size: 0; overflow: hidden; transition: block-size 0.34s ease, content-visibility 0.34s allow-discrete; }
   .decision[open]::details-content { block-size: auto; }
-  .decision-fields > div { padding-top: 12px; }
-  .decision-fields dd { max-width: 64ch; font-size: 0.92rem; color: var(--color-dim); }
-  .decision-superseded { margin-top: 12px; font-size: 0.92rem; }
+  .decision-fields > div { padding-top: 14px; }
+  .decision-fields dd { max-width: 64ch; }
+  .decision-superseded { margin-top: 12px; }
 
   /* Page switch: app/template.tsx mounts again on every route, so each page after the first fades in. */
-  /* No fill mode: once it has played, the wrapper carries no transform at all. */
-  .page-enter { animation: pageEnter 0.28s ease-out; }
+  .page-enter { animation: pageEnter 0.35s ease-out; }
 }
 
-@keyframes pageEnter { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-@keyframes iconIn { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: none; } }
+@keyframes pageEnter { from { opacity: 0; } }
+@keyframes iconIn { from { opacity: 0; } }
 
 /* Palette switch: the old and the new page cross-fade (components/ThemeToggle starts it). */
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.28s; animation-timing-function: ease; }
-@keyframes pulseDot {
-  0%, 100% { transform: scale(1); box-shadow: 0 0 0 4px var(--glow-cyan); }
-  50% { transform: scale(1.08); box-shadow: 0 0 0 8px var(--glow-cyan); }
-}
-@keyframes ambientShift { from { transform: translate3d(-1.5%, -1%, 0) scale(1); } to { transform: translate3d(1.5%, 1%, 0) scale(1.04); } }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.35s; animation-timing-function: ease; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -343,8 +276,7 @@
      Its own rule: a browser that does not know the selector must not drop the one above. */
   .decision::details-content { transition: none !important; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
-  :is(.button, .theme-toggle, .nav-links a):active, .seg-option:active span { transform: none; }
-  body::before { display: none; }
+  :is(.button, .theme-toggle):active { scale: none; }
 }
 
 /* Paper is always ink on white, whichever palette the screen was in. Custom properties marked
@@ -354,18 +286,20 @@
     --color-bg: #fff !important;
     --color-panel: #fff !important;
     --color-panel-2: #fff !important;
-    --color-plate: #ECEEE5 !important;
+    --color-plate: #dcd8d2 !important;
     --color-text: #111 !important;
     --color-dim: #333 !important;
     --color-faint: #555 !important;
-    --color-cyan: #0A5A4D !important;
-    --color-amber: #6E4206 !important;
+    --color-pass: #054b38 !important;
+    --color-human: #573600 !important;
     --color-line: #d4d4d4 !important;
     --color-line-strong: #bbb !important;
-    --color-mark: #0A5A4D !important;
+    --color-mark: #0a6b52 !important;
     --color-mark-off: #bbb !important;
-    --color-amber-mark: #9A5F06 !important;
+    --color-human-mark: #9a6200 !important;
   }
   html, body { background: #fff; color: #111; }
-  body::before, .bg-grid, .topnav, .foot-note, .skip-link, [data-print="hide"] { display: none !important; }
+  /* A browser prints the first moment of a fade, which is the light text of the dark palette. */
+  *, *::before, *::after { transition: none !important; }
+  .topnav, .foot, .skip-link, [data-print="hide"] { display: none !important; }
 }

@@ -1,5 +1,6 @@
-/* Charts in plain HTML and CSS. Every value also stands in text beside its mark. Three mark colors:
-   grey did not pass, green passed, amber was my own step (tokens in app/globals.css). */
+/* Charts in plain HTML and CSS. Every value also stands in text beside its mark. Mark colors (tokens in app/globals.css):
+   green passed a check, amber was my own step, grey is the rest. What counts without a check has the color of the text:
+   a tool that was used, a month of work, the better of two results. */
 
 .units i, .bars i, .dots-dot, .timeline-months i, .tool-grid td::before, .unit-key i { print-color-adjust: exact; -webkit-print-color-adjust: exact; forced-color-adjust: none; }
 
@@ -13,13 +14,13 @@
 .units i { width: var(--cell); height: var(--cell); }
 :is(.units, .unit-key) i { border-radius: 2px; background: var(--color-mark-off); }
 :is(.units, .unit-key) i[data-tone="pass"] { background: var(--color-mark); }
-:is(.units, .unit-key) i[data-tone="human"] { background: var(--color-amber-mark); }
+:is(.units, .unit-key) i[data-tone="human"] { background: var(--color-human-mark); }
 
 .unit-rows { display: grid; gap: 14px; }
 .unit-rows > li { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 4px 24px; align-items: start; }
 /* The numbers have a column of their own, so every label starts at the same place. */
 .unit-rows p { display: grid; grid-template-columns: 3rem minmax(0, 1fr); align-items: baseline; font-size: 0.9375rem; line-height: 1.3; color: var(--color-dim); }
-.unit-rows b { font: 600 1.25rem/1 var(--font-display); color: var(--color-text); font-variant-numeric: tabular-nums; }
+.unit-rows b { font: 500 1.25rem/1 var(--font-sans); letter-spacing: -0.02em; color: var(--color-text); font-variant-numeric: tabular-nums; }
 /* The first line of squares stands at the height of the text. */
 .unit-rows .units { padding-top: 5px; }
 
@@ -36,8 +37,8 @@
 .dots dd::after { top: 35px; left: calc(var(--from) * 1%); width: calc((var(--to) - var(--from)) * 1%); height: 3px; background: var(--color-mark-off); }
 .dots-dot { position: absolute; z-index: 1; top: 29px; left: calc(var(--at) * 1%); width: 15px; height: 15px; margin-left: -7.5px; border-radius: 50%; background: var(--color-mark-off); box-shadow: 0 0 0 2px var(--color-bg); }
 .dots-dot > span { position: absolute; top: 22px; left: 50%; transform: translateX(-50%); font-size: 0.9375rem; line-height: 1; white-space: nowrap; color: var(--color-dim); }
-.dots-dot[data-best] { background: var(--color-mark); }
-.dots-dot[data-best] > span { top: auto; bottom: 21px; font-weight: 600; color: var(--color-text); }
+.dots-dot[data-best] { background: var(--color-text); }
+.dots-dot[data-best] > span { top: auto; bottom: 21px; font-weight: 500; color: var(--color-text); }
 .dots-dot[data-edge] > span { right: 0; left: auto; transform: none; }
 .dots-axis { display: flex; justify-content: space-between; margin-inline: calc(11.5rem + 32px) 8px; font-size: 0.875rem; color: var(--color-faint); }
 .dots-key { margin-top: 12px; font-size: 0.9375rem; color: var(--color-dim); }
@@ -46,10 +47,10 @@
 .bars { display: grid; gap: 14px; max-width: 720px; }
 .bars > div { display: grid; grid-template-columns: 13.5rem minmax(0, 1fr); gap: 20px; align-items: center; }
 .bars dt { line-height: 1.3; color: var(--color-dim); }
-.bars dd { display: flex; align-items: center; gap: 12px; font: 600 1.25rem/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.bars dd { display: flex; align-items: center; gap: 12px; font: 500 1.25rem/1 var(--font-sans); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .bars i { width: calc(var(--share) * 78%); height: 18px; border-radius: 0 var(--radius) var(--radius) 0; background: var(--color-mark-off); }
 .bars [data-lit] dt { color: var(--color-text); }
-.bars [data-lit] i { background: var(--color-mark); }
+.bars [data-lit] i { background: var(--color-text); }
 
 /* Tools by project. */
 .tool-grid { width: 100%; max-width: 916px; border-collapse: collapse; }
@@ -59,7 +60,7 @@
 .tool-grid tbody tr:hover { background: color-mix(in srgb, var(--color-text) 4%, transparent); }
 .tool-grid tbody th { padding: 7px 16px 7px 0; font-weight: 500; text-align: left; }
 .tool-grid tbody td::before { content: ""; display: inline-block; width: 5px; height: 5px; border-radius: 50%; vertical-align: middle; background: var(--color-mark-off); }
-.tool-grid td[data-used]::before { width: 12px; height: 12px; border-radius: var(--radius); background: var(--color-mark); }
+.tool-grid td[data-used]::before { width: 12px; height: 12px; border-radius: var(--radius); background: var(--color-text); }
 /* The projects share what the tool names leave, so their marks stand at even distances. */
 @media (min-width: 761px) {
   .tool-grid { table-layout: fixed; }
@@ -80,18 +81,18 @@
 .timeline td { width: var(--chart); color: var(--color-dim); font-variant-numeric: tabular-nums; }
 .timeline tr + tr { border-top: 1px solid var(--color-line); }
 .timeline tr:first-child + tr { border-top-color: var(--color-line-strong); }
-.timeline [scope="row"] { font-size: 0.9375rem; font-weight: 600; text-wrap: balance; }
+.timeline [scope="row"] { font-size: 0.9375rem; font-weight: 500; text-wrap: balance; }
 .timeline [scope="row"] > span { display: block; margin-top: 2px; font-size: 0.875rem; font-weight: 400; text-wrap: wrap; color: var(--color-dim); }
 /* What a role adds in parentheses goes to the next line as a whole. */
 .timeline [scope="row"] > span > span { display: inline-block; text-wrap: balance; }
 .timeline-months { display: flex; gap: var(--gap); margin-top: 7px; }
-.timeline-months i { width: var(--cell); height: var(--cell); border-radius: 2px; background: var(--color-mark); }
+.timeline-months i { width: var(--cell); height: var(--cell); border-radius: 2px; background: var(--color-text); }
 .timeline-months i:not([data-on]) { background: var(--color-mark-off); clip-path: circle(20%); }
 .timeline-months i[data-january] { margin-left: var(--break); }
 /* The first line of a group: its name, and the first month of each year over its square. On a phone only the year has room. */
 .timeline tr:first-child > * { padding-top: 0; padding-bottom: 7px; }
 .timeline tbody + tbody tr:first-child > * { padding-top: 26px; }
-.timeline [scope="rowgroup"] { font: 600 1.25rem/1.25 var(--font-display); letter-spacing: -0.018em; }
+.timeline [scope="rowgroup"] { font: 460 1.5rem/1.2 var(--font-sans); letter-spacing: -0.035em; }
 .timeline-years { display: flex; font-size: 0.875rem; color: var(--color-faint); }
 .timeline-years > span:not(:last-child) { width: calc(var(--count) * (var(--cell) + var(--gap)) + var(--break)); }
 .timeline-years > span > span { display: none; }
@@ -114,15 +115,16 @@
 }
 
 /* On a phone the name of a tool stands above its marks, so no name wraps, and the project names stay in view
-   under the site header. The table keeps its roles in ToolGrid.tsx. */
+   at the top of the window. The table keeps its roles in ToolGrid.tsx. */
 @media (max-width: 520px) {
   .tool-grid, .tool-grid :is(thead, tbody) { display: block; }
   .tool-grid tr { display: grid; grid-template-columns: repeat(var(--projects), minmax(0, 1fr)); align-items: end; }
-  /* The surface of the site header, from edge to edge, so the two read as one while the table passes. */
+  /* On the color of the page, from edge to edge and with a line below, so the table passes under it. */
   .tool-grid thead {
-    position: sticky; top: calc(var(--nav-height) - 1px); z-index: 1; margin-inline: calc(-1 * var(--page-margin)); padding: 10px var(--page-margin) 0;
-    background: var(--nav-bg); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    position: sticky; top: 0; z-index: 1; margin-inline: calc(-1 * var(--page-margin)); padding: 10px var(--page-margin) 0;
+    border-bottom: 1px solid var(--color-line); background: var(--color-bg);
   }
+  .tool-grid tbody tr:first-child { border-top: 0; }
   .tool-grid thead td { display: none; }
   .tool-grid tbody tr { row-gap: 4px; padding-block: 7px 8px; }
   .tool-grid tbody th { grid-column: 1 / -1; padding: 0; }

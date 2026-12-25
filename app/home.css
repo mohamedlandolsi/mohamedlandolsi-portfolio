@@ -7,8 +7,8 @@
 .home-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 24px; }
 /* Both buttons in one line on the narrowest phones. */
 @media (max-width: 380px) { .home-actions .button { padding-inline: 14px; } }
-/* Amber is status: whether I am available. Plain text, so it does not look like a third button. */
-.home-status { font-size: 0.9375rem; line-height: 1.45; color: var(--color-amber); text-wrap: pretty; }
+/* Plain text, so it does not look like a third button. */
+.home-status { font-size: 0.9375rem; line-height: 1.45; text-wrap: pretty; }
 .home-place { margin-top: 4px; font-size: 0.9375rem; color: var(--color-faint); }
 
 .home-hero .model-figure { max-width: 620px; }

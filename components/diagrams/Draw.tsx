@@ -40,8 +40,8 @@ export function Box({ at: [x, y], size: [width, height] = [178, 62], title, note
   const middle = x + width / 2;
   return (
     <>
-      <rect className="draw-box" data-tone={tone} x={x} y={y} width={width} height={height} rx="3" />
-      <text x={middle} y={y + (note ? 27 : 37)} textAnchor="middle" fontWeight="600">
+      <rect className="draw-box" data-tone={tone} x={x} y={y} width={width} height={height} rx="10" />
+      <text x={middle} y={y + (note ? 27 : 37)} textAnchor="middle" fontWeight="500">
         {title}
       </text>
       {note && <Note at={[middle, y + 47]}>{note}</Note>}

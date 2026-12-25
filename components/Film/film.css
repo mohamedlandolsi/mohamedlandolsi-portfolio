@@ -1,0 +1,40 @@
+/* Rendered pictures (ADR P-21). All light, glow and blur is in the picture, none of it in CSS. */
+
+.film { position: relative; }
+.film img { display: block; width: 100%; height: auto; }
+/* The picture of a first screen goes from edge to edge. In a figure it has the corners of a panel. */
+figure > .film img { border-radius: var(--radius-panel); }
+
+/* One picture per palette. The hidden one is never downloaded (loading="lazy"). */
+.film-picture[data-palette="light"], :root[data-theme="light"] .film-picture[data-palette="dark"] { display: none; }
+:root[data-theme="light"] .film-picture[data-palette="light"] { display: contents; }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .film-picture[data-palette="dark"] { display: none; }
+  :root:not([data-theme="dark"]) .film-picture[data-palette="light"] { display: contents; }
+}
+
+/* Labels: HTML text beside its point of the picture. The quiet text color is too weak on the shadows and the glow of a picture. */
+.film-label {
+  --spot: var(--wide-dark);
+  --drop: 30px;
+  position: absolute; inset: var(--spot); translate: 16px -50%;
+  font-size: 0.9375rem; line-height: 1.3; color: var(--color-text); white-space: nowrap;
+}
+.film-label b { display: block; font-weight: 490; font-size: 1.4375rem; letter-spacing: -0.03em; color: var(--color-text); font-variant-numeric: tabular-nums; }
+.film-label[data-tone="pass"] b { color: var(--color-pass); }
+.film-label[data-tone="human"] b { color: var(--color-human); }
+.film-label[data-before] { translate: -100% var(--drop); text-align: right; }
+:root[data-theme="light"] .film-label { --spot: var(--wide-light); --drop: 86px; }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .film-label { --spot: var(--wide-light); --drop: 86px; }
+}
+@media (max-width: 859.98px) {
+  .film-label { --spot: var(--narrow-dark); translate: 14px -50%; width: 7.4em; font-size: 0.84375rem; white-space: normal; }
+  .film-label b { font-size: 1.125rem; }
+  /* There is no room beside the point, so the label stands at the margin of the page, right under its plate. */
+  .film-label[data-before] { inset: 46% auto auto var(--page-margin); translate: none; width: 6.5em; text-align: left; }
+  :root[data-theme="light"] .film-label { --spot: var(--narrow-light); }
+}
+@media (max-width: 859.98px) and (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .film-label { --spot: var(--narrow-light); }
+}

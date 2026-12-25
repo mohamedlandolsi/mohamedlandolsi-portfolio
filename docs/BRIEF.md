@@ -16,11 +16,11 @@ The differentiator is not the tools (everyone lists n8n and Clay). It is the dis
 
 ## Concept: small batch
 
-Mohamed's systems screen hundreds of companies so that a few carefully reviewed messages go out, the opposite of mass outreach. The site looks like a quiet engineering console (see the design-system skill and ADR P-10): a dark navy page with a faint grid, cyan for data and links, and amber reserved for status and human judgment (the review step).
+Mohamed's systems screen hundreds of companies so that a few carefully reviewed messages go out, the opposite of mass outreach. The site shows this like a film (ADR P-20): **light means yes**. A company that passes the rules is lit, a rejected one stays dark, and the amber ring is the person who approves. In the dark mode the systems stand in black glass, in the light mode in white plaster in the light of a morning window. A toggle in the header switches between the two.
 
-What people remember are the **models**: real runs and real workflows, drawn in 3D from their own data (ADR P-16). The first is the **sieve** in the hero: 377 real companies from one real run fall through real rule gates, and 23 move on, ending at an amber "my review" ring. Each project has one model of its own. Everything else on the site is quiet, and everything that has to be read exactly is flat.
+What people remember are the **pictures**: real runs and real workflows, built from their own data and rendered by the site's own renderer (ADR P-21). The first is the **sieve** on the first screen: 377 real companies from one real run fall through real rule gates, and 23 move on, ending at the amber "my review" ring. Each project has one model of its own. Everything around the pictures is calm, and everything that has to be read exactly is flat.
 
-The site is rebuilt this way page by page: phases 17 to 22 in `docs/REDESIGN_PLAN_2026-12.md`. Where a page still has its older form, this brief says so.
+The site gets this look page by page: phases 21 to 26 in `docs/CINEMATIC_PLAN_2026-12.md`. Since phase 21 every page has the new colors, type and header. The first screen and the project pictures below describe the page as it is until phase 22 rebuilds it.
 
 ## Sitemap
 
@@ -40,7 +40,7 @@ No blog at launch. No `/about` page (about lives on the home page). No contact f
 
 ## Home page, in order
 
-1. **Header**: wordmark (name), links: Work, Decisions, CV, Contact (anchor), and the palette toggle. Nothing else.
+1. **Header**: wordmark (name), links: Work, Decisions, CV, Contact (anchor), and the toggle between dark and light. On phones the links are in a full-screen menu and the toggle stays beside it. Nothing else.
 2. **Hero**: the headline at full size, one sentence, two buttons. Beside it the sieve, with a caption naming the run and its date.
 3. **Work**: the GTM Engine across the page with its real workflow as a model, then the other projects in pairs. Each one has its model, one sentence, two numbers and a link to the case study.
 4. **Tools by project**: a grid of which tool was used where. It replaces the list of tools under each project.
@@ -51,7 +51,7 @@ No blog at launch. No `/about` page (about lives on the home page). No contact f
    - A person approves what leaves (ADR-005)
 6. **About**: two short paragraphs, education and languages in one line each, beside a timeline. Optional photo.
 7. **Contact**: availability text, e-mail (copy button plus `mailto:`), LinkedIn, GitHub, CV.
-8. **Footer**: name and year. Source link to the site repo.
+8. **Footer**: name and year, and the four links once more. Source link to the site repo.
 
 ## Case study page
 
@@ -79,5 +79,5 @@ All decisions from `decisions.json`, grouped by project, newest project first. F
 
 - Check the Wavess job title against the internship certificate (the site uses "Software engineering intern" with its scope in parentheses).
 - Loom link (the repo URLs for both projects are in `content/projects.json`).
-- Optional: a photo for the About section (rendered as a blue and yellow duotone).
+- Optional: a photo for the About section.
 - Your updated CV PDF at `profile.links.cv_pdf` (the hosted PDF still has the phone number and claims that `content/claims.md` marks as unsupported).

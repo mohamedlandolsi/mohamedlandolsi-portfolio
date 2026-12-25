@@ -102,7 +102,7 @@ function platform(): Figure {
     alt: `The platform in three layers. On top, ${countWord(services)} services: Portal, Tropicc and Oceanss. In the middle, the shared core library with its four jobs: token verification, tenant resolution, access gating and LLM routing. Below, ${countWord(databases)} PostgreSQL database, a Redis queue with background workers, and a chain of ${countWord(providers)} LLM providers.`,
     note: "Shapes stand for parts, not for amounts.",
     labels: [
-      ...["Portal", "Tropicc", "Oceanss"].map((text, index): FigureLabel => ({ at: `service${index + 1}`, place: "plate", size: 1.18, text })),
+      ...["Portal", "Tropicc", "Oceanss"].map((text, index): FigureLabel => ({ at: `service${index + 1}`, place: "plate", size: 1, text })),
       { at: "topRow", place: "column", value: String(services), text: "services" },
       { at: "coreRow", place: "column", value: String(cores), text: "shared core library: tokens, tenants, access, LLM routing" },
       { at: "baseRow", place: "column", text: `${upperFirst(countWord(databases))} database, a job queue and ${providers} LLM providers` },

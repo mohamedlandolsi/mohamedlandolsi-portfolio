@@ -2,22 +2,16 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { SITE_LINKS } from "./links";
 
-const NAV = [
-  { href: "/#work", label: "Work" },
-  { href: "/decisions", label: "Decisions" },
-  { href: "/cv", label: "CV" },
-  { href: "/#contact", label: "Contact" },
-];
-
-/** The page you are on is filled in cyan. */
+/** The four links in a row. The page you are on is underlined. */
 export function NavLinks() {
   const pathname = usePathname();
   return (
     <div className="nav-links">
-      {NAV.map((item) => (
-        <Link key={item.href} href={item.href} aria-current={item.href === pathname ? "page" : undefined}>
-          {item.label}
+      {SITE_LINKS.map(({ href, label }) => (
+        <Link key={href} href={href} aria-current={href === pathname ? "page" : undefined}>
+          {label}
         </Link>
       ))}
     </div>

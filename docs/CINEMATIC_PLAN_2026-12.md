@@ -1,6 +1,6 @@
 # Cinematic plan, December 2026
 
-Status, 25 December 2026: research, plan and three running prototypes are done. Mohamed chooses the direction. Nothing on the site has changed.
+Status, 25 December 2026: Mohamed chose A, "Black glass", for the dark mode and C, "Morning light", for the light mode, with a toggle in the header. Phase 21 is built on the branch `cinematic`. Nothing is online yet. Next is phase 22, the home page.
 
 This plan replaces phases 21 (decisions, link previews, page transitions) and 22 (final check) of `REDESIGN_PLAN_2026-12.md`. Everything they asked for is folded into phases 21 to 26 below, so nothing is built twice. The prototypes are in `qa/prototypes/cinematic-2026-12/` (not in git) and on a private artifact page.
 
@@ -49,7 +49,7 @@ Speed was measured on 25 December, five runs each, in turns with today's home pa
 
 **Why only one scene of B.** The fall is the strongest moment of all three, but on the home page it stands between a busy reader and the work. In the GTM Engine case study the reader has already decided to look closer.
 
-If Mohamed picks B or C as the base, sections 4 to 9 stay as they are. Only the look in section 4 and the first screen in phase 22 change.
+**The choice, 25 December 2026.** Mohamed: "Build A and if it doesn't have dark/light modes toggle, build C with it as the light mode version." Prototype A had no toggle, so the site gets both modes and a toggle in the header, on phones too.
 
 ## 4. Design rules (A, with C as the light palette)
 
@@ -96,7 +96,7 @@ In brackets: contrast on the page color.
 | **Walkthrough** | The video as it is, large, in a dark room in both palettes, with its captions and text below | The video |
 | **404** | The plate of rejected cubes, close up. Same text | None |
 | **Link previews** | One rendered still per page with its title | None |
-| **Header and footer** | The header stands on the picture without a line. Name and four links, on phones a full-screen menu | None |
+| **Header and footer** | The header stands on the picture without a line. Name, four links and the toggle between dark and light, on phones a full-screen menu with the toggle beside it. The footer repeats the links | None |
 
 Texts and numbers do not change. Every new line of text goes through `content-guard` first.
 
@@ -106,13 +106,13 @@ Texts and numbers do not change. Every new line of text goes through `content-gu
 2. A script opens the installed Chrome without a window and hands the triangles to our own renderer. It follows the path of light for every pixel on the graphics card (WebGPU): glass, glow, haze, a lens with real focus.
 3. Then noise is removed and the one color grade is applied.
 4. ffmpeg writes WebP stills and H.264 clips (8-bit, starts before it is fully loaded).
-5. The renderer also writes where every label stands, frame by frame, so the HTML labels sit on their objects.
+5. The renderer also writes where every label stands at the start and at the end of a clip, so the HTML labels sit on their objects.
 
 Measured on this computer (GTX 1650, 4 GB): a still of 1920 by 1200 takes 17 to 39 seconds. A clip of 96 pictures takes 6 to 7 minutes, in phone size 1.5 to 5. The fall with its 144 pictures takes 10 minutes, in phone size 5.5.
 
-When a number or a shape changes, `npm run film` renders only the pictures that depend on it. `npm run check:content` stops the build when a picture is older than its data, as it does for the stills today.
+When a number, a shape, a shot or the renderer changes, `npm run film` renders only the pictures that depend on it. `npm run check:content` stops the build when a picture does not show the current facts, as the build does for the stills of the live models.
 
-**Files:** the renderer and the shots in `scripts/film/`, stills in `components/Model/stills/` (as today), clips in `public/film/`. Rendered files are committed, because the build server has no graphics card.
+**Files:** the renderer and the shots in `scripts/film/`, stills in `components/Film/pictures/` with a list of what was rendered from which facts (`made.json`), clips in `public/film/`. The stills of the live models stay in `components/Model/stills/`. Rendered files are committed, because the build server has no graphics card.
 
 ## 7. Libraries
 
@@ -162,6 +162,18 @@ Accept when:
 - `check:content` stops when a picture is older than its data
 - the build sends no new library
 
+The shot of the fall and its light palette are not in the repo yet. They come with phase 23, because nothing uses them before.
+
+Result, 25 December 2026: all four points pass.
+- The 18 stills and the 4 clips from the repo match the prototype, every frame compared.
+- Every text on `/parts` and on the ten pages has AA contrast, measured on the pixels, also the labels on pictures and models. Two things had to change for it: labels on pictures take the full text color, and the live models have a lighter shadow in the light palette.
+- The check was tried on a copy of the repo: one company moved from rejected to passed, and a missing clip, both stop the build.
+- The first load of a page has the same size as on the live site (177 to 187 KB of script, gzip).
+- Largest paint on the simulated phone, medians of three runs, in turns with the live site: home 1.23 s against 1.89 s, Wavess 1.48 s against 1.92 s, decisions 1.56 s against 1.77 s. The new build ran on this computer, so the numbers flatter it, and one run of the decisions page took 2.88 s. Phases 22 and 25 measure again.
+- An independent review (the `design-critic` agent) found 22 points. Fixed at once: 14 of the 32 nodes on the main path were dark in the engine pictures, green marked things that had passed no check (tools, months, rows under the pointer), my availability was amber, and small things in charts, labels and drawings. The large section titles stay, because the chosen prototypes have them. The rest stands below, in the phase it belongs to.
+
+Not done: the skills, the `design-critic` agent and `CLAUDE.md` still describe the old look. They wait for Mohamed's OK (section 12). Until then ADR P-20 to P-23 and this plan count.
+
 ### Phase 22: home
 
 Accept when:
@@ -171,6 +183,14 @@ Accept when:
 - the pause button works with the keyboard, and labels stay on their objects while the clip runs
 - the page reads well without JavaScript
 - Mohamed has seen it on a preview before phase 23 starts
+
+From the review of phase 21:
+- The light project pictures are bluer than the first screen. They get its wall and its sky (`homeInTheMorning()` in `scripts/film/shots.mjs`).
+- The dark project pictures: the glow of lit parts falls off as it does in the sieve, the pharmacy table has less light from behind, the floor is duller, and the middle slab of the platform gets a lamp (on a phone it is nearly black).
+- The sun turns a few degrees, so that the shadows of the small plate and of the ring do not lie under their labels. The labels of the sieve share one left edge.
+- The lower edge of the light picture fades into the page.
+- The headline does not break into five lines with "filter hard," alone on one.
+- Only if it can be measured: the brighter mark colors for labels from 24px in the light palette.
 
 ### Phase 23: the GTM Engine case study
 
@@ -182,6 +202,11 @@ Accept when:
 - the link past the fall works with the keyboard, and the still version has the same numbers
 - the title is never covered while the picture grows, in both directions, and the change is off under reduced motion
 - the stage model is decided (live or pictures) and written down in the ADR
+
+From the review of phase 21:
+- The two drawings in SVG (`AgentPath`, `ApprovalStates`) look like an export of a flowchart tool. Draw them with the parts of the other drawings, with a ring on my step.
+- One link of the engine runs through a node that is not on its way. It goes over it.
+- The HubSpot screenshot is too bright on the dark page: crop or dim it.
 
 ### Phase 24: the other four case studies
 
@@ -195,6 +220,8 @@ Accept when:
 - the CV still prints on one A4 page
 - the video, its captions and its text are unchanged
 - every page change is off under reduced motion
+
+From the review of phase 21: the 404 page stands on the left edge like the other pages, not in the middle, and the decision log and the CV start on the line where the header starts.
 
 ### Phase 26: final check
 
@@ -241,7 +268,8 @@ These do not change: facts from `content/` only, the privacy rules, the accessib
 
 ## 12. What needs Mohamed's OK
 
-- **Now:** the direction (A, B or C).
+- **Done:** the direction. A for the dark mode, C for the light mode (25 December 2026).
+- **Now:** the new rules in `.claude/skills/`, `.claude/agents/design-critic.md` and `CLAUDE.md`. Drafts of the design-system skill exist outside git, in `qa/phase-21-rules/`.
 - **Later, one OK each:** a push of the branch `cinematic` for a preview after phase 22, and the final `/ship`.
 - **Open:** a photo for the About section (optional).
 

@@ -3,10 +3,10 @@
 
 .work-head { display: grid; gap: 10px; align-content: start; }
 .work-head a { color: inherit; }
-.work-head a:hover { color: var(--color-cyan); text-decoration: none; }
+.work-head a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.16em; }
 .work-head p { max-width: 52ch; font-size: 1.0625rem; line-height: 1.6; color: var(--color-dim); text-wrap: pretty; }
 /* The padding makes it easy to hit with a thumb. In a line of text it moves nothing. */
-.work-link { padding-block: 10px; font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
+.work-link { padding-block: 10px; font-weight: 500; }
 
 .work-facts { display: grid; gap: 14px; }
 /* On a phone every number has a line of its own, with its label beside it. The widest number sets the column. */

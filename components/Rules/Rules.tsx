@@ -21,7 +21,7 @@ export function Rules() {
               <p>{text}</p>
               <Fact number={proof} />
               <p>
-                <Link href={`/decisions#${id}`} className="rules-link">
+                <Link href={`/decisions#${id}`} className="link rules-link">
                   Decision <span className="font-mono">{id}</span>
                 </Link>
               </p>
