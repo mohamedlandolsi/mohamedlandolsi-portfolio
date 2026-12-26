@@ -4,7 +4,7 @@
 
 import { direction, fit, orbit } from "./camera.mjs";
 import { morning, night } from "./looks.mjs";
-import { length, scale, subtract } from "./vector.mjs";
+import { dot, length, scale, subtract } from "./vector.mjs";
 
 /** Slow at both ends. The labels of a running clip move by the same curve. */
 export const ease = (time) => time * time * time * (time * (time * 6 - 15) + 10);
@@ -20,10 +20,16 @@ const ground = (height, more) => ({ normal: [0, 1, 0], distance: height, materia
 
 /* The first screen of the home page: the tower of the sieve from close by, its last plates and the ring. */
 
-function homeSpots({ anchors, data }) {
+/**
+ * The labels stand in one column, `clear` of the small plate. `along` is the place on the lower edge of the last big
+ * plate that is right above it.
+ */
+function homeSpots({ anchors, data }, along, clear = 0) {
+  const [side, height] = anchors[data.levels.at(-1).key];
+  const [right, plate, back] = anchors.passed;
   return {
-    rejected: anchors[data.levels.at(-1).key],
-    passed: anchors.passed,
+    rejected: [side + 0.4, height - 0.5, along],
+    passed: [right + clear, plate, back - clear],
     review: orbit([0, anchors.review[1], 0], 135, 0, 4.7),
   };
 }
@@ -44,11 +50,11 @@ function homeAtNight(model, ratio, time) {
     camera: {
       at: orbit(centre, azimuth, 21, (tall ? 41 : 37) - 2 * moved),
       to: centre,
-      angle: tall ? 47 : 46,
+      angle: tall ? 47 : 48,
       lens: 1.7,
       squeeze: 0.7,
       focus: [0, passed[1] + 0.5 + 13 * moved, 0],
-      shift: [tall ? 0 : -0.36, 0],
+      shift: [tall ? 0 : -0.41, 0],
     },
     lamps: [
       { at: orbit([0, -28, 0], azimuth + 180, 20, 62), to: [0, -28, 0], width: 56, height: 26, light: scale(BACKLIGHT, 6), soft: 0.95 },
@@ -58,39 +64,42 @@ function homeAtNight(model, ratio, time) {
     ],
     // A shaft of light falls through the holes of all plates, the way the companies take.
     sun: { towards: [0, 1, 0], size: 0.5, light: scale([0.75, 1, 1.1], 75), window: { at: [0, 0, 0], up: [0, 0, 1], distance: 30, width: 2.7, height: 2.7, bar: 0 } },
-    spots: homeSpots(model),
+    spots: homeSpots(model, 3 + 2 * moved),
   };
 }
 
-/** The sun moves: the light of a window crosses the model. The camera stands still. */
+/**
+ * The sun moves: the light of a window crosses the model. The camera stands still. The sun is so low and the window so
+ * wide that no shadow of a plate, the ring or a bar falls where a label stands, and the wall behind the words stays in the shade.
+ */
 function homeInTheMorning(model, ratio, time) {
-  const look = morning({ sky: 0.8 });
+  const look = morning({ sky: 0.7 });
   const { review } = model.anchors;
   const tall = ratio < 1;
   const moved = ease(time);
   const azimuth = 45;
-  const centre = [0, tall ? -38.5 : -37.5, 0];
+  const centre = [0, tall ? -38.5 : -37, 0];
   return {
     ...look,
     parts: dress(model, look),
-    planes: [ground(review[1] - 1.3), { normal: direction(azimuth, 0), distance: -34, material: "wall" }],
-    camera: { at: orbit(centre, azimuth, 22, tall ? 60 : 58), to: centre, angle: 34, lens: 0.6, squeeze: 1, focus: [0, -40, 0], shift: [tall ? 0 : -0.38, 0] },
+    planes: [ground(review[1] - 0.5), { normal: direction(azimuth, 0), distance: -34, material: "wall" }],
+    camera: { at: orbit(centre, azimuth, 22, tall ? 60 : 58), to: centre, angle: 34, lens: 0.6, squeeze: 1, focus: [0, -40, 0], shift: [tall ? 0 : -0.42, 0] },
     lamps: [],
     sun: {
-      towards: direction(azimuth - 64 + 12 * moved, 26 + 7 * moved),
+      towards: direction(azimuth - 72 + 12 * moved, 14),
       size: 0.55,
-      light: scale(SUNLIGHT, 11),
-      window: { at: [0, -26, 0], distance: 90, width: 34, height: 46, bar: 1.7 },
+      light: scale(SUNLIGHT, 18),
+      window: { at: [-1.8, -26, -0.8], distance: 90, width: 36, height: 60, bar: 1.5 },
     },
-    spots: homeSpots(model),
+    spots: homeSpots(model, 2, tall ? 0 : 0.75),
   };
 }
 
 /* The pictures of the projects, and the covers of their case studies. */
 
 /** Three lamps behind and beside a model, one above it, as far away as the camera. */
-function studio(model, height, camera, { azimuth, elevation, back = 1.6, backElevation = elevation, side, top = 0.5 }) {
-  const look = night();
+function studio(model, height, camera, { azimuth, elevation, back = 1.6, backElevation = elevation, side, top = 0.5, glow }) {
+  const look = night({ passed: 1.7, lit: 1.35, path: 4, human: 5.5, glowFall: 1, floor: { rough: 0.6, mirror: 0.015 }, ...glow });
   const { to, distance } = camera;
   const strip = (from, above, light) => ({ at: orbit(to, azimuth + from, above, distance * 0.9), to, width: distance * 0.12, height: distance * 0.9, light: scale(SIDELIGHT, light), soft: 0.7 });
   return {
@@ -107,14 +116,16 @@ function studio(model, height, camera, { azimuth, elevation, back = 1.6, backEle
   };
 }
 
-/** The sun comes from the left through a window as wide as the model. */
+/** The room of the first screen: a wall behind the model, and the sun from the left through a window as wide as the model. */
 function daylight(model, height, camera, { azimuth }) {
-  const look = morning();
+  const look = morning({ sky: 0.8 });
   const reach = Math.max(...model.outline.map(([x]) => Math.abs(x)));
+  const towards = direction(azimuth, 0);
+  const back = Math.min(...model.outline.map((point) => dot(point, towards)));
   return {
     ...look,
     parts: dress(model, look),
-    planes: [ground(height)],
+    planes: [ground(height), { normal: towards, distance: back - reach * 0.5, material: "wall" }],
     camera: { ...camera, squeeze: 1 },
     lamps: [],
     sun: {
@@ -156,22 +167,22 @@ export const shots = {
   }),
   radar: project({
     height: -2.4,
-    dark: { azimuth: 30, elevation: 22, angle: 24, zoom: 1.2 },
+    dark: { azimuth: 30, elevation: 22, angle: 24, zoom: 1.2, back: 3, side: 11, top: 5, glow: { glowSize: 0.26 } },
     light: { azimuth: 30, elevation: 26, angle: 22, zoom: 1.05 },
   }),
   platform: project({
     height: -5.5,
-    dark: { azimuth: 28, elevation: 20, angle: 22, zoom: 0.98, back: 4.5, backElevation: 8, side: 9, top: 3 },
+    dark: { azimuth: 28, elevation: 20, angle: 22, zoom: 0.98, back: 7, backElevation: 14, side: 13, top: 9 },
     light: { azimuth: 28, elevation: 18, angle: 20, zoom: 0.92 },
   }),
   signals: project({
     height: -2.6,
-    dark: { azimuth: 26, elevation: 18, angle: 22, back: 4.5, backElevation: 10, side: 9, top: 3 },
+    dark: { azimuth: 26, elevation: 18, angle: 22, back: 6, backElevation: 12, side: 13, top: 7 },
     light: { azimuth: 26, elevation: 17, angle: 20 },
   }),
   leads: project({
     height: -2.4,
-    dark: { azimuth: 32, elevation: 17, angle: 22, zoom: 1.12, back: 3, side: 8, top: 2 },
+    dark: { azimuth: 32, elevation: 17, angle: 22, zoom: 1.12, back: 1.2, side: 12, top: 5, glow: { passed: 1.5 } },
     light: { azimuth: 32, elevation: 20, angle: 20, zoom: 1.08 },
   }),
   // The ring of my review is sharp, and the workflow that leads to it lies behind it.

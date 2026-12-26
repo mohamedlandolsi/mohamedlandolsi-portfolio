@@ -20,6 +20,7 @@ interface Props {
   /** The shape of the picture and the size of its printed text, for both layouts. */
   style: CSSProperties;
   replay?: boolean;
+  travels?: boolean;
   /** The still pictures and the labels, from the server. */
   children: ReactNode;
 }
@@ -28,7 +29,7 @@ interface Props {
  * The part of a model that needs the browser: an empty canvas over the still picture, which the loader
  * fills once three.js has arrived, and the buttons. The description covers the picture and its labels.
  */
-export function ModelFrame({ name, spec, sizes, alt, note, names, className, style, replay = false, children }: Props) {
+export function ModelFrame({ name, spec, sizes, alt, note, names, className, style, replay = false, travels, children }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const mounted = useRef<MountedModel>(null);
   const [live, setLive] = useState(false);
@@ -49,7 +50,7 @@ export function ModelFrame({ name, spec, sizes, alt, note, names, className, sty
 
   return (
     <figure className="model-figure" style={style}>
-      <div ref={box} className={`model ${className}`} role="img" aria-label={alt} data-figure={name}>
+      <div ref={box} className={`model ${className}`} role="img" aria-label={alt} data-figure={name} data-travels={travels || undefined}>
         <canvas />
         {children}
       </div>

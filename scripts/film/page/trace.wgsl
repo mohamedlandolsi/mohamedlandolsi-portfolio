@@ -6,7 +6,7 @@ struct Node { low: vec3f, first: u32, high: vec3f, count: u32 };
 struct Triangle { corner: vec3f, side1: vec3f, side2: vec3f };
 struct Normals { a: vec3f, b: vec3f, c: vec3f };
 struct Part { to_shape: array<vec4f, 3>, tone: f32, root: u32, material: u32 };
-struct Material { color: vec3f, rough: f32, glow: vec3f, metal: f32, mirror: f32, glow_size: f32 };
+struct Material { color: vec3f, rough: f32, glow: vec3f, metal: f32, mirror: f32, glow_size: f32, glow_fall: f32 };
 // A triangle that gives off light. `share` is the light of all triangles up to this one, from 0 to 1.
 struct Glow { corner: vec3f, share: f32, side1: vec3f, side2: vec3f, light: vec3f, strength: f32 };
 // A flat lamp behind the scene. The camera never sees it. With `haze` it also lights the air.
@@ -362,6 +362,8 @@ fn surface_of(hit: Hit, origin: vec3f, direction: vec3f) -> Surface {
     let middle = place.x + place.y + place.z - most - least;
     s.glow *= mix(1.25, 0.42, smoothstep(0.35, 1.0, middle)) * mix(1.06, 0.82, least) * (0.74 + 0.34 * abs(s.normal.y));
   }
+  // Any other lit shape is brightest where it faces the eye, so a ball stays round and a drum keeps its side.
+  s.glow *= mix(1.0, mix(0.12, 1.1, abs(dot(s.normal, direction))) * (0.78 + 0.37 * s.normal.y), material.glow_fall);
   return s;
 }
 

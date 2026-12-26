@@ -25,23 +25,36 @@ export async function writeStill(file, size, pixels) {
 }
 
 /**
- * A clip runs to its last picture and back, so that its end meets its start. Every picture is mixed with its
- * neighbours, which takes out the last noise. The dark parts get more bits, because bands show there first.
+ * A clip runs to its last picture and back, so that its end meets its start. Every picture is mixed with its two
+ * neighbours, which takes out the last noise. At both ends the clip turns round, so there the one neighbour counts
+ * twice: it goes in before the first picture and after the last one. The dark parts get more bits, because bands
+ * show there first.
  */
 export function openClip(file, size, { frames, quality }) {
   const { input, done } = ffmpeg(size, [
     "-filter_complex",
     [
-      "[0]tmix=frames=3:weights='1 2 1',scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,split[there][copy]",
+      "[0]tmix=frames=3:weights='1 2 1',trim=start_frame=2,setpts=PTS-STARTPTS,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,split[there][copy]",
       `[copy]trim=start_frame=1:end_frame=${frames - 1},setpts=PTS-STARTPTS,reverse[back]`,
       "[there][back]concat=n=2:v=1",
     ].join(";"),
     ...["-c:v", "libx264", "-profile:v", "high", "-preset", "slow", "-crf", String(quality), "-x264-params", "aq-mode=3:aq-strength=1.1"],
     ...["-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-movflags", "+faststart", "-an", file],
   ]);
+  const write = (pixels) => (input.write(pixels) ? undefined : Promise.race([new Promise((resolve) => input.once("drain", resolve)), done]));
+  let first, before, last;
   return {
-    add: (pixels) => (input.write(pixels) ? undefined : Promise.race([new Promise((resolve) => input.once("drain", resolve)), done])),
-    close: () => {
+    async add(pixels) {
+      if (!first) {
+        first = last = pixels;
+        return;
+      }
+      if (!before) for (const picture of [pixels, first]) await write(picture);
+      [before, last] = [last, pixels];
+      await write(pixels);
+    },
+    async close() {
+      await write(before);
       input.end();
       return done;
     },

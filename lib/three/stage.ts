@@ -51,6 +51,8 @@ export class Stage {
       },
       { rootMargin: "80px 0px" },
     );
+    // The camera of some models goes along with their place on the screen.
+    window.addEventListener("scroll", () => this.wake(), { passive: true });
     this.onResize = new ResizeObserver((entries) => {
       for (const { target } of entries) this.views.get(target)?.resize();
       this.wake();
@@ -117,8 +119,12 @@ export class Stage {
     const seconds = Math.min(0.1, Math.max(0.001, (now - this.last) / 1000));
     this.last = now;
     let moving = false;
+    // A model is drawn once before it is on the screen, so that its still picture has stepped back when a reader gets there.
+    const active = [...this.views.values()].filter((view) => view.visible || !view.live);
+    // All of them look before the first one is drawn, because drawing moves labels.
+    for (const view of active) view.look();
     for (const view of this.views.values()) {
-      if (!view.visible || !view.ready || this.lost) {
+      if (!active.includes(view) || !view.ready || this.lost) {
         // Its box has a new size, but it is not drawn now. The still picture fits every size.
         if (view.live && view.outgrown) view.setLive(false);
         continue;

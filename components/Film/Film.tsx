@@ -1,6 +1,9 @@
 import type { CSSProperties } from "react";
+import { preload } from "react-dom";
+import { FilmClip } from "./FilmClip";
+import { NARROW, WIDE } from "./layout";
 import { films } from "./pictures";
-import type { FilmPictures } from "./types";
+import type { Clips, FilmLayout, FilmPictures } from "./types";
 import "./film.css";
 
 export type FilmName = keyof typeof films;
@@ -17,20 +20,43 @@ export interface FilmLabel {
   text: string;
   /** Passed a check, or the person. */
   tone?: "pass" | "human";
-  /** Ends at its point and stands below it. The others begin there. */
-  before?: boolean;
+  /** Hangs below its point instead of standing beside it. On a phone it hangs at the margin of the page. */
+  below?: boolean;
 }
 
-/** Where a label stands in all four pictures. film.css picks one. */
-function placement({ at }: FilmLabel, { wide, narrow }: FilmPictures): CSSProperties {
+const round = (value: number) => Number(value.toFixed(2));
+
+/** Where a label stands in all four pictures, and how far it travels with the camera of a clip. film.css picks one. */
+function placement(at: string, column: string, { wide, narrow = wide }: FilmPictures): CSSProperties {
   const style: Record<string, string> = {};
-  for (const [layout, pictures] of Object.entries({ wide, narrow: narrow ?? wide })) {
+  for (const [layout, pictures] of Object.entries({ wide, narrow })) {
     for (const palette of PALETTES) {
-      const [[left, top]] = pictures[palette].spots[at];
-      style[`--${layout}-${palette}`] = `${top}% auto auto ${left}%`;
+      const { spots } = pictures[palette];
+      const [[left], [leftEnd]] = spots[column];
+      const [[, top], [, topEnd]] = spots[at];
+      const name = `--${layout}-${palette}`;
+      style[name] = `${top}% auto auto ${left}%`;
+      if (leftEnd !== left) style[`${name}-x`] = `${round(leftEnd - left)}cqw`;
+      if (topEnd !== top) style[`${name}-y`] = `${round(topEnd - top)}cqh`;
     }
   }
   return style;
+}
+
+/** Names the picture of a first screen in the head of the page, because the lazy images below are found late. */
+function preloadStill({ wide, narrow }: FilmPictures) {
+  for (const palette of PALETTES) {
+    const fetch = ({ [palette]: { src } }: FilmLayout, width: string) =>
+      preload(src, { as: "image", fetchPriority: "high", media: `(prefers-color-scheme: ${palette}) and ${width}` });
+    fetch(wide, narrow ? WIDE : "all");
+    if (narrow) fetch(narrow, NARROW);
+  }
+}
+
+function clipsOf({ wide, narrow = wide }: FilmPictures): Clips | undefined {
+  const { dark, light } = wide;
+  if (!dark.clip || !light.clip || !narrow.dark.clip || !narrow.light.clip) return undefined;
+  return { wide: { dark: dark.clip, light: light.clip }, narrow: { dark: narrow.dark.clip, light: narrow.light.clip } };
 }
 
 interface FilmProps {
@@ -38,6 +64,10 @@ interface FilmProps {
   /** Says what the picture shows, for readers who do not see it. */
   alt: string;
   labels?: FilmLabel[];
+  /** The point at which all labels start, so that they stand in one column. Without it, each starts at its own. */
+  column?: string;
+  /** The picture of a first screen: it is fetched ahead of everything else, and its clip runs once the page has loaded. */
+  first?: boolean;
   className?: string;
 }
 
@@ -45,22 +75,29 @@ interface FilmProps {
  * A rendered picture of real data (ADR P-21), drawn from the same shapes and numbers as the 3D models. It has a
  * version for each palette. The other one stays in the page, but the browser never fetches it.
  */
-export function Film({ film, alt, labels = [], className = "" }: FilmProps) {
+export function Film({ film, alt, labels = [], column, first, className = "" }: FilmProps) {
   const pictures = getFilm(film);
   const { wide, narrow } = pictures;
+  const clips = first ? clipsOf(pictures) : undefined;
+  if (first) preloadStill(pictures);
   return (
-    <div className={`film ${className}`} data-narrow={narrow ? "" : undefined}>
+    <div className={`film ${className}`}>
       {PALETTES.map((palette) => (
         <picture key={palette} className="film-picture" data-palette={palette}>
-          {narrow && <source media="(max-width: 859.98px)" srcSet={narrow[palette].src} width={narrow.size[0]} height={narrow.size[1]} />}
+          {narrow && <source media={NARROW} srcSet={narrow[palette].src} width={narrow.size[0]} height={narrow.size[1]} />}
           <img src={wide[palette].src} width={wide.size[0]} height={wide.size[1]} alt={alt} loading="lazy" decoding="async" />
         </picture>
       ))}
-      {labels.map((label) => (
-        <p key={label.at} className="film-label" data-at={label.at} data-tone={label.tone} data-before={label.before || undefined} style={placement(label, pictures)}>
-          <b>{label.value}</b> {label.text}
-        </p>
-      ))}
+      {labels.length > 0 && (
+        <div className="film-labels">
+          {labels.map(({ at, value, text, tone, below }) => (
+            <p key={at} className="film-label" data-tone={tone} data-below={below || undefined} style={placement(at, column ?? at, pictures)}>
+              <b>{value}</b> {text}
+            </p>
+          ))}
+        </div>
+      )}
+      {clips && <FilmClip clips={clips} />}
     </div>
   );
 }

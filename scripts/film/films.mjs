@@ -45,8 +45,8 @@ export const films = {
     samples: 400,
     clip: {
       frames: 96,
-      wide: { size: [1280, 800], dark: { samples: 72, quality: 25 }, light: { samples: 128, quality: 21 } },
-      narrow: { size: [640, 768], dark: { samples: 80, quality: 26 }, light: { samples: 64, quality: 22 } },
+      wide: { size: [1280, 800], dark: { samples: 72, quality: 25 }, light: { samples: 128, quality: 24 } },
+      narrow: { size: [640, 768], dark: { samples: 80, quality: 26 }, light: { samples: 64, quality: 24 } },
     },
   },
   engine: { model: "engine-map", facts: workflow("personal-gtm-engine"), sizes: { wide: [1760, 902] }, samples: 256 },

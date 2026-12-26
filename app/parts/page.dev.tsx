@@ -5,7 +5,8 @@ import { Timeline } from "@/components/charts/Timeline";
 import { ToolGrid } from "@/components/charts/ToolGrid";
 import { UnitKey, UnitRows, Units } from "@/components/charts/Units";
 import { diagrams, type DiagramName } from "@/components/diagrams";
-import { Film, filmNames, getFilm, type FilmLabel } from "@/components/Film/Film";
+import { Film, filmNames, getFilm } from "@/components/Film/Film";
+import { getRun } from "@/components/Hero/run";
 import { Diagram } from "@/components/mdx/Diagram";
 import { figureKey, figureNames, getFigure } from "@/components/Model/figures";
 import { Model } from "@/components/Model/Model";
@@ -23,7 +24,7 @@ import { PartsTools } from "./PartsTools";
 export const metadata: Metadata = { title: "Parts", robots: { index: false, follow: false } };
 
 const orders = figureNames.map((name) => ({ name, key: figureKey(getFigure(name)), sizes: getFigure(name).sizes }));
-const { input, rejected, passed } = getSieve("personal-gtm-engine");
+const { rejected, passed } = getSieve("personal-gtm-engine");
 const credits = getClaimData("G16", "now", "before");
 const review = getClaimData("G69", "engine_approved", "engine_reviewed");
 const agent = getClaimData("G72", "inserted", "routed", "rejected");
@@ -32,11 +33,6 @@ const providers = (id: string) => {
   return [{ who: "Tapline", score: tapline }, { who: "Apify", score: apify }];
 };
 
-const runLabels: FilmLabel[] = [
-  { at: "rejected", value: `${rejected.reduce((sum, { count }) => sum + count, 0)} of ${input.value}`, text: "rejected by rules", before: true },
-  { at: "passed", value: String(passed.value), text: passed.label, tone: "pass" },
-  { at: "review", value: "My review", text: "before anything is sent", tone: "human" },
-];
 const { wide: run } = getFilm("home");
 
 export default function PartsPage() {
@@ -59,7 +55,7 @@ export default function PartsPage() {
         </Chapter>
       </div>
 
-      <Film film="home" alt="The last plates of the sieve, the companies that passed and the ring that stands for my review." labels={runLabels} className="my-10" />
+      <Film film="home" {...getRun()} column="passed" className="my-10" />
       <div className="shell shell-wide">
         <Part title="The clip of the first screen">
           {(["dark", "light"] as const).map((palette) => (

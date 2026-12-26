@@ -13,28 +13,54 @@ figure > .film img { border-radius: var(--radius-panel); }
   :root:not([data-theme="dark"]) .film-picture[data-palette="light"] { display: contents; }
 }
 
-/* Labels: HTML text beside its point of the picture. The quiet text color is too weak on the shadows and the glow of a picture. */
+/* The clip lies over the still, which is its own first picture, and shows only once it runs. */
+.film-clip { position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; }
+.film-clip[data-running] { visibility: visible; }
+
+/* Labels: HTML text at its point of the picture. The quiet text color is too weak on the shadows and the glow of a picture.
+   --u goes from 0 to 1 with the camera of the clip (FilmClip.tsx), and every label goes its own way with it. */
+.film-labels { position: absolute; z-index: 1; inset: 0; container-type: size; }
 .film-label {
-  --spot: var(--wide-dark);
-  --drop: 30px;
+  --spot: var(--wide-dark); --x: var(--wide-dark-x, 0cqw); --y: var(--wide-dark-y, 0cqh);
   position: absolute; inset: var(--spot); translate: 16px -50%;
+  transform: translate(calc(var(--u, 0) * var(--x)), calc(var(--u, 0) * var(--y)));
   font-size: 0.9375rem; line-height: 1.3; color: var(--color-text); white-space: nowrap;
 }
-.film-label b { display: block; font-weight: 490; font-size: 1.4375rem; letter-spacing: -0.03em; color: var(--color-text); font-variant-numeric: tabular-nums; }
+.film-label b { display: block; font-weight: 490; font-size: 1.4375rem; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
 .film-label[data-tone="pass"] b { color: var(--color-pass); }
 .film-label[data-tone="human"] b { color: var(--color-human); }
-.film-label[data-before] { translate: -100% var(--drop); text-align: right; }
-:root[data-theme="light"] .film-label { --spot: var(--wide-light); --drop: 86px; }
+.film-label[data-below] { translate: 16px 12px; }
+:root[data-theme="light"] .film-label { --spot: var(--wide-light); --x: var(--wide-light-x, 0cqw); --y: var(--wide-light-y, 0cqh); }
 @media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) .film-label { --spot: var(--wide-light); --drop: 86px; }
+  :root:not([data-theme="dark"]) .film-label { --spot: var(--wide-light); --x: var(--wide-light-x, 0cqw); --y: var(--wide-light-y, 0cqh); }
 }
-@media (max-width: 859.98px) {
-  .film-label { --spot: var(--narrow-dark); translate: 14px -50%; width: 7.4em; font-size: 0.84375rem; white-space: normal; }
+@media (max-width: 1199.98px) { .film-label { width: 8.6em; white-space: normal; text-wrap: balance; } }
+@media (max-width: 1099.98px) {
+  .film-label { font-size: 0.875rem; }
+  .film-label b { font-size: 1.25rem; }
+  .film-label[data-below] { translate: 16px 0; }
+}
+@media (max-width: 999.98px) {
+  .film-label { --spot: var(--narrow-dark); --x: var(--narrow-dark-x, 0cqw); --y: var(--narrow-dark-y, 0cqh); translate: 14px -50%; width: 7.4em; font-size: 0.84375rem; }
   .film-label b { font-size: 1.125rem; }
   /* There is no room beside the point, so the label stands at the margin of the page, right under its plate. */
-  .film-label[data-before] { inset: 46% auto auto var(--page-margin); translate: none; width: 6.5em; text-align: left; }
-  :root[data-theme="light"] .film-label { --spot: var(--narrow-light); }
+  .film-label[data-below] { inset: 46% auto auto var(--page-margin); translate: 0; width: max-content; --x: 0px; --y: 0px; }
+  :root[data-theme="light"] .film-label { --spot: var(--narrow-light); --x: var(--narrow-light-x, 0cqw); --y: var(--narrow-light-y, 0cqh); }
 }
-@media (max-width: 859.98px) and (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) .film-label { --spot: var(--narrow-light); }
+@media (max-width: 999.98px) and (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .film-label { --spot: var(--narrow-light); --x: var(--narrow-light-x, 0cqw); --y: var(--narrow-light-y, 0cqh); }
 }
+
+/* Pauses the clip. It appears with the clip, so where nothing moves there is nothing to pause. */
+.film-button { position: absolute; z-index: 2; right: 16px; bottom: 8px; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 0.9375rem; color: var(--color-text); cursor: pointer; }
+.film-button::before { content: ""; width: 10px; height: 12px; border-inline: 3px solid currentColor; }
+.film-button[data-held]::before { border: 0; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.film-button:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.28em; }
+
+/* On paper: the light picture at rest, with the labels in their places on it. */
+@media print {
+  .film-clip, .film-button, .film-picture[data-palette="dark"] { display: none !important; }
+  .film-picture[data-palette="light"] { display: contents !important; }
+  .film-label { --spot: var(--wide-light) !important; --x: 0px !important; --y: 0px !important; }
+}
+@media print and (max-width: 999.98px) { .film-label { --spot: var(--narrow-light) !important; } }

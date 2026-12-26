@@ -16,6 +16,9 @@ export interface FilmLayout {
   light: FilmPicture;
 }
 
+/** The addresses of a clip, for both layouts and both palettes. */
+export type Clips = Record<"wide" | "narrow", Record<"dark" | "light", string>>;
+
 /** The pictures of one film, written by scripts/film/film.mjs. `narrow` is for phones, where they need one of their own. */
 export interface FilmPictures {
   wide: FilmLayout;

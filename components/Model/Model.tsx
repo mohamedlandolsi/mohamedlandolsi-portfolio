@@ -60,6 +60,8 @@ interface ModelProps {
   className?: string;
   /** Adds the button "Run it again". */
   replay?: boolean;
+  /** The camera swings in when the model comes on the screen, every time, and goes along with its place on it (ADR P-24). */
+  travels?: boolean;
   /** The model of the first screen: its picture is fetched with the page. A number is the width from which the page shows it. */
   first?: boolean | number;
   /** The picture is the largest thing on the first screen of a phone, so it goes ahead of the scripts. */
@@ -71,7 +73,7 @@ interface ModelProps {
  * its labels in place; the page is complete with that. The 3D version takes over when the model comes
  * near the screen. A model has the shape of its picture; the class name can give it another height.
  */
-export function Model({ figure: name, className = "", replay, first, largest }: ModelProps) {
+export function Model({ figure: name, className = "", replay, travels, first, largest }: ModelProps) {
   const figure = getFigure(name);
   const still = stills[name];
   if (still?.key !== figureKey(figure) && process.env.NODE_ENV === "production") {
@@ -98,6 +100,7 @@ export function Model({ figure: name, className = "", replay, first, largest }: 
       className={className}
       style={frame}
       replay={replay}
+      travels={travels}
     >
       {still &&
         PALETTES.map((palette) => (

@@ -18,14 +18,13 @@ const MODELS: Record<string, FigureName> = {
 
 /** One project: what it does in a sentence, its model, the numbers that are not in the model, and the way to the case study. */
 function Entry({ project: { slug, title, home }, className }: { project: Project; className: string }) {
-  const href = isPublished(slug) ? `/work/${slug}` : null;
   return (
-    <article className={className}>
+    <article className={className} data-tilt-area="">
       <div className="work-head">
-        <h3 className="type-entry">{href ? <Link href={href}>{title}</Link> : title}</h3>
+        <h3 className="type-entry">{title}</h3>
         <p>{home.text}</p>
       </div>
-      <Model figure={MODELS[slug]} />
+      <Model figure={MODELS[slug]} travels />
       <ul className="work-facts">
         {home.numbers.map((number) => (
           <li key={number.label}>
@@ -33,9 +32,9 @@ function Entry({ project: { slug, title, home }, className }: { project: Project
           </li>
         ))}
       </ul>
-      {href && (
-        <p>
-          <Link href={href} className="link work-link">
+      {isPublished(slug) && (
+        <p className="work-more">
+          <Link href={`/work/${slug}`} className="link">
             Read the case study<span className="sr-only">: {title}</span>
           </Link>
         </p>
@@ -44,7 +43,7 @@ function Entry({ project: { slug, title, home }, className }: { project: Project
   );
 }
 
-/** Every project: the first one across the page, the others in pairs. */
+/** Every project: the first one across the page, the others side by side. */
 export function Work() {
   const projects = getProjects();
   const [lead, ...others] = projects;

@@ -103,8 +103,8 @@ export class Tracer {
     this.scene = scene;
     this.materialNames = Object.keys(scene.materials);
     const materials = this.materialNames.flatMap((name) => {
-      const { color, rough = 0.5, glow = [0, 0, 0], metal = 0, mirror = 0.04, glowSize = 0 } = scene.materials[name];
-      return [...color, rough, ...glow, metal, mirror, glowSize, 0, 0];
+      const { color, rough = 0.5, glow = [0, 0, 0], metal = 0, mirror = 0.04, glowSize = 0, glowFall = 0 } = scene.materials[name];
+      return [...color, rough, ...glow, metal, mirror, glowSize, glowFall, 0];
     });
 
     const count = scene.parts.length;

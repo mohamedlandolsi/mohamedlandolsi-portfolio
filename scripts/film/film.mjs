@@ -35,8 +35,9 @@ function modelOf(name) {
   if (!models.has(name)) models.set(name, buildScene(name));
   return models.get(name);
 }
-/** The last digits of a sine are not the same on every computer. */
-const sceneKey = (value) => keyOf(JSON.stringify(value, (_, inner) => (typeof inner === "number" ? Number(inner.toPrecision(6)) : inner)));
+/** Where the page puts the labels does not change a picture. The last digits of a sine are not the same on every computer. */
+const sceneKey = (value) =>
+  keyOf(JSON.stringify(value, (key, inner) => (key === "spots" ? undefined : typeof inner === "number" ? Number(inner.toPrecision(6)) : inner)));
 
 let renderer;
 const draw = async (...picture) => (renderer ??= await openRenderer()).draw(...picture);

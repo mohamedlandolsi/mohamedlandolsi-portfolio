@@ -19,6 +19,16 @@ interface Label {
   lead: SVGPathElement | null;
 }
 
+/**
+ * How the camera travels, for a model with [data-travels]: where it comes from when a run starts, and how far it goes along with
+ * the place of the model on the screen, as if the reader looked down on it at the lower edge and across it at the upper one.
+ * Angles in radians, `far` as a share of the distance. `rate` is the speed of a spring that comes to rest without swinging back.
+ */
+const ARRIVE = { turn: -0.42, lift: 0.13, far: 0.16, rate: 2.2 };
+const PASS = { turn: -0.07, lift: 0.08 };
+/** Closer than this to its place, a movement has ended. */
+const NEAR = 0.001;
+
 const dot = (a: Point, b: Point) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 
 /** Whether a point lies inside a polygon. */
@@ -66,6 +76,12 @@ export class View {
   /** Width of the label column, 0 without one. */
   private column = 0;
   private readonly tilt = { x: 0, y: 0, toX: 0, toY: 0 };
+  /** Whether the camera travels, how much of its way in is left (from 1 to 0), and for how many seconds it has been on it. */
+  private readonly travels: boolean;
+  private away = 0;
+  private since: number | null = null;
+  /** Where the middle of the model is: 1 at the lower edge of the screen, -1 at the upper one. */
+  private readonly pass = { at: 0, to: 0 };
   private readonly labels: Label[];
   private readonly leads: SVGSVGElement | null;
   /** The part that stays forward, and who is told when the reader points at another one. */
@@ -91,6 +107,7 @@ export class View {
     this.context = context;
     this.fit = fit;
     this.camera = new PerspectiveCamera(model.camera.fov);
+    this.travels = box.hasAttribute("data-travels");
     this.leads = box.querySelector<SVGSVGElement>("svg[data-live-leads]");
     this.leads?.replaceChildren();
     this.labels = [...box.querySelectorAll<HTMLElement>("[data-at]")].map((element) => {
@@ -113,10 +130,21 @@ export class View {
     this.chosen = part;
   }
 
+  /** Goes back to the first moment of its run and waits there. */
+  wait(): void {
+    this.playing = false;
+    this.since = null;
+    this.away = this.travels ? 1 : 0;
+    this.model.run.hold(0);
+    this.dirty = true;
+    this.wake();
+  }
+
   /** Runs the model from its start. */
   play(rate: number): void {
     this.rate = rate;
     this.playing = true;
+    if (this.away > 0) this.since = 0;
     this.bring(null);
     this.model.run.play();
   }
@@ -177,16 +205,37 @@ export class View {
     this.dirty = true;
   }
 
+  /** Looks where on the screen the model is now. */
+  look(): void {
+    if (!this.travels) return;
+    const { top, height } = this.box.getBoundingClientRect();
+    this.pass.to = reducedMotion.matches ? 0 : MathUtils.clamp(((top + height / 2) / window.innerHeight) * 2 - 1, -1, 1);
+    // Nobody has seen it yet, so it does not have to move there.
+    if (this.away === 1) this.pass.at = this.pass.to;
+  }
+
   /** Moves the model on. Returns true while something moves. */
   step(seconds: number): boolean {
-    const { tilt } = this;
+    const { tilt, pass } = this;
     const dx = tilt.toX - tilt.x;
     const dy = tilt.toY - tilt.y;
-    const turning = Math.abs(dx) > 0.001 || Math.abs(dy) > 0.001;
+    const dp = pass.to - pass.at;
+    let turning = Math.abs(dx) > NEAR || Math.abs(dy) > NEAR || Math.abs(dp) > NEAR;
     if (turning) {
       const share = 1 - Math.exp(-seconds * 6);
       tilt.x += dx * share;
       tilt.y += dy * share;
+      pass.at += dp * share;
+    }
+    if (this.since !== null) {
+      turning = true;
+      this.since += seconds;
+      const way = this.since * ARRIVE.rate;
+      this.away = (1 + way) * Math.exp(-way);
+      if (this.away < NEAR) {
+        this.away = 0;
+        this.since = null;
+      }
     }
     if (turning || this.dirty) this.aim();
     const running = this.model.run.update(seconds * this.rate);
@@ -211,6 +260,8 @@ export class View {
   /** Nothing can be drawn now, so the still picture is back. It shows the end of a run, so a run that was cut off ends too. */
   fallBack(): void {
     if (!this.model.run.done) this.model.run.finish();
+    this.away = 0;
+    this.since = null;
     if (this.playing) this.rest();
     if (this.live) this.setLive(false);
     this.dirty = true;
@@ -245,7 +296,7 @@ export class View {
    * model does not breathe while it tilts.
    */
   private aim(): void {
-    const { camera, model, tilt, zoom } = this;
+    const { camera, model, tilt, pass, away, zoom } = this;
     const [width, height] = this.still;
     const pad = model.pad(width);
     const padRight = this.column ? this.column + (width < NARROW ? 8 : 16) : pad.r;
@@ -289,8 +340,8 @@ export class View {
     this.scale = scale;
 
     const target = new Vector3(...at(cx, cy));
-    const turn = az + tilt.x * 0.16;
-    const lift = el - tilt.y * 0.07;
+    const turn = az + tilt.x * 0.16 + pass.at * PASS.turn + away * ARRIVE.turn;
+    const lift = el - tilt.y * 0.07 + pass.at * PASS.lift + away * ARRIVE.lift;
     // The canvas covers the whole box. A box taller than the picture sees more of the scene, from the same place.
     camera.fov = MathUtils.radToDeg(2 * Math.atan((half * this.height) / (height * zoom)));
     camera.aspect = this.width / this.height;
@@ -298,7 +349,7 @@ export class View {
     camera.far = distance + 260;
     camera.position
       .set(Math.sin(turn) * Math.cos(lift), Math.sin(lift), Math.cos(turn) * Math.cos(lift))
-      .multiplyScalar(distance)
+      .multiplyScalar(distance * (1 + away * ARRIVE.far))
       .add(target);
     camera.lookAt(target);
     camera.setViewOffset(this.width, this.height, ((padRight - pad.l) / 2) * zoom, ((pad.b - pad.t) / 2) * zoom, this.width, this.height);

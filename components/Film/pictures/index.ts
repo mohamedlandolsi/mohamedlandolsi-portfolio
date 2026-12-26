@@ -23,13 +23,13 @@ export const films = {
   home: {
     wide: {
       size: [1920,1200],
-      dark: { src: homeWideDark.src, spots: { rejected: [[92.97,40.18],[93.41,38.43]], passed: [[77.74,69.74],[78.07,69.91]], review: [[76.28,85.02],[76.55,85.84]] }, clip: "/film/home-wide-dark.mp4" },
-      light: { src: homeWideLight.src, spots: { rejected: [[91.1,37.33],[91.1,37.33]], passed: [[77.9,64.13],[77.9,64.13]], review: [[76.7,78.67],[76.7,78.67]] }, clip: "/film/home-wide-light.mp4" },
+      dark: { src: homeWideDark.src, spots: { rejected: [[81.09,52.08],[81.25,54.03]], passed: [[79.79,68.82],[80.1,68.98]], review: [[78.4,83.39],[78.66,84.17]] }, clip: "/film/home-wide-dark.mp4" },
+      light: { src: homeWideLight.src, spots: { rejected: [[81.24,48.29],[81.24,48.29]], passed: [[81.67,65.34],[81.67,65.34]], review: [[78.67,79.79],[78.67,79.79]] }, clip: "/film/home-wide-light.mp4" },
     },
     narrow: {
       size: [800,960],
-      dark: { src: homeNarrowDark.src, spots: { rejected: [[92.49,38.58],[93.15,36.99]], passed: [[66.72,65.16],[67.22,65.16]], review: [[64.28,79.08],[64.7,79.64]] }, clip: "/film/home-narrow-dark.mp4" },
-      light: { src: homeNarrowLight.src, spots: { rejected: [[91.25,35.06],[91.25,35.06]], passed: [[66.64,61.3],[66.64,61.3]], review: [[64.4,75.57],[64.4,75.57]] }, clip: "/film/home-narrow-light.mp4" },
+      dark: { src: homeNarrowDark.src, spots: { rejected: [[68.44,48.5],[68.46,49.87]], passed: [[66.72,65.16],[67.22,65.16]], review: [[64.28,79.08],[64.7,79.64]] }, clip: "/film/home-narrow-dark.mp4" },
+      light: { src: homeNarrowLight.src, spots: { rejected: [[69.11,43.86],[69.11,43.86]], passed: [[66.64,61.3],[66.64,61.3]], review: [[64.4,75.57],[64.4,75.57]] }, clip: "/film/home-narrow-light.mp4" },
     },
   },
   engine: {

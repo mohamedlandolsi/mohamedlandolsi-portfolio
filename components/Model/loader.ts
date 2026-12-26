@@ -108,7 +108,7 @@ async function build(entry: Entry): Promise<void> {
   const choice = choices.get(entry.box);
   if (choice) entry.view.tie(choice.pick, choice.part);
   // Waits at its first moment until it is seen. Under reduced motion it shows its end state right away.
-  if (!isCalm()) model.run.hold(0);
+  if (!isCalm()) entry.view.wait();
   await stage.prepare(entry.view);
   start(entry);
 }
@@ -151,6 +151,13 @@ function start(entry: Entry): void {
   }
 }
 
+/** A model that travels has left the screen. When it comes back, it arrives and runs again. */
+function rewind(entry: Entry): void {
+  if (!entry.played || !entry.box.hasAttribute("data-travels") || isCalm()) return;
+  entry.seen = entry.played = false;
+  entry.view?.wait();
+}
+
 /** Frees the models whose element has left the document. A page that is only hidden keeps its models. */
 function sweep(): void {
   for (const [box, entry] of entries) {
@@ -173,14 +180,16 @@ function observers(): { near: IntersectionObserver; onScreen: IntersectionObserv
   );
   onScreen ??= new IntersectionObserver(
     (records) => {
-      for (const { target, intersectionRatio } of records) {
+      for (const { target, isIntersecting, intersectionRatio } of records) {
         const entry = entries.get(target);
-        if (!entry || intersectionRatio < IN_VIEW) continue;
+        if (!entry) continue;
+        if (!isIntersecting) rewind(entry);
+        if (intersectionRatio < IN_VIEW) continue;
         entry.seen = true;
         start(entry);
       }
     },
-    { threshold: IN_VIEW },
+    { threshold: [0, IN_VIEW] },
   );
   return { near, onScreen };
 }

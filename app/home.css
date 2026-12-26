@@ -1,23 +1,93 @@
-/* The first screen of the home page: the words on the left, one real run of the engine on the right. */
-.home-hero { display: grid; gap: 28px 56px; padding-block: 36px 28px; }
-.home-role { font-size: 1.0625rem; line-height: 1.6; color: var(--color-text); }
-.home-role span { display: block; color: var(--color-dim); }
-.home-hero h1 { max-width: 15em; margin: 18px 0 22px; }
-.home-promise { max-width: 46ch; font-size: 1.0625rem; line-height: 1.5; color: var(--color-dim); text-wrap: pretty; }
-.home-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 24px; }
-/* Both buttons in one line on the narrowest phones. */
+/* The first screen of the home page. One real run of the engine fills it, behind the header and the words. The picture is
+   dark, or in the shade, where the words stand, and it fades into the page at its lower edge. */
+
+.home-hero { position: relative; isolation: isolate; margin-top: calc(-1 * var(--nav-height)); }
+/* The headline breaks between its clauses only. */
+.home-hero h1 { max-width: 11em; }
+.home-hero h1 span { display: inline-block; }
+.home-role span, .home-foot span { color: var(--color-dim); }
+.home-promise { line-height: 1.5; color: var(--color-dim); text-wrap: pretty; }
+.home-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.home-foot { font-size: 0.9375rem; line-height: 1.5; }
+.home-foot span { display: block; }
+.home-note { color: var(--color-dim); }
+.home-film .film::after { content: ""; position: absolute; inset: auto 0 -1px; height: 56px; background: linear-gradient(transparent, var(--color-bg)); pointer-events: none; }
+
+/* The links in the header stand on the picture. In the light palette it is too bright for quiet text anywhere. */
+:root:has(.home-hero) .topnav, :root[data-theme="light"] .home-hero { --color-dim: var(--color-text); }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .home-hero { --color-dim: var(--color-text); }
+}
+
+/* On a phone: the words, the run from edge to edge with its caption, both buttons, and then the rest. The run gets what is left
+   of the first screen, so that the buttons stand on it. 160px is everything but the header and the four lines of the headline. */
+@media (max-width: 999.98px) {
+  .home-hero { --size: min(8.4vw, 7svh, 3.5rem); display: flex; flex-direction: column; padding: calc(var(--nav-height) + 8px) var(--page-margin) 0; }
+  .home-words { display: contents; }
+  .home-role { order: 1; line-height: 24px; }
+  .home-role span { display: block; }
+  .home-hero h1 { order: 2; position: relative; z-index: 1; margin-top: 10px; font-size: var(--size); }
+  .home-film { container: run / size; order: 3; position: relative; height: clamp(290px, 100svh - 4 * var(--size) - var(--nav-height) - 160px, 120vw); margin: -14px calc(-1 * var(--page-margin)) 8px; overflow: clip; }
+  .home-film::after { content: ""; position: absolute; inset: 0 0 auto; height: 12%; background: linear-gradient(var(--color-bg), transparent); pointer-events: none; }
+  .home-film .film { position: absolute; inset: auto 0 0; }
+  .home-film .film-button { right: auto; left: calc(var(--page-margin) - var(--side)); bottom: 14px; font-size: 0.84375rem; }
+  .home-film .film-label[data-below] { left: calc(var(--page-margin) - var(--side)); }
+  .home-foot { display: contents; }
+  .home-note { order: 4; font-size: min(0.84375rem, 3.6vw); line-height: 20px; }
+  .home-note span { display: inline-block; }
+  .home-actions { order: 5; margin-top: 16px; }
+  .home-promise { order: 6; margin-top: 28px; }
+  .home-foot > :first-child { order: 7; margin-top: 22px; }
+  /* On a tablet the whole width would cut the top of the picture, and with it the companies that the rules rejected. So the
+     picture gets narrower, and its sides fade into the page. --side is what is left of the page beside it: what stands on the
+     margin of the page stays there, and the other labels have room for one line. */
+  @container run (min-aspect-ratio: 11 / 10) {
+    .home-film .film { --side: calc((100cqw - 110cqh) / 2); inset-inline: var(--side); }
+    .home-film .film-label { width: max-content; }
+    .home-film :is(.film-picture img, .film-clip) {
+      --fade: transparent, rgb(0 0 0 / 0.07) 3%, rgb(0 0 0 / 0.26) 6%, rgb(0 0 0 / 0.55) 9%, rgb(0 0 0 / 0.83) 12%, #000 16%;
+      mask: linear-gradient(90deg, var(--fade)), linear-gradient(270deg, var(--fade)); mask-composite: intersect;
+    }
+  }
+}
+/* Two buttons fill the line of a phone, also of the narrowest. */
+@media (max-width: 479.98px) { .home-actions .button { flex: auto; } }
 @media (max-width: 380px) { .home-actions .button { padding-inline: 14px; } }
-/* Plain text, so it does not look like a third button. */
-.home-status { font-size: 0.9375rem; line-height: 1.45; text-wrap: pretty; }
-.home-place { margin-top: 4px; font-size: 0.9375rem; color: var(--color-faint); }
+/* Registered, so that it is measured where it is set. The labels have a container of their own. */
+@property --side { syntax: "<length>"; inherits: true; initial-value: 0px; }
 
-.home-hero .model-figure { max-width: 620px; }
-.home-sieve { max-height: 640px; }
+/* From here on the picture is as wide as the screen and stands on its lower edge. A wide window cuts its top.
+   --film is its height, --size the headline. */
+@media (min-width: 1000px) {
+  .home-hero { container: hero / size; height: min(100svh, 62.5vw + 130px); min-height: 600px; overflow: clip; }
+  .home-film { position: absolute; inset: 0; }
+  .home-film .film { position: absolute; left: 50%; bottom: 0; width: max(100cqw, 160cqh); translate: -50% 0; }
+  .home-film .film-button { right: calc((100% - 100cqw) / 2 + max(var(--page-margin), (100cqw - 1360px) / 2)); bottom: 26px; }
+  .home-words, .home-foot { position: absolute; z-index: 1; left: 0; right: 0; pointer-events: none; }
+  .home-words > *, .home-foot > * { pointer-events: auto; }
 
-@media (min-width: 760px) { .home-promise { font-size: 1.1875rem; } }
-/* Side by side, the hero fills the first screen, and the next section starts right under it. */
-@media (min-width: 1100px) {
-  .home-hero { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; min-height: min(calc(100svh - var(--nav-height)), 820px); padding-block: 0 28px; }
-  .home-hero .model-figure { max-width: none; }
-  .home-sieve { max-height: max(560px, min(100svh - 176px, 760px)); }
+  /* The first line of the headline runs between the last two plates of the tower: 0.695 of the picture lies under it. */
+  .home-words { --film: max(62.5cqw, 100cqh); --size: min(5cqw, 8.4cqh, 4.75rem); top: calc(100cqh - 0.695 * var(--film) - 0.8 * var(--size) - 44px); }
+  .home-role { width: fit-content; line-height: 26px; }
+  .home-role span { margin-left: 1em; }
+  .home-hero h1 { width: fit-content; margin: 18px 0 22px; font-size: var(--size); }
+  .home-promise { max-width: 30em; font-size: 1.1875rem; }
+  .home-actions { width: fit-content; margin-top: 28px; }
+  .home-foot { bottom: 26px; display: flex; align-items: end; gap: 56px; }
+  /* On a narrow screen the status takes one more line, so that the note stays clear of the ring. */
+  @container hero (max-width: 1279.98px) {
+    .home-foot { gap: 40px; }
+    .home-foot > :first-child { max-width: 17em; }
+  }
+
+  /* A square screen: the picture is as wide as the page, and its upper edge fades out below the header. */
+  @container hero (max-aspect-ratio: 1.45) {
+    .home-words { --film: 62.5cqw; }
+    .home-film .film { width: 100cqw; }
+    .home-film .film::before { content: ""; position: absolute; z-index: 1; inset: 0 0 auto; height: 26%; background: linear-gradient(var(--color-bg), transparent); pointer-events: none; }
+  }
+  /* A wide window: there is no room above the plate, so the words stand under it. */
+  @container hero (min-aspect-ratio: 1.75) {
+    .home-words { --size: clamp(2.25rem, min(4.1cqw, (100cqh - 400px) / 4), 4.75rem); top: auto; bottom: 99px; }
+  }
 }

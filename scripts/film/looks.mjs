@@ -3,7 +3,8 @@
 // so they belong to one film. Light is linear: a surface with a `glow` over 1 is a lamp.
 //
 // A material: `color`, `rough` (0 is a mirror), `mirror` (how much it reflects straight on), `metal`, `glow`.
-// `glowSize` is half the edge of a glowing cube, which is then brighter in the middle than at its edges.
+// `glowSize` is half the edge of a glowing cube, which is then brighter in the middle than at its edges. With `glowFall` 1
+// any other glowing shape is brightest where it faces the camera.
 
 import { scale } from "./vector.mjs";
 
@@ -12,7 +13,7 @@ const TEAL = [0.16, 1, 0.76];
 const AMBER = [1, 0.46, 0.05];
 
 /** The dark palette: black glass in a dark studio. The numbers are how bright the lit parts are. */
-export function night({ passed = 1.6, lit = 1.3, path = 5, human = 7, glowSize = 0, haze = 0.0008 } = {}) {
+export function night({ passed = 1.6, lit = 1.3, path = 5, human = 7, glowSize = 0, glowFall = 0, floor, haze = 0.0008 } = {}) {
   const glass = { color: [0.1, 0.4, 0.33], rough: 0.25 };
   const lamp = { color: [0.4, 0.2, 0.03], rough: 0.3 };
   return {
@@ -21,13 +22,13 @@ export function night({ passed = 1.6, lit = 1.3, path = 5, human = 7, glowSize =
       edge: { color: [0.5, 0.56, 0.64], rough: 0.22, metal: 1 },
       rim: { color: [0.18, 0.42, 0.38], rough: 0.28, metal: 1, glow: scale(TEAL, 0.035), faint: true },
       item: { color: [0.075, 0.085, 0.1], rough: 0.3, mirror: 0.06 },
-      lit: { ...glass, glow: scale(TEAL, lit) },
-      passed: { ...glass, mirror: 0.05, glow: scale(TEAL, passed), glowSize },
+      lit: { ...glass, glow: scale(TEAL, lit), glowFall },
+      passed: { ...glass, mirror: 0.05, glow: scale(TEAL, passed), glowSize, glowFall },
       path: { color: [0.1, 0.4, 0.3], glow: scale(TEAL, path) },
       human: { ...lamp, glow: scale(AMBER, human) },
       humanPath: { color: lamp.color, glow: scale(AMBER, 8) },
       wire: { color: [0.03, 0.035, 0.045], rough: 0.4 },
-      floor: { color: [0.003, 0.0035, 0.0045], rough: 0.2, mirror: 0.06 },
+      floor: { color: [0.003, 0.0035, 0.0045], rough: 0.2, mirror: 0.06, ...floor },
     },
     tone: (brightness) => 0.35 + 1.6 * brightness,
     sky: { top: [0.012, 0.016, 0.024], middle: [0.006, 0.008, 0.012], bottom: [0.001, 0.001, 0.002], curve: 1 },
