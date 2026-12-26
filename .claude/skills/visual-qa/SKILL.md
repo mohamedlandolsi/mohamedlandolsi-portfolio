@@ -18,14 +18,25 @@ The Playwright MCP server is configured in `.mcp.json`. The dev server must be r
    - Is the one bold element on this page obvious? Is anything competing with it?
    - Does anything match an item in the design-system skill's `anti-patterns.md`?
    - Any text over 70 characters per line, any orphaned single word on a heading, any overlap or clipping?
-   - Is amber used anywhere that is not a status or a human decision? Is cyan used for anything but data and links?
+   - Is green anything but something that passed, or the main button under the pointer? Is amber anything but my step, the focus outline or selected text?
 3. **Overflow**: evaluate `document.documentElement.scrollWidth <= window.innerWidth` at 360px. Must be true.
 4. **Keyboard**: press Tab through the page. Every interactive element must show a visible focus state in order, and nothing invisible may take focus. The skip link must appear first.
 5. **Accessibility snapshot**: one `h1`, headings in order, landmarks present (`header`, `nav`, `main`, `footer`), every image and SVG diagram has a name.
 6. **Console**: no errors or hydration warnings.
-7. **Without motion, JavaScript or 3D** (every page with a model, a chart or the unit chart): with reduced motion everything shows its end state at once and nothing moves. Without JavaScript, and without WebGL, every model shows its still picture with all labels, and three.js is not requested.
-8. **Both palettes**: emulate `prefers-color-scheme: dark` and `light`, screenshot the page at 1440 in each, and check contrast and the accents.
-9. **Print** (`/cv` only): if the tool can save a PDF, confirm it fits on one A4 page.
+7. **Without motion, JavaScript or 3D** (every page with a picture, a model or a chart): with reduced motion everything shows its end state at once and nothing moves. Without JavaScript, and without WebGL, every model shows its still picture with all labels, and three.js is not requested.
+8. **Both palettes**: emulate `prefers-color-scheme: dark` and `light`, screenshot the page at 1440 in each, and check contrast and the accents. Switch once with the toggle in the header, by mouse, by touch and with the keyboard. On a phone it stands in the header, and again in the first line of the open menu.
+9. **Print** (`/cv` only): if the tool can save a PDF, confirm that it is one A4 page in dark ink on white, printed from either palette.
+
+The first visits after a new build are slow, because the server resizes the screenshots of the case studies then. Open each page once before you time anything.
+
+## Pages with rendered pictures
+
+- **Text on a picture**: measure its contrast on the pixels around the letters, at the worst spot, in both palettes and at every width where the picture changes its size. At least 4.5:1. With a clip, measure at its start, in the middle and at its turning point.
+- **Labels** stand at their objects at every width, also while the clip runs.
+- **What is lit** in the picture is as many as the data says passed. Count it.
+- **A clip has four states**, and each one has to look right: running, paused by its button (mouse and keyboard), reduced motion, and Save-Data. In the last two the browser requests no clip. A clip also stops when it is scrolled out of sight.
+- `check:content` stops on a picture that shows old facts. Then run `npm run film`, on a computer with a graphics card.
+- `/parts` shows every picture and clip in both palettes.
 
 ## Pages with 3D models
 

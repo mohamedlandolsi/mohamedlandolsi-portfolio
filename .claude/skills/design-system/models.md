@@ -1,18 +1,85 @@
-# Models, charts and diagrams
+# Pictures, models, charts and diagrams
 
-3D where the data has volume, flat where people read (ADR P-16). `/parts` shows every model and chart with its real data: start `npm run dev` and open it. The page does not exist in a normal build.
+3D where the data has volume, flat where people read (ADR P-16, P-21). `/parts` shows every picture, model, chart and drawing with its real data: start `npm run dev` and open it. The page does not exist in a normal build.
 
 ## What to use when
 
 | The reader should | Use |
 |---|---|
-| Recognize a system and remember it | A 3D model, one per project |
+| Recognize a system and remember it | A rendered picture, one per project. Until its page is rebuilt, the live 3D model |
+| Follow a run or choose a part of a system | The live 3D model. Phase 23 compares it with one picture per stage, and the better one stays |
 | Compare exact values | A chart in HTML and CSS |
-| Follow states or a path | A diagram in HTML or SVG |
+| Follow states or a path | A drawing in HTML or SVG |
 
-A model is built from files in `content/`, and every object in it stands for one thing: a cube is a company, a pin is a lead, a solid is a node of a workflow. If you cannot name the thing, leave the object out. The Wavess layers are the one exception: they show parts and connections, no amounts.
+A picture is made from a model, a model from files in `content/`, and every object in it stands for one thing: a cube is a company, a pin is a lead, a solid is a node of a workflow. If you cannot name the thing, leave the object out. The Wavess layers are the one exception: they show parts and connections, no amounts.
 
-## The models
+## Rendered pictures and clips
+
+Our own renderer, `scripts/film/`, films the shapes of the live models with the light and the lens of a cinema camera. The result is a WebP file in both palettes, for phones in a shape of its own where they need one, and for the first screen of the home page a clip. Nothing of the renderer reaches a visitor.
+
+| Film | Shows | Goes to |
+|---|---|---|
+| `home` | The last plates of the sieve, the companies that passed, and the ring of my review. The only film with a clip so far | Home, first screen (phase 22) |
+| `engine` | The whole workflow of the GTM Engine, its main path lit | Home, the lead project (phase 22) |
+| `radar`, `platform`, `signals`, `leads` | The models of the other four projects | Home, work (phase 22) |
+| `engine-cover` | The ring in focus, the workflow out of focus behind it | GTM Engine, the cover (phase 23) |
+
+Still to come: the fall (phase 23), the covers of the other case studies (phase 24), the plate of the 404 page and the link previews (phase 25).
+
+```tsx
+<Film
+  film="home"
+  alt="What the picture shows, with every number on its labels."
+  labels={[{ at: "passed", value: String(passed.value), text: passed.label, tone: "pass" }]}
+/>
+```
+
+`at` is the name of a point of the picture (`spots` in `shots.mjs`). `value` and `text` come from `content/`, `tone` is `pass` for what passed and `human` for my step. `before` puts a label under its point, ending there, instead of beside it.
+
+| File | Job |
+|---|---|
+| `components/Film/Film.tsx`, `film.css` | The picture of the right palette and size, with its labels as HTML. The browser fetches only the one it shows |
+| `components/Film/pictures/` | The stills, `made.json` (which facts each film was drawn from) and `index.ts` (addresses, sizes and where the labels stand). All written by the script, never by hand |
+| `public/film/` | The clips |
+| `scripts/film/films.mjs` | The list of films: the model, the facts it is drawn from, the sizes |
+| `scripts/film/shots.mjs` | Camera, light and label points of every film |
+| `scripts/film/looks.mjs` | The two looks, black glass and morning light: materials, sky, haze, color grade. All films share them |
+| `scripts/film/scene.mjs` | Builds a model from `lib/three/models/` and gives every part a role: passed, rejected, my review, a line |
+| `scripts/film/renderer.mjs`, `page/`, `encode.mjs` | The path tracer on the graphics card, and ffmpeg |
+
+### Changing or adding a picture
+
+1. **Facts and shape** come from the live model: its data in `content/`, its shape in `lib/three/models/`, its entry in `components/Model/figures.ts` (see "Changing or adding a model" below).
+2. **Film.** An entry in `films.mjs`. `facts` has to name everything in `content/` that can change the picture, because that is what the check compares.
+3. **Shot.** Camera, light and `spots` in `shots.mjs`.
+4. **Render.** `npm run film` renders whatever has other facts, another shape, another shot or another renderer than last time. `npm run film -- home` renders one film again. It needs a graphics card, Chrome or Edge with WebGPU, and ffmpeg. A still takes about half a minute, a clip two to seven, so run it in the background.
+5. **Look.** `/parts` in both palettes, at 1440 and 390. Count what is lit against the data. The script prints the size of every file: compare it with the limits below.
+6. **Commit** the pictures, the clips, `made.json` and `index.ts` together. The server that builds the site has no graphics card. `npm run check:content` stops the build when a film shows other facts than `content/`, or when a clip is missing.
+
+### Rules for the look
+
+- Light means yes. In the dark palette only what passed gives off light, in the light one it is green glaze and everything else is plaster. The ring of my review is the only warm thing: a lamp in the dark, brass in the morning.
+- The lamps of the studio are blue and never in the picture, so nobody takes one for data.
+- One thing is in focus: what the text beside the picture is about.
+- All films share the materials and the color grade of `looks.mjs`. A film that needs a look of its own is a sign of a wrong shot.
+- No text, no number and no logo in a picture.
+
+### Limits (ADR P-22) and clips (ADR P-23)
+
+| What | At most | On a phone |
+|---|---|---|
+| The still of a first screen | 45 KB | 25 KB |
+| A clip, one per page | 1.2 MB | 0.5 MB |
+| The fall, the one scene that follows the scroll position | 4 MB | 2 MB |
+
+- The still of a first screen is in the first HTML and loads with high priority. Every other picture is lazy.
+- A clip runs eight seconds, there and back, with 24 pictures a second. It is requested after the page has loaded, lies over its own first picture, and stays invisible until it really runs. It has a button that pauses it, and it stops when it is out of sight.
+- Under reduced motion and with Save-Data there is no clip and no request for one. The still tells the same story.
+- Labels travel with the camera: `index.ts` holds every point at the start and at the end of a clip, and `ease` in `shots.mjs` is the curve between them.
+
+## The live models
+
+They stay until their page is rebuilt (home in phase 22, the case studies in 23 and 24). Their code stays longer: the renderer builds its pictures from the same shapes.
 
 | Figure | Shows | Data | Place |
 |---|---|---|---|
@@ -34,7 +101,7 @@ A list beside a model can choose its parts: `tieParts(box, part, pick)` in `load
 
 A mouse tilts a model while it is over it. With `data-tilt-area` on a parent, over that parent: on the home page the sieve answers to the whole first screen.
 
-## Files
+### Files
 
 | File | Job |
 |---|---|
@@ -44,13 +111,13 @@ A mouse tilts a model while it is over it. With `data-tilt-area` on a parent, ov
 | `components/Model/stills/` | Written by `npm run stills`. Never edited by hand |
 | `app/parts/` | The page with every part. It also draws the stills and finds the places for a column of labels (`stack.ts`) |
 | `lib/three/stage.ts`, `view.ts` | One WebGL context for all models; the camera and the labels of one model |
-| `lib/three/models/`, `kit.ts` | The shapes, one file per kind, and what they share: plates, materials, light, the glow |
+| `lib/three/models/`, `kit.ts` | The shapes, one file per kind, and what they share: plates, materials, light, the glow. The renderer reads them too |
 | `lib/three/palettes.ts`, `room.ts` | The scene colors for both palettes of the site; the room that gives the models their soft light |
 | `content/workflows/` | Written by `scripts/extract-workflow.mjs` from the public n8n exports |
 
-`lib/three/` is only ever loaded with `import()` from `loader.ts`. A normal import would put three.js into the first load of a page. `lib/three/layout.ts` and `types.ts` hold no three.js, so pages may import those two.
+In the site, `lib/three/` is only ever loaded with `import()` from `loader.ts`. A normal import would put three.js into the first load of a page. `lib/three/layout.ts` and `types.ts` hold no three.js, so pages may import those two.
 
-## How a model reaches the reader
+### How a model reaches the reader
 
 1. The server sends a still picture (WebP, lazy), the labels as HTML in their places, and the description. The page is complete with that.
 2. After the page has loaded, and once a model is within 500px of the screen, the browser fetches three.js, builds one model at a time and compiles its shaders in the background.
@@ -67,37 +134,37 @@ The still picture is the layout. The live model repeats its proportions at every
 | Print | The light still, whatever the page shows |
 | The reader leaves the page and comes back | The model is still there |
 
-## Labels
+### Labels
 
 - HTML text at a named point of the model (its `anchors`). Three places: `column` (beside the model, with a thin line to the point), `above`, and `plate` (printed on a plate, in its perspective).
-- `value` is a number from the data or a name; `text` says what it is, and whether it is a part of the number above it ("of these, to a person"). `apart` keeps a number that counts something else away from the others. `tone` marks only what passed (cyan) and the human step (amber).
+- `value` is a number from the data or a name; `text` says what it is, and whether it is a part of the number above it ("of these, to a person"). `apart` keeps a number that counts something else away from the others. `tone` marks only what passed (green) and the human step (amber).
 - Two layouts: `wide`, and `narrow` for a box under 480px. Printed text that would come out under 9px is left out. The names then stand under the note as text (`names` in `figures.ts` is the word before them: "Stages").
 - Under every model stands one line (`note`) that says what one object is: "One cube per company."
 - The description replaces the labels for a screen reader, because `role="img"` hides what is inside. So it names every number: up to four sentences.
 
-## Changing or adding a model
+### Changing or adding a model
 
 1. **Data.** Numbers go into the `data` of their claim in `content/claims.json`; `npm run check:content` compares them with the claim's text. A workflow comes from `node scripts/extract-workflow.mjs <project> <export>`.
 2. **Shape.** A file in `lib/three/models/`, built from `kit.ts`. Equal parts are one `InstancedMesh`. The file returns the points that must stay in view (`outline`), the `anchors`, the resting `camera` and a `run`. `createRun` draws any moment from its time alone, so every reader and every still shows the same picture.
 3. **Figure.** An entry in `figures.ts`.
-4. **Stills.** With the dev server running: `npm run stills`. A build stops when a still does not show the current data. It cannot see a change of shape or color, so run the script after those too.
+4. **Stills.** With the dev server running: `npm run stills`. A build stops when a still does not show the current data. It cannot see a change of shape or color, so run the script after those too. Then `npm run film`, because the rendered pictures have the same shapes.
 5. **Look.** `/parts` in both palettes, at 1440 and 390, and once with reduced motion.
 
-Rules for the look:
+Rules for the look of a live model:
 
-- Surfaces are matt. The only glow is my review ring in the sieve.
+- Surfaces are matt, because a phone has to draw them. Glass, haze and a lens belong to the rendered pictures. The only glow is my review ring in the sieve, and only in the dark palette.
 - Colors come from `palettes.ts`, match the mark colors of the charts and keep their jobs: quiet for what did not pass, green for what did, amber for the human step and nothing else.
 - A run starts with the input and ends at the result or at my review. The first one takes under five seconds: the loader plays a longer run faster. "Run it again" plays it at its own pace, up to ten seconds for the engine's workflow, so a reader can follow the path.
 - No zoom, no turning by hand, no camera tied to scrolling, no loop. A mouse tilts the model by a few degrees. In the sieve, the Signal Machine and the pharmacy model, a label under the mouse brings its part forward.
 
 ## Charts (`components/charts/`)
 
-Server components in HTML and CSS with one stylesheet, `charts.css`. The value always stands in text beside its shape, because the quiet mark color is too faint to carry a meaning alone. The first rule of the stylesheet lists every mark that keeps its color on paper and in a high contrast theme: add a new one there.
+Server components in HTML and CSS with one stylesheet, `charts.css`. The value always stands in text beside its shape, because the quiet mark color is too faint to carry a meaning alone. A mark is green only when it stands for something that passed a check. What only counts, such as a tool that was used, a month of work or the better of two scores, has the color of the text. The first rule of the stylesheet lists every mark that keeps its color on paper and in a high contrast theme: add a new one there.
 
 | Part | Use it for |
 |---|---|
 | `UnitRows`, `Units`, `UnitKey` | Counts up to a few hundred: one square per thing. Lines break after a round number, so they can be counted |
-| `DotPlot` | One or two scores per line, on a scale from 0 to 100 |
+| `DotPlot` | One or two scores per line, on a scale from 0 to 100. The higher one stands above the line |
 | `BarPair` | One measure in two cases, mostly before and after |
 | `ToolGrid` | Which tool was used in which project (`lib/tools.ts`) |
 | `Timeline` | Jobs and projects by month, in two groups (`lib/timeline.ts`): the name with its role on the left, the dates on the right, and right under them a square for every month of work and a dot for the others. The months have a column exactly as wide as their squares, at four sizes |
@@ -114,7 +181,7 @@ Redrawn in HTML or SVG, so their text stays text and readable on a phone. Never 
 |---|---|
 | `Draw`, `Box`, `Wire`, `Note` (`Draw.tsx`) | States and paths. Every drawing exists twice: 960 units wide, and 350 for a phone, where it runs from top to bottom. Text keeps its size in both |
 | `Flow.tsx` | A pipeline: a small square per step on one line, left to right where the drawing has the room and top to bottom where it does not, with the name of the step and a short note (`body`). The name is in plain words and fits on one line, because one that wraps pushes every note down. A technical term belongs in the note. `writes` is for the real name of a table or tab, in mono. The human step is a ring, amber like its name. Four steps stand on the columns of the page. State the steps share stands under a plain line |
-| `WavessArchitecture.tsx` | Layers: three services, the shared library in a box, the infrastructure below, each on the columns of the page |
+| `WavessArchitecture.tsx` | Layers: three services, the shared library in a box, the infrastructure below, each on the columns of the page. The name of a layer stands on the first line of what it names |
 | `WavessLlmRouter.tsx` | Several short flows under each other with the same columns |
 
 Three tones: green for what passed, amber for what I do by hand, plain for the rest. A box in a drawing is a state or a part of the system, never a frame around text.

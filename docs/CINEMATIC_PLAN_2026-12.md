@@ -172,7 +172,7 @@ Result, 25 December 2026: all four points pass.
 - Largest paint on the simulated phone, medians of three runs, in turns with the live site: home 1.23 s against 1.89 s, Wavess 1.48 s against 1.92 s, decisions 1.56 s against 1.77 s. The new build ran on this computer, so the numbers flatter it, and one run of the decisions page took 2.88 s. Phases 22 and 25 measure again.
 - An independent review (the `design-critic` agent) found 22 points. Fixed at once: 14 of the 32 nodes on the main path were dark in the engine pictures, green marked things that had passed no check (tools, months, rows under the pointer), my availability was amber, and small things in charts, labels and drawings. The large section titles stay, because the chosen prototypes have them. The rest stands below, in the phase it belongs to.
 
-Not done: the skills, the `design-critic` agent and `CLAUDE.md` still describe the old look. They wait for Mohamed's OK (section 12). Until then ADR P-20 to P-23 and this plan count.
+With Mohamed's OK of 25 December 2026 the rules describe the new look too: the skills `design-system`, `visual-qa` and `content-guard`, the `design-critic` agent and `CLAUDE.md`. The `case-study` skill names no color and no font. It changes with its template in phase 23.
 
 ### Phase 22: home
 
@@ -269,7 +269,7 @@ These do not change: facts from `content/` only, the privacy rules, the accessib
 ## 12. What needs Mohamed's OK
 
 - **Done:** the direction. A for the dark mode, C for the light mode (25 December 2026).
-- **Now:** the new rules in `.claude/skills/`, `.claude/agents/design-critic.md` and `CLAUDE.md`. Drafts of the design-system skill exist outside git, in `qa/phase-21-rules/`.
+- **Done:** the new rules in `.claude/skills/`, `.claude/agents/design-critic.md` and `CLAUDE.md` (OK on 25 December 2026).
 - **Later, one OK each:** a push of the branch `cinematic` for a preview after phase 22, and the final `/ship`.
 - **Open:** a photo for the About section (optional).
 

@@ -1,28 +1,30 @@
 # Anti-patterns: what makes this site look generated
 
-Check every page against this list before calling it done. The console style uses a dark palette, fine lines and 3D models on purpose; the items below are the ways that style turns into a template.
+Check every page against this list before calling it done. The look uses a black page, glass and light on purpose; the items below are the ways that turns into a template.
 
 ## Layout and components
 
-- Panels with different radii, shadows or border colors. One panel style: `--color-panel`, 1px `--color-line-strong`, 3px radius.
-- Drop shadows, glassmorphism or blur anywhere except the sticky nav.
-- Glowing borders or neon outlines. The only glow is the review ring in the sieve.
+- Panels with different corners, shadows or border colors. One panel style: `--color-panel`, 1px `--color-line-strong`, 12px corners.
+- Drop shadows, glass panels or blur in CSS. The glass is in the pictures.
+- Glowing borders, neon outlines, or any glow in CSS. The soft edge behind a label on a model has the color of its ground, so it is no glow.
 - A bento grid of feature tiles, or sections that all repeat "heading, paragraph, three cards".
-- A "tech stack" wall of logo icons, or icon packs (Lucide, Heroicons). The only icons are the inline moon and sun on the theme toggle.
-- Pill-shaped buttons or chips (radius stays 3px).
+- A "tech stack" wall of logo icons, or icon packs (Lucide, Heroicons). The only icons are the moon and the sun on the toggle.
 - Skill bars, language meters or percentages that are not in `content/claims.json`.
 - Parts of the two layouts mixed on one page (see the table in `SKILL.md`).
-- A border around text that cannot be clicked. It looks like one more button.
+- A border around text that cannot be clicked. It looks like one more button. A status such as "Superseded" is a word, not a tag.
+- Two things filled with the color of the text on one screen. That is the look of the main button. A chosen filter has a grey ground and a line.
 - Text that starts at a third or fourth place from the left. A case study has two: labels, and what they belong to.
-- A row of numbers larger than the title they belong to, or a number that already stands in the model above it.
+- A row of numbers larger than the title they belong to, or a number that already stands in the picture above it.
 
-## 3D and charts
+## Pictures, 3D and charts
 
-- 3D with nothing behind it: floating shapes, particles, globes, blobs, a turning logo, a device mockup. Every object in a model is a thing in the data.
-- 3D where people compare values: bars, pies or axes in perspective. Those are flat charts.
-- A model that loops, turns by itself, follows the scroll position or takes over scrolling.
-- Glass, chrome, neon edges or bloom. Surfaces are matt.
+- A picture with nothing behind it: floating shapes, particles, globes, blobs, a turning logo, a device mockup, stock video. Every object is a thing in the data.
+- Light on something that did not pass, or something that passed left dark. Light means yes, so count the lit parts against the data.
 - Text or numbers drawn into a picture. Labels are HTML.
+- Text on a picture without a check of its contrast on the worst spot, also while the clip runs.
+- More than one clip on a page, a clip that cannot be paused, or one that starts under reduced motion or with Save-Data.
+- 3D where people compare values: bars, pies or axes in perspective. Those are flat charts.
+- A live model that loops, turns by itself or takes over scrolling. One scene on the whole site follows the scroll position, the fall in the GTM Engine case study.
 - A chart whose values cannot be read without its colors, or a mark without a number or name beside it.
 - Bars over time on a line of their own, or far from their dates: they read as skill bars. The dates stand in text, and the months right under them (`Timeline`).
 - A part of a model that stands out for no reason the page gives.
@@ -30,8 +32,9 @@ Check every page against this list before calling it done. The console style use
 
 ## Type and copy chrome
 
-- Monospace for paragraphs. On a rebuilt page, monospace for anything but IDs and code.
-- Capitals typed into the source. Tags are uppercased by CSS; the text stays sentence case.
+- Monospace for anything but IDs and code.
+- Capitals, typed or made by CSS. Labels are sentence case.
+- Bold. Titles are large and light, labels are 500.
 - A gradient, italic or third color on part of a headline.
 - Middle dots as separators ("2026 · n8n · Clay"), spaced long dashes, "→" appended to links or buttons, emoji.
 - Typewriter effects, rotating job titles, "Hi, I'm Mohamed".
@@ -39,14 +42,14 @@ Check every page against this list before calling it done. The console style use
 
 ## Color
 
-- A third accent (purple, pink, blue buttons). Cyan is data and links, amber is status and the human step.
-- Amber used as decoration, or cyan used for status.
-- Gradients on buttons, text or panels. The ambient light behind the page is the only gradient.
-- Light-palette accents copied from the reference page without the contrast adjustment (see `tokens.md`).
+- A third accent (purple, pink, blue buttons).
+- Green for something that passed no check: a link, a heading, a tool, a month, a row under the pointer. The main button under the pointer is the one exception.
+- Amber for anything but the person: a status, my availability, decoration.
+- Gradients on buttons, text or panels. The only one in CSS is the fade under text that stands on a picture.
 
 ## Motion
 
-- Motion beyond the list in `tokens.md`: parallax, cursor followers, magnetic buttons, marquees, count-up animations, text that appears on scroll.
+- Anything outside the seven rules (ADR P-23): parallax, cursor followers, magnetic buttons, marquees, count-up animations, text that appears on scroll, things that lift under the pointer.
 - A page that is empty until a script runs, or that fades in on the first visit (the headline paints first).
 - Anything that keeps moving under `prefers-reduced-motion: reduce`.
 
@@ -55,10 +58,11 @@ Check every page against this list before calling it done. The console style use
 - Numbers without a claim ID, rounded or inflated numbers ("90%+", "thousands").
 - Testimonials that are not real and attributed.
 - Screenshots containing other companies' data or names of real prospects.
+- A sentence that names a color or a place ("the green one", "on the left") after the picture has changed.
 
 ## Self-check questions
 
 1. If I swap the name and the content, would this page work for any developer? If yes, the content is not doing the work. Make the numbers, decisions and failure stories carry the page.
-2. Where is the one bold thing on this screen? On the home page it is the run in the hero, in a project it is that project's model. If something else competes with it, quiet it.
-3. Is every amber element a status or a human decision?
+2. Where is the one bold thing on this screen? On the home page it is the run, in a project it is that project's picture. If something else competes with it, quiet it.
+3. Is everything green something that passed, and everything amber the person?
 4. Can I say what every object in the picture stands for, and where its number comes from? If not, it is decoration.

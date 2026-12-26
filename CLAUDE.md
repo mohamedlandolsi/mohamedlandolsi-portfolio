@@ -14,7 +14,7 @@ The site has one job: a hiring manager or a founder lands, understands in 10 sec
 | After building or changing a page | Invoke the `visual-qa` skill, then ask the `design-critic` subagent for a review. |
 | Deploying | Run `/ship` (manual only). |
 | Product scope and page specs | `docs/BRIEF.md` |
-| Phase-by-phase plan | `docs/BUILD_PLAN.md`; the phases in progress (17 to 22, redesign) in `docs/REDESIGN_PLAN_2026-12.md` |
+| Phase-by-phase plan | `docs/BUILD_PLAN.md`; the phases in progress (21 to 26, the cinematic look) in `docs/CINEMATIC_PLAN_2026-12.md` |
 | Why the stack is what it is | `docs/ADR.md` |
 
 ## Stack
@@ -22,8 +22,9 @@ The site has one job: a hiring manager or a founder lands, understands in 10 sec
 - Next.js 16 (App Router, TypeScript strict, React Server Components, every route statically generated)
 - Tailwind CSS v4 (CSS-first config: tokens live in `app/globals.css` under `@theme`)
 - `three` (pinned to 0.187.0) only in `lib/three/`, for 3D models of real data (ADR P-16). Pages use `<Model>` from `components/Model/`; its loader fetches three.js after the page
+- Rendered pictures and clips of the same models from our own renderer in `scripts/film/` (ADR P-21). Pages use `<Film>` from `components/Film/`. The rendered files are committed, because the build server has no graphics card
 - MDX for case studies via `@next/mdx`
-- Fonts via `next/font/google`: Space Grotesk (headings, numbers), IBM Plex Sans (text), IBM Plex Mono (labels, navigation, buttons). No other families (ADR P-10).
+- Fonts via `next/font/google`: Geist (everything that is read) and Geist Mono (IDs and code). No other families (ADR P-20).
 - OG images via `next/og`
 - npm. No other package manager.
 
@@ -37,6 +38,7 @@ npm run build      # must pass with zero errors and zero type errors
 npm run lint
 npm run check:content   # validates content/ and scans for banned characters and claims
 npm run stills     # draws the still pictures of the 3D models again (needs npm run dev in another terminal)
+npm run film       # renders the pictures and clips that are outdated (needs a graphics card, Chrome or Edge, and ffmpeg)
 ```
 
 ## Content: single source of truth
@@ -52,8 +54,8 @@ npm run stills     # draws the still pictures of the 3D models again (needs npm 
 2. Never publish: phone number, home address, client names from the Wavess internship, names or LinkedIn URLs of prospects or their founders, outreach draft text addressed to a real person, screenshots with third-party company data. The only allowed prospect company name is "Twenty", and only in the search-ambiguity story.
 3. Images from the PFE report in `docs/reference/` are references for redrawing. Never copy them into `public/`.
 4. Accessibility floor: semantic landmarks, one `h1` per page, visible keyboard focus, color contrast AA (4.5:1 body, 3:1 large text), every interactive element reachable by keyboard, `prefers-reduced-motion` fully respected, text alternatives for every diagram.
-5. Performance budget per route: LCP under 2.0 s on a mid-range phone, CLS under 0.05, and under 20 KB gzip of the site's own JS on top of the framework (ADR P-17). The 3D file is counted apart: at most 170 KB gzip, fetched after the page has loaded and only near a model, never part of a first load. A model must not block LCP: the server sends its still picture with the labels in place.
-6. Copy is sentence case in the source; mono tags and kickers may be uppercased by CSS only. No "→" appended to links, no emoji.
+5. Performance budget per route: LCP under 2.0 s on a mid-range phone, CLS under 0.05, and under 20 KB gzip of the site's own JS on top of the framework (ADR P-17). The 3D file is counted apart: at most 170 KB gzip, fetched after the page has loaded and only near a model, never part of a first load. Rendered pictures (ADR P-22): the still of a first screen at most 45 KB, on a phone 25 KB. At most one clip on a page, 1.2 MB, on a phone 0.5 MB, requested after the page has loaded, never under reduced motion or with Save-Data. Neither a model nor a clip may block LCP: the server sends the still picture with the labels in place.
+6. Copy is sentence case, in the source and on the screen: nothing is set in capitals, also not by CSS. No "→" appended to links, no emoji.
 7. Keep components small and server-first. A component is a client component only if it needs state or motion.
 
 ## Project layout (target)
@@ -67,8 +69,9 @@ app/
   cv/page.tsx           print-friendly CV
   not-found.tsx
   globals.css           @theme tokens from the design-system skill
-  parts/page.dev.tsx    every model and chart on one page, /parts (development only)
+  parts/page.dev.tsx    every picture, model, chart and drawing on one page, /parts (development only)
 components/             one folder per component
+  Film/                 rendered pictures with their labels; pictures/ is written by npm run film
   Model/                3D models: figures (data and labels), stills, loader
   charts/               unit rows, dot plot, bars, tool grid, timeline
   CaseStudy/            the case study page: cover, reading depth, parts, stages, stories, pictures
@@ -76,9 +79,10 @@ components/             one folder per component
   diagrams/, mdx/       drawings, and what a case study can use in its MDX
 content/                facts (see above); workflows/ is written by scripts/extract-workflow.mjs
 lib/content.ts          typed loaders for content/*.json
-lib/three/              the 3D stage and the shapes; the only place that imports three
-scripts/                check-content, extract-workflow, render-stills
-public/                 cv.pdf, og images, redacted screenshots only
+lib/three/              the 3D stage and the shapes; the only place in the site that imports three
+scripts/                check-content, extract-workflow, render-stills, browser (opens Chrome without a window)
+  film/                 the renderer: the list of films, their shots, the two looks
+public/                 film/ (clips), video/ (the walkthrough), screenshots/ (redacted only)
 docs/                   brief, plan, ADRs, references (not deployed content)
 ```
 
