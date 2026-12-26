@@ -52,6 +52,9 @@
 .bars [data-lit] dt { color: var(--color-text); }
 .bars [data-lit] i { background: var(--color-text); }
 
+/* A table of marks stands on the plain color with a soft edge, so that no plate of the ground (ADR P-25) looks like a mark in it. */
+.tool-grid, .timeline { background: var(--color-bg); box-shadow: 0 0 16px 20px var(--color-bg); }
+
 /* Tools by project. */
 .tool-grid { width: 100%; border-collapse: collapse; }
 .tool-grid th, .tool-grid td { padding: 0; font-weight: 400; text-align: center; }

@@ -1,6 +1,7 @@
 /* The first screen of the home page. One real run of the engine fills it, behind the header and the words. The picture is
    dark, or in the shade, where the words stand, and it fades into the page at its lower edge. */
 
+:root:has(.home-hero) { --ground-from: 100svh; }
 .home-hero { position: relative; isolation: isolate; margin-top: calc(-1 * var(--nav-height)); }
 /* The headline breaks between its clauses only. */
 .home-hero h1 { max-width: 11em; }

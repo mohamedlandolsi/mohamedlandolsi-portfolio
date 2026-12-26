@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="1680">
+  <!-- The ground of every page (ADR P-25): the plate of the models, empty and without light. It comes and goes down the page. -->
+  <style>@media (max-width: 760px) { #edges path { stroke-opacity: .11 } }</style>
+  <defs>
+    <pattern id="edges" width="112" height="56" patternUnits="userSpaceOnUse"><path d="M0 28l56-28 56 28-56 28z" fill="none" stroke="#c8dceb" stroke-opacity=".13"/></pattern>
+    <pattern id="plates" width="1008" height="560" patternUnits="userSpaceOnUse"><path d="M112 84l56-28 56 28-56 28zM224 140l56-28 56 28-56 28zM616 28l56-28 56 28-56 28zM728 196l56-28 56 28-56 28zM56 280l56-28 56 28-56 28zM504 336l56-28 56 28-56 28zM840 392l56-28 56 28-56 28zM280 448l56-28 56 28-56 28z" fill="#c8dceb" fill-opacity=".07"/></pattern>
+    <radialGradient id="fade"><stop offset=".1" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <mask id="places"><ellipse cx="82%" cy="420" rx="72%" ry="460" fill="url(#fade)"/><ellipse cx="10%" cy="1240" rx="62%" ry="460" fill="url(#fade)"/></mask>
+  </defs>
+  <g mask="url(#places)"><rect width="100%" height="1680" fill="url(#edges)"/><rect width="100%" height="1680" fill="url(#plates)"/></g>
+</svg>

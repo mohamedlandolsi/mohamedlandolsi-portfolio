@@ -69,6 +69,7 @@
   --radius-panel: 12px; /* panels, fields, pictures */
   --page-margin: clamp(20px, 5vw, 72px);
   --nav-height: 84px;
+  --ground-from: 0px; /* where the pattern of the ground starts */
   color-scheme: dark;
 }
 @media (max-width: 759.98px) {
@@ -85,6 +86,17 @@
     overflow-x: clip;
     transition: background-color 0.35s ease, color 0.35s ease;
   }
+  /* The ground: empty plates, as the models have them, in places down the page (ADR P-25). A page whose first screen is a
+     picture lets it start below that, because the picture ends in the plain color. */
+  body::before {
+    content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none;
+    background: linear-gradient(var(--color-bg) var(--ground-from), transparent calc(var(--ground-from) + 260px)), url("./ground-dark.svg") 0 var(--ground-from) / 100% 1680px;
+  }
+  :root[data-theme="light"] body::before { background-image: linear-gradient(var(--color-bg) var(--ground-from), transparent calc(var(--ground-from) + 260px)), url("./ground-light.svg"); }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) body::before { background-image: linear-gradient(var(--color-bg) var(--ground-from), transparent calc(var(--ground-from) + 260px)), url("./ground-light.svg"); }
+  }
+  @media print, (forced-colors: active), (prefers-contrast: more) { body::before { content: none !important; } }
   ::selection { background: var(--color-human); color: var(--color-bg); }
 
   /* A link has the color of its text. A thin line says that it is one, and it gets stronger under the pointer. */
