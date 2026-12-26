@@ -11,6 +11,7 @@
 .home-foot { font-size: 0.9375rem; line-height: 1.5; }
 .home-foot span { display: block; }
 .home-note { color: var(--color-dim); }
+/* Every fade reaches 1px past the picture. At many sizes its edge lies between two pixels, and one row would stay uncovered. */
 .home-film .film::after { content: ""; position: absolute; inset: auto 0 -1px; height: 56px; background: linear-gradient(transparent, var(--color-bg)); pointer-events: none; }
 
 /* The links in the header stand on the picture. In the light palette it is too bright for quiet text anywhere. */
@@ -28,7 +29,8 @@
   .home-role span { display: block; }
   .home-hero h1 { order: 2; position: relative; z-index: 1; margin-top: 10px; font-size: var(--size); }
   .home-film { container: run / size; order: 3; position: relative; height: clamp(290px, 100svh - 4 * var(--size) - var(--nav-height) - 160px, 120vw); margin: -14px calc(-1 * var(--page-margin)) 8px; overflow: clip; }
-  .home-film::after { content: ""; position: absolute; inset: 0 0 auto; height: 12%; background: linear-gradient(var(--color-bg), transparent); pointer-events: none; }
+  /* The film moves in a layer of its own, which Chrome cuts up to one row higher. So the fade on it gets a layer too. */
+  .home-film::after { content: ""; position: absolute; inset: -1px 0 auto; height: 12%; background: linear-gradient(var(--color-bg), transparent); will-change: transform; pointer-events: none; }
   .home-film .film { position: absolute; inset: auto 0 0; }
   .home-film .film-button { right: auto; left: calc(var(--page-margin) - var(--side)); bottom: 14px; font-size: 0.84375rem; }
   .home-film .film-label[data-below] { left: calc(var(--page-margin) - var(--side)); }
@@ -84,7 +86,7 @@
   @container hero (max-aspect-ratio: 1.45) {
     .home-words { --film: 62.5cqw; }
     .home-film .film { width: 100cqw; }
-    .home-film .film::before { content: ""; position: absolute; z-index: 1; inset: 0 0 auto; height: 26%; background: linear-gradient(var(--color-bg), transparent); pointer-events: none; }
+    .home-film .film::before { content: ""; position: absolute; z-index: 1; inset: -1px 0 auto; height: 26%; background: linear-gradient(var(--color-bg), transparent); pointer-events: none; }
   }
   /* A wide window: there is no room above the plate, so the words stand under it. */
   @container hero (min-aspect-ratio: 1.75) {
