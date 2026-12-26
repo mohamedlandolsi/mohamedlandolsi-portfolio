@@ -6,9 +6,11 @@ Check every page against this list before calling it done. The look uses a black
 
 - Panels with different corners, shadows or border colors. One panel style: `--color-panel`, 1px `--color-line-strong`, 12px corners.
 - Drop shadows, glass panels or blur in CSS. The glass is in the pictures.
-- Glowing borders, neon outlines, or any glow in CSS. The soft edge behind a label on a model has the color of its ground, so it is no glow.
+- Glowing borders, neon outlines, or any glow in CSS. The soft edge behind a label on a model, or around a table of marks, has the color of the ground, so it is no glow.
+- A second pattern on the ground, or a stronger one: dots, crosses, grid paper, noise. The empty plates (ADR P-25) are the only one, and most of a page stays plain. Dots and crosses were tried, and they read as marks of the tool table and the timeline.
+- The pattern of the ground in a table or a chart of marks. A faint plate reads as one more mark, so those stand on the plain color.
 - A bento grid of feature tiles, or sections that all repeat "heading, paragraph, three cards".
-- A "tech stack" wall of logo icons, or icon packs (Lucide, Heroicons). The only icons are the moon and the sun on the toggle.
+- A "tech stack" wall of logo icons, or icon packs (Lucide, Heroicons). The only icons are the moon and the sun on the toggle, and the pause and play signs beside the words of the film button.
 - Skill bars, language meters or percentages that are not in `content/claims.json`.
 - Parts of the two layouts mixed on one page (see the table in `SKILL.md`).
 - A border around text that cannot be clicked. It looks like one more button. A status such as "Superseded" is a word, not a tag.
@@ -24,7 +26,7 @@ Check every page against this list before calling it done. The look uses a black
 - Text on a picture without a check of its contrast on the worst spot, also while the clip runs.
 - More than one clip on a page, a clip that cannot be paused, or one that starts under reduced motion or with Save-Data.
 - 3D where people compare values: bars, pies or axes in perspective. Those are flat charts.
-- A live model that loops, turns by itself or takes over scrolling. One scene on the whole site follows the scroll position, the fall in the GTM Engine case study.
+- A live model that loops, turns by itself or takes over scrolling. On the home page the scroll position turns it by a few degrees, no more (ADR P-24). One film on the whole site is moved by scrolling, the fall in the GTM Engine case study.
 - A chart whose values cannot be read without its colors, or a mark without a number or name beside it.
 - Bars over time on a line of their own, or far from their dates: they read as skill bars. The dates stand in text, and the months right under them (`Timeline`).
 - A part of a model that stands out for no reason the page gives.
@@ -45,11 +47,13 @@ Check every page against this list before calling it done. The look uses a black
 - A third accent (purple, pink, blue buttons).
 - Green for something that passed no check: a link, a heading, a tool, a month, a row under the pointer. The main button under the pointer is the one exception.
 - Amber for anything but the person: a status, my availability, decoration.
-- Gradients on buttons, text or panels. The only one in CSS is the fade under text that stands on a picture.
+- Gradients on buttons, text or panels. The only ones in CSS are fades in the color of the ground: under text that stands on a picture, at the edge of a picture, and where the pattern of the ground begins.
 
 ## Motion
 
-- Anything outside the seven rules (ADR P-23): parallax, cursor followers, magnetic buttons, marquees, count-up animations, text that appears on scroll, things that lift under the pointer.
+- Anything outside the rules (ADR P-23 and P-24): parallax, cursor followers, magnetic buttons, marquees, count-up animations, things that lift under the pointer.
+- Text that is hidden, moved or blurred until the reader scrolls to it. On the home page text is lit from the quiet color, which can be read, and that is all.
+- A title or a mark that can rest half lit. A gray square in a table reads as "partly".
 - A page that is empty until a script runs, or that fades in on the first visit (the headline paints first).
 - Anything that keeps moving under `prefers-reduced-motion: reduce`.
 

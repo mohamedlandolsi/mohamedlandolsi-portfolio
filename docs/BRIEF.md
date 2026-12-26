@@ -18,9 +18,9 @@ The differentiator is not the tools (everyone lists n8n and Clay). It is the dis
 
 Mohamed's systems screen hundreds of companies so that a few carefully reviewed messages go out, the opposite of mass outreach. The site shows this like a film (ADR P-20): **light means yes**. A company that passes the rules is lit, a rejected one stays dark, and the amber ring is the person who approves. In the dark mode the systems stand in black glass, in the light mode in white plaster in the light of a morning window. A toggle in the header switches between the two.
 
-What people remember are the **pictures**: real runs and real workflows, built from their own data and rendered by the site's own renderer (ADR P-21). The first is the **sieve** on the first screen: 377 real companies from one real run fall through real rule gates, and 23 move on, ending at the amber "my review" ring. Each project has one model of its own. Everything around the pictures is calm, and everything that has to be read exactly is flat.
+What people remember are the **pictures**: real runs and real workflows, built from their own data. On the home page that is one rendered film on the first screen (ADR P-21) and a live 3D model for every project (ADR P-24). The film is the **sieve**: 377 real companies from one real run fall through real rule gates, and 23 move on, ending at the amber "my review" ring. Everything around the pictures is calm, on a ground with a faint pattern of empty plates (ADR P-25), and everything that has to be read exactly is flat.
 
-The site gets this look page by page: phases 21 to 26 in `docs/CINEMATIC_PLAN_2026-12.md`. Since phase 21 every page has the new colors, type and header. The first screen and the project pictures below describe the page as it is until phase 22 rebuilds it.
+The site gets this look page by page: phases 21 to 26 in `docs/CINEMATIC_PLAN_2026-12.md`. Since phase 21 every page has the new colors, type and header. The home page has its new layout since phase 22 (26 December 2026), the other pages still have the older one.
 
 ## Sitemap
 
@@ -41,8 +41,8 @@ No blog at launch. No `/about` page (about lives on the home page). No contact f
 ## Home page, in order
 
 1. **Header**: wordmark (name), links: Work, Decisions, CV, Contact (anchor), and the toggle between dark and light. On phones the links are in a full-screen menu and the toggle stays beside it. Nothing else.
-2. **Hero**: the headline at full size, one sentence, two buttons. Beside it the sieve, with a caption naming the run and its date.
-3. **Work**: the GTM Engine across the page with its real workflow as a model, then the other projects in pairs. Each one has its model, one sentence, two numbers and a link to the case study.
+2. **Hero**: one real run of the engine fills the first screen as a film: the last plates of the sieve, the companies that passed, the ring of my review, each with its number. On it the headline, one sentence, two buttons, my availability, and what a cube stands for with the date of the run.
+3. **Work**: the GTM Engine across the page with its real workflow as a live 3D model, then the other projects in pairs. Each one has its model, one sentence, its numbers and one link to the case study.
 4. **Tools by project**: a grid of which tool was used where. It replaces the list of tools under each project.
 5. **Four rules**: each with one sentence, one number and a link to the decision that shows it in practice (deep link to `/decisions#ADR-...`). Not numbered: they are not a sequence. After them, one line with the count from `decisions.json` and a link to the log.
    - Rules before models (ADR-004)

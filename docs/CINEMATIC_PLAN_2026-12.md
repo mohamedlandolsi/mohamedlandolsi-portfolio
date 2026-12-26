@@ -1,8 +1,8 @@
 # Cinematic plan, December 2026
 
-Status, 26 December 2026: Mohamed chose A, "Black glass", for the dark mode and C, "Morning light", for the light mode, with a toggle in the header. Phases 21 (foundations) and 22 (home page) are built on the branch `cinematic`. Nothing is online yet. Next is phase 23, the GTM Engine case study, once Mohamed has seen the home page.
+Status, 26 December 2026: Mohamed chose A, "Black glass", for the dark mode and C, "Morning light", for the light mode, with a toggle in the header. Phases 21 (foundations) and 22 (home page) are built, and online since 26 December 2026. Next is phase 23, the GTM Engine case study.
 
-Changed on 26 December 2026 (ADR P-24): Mohamed wants the live 3D models in the work list, the rendered film only on the first screen, and more animation on the home page. The sections below say so where it changes them.
+Changed on 26 December 2026 (ADR P-24): Mohamed wants the live 3D models in the work list, the rendered film only on the first screen, and more animation on the home page. The sections below say so where it changes them. On the same day the ground of every page got a quiet pattern of empty plates (ADR P-25), because Mohamed did not want it fully black.
 
 This plan replaces phases 21 (decisions, link previews, page transitions) and 22 (final check) of `REDESIGN_PLAN_2026-12.md`. Everything they asked for is folded into phases 21 to 26 below, so nothing is built twice. The prototypes are in `qa/prototypes/cinematic-2026-12/` (not in git) and on a private artifact page.
 
@@ -152,7 +152,7 @@ Two things made the prototypes faster and go into phases 21 and 22:
 
 ## 9. Phases
 
-One phase per request. Each ends as before: `npm run check:content`, `npm run build`, the `visual-qa` skill, a `design-critic` review, fixes, a commit. All work goes to the branch `cinematic`. `main` stays what is online until the whole site has the new look, because half of it would look like two sites. Every push needs Mohamed's OK, also the one for a preview.
+One phase per request. Each ends as before: `npm run check:content`, `npm run build`, the `visual-qa` skill, a `design-critic` review, fixes, a commit. All work goes to the branch `cinematic`. `main` was meant to wait until the whole site has the new look. Mohamed put phases 21 and 22 online before that, on 26 December 2026: since then every page has the new colors, type, header and ground, and a page keeps its older layout until its phase. Every push needs Mohamed's OK, also the one for a preview.
 
 ### Phase 21: foundations
 
@@ -194,7 +194,7 @@ From the review of phase 21:
 - The headline does not break into five lines with "filter hard," alone on one.
 - Only if it can be measured: the brighter mark colors for labels from 24px in the light palette.
 
-Result, 26 December 2026: every point passes but the last one, which is Mohamed's.
+Result, 26 December 2026: every point passes. Mohamed saw the page on a phone, asked for a pattern on the ground (P-25), and had it put online the same day.
 - **First screen.** Headline, run, labels and both buttons are there at 1440 by 900 and at 390 by 844. The same holds at 768 by 1024 and in half-screen windows (960 by 950, 768 by 735). A phone on its side shows the headline and the first plate.
 - **Speed.** Largest paint 1.65 s on the simulated phone (median of five, 1.61 to 2.32), in turns with the live home page: 1.78 s (1.74 to 1.83). An earlier series on a busy processor gave 2.04 and 1.96 s. This computer answers about 0.15 s sooner than the live server, so phase 26 measures again online. Layout shift over the whole page is at most 0.0004. Before the page has loaded it sends 146 KB of script, the live one 147 KB.
 - **three.js is requested,** other than planned: Mohamed wants the live models in the work list (P-24). It comes after the page has loaded, 150 KB.
@@ -256,6 +256,7 @@ New records in `docs/ADR.md`, written in phase 21:
 | P-22 | P-17 | The budget for stills and clips in section 8 |
 | P-23 | P-13 and the motion rules of P-16 | The seven motion rules in section 4 |
 | P-24 (phase 22) | P-21, P-22 and P-23 | Live models in the work list, and what moves on the home page |
+| P-25 (after phase 22) | The plain grounds of P-20 | A quiet pattern of empty plates on the ground of every page |
 
 P-11 (how speed is measured) and P-19 (the first screen first) stay. P-11 also says that no font is preloaded. That is measured again with one font file instead of three families.
 
@@ -289,8 +290,9 @@ These do not change: facts from `content/` only, the privacy rules, the accessib
 
 - **Done:** the direction. A for the dark mode, C for the light mode (25 December 2026).
 - **Done:** the new rules in `.claude/skills/`, `.claude/agents/design-critic.md` and `CLAUDE.md` (OK on 25 December 2026).
-- **Open:** the rules in `.claude/skills/` and the brief do not know P-24 yet. The new texts are ready in `qa/phase-22-rules/` (not in git).
-- **Later, one OK each:** a push of the branch `cinematic` for a preview after phase 22, and the final `/ship`.
+- **Done:** the rules in `.claude/skills/` and the brief for the new home page and the pattern of the ground (OK on 26 December 2026).
+- **Done:** phases 21 and 22 online (26 December 2026).
+- **Later, one OK each:** every further push, and the final `/ship`.
 - **Open:** a photo for the About section (optional).
 
 ## 13. Not proven yet

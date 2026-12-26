@@ -18,6 +18,7 @@ The Playwright MCP server is configured in `.mcp.json`. The dev server must be r
    - Is the one bold element on this page obvious? Is anything competing with it?
    - Does anything match an item in the design-system skill's `anti-patterns.md`?
    - Any text over 70 characters per line, any orphaned single word on a heading, any overlap or clipping?
+   - Does the pattern of the ground stay behind everything? No plate of it may look like a mark in a table or a chart.
    - Is green anything but something that passed, or the main button under the pointer? Is amber anything but my step, the focus outline or selected text?
 3. **Overflow**: evaluate `document.documentElement.scrollWidth <= window.innerWidth` at 360px. Must be true.
 4. **Keyboard**: press Tab through the page. Every interactive element must show a visible focus state in order, and nothing invisible may take focus. The skip link must appear first.
@@ -33,6 +34,7 @@ The first visits after a new build are slow, because the server resizes the scre
 
 - **Text on a picture**: measure its contrast on the pixels around the letters, at the worst spot, in both palettes and at every width where the picture changes its size. At least 4.5:1. With a clip, measure at its start, in the middle and at its turning point.
 - **Labels** stand at their objects at every width, also while the clip runs.
+- **The edge of a picture** that fades into the page: look at it in a nearly square window, and at a pixel ratio of 1.25 and 1.75. A thin line there is a row that the fade does not cover.
 - **What is lit** in the picture is as many as the data says passed. Count it.
 - **A clip has four states**, and each one has to look right: running, paused by its button (mouse and keyboard), reduced motion, and Save-Data. In the last two the browser requests no clip. A clip also stops when it is scrolled out of sight.
 - `check:content` stops on a picture that shows old facts. Then run `npm run film`, on a computer with a graphics card.
@@ -45,6 +47,11 @@ The first visits after a new build are slow, because the server resizes the scre
 - `/parts` has buttons that take the WebGL context away and give it back. In between every model has to show its still with all labels, in the palette of that moment. Then the live model has to return.
 - A model is missing on a full-page capture: capture the page again before you look for a fault. When several pages are drawn at once, Chrome sometimes hands out a first capture without one of the canvases, although the page shows it.
 - No page may load three.js before its first model is near the screen.
+- A browser without a window needs the flags `--use-angle=d3d11 --ignore-gpu-blocklist` on Windows. Without them it has no graphics card, and every model stays a still.
+
+## The home page
+
+- Titles, numbers and marks are lit when the reader reaches them (ADR P-24). A full-page capture shows most of them unlit. Capture screen by screen with a wait of two seconds, or with reduced motion, where everything is at its end.
 
 ## Then
 

@@ -6,7 +6,8 @@
 
 | The reader should | Use |
 |---|---|
-| Recognize a system and remember it | A rendered picture, one per project. Until its page is rebuilt, the live 3D model |
+| Get the whole idea on the first screen | A rendered picture with its clip |
+| Recognize a system and remember it | The live 3D model. On 26 December 2026 Mohamed saw both in the work list and chose the live ones (ADR P-24) |
 | Follow a run or choose a part of a system | The live 3D model. Phase 23 compares it with one picture per stage, and the better one stays |
 | Compare exact values | A chart in HTML and CSS |
 | Follow states or a path | A drawing in HTML or SVG |
@@ -17,28 +18,31 @@ A picture is made from a model, a model from files in `content/`, and every obje
 
 Our own renderer, `scripts/film/`, films the shapes of the live models with the light and the lens of a cinema camera. The result is a WebP file in both palettes, for phones in a shape of its own where they need one, and for the first screen of the home page a clip. Nothing of the renderer reaches a visitor.
 
-| Film | Shows | Goes to |
+| Film | Shows | Place |
 |---|---|---|
-| `home` | The last plates of the sieve, the companies that passed, and the ring of my review. The only film with a clip so far | Home, first screen (phase 22) |
-| `engine` | The whole workflow of the GTM Engine, its main path lit | Home, the lead project (phase 22) |
-| `radar`, `platform`, `signals`, `leads` | The models of the other four projects | Home, work (phase 22) |
-| `engine-cover` | The ring in focus, the workflow out of focus behind it | GTM Engine, the cover (phase 23) |
+| `home` | The last plates of the sieve, the companies that passed, and the ring of my review. The only film with a clip so far | Home, first screen |
+| `engine-cover` | The ring in focus, the workflow out of focus behind it | Only on `/parts`. Meant for the cover of the GTM Engine (phase 23) |
+| `engine`, `radar`, `platform`, `signals`, `leads` | The models of the five projects | Only on `/parts`. Made for the work list, where the live models stay |
 
-Still to come: the fall (phase 23), the covers of the other case studies (phase 24), the plate of the 404 page and the link previews (phase 25).
+Mohamed likes the live models better than the rendered project pictures. Ask before one of them goes on a cover (phases 23 and 24). Still to come: the fall (phase 23), the plate of the 404 page and the link previews (phase 25).
 
 ```tsx
 <Film
   film="home"
   alt="What the picture shows, with every number on its labels."
   labels={[{ at: "passed", value: String(passed.value), text: passed.label, tone: "pass" }]}
+  column="passed"
+  first
 />
 ```
 
-`at` is the name of a point of the picture (`spots` in `shots.mjs`). `value` and `text` come from `content/`, `tone` is `pass` for what passed and `human` for my step. `before` puts a label under its point, ending there, instead of beside it.
+`at` is the name of a point of the picture (`spots` in `shots.mjs`). `value` and `text` come from `content/`, `tone` is `pass` for what passed and `human` for my step. `below` hangs a label under its point instead of beside it, on a phone at the margin of the page. `column` lets all labels start at the same point, so that they stand in one column. `first` is for the picture of a first screen: it is fetched ahead of everything else, and its clip runs (`FilmClip.tsx`). Everything that the first screen of the home page tells about the run stands in `components/Hero/run.ts`.
 
 | File | Job |
 |---|---|
 | `components/Film/Film.tsx`, `film.css` | The picture of the right palette and size, with its labels as HTML. The browser fetches only the one it shows |
+| `components/Film/FilmClip.tsx` | The only client part: which clip, when it starts and stops, its button, and `--u`, which moves the labels |
+| `components/Film/layout.ts` | The width at which the picture for phones ends (1000px). The same number stands in `film.css` and `app/home.css` |
 | `components/Film/pictures/` | The stills, `made.json` (which facts each film was drawn from) and `index.ts` (addresses, sizes and where the labels stand). All written by the script, never by hand |
 | `public/film/` | The clips |
 | `scripts/film/films.mjs` | The list of films: the model, the facts it is drawn from, the sizes |
@@ -75,15 +79,17 @@ Still to come: the fall (phase 23), the covers of the other case studies (phase 
 - The still of a first screen is in the first HTML and loads with high priority. Every other picture is lazy.
 - A clip runs eight seconds, there and back, with 24 pictures a second. It is requested after the page has loaded, lies over its own first picture, and stays invisible until it really runs. It has a button that pauses it, and it stops when it is out of sight.
 - Under reduced motion and with Save-Data there is no clip and no request for one. The still tells the same story.
+- On paper stands the light picture with its labels, whatever the page shows.
+- A picture without a frame fades into the plain color of the ground. The fade reaches 1px past the edge of the picture, because that edge often lies between two pixels and one row would stay uncovered. Where the picture moves under a fade that stays in place, the fade also needs a layer of its own (`will-change: transform`), or Chrome cuts the two at different rows.
 - Labels travel with the camera: `index.ts` holds every point at the start and at the end of a clip, and `ease` in `shots.mjs` is the curve between them.
 
 ## The live models
 
-They stay until their page is rebuilt (home in phase 22, the case studies in 23 and 24). Their code stays longer: the renderer builds its pictures from the same shapes.
+On the home page every project has one (ADR P-24). In the case studies they stay as they are until phase 23 decides. The renderer builds its pictures from the same shapes.
 
 | Figure | Shows | Data | Place |
 |---|---|---|---|
-| `sieve` | One run of the GTM Engine: every company on the plate of the rule that rejected it | `projects.json` (`sieve`) | Home (hero) |
+| `sieve` | One run of the GTM Engine: every company on the plate of the rule that rejected it | `projects.json` (`sieve`) | Only on `/parts`. The film `home` shows it on the first screen |
 | `engine-map` | The engine's n8n workflow, every node where it stands on the canvas | `workflows/personal-gtm-engine.json` | Home. GTM Engine: the cover, and the eight stages |
 | `radar-map` | The Job Radar workflow, drawn the same way | `workflows/job-radar.json` | Job Radar, the five stages |
 | `radar` | The Job Radar: sources on the rim, the postings of one run inside, and in the middle the matches of all runs | J10, J12, J17, J18 | Home. Job Radar, the cover |
@@ -99,7 +105,9 @@ A model is as wide as its column and has the shape of its still picture. A class
 
 A list beside a model can choose its parts: `tieParts(box, part, pick)` in `loader.ts` ties the two, and `components/CaseStudy/StageLink.tsx` uses it. The chosen part gets a lighter plate and the others step back, but every name stays readable (3:1 for large text, 4.5:1 for small). While the model plays, all of it shows; the chosen part comes forward when the run ends.
 
-A mouse tilts a model while it is over it. With `data-tilt-area` on a parent, over that parent: on the home page the sieve answers to the whole first screen.
+A mouse tilts a model while it is over it. With `data-tilt-area` on a parent, over that parent: on the home page a model answers to the whole entry of its project.
+
+`travels` is for a model that stands on its own in a long page, today only in the work list of the home page. It waits a little turned away, swings in while its run starts, turns by up to 4 degrees with its place on the screen, and does it again when it comes back. `ARRIVE` and `PASS` in `lib/three/view.ts` hold the amounts. Never use it where text beside the model names its parts, as in the case studies.
 
 ### Files
 
@@ -155,7 +163,7 @@ Rules for the look of a live model:
 - Surfaces are matt, because a phone has to draw them. Glass, haze and a lens belong to the rendered pictures. The only glow is my review ring in the sieve, and only in the dark palette.
 - Colors come from `palettes.ts`, match the mark colors of the charts and keep their jobs: quiet for what did not pass, green for what did, amber for the human step and nothing else.
 - A run starts with the input and ends at the result or at my review. The first one takes under five seconds: the loader plays a longer run faster. "Run it again" plays it at its own pace, up to ten seconds for the engine's workflow, so a reader can follow the path.
-- No zoom, no turning by hand, no camera tied to scrolling, no loop. A mouse tilts the model by a few degrees. In the sieve, the Signal Machine and the pharmacy model, a label under the mouse brings its part forward.
+- No zoom, no turning by hand, no loop. The scroll position turns a model by a few degrees and only with `travels`. A mouse tilts it by a few degrees. In the sieve, the Signal Machine and the pharmacy model, a label under the mouse brings its part forward.
 
 ## Charts (`components/charts/`)
 
