@@ -224,7 +224,7 @@ From the review of phase 21:
 - One link of the engine runs through a node that is not on its way. It goes over it.
 - The HubSpot screenshot is too bright on the dark page: crop or dim it.
 
-Result, 27 December 2026: every point passes but one. The fall has not run on a real phone yet.
+Result, 27 December 2026: every point passes, with one half open. Mohamed tried the fall on a phone and it runs smoothly. The plan asks for an Android phone and an iPhone, and the second one has not been confirmed yet.
 - **Cover.** Both versions went to Mohamed side by side, with the advice to take the rendered ring. That is the one on the page (P-26). The model of the project in the work list grows into it, and the links of the site bring it back the same way. The title stays on top in both directions, and under reduced motion the page changes at once.
 - **The fall.** It shows the run of 377 companies: the five rules one after the other, the 23 that moved on, my review. On the simulated phone (four times slower than this computer) it runs with 57 pictures a second, forward and back, and the stage is never empty. Six times slower it is 34 to 40. The file is requested when the scene is 0.8 to 0.9 screens away.
 - **Without the scene.** The link past it works with the keyboard and leads to the chart. Under reduced motion, with Save-Data and without JavaScript there is one still, and the chart below it has all numbers of the scene. On paper there is the chart alone.
@@ -293,7 +293,7 @@ These do not change: facts from `content/` only, the privacy rules, the accessib
 | Dark glass and glow are common on tech sites | What is ours is the data: 354 dark cubes and 23 lit ones, with their numbers on them. No glow without a fact |
 | The home page has no room in its speed budget | The clip and the pictures below never load before the headline. Checked in every phase |
 | iPhones in Low Power Mode block clips and show a play button ([WebKit](https://bugs.webkit.org/show_bug.cgi?id=219889)) | The clip stays invisible until it really runs. The still is always there |
-| The fall stutters on phones | On a simulated phone, four times slower than this computer, it runs with 57 pictures a second. Two real phones have to confirm it. Phones get the still version if they do not |
+| The fall stutters on phones | On a simulated phone, four times slower than this computer, it runs with 57 pictures a second. Mohamed's phone confirmed it on 27 December 2026, a second kind of phone is open. Phones get the still version if it stutters there |
 | Bands in dark gradients on cheap screens | Fine grain over the picture, more bits for dark areas in the encoder |
 | Long texts on black tire the eyes | Larger text, a calm ground, and a light palette of the same quality |
 | Pictures no longer match the data | The build stops, as it does for stills today |
