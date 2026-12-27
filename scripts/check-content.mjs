@@ -287,8 +287,9 @@ for (const name of Object.keys(films)) {
   if (rendered[name]?.data !== dataKey(name, readJson)) {
     fail(RECORD, `the pictures of "${name}" do not show the current facts. On a computer with a graphics card, run: npm run film`);
   }
-  for (const clip of Object.keys(rendered[name]?.clips ?? {})) {
-    if (!existsSync(join(root, "public", "film", `${clip}.mp4`))) fail(RECORD, `public/film/${clip}.mp4 does not exist. Run: npm run film`);
+  const { clips = {}, reels = {} } = rendered[name] ?? {};
+  for (const file of [...Object.keys(clips).map((clip) => `${clip}.mp4`), ...Object.keys(reels).map((reel) => `${reel}.reel`)]) {
+    if (!existsSync(join(root, "public", "film", file))) fail(RECORD, `public/film/${file} does not exist. Run: npm run film`);
   }
 }
 

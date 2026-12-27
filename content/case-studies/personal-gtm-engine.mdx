@@ -5,7 +5,7 @@ page_title: Personal GTM Engine: outbound with rules first
 summary: An outbound engine that finds B2B startups, GTM agencies and gig posts, with a scheduled Claude agent as a second lead source, enriches them in Clay, drafts a grounded first message, waits for my approval in a private console and syncs approved accounts into HubSpot.
 status: published
 published: 2026-10-08
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 <Part id="in-short" name="In short" title="In short" from="1">
@@ -64,7 +64,9 @@ A set of n8n workflows that started on one shared Google Sheet, so I could inspe
 
 <Part id="filter" name="Filter" title="{G1} companies in, {G2} out" text="Rules reject {G3} of them before any AI call. One square is one company, in the order the rules run.">
 
-<RuleChart project="personal-gtm-engine" />
+<Fall project="personal-gtm-engine" chart="filter-chart" />
+
+<RuleChart project="personal-gtm-engine" id="filter-chart" />
 
 <Full title="The rules, as they ran">
 
@@ -186,7 +188,7 @@ The limits are real. The samples are small, and there are <Metric claim="B9" />.
 
 </Part>
 
-<Part id="agent" name="The agent" title="An agent with one way in" text="A scheduled Claude agent may run a read-only check and call one Postgres function. Nothing else.">
+<Part id="agent" name="The agent" title="An agent with one way in" text="A scheduled Claude agent may run a read‑only check and call one Postgres function. Nothing else.">
 
 <Diagram name="agent-path" alt="The scheduled Claude agent calls one Postgres function. The function recomputes the score, removes duplicates, rejects companies that sell sales tech and logs every call. What passes goes to my review." />
 

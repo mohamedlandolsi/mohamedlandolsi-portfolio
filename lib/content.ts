@@ -89,8 +89,13 @@ export interface ProjectHome {
 
 /** The first screen of a case study, beside its title. */
 export interface ProjectCover {
-  /** The 3D model, by its name in components/Model/figures.ts. */
+  /** The 3D model, by its name in components/Model/figures.ts. Under the words of a rendered picture stands the note of its model. */
   model: string;
+  /** The rendered picture, by its name in scripts/film/films.mjs. */
+  film?: string;
+  /** What that picture shows, for readers who do not see it, and the names on it (`spots` in scripts/film/shots.mjs). */
+  alt?: string;
+  labels?: { at: string; value: string; text: string; tone?: "pass" | "human" }[];
   /** What it is and what it is for, where the line of the home page (`home.text`) is too short to say both. */
   text?: string;
   /** The same model follows in the next part, so a phone does not show it twice. */
@@ -144,6 +149,8 @@ export interface Screenshot {
   file: string;
   alt: string;
   caption: string;
+  /** Mostly white. The dark palette shows it dimmed until the pointer is on it. */
+  bright?: boolean;
 }
 
 export interface Project {

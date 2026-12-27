@@ -1,0 +1,28 @@
+/* From a project on the home page into its case study, and back: one picture takes the place of the other while the camera goes towards
+   my review, the ring that both of them show. The header and the words have layers of their own above it, so it never covers them. */
+/* On the home page the header has scrolled away by then: only the one over the cover has a layer. */
+:root:active-view-transition:has(.cover) .topnav { view-transition-name: header; }
+:root:active-view-transition .cover-words { view-transition-name: cover-words; }
+:root:active-view-transition .work-lead .work-head { view-transition-name: work-head; }
+/* The page fades in by itself (app/template.tsx). Here the browser fades it. */
+:root:active-view-transition .page-enter { animation-duration: 0s; }
+
+::view-transition { pointer-events: none; }
+::view-transition-group(*) { animation-duration: 0.35s; animation-timing-function: ease; }
+
+::view-transition-group(.picture-opens), ::view-transition-group(.picture-closes) { animation-duration: 0.7s; animation-timing-function: cubic-bezier(0.35, 0, 0.15, 1); }
+::view-transition-image-pair(.picture-opens), ::view-transition-image-pair(.picture-closes) { overflow: clip; }
+::view-transition-old(.picture-opens), ::view-transition-new(.picture-opens), ::view-transition-old(.picture-closes), ::view-transition-new(.picture-closes) {
+  height: 100%; object-fit: cover; animation-duration: 0.7s; animation-timing-function: inherit;
+}
+/* Where the ring stands in the model and in the cover. */
+::view-transition-old(.picture-opens), ::view-transition-new(.picture-closes) { transform-origin: 88% 64%; }
+::view-transition-new(.picture-opens), ::view-transition-old(.picture-closes) { transform-origin: 78% 60%; }
+::view-transition-old(.picture-opens) { animation-name: modelLeaves; }
+::view-transition-new(.picture-opens) { animation-name: coverComes; }
+::view-transition-old(.picture-closes) { animation-name: coverLeaves; }
+::view-transition-new(.picture-closes) { animation-name: modelComes; }
+@keyframes modelLeaves { 60%, to { opacity: 0; } to { scale: 2.2; } }
+@keyframes coverComes { from, 15% { opacity: 0; } from { scale: 0.8; } 70% { opacity: 1; } }
+@keyframes coverLeaves { 60%, to { opacity: 0; } to { scale: 0.8; } }
+@keyframes modelComes { from, 15% { opacity: 0; } from { scale: 2.2; } 70% { opacity: 1; } }

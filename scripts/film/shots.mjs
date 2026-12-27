@@ -4,7 +4,7 @@
 
 import { direction, fit, orbit } from "./camera.mjs";
 import { morning, night } from "./looks.mjs";
-import { dot, length, scale, subtract } from "./vector.mjs";
+import { add, cross, dot, length, normalize, scale, subtract } from "./vector.mjs";
 
 /** Slow at both ends. The labels of a running clip move by the same curve. */
 export const ease = (time) => time * time * time * (time * (time * 6 - 15) + 10);
@@ -95,6 +95,125 @@ function homeInTheMorning(model, ratio, time) {
   };
 }
 
+/* The fall: the camera goes down through the holes of all plates, behind the companies that pass every rule. The page shows
+   the picture that belongs to its scroll position, so time is how far the reader has come. */
+
+const mix = (from, to, part) => from + (to - from) * part;
+const mixAll = (from, to, part) => from.map((value, at) => mix(value, to[at], part));
+/** From 0 to 1 between two times, slow at both ends. */
+const between = (start, end, time) => {
+  const part = Math.min(1, Math.max(0, (time - start) / (end - start)));
+  return part * part * (3 - 2 * part);
+};
+
+/** A value on its way through points of `[time, value]`, without a kink at any of them. */
+function through(points, time) {
+  const last = points.length - 1;
+  if (time <= points[0][0]) return points[0][1];
+  if (time >= points[last][0]) return points[last][1];
+  const at = points.findIndex(([start], point) => point < last && time >= start && time < points[point + 1][0]);
+  const pace = (point) => {
+    if (point === 0 || point === last) return point === 0 ? (points[1][1] - points[0][1]) / (points[1][0] - points[0][0]) : 0;
+    return (points[point + 1][1] - points[point - 1][1]) / (points[point + 1][0] - points[point - 1][0]);
+  };
+  const [[start, from], [end, to]] = [points[at], points[at + 1]];
+  const width = end - start;
+  const part = (time - start) / width;
+  const rest = 1 - part;
+  return rest * rest * (1 + 2 * part) * from + part * part * (3 - 2 * part) * to + part * rest * width * (rest * pace(at) - part * pace(at + 1));
+}
+
+/** Turns the three axes of a matrix around one axis. */
+function turn(matrix, axis, angle) {
+  const [cosine, sine] = [Math.cos(angle), Math.sin(angle)];
+  const turned = (vector) => add(add(scale(vector, cosine), scale(cross(axis, vector), sine)), scale(axis, dot(axis, vector) * (1 - cosine)));
+  return [0, 4, 8].flatMap((at) => [...turned(matrix.slice(at, at + 3)), 0]);
+}
+
+/** The companies that pass fall as a loose group and come to rest in their places on the last plate. */
+function falling(parts, time) {
+  const height = through([[0, -4], [0.12, -8], [0.3, -17], [0.5, -30], [0.66, -40.5], [0.74, -42.7]], time);
+  const loose = 1 - between(0.56, 0.74, time);
+  let count = 0;
+  return parts.map((part) => {
+    if (part.material !== "passed" || loose === 0) return part;
+    const [own, other] = [0.618, 0.414].map((step) => (count * step) % 1);
+    count++;
+    const [x, y, z] = part.matrix.slice(12, 15);
+    const axis = normalize([own - 0.5, 0.6, other - 0.5]);
+    const place = [x * (1 - 0.1 * loose), mix(y, height + (own - 0.5) * 5, loose), z * (1 - 0.1 * loose)];
+    return { ...part, matrix: [...turn(part.matrix, axis, loose * (own * 5 - (height * (other - 0.5)) / 4)), ...place, 1] };
+  });
+}
+
+/** Down through the middle of the plates, and at the end out to the side, where the last plate stands above the ring. */
+function fallCamera(ratio, time) {
+  const tall = ratio < 1;
+  const out = between(0.76, 1, time);
+  const height = through([[0, 15], [0.1, 10.6], [0.24, 3.2], [0.37, -5], [0.49, -13.2], [0.61, -21.4], [0.73, -29.6], [0.83, -35.5], [1, -37]], time);
+  const at = [mix(0.9, 15.5, out), height, mix(1.7, 15.5, out)];
+  const angle = mix(0.78, 0, out);
+  return {
+    at,
+    // It turns to the last plate before it leaves the middle, so that the companies on it stay in the picture.
+    to: mixAll([at[0] - 0.55, height - 10, at[2] - 1.05], [0, mix(-43, -45.2, out), 0], between(0.74, 0.86, time)),
+    up: normalize([mix(-Math.sin(angle), 0, out), out, mix(-Math.cos(angle), 0, out)]),
+    angle: tall ? mix(84, 74, out) : mix(66, 44, out),
+    lens: mix(0.12, 0.5, out),
+    squeeze: 1,
+    focus: [0, through([[0, -4], [0.3, -17], [0.5, -30], [0.66, -40.5], [0.74, -42.7]], time), 0],
+    shift: tall ? [0, mix(0.28, 0.26, out)] : [mix(-0.34, -0.36, out), mix(-0.07, 0.04, out)],
+  };
+}
+
+function fallAtNight(model, ratio, time) {
+  const out = between(0.76, 1, time);
+  const look = night({ passed: mix(6, 2.6, between(0.7, 0.9, time)), glowSize: 0.4 });
+  const { materials, grade } = look;
+  const camera = fallCamera(ratio, time);
+  const height = camera.at[1];
+  const lamp = (at, to, [width, high], light) => ({ at, to, width, height: high, light: scale(BACKLIGHT, light + 0.001), soft: 0.9 });
+  return {
+    ...look,
+    materials: {
+      ...materials,
+      plate: { color: [0.012, 0.016, 0.024], rough: 0.32, mirror: 0.05 },
+      item: { color: [0.2, 0.235, 0.28], rough: 0.42, mirror: 0.05 },
+    },
+    parts: falling(dress(model, { ...look, tone: (brightness) => 0.5 + brightness }), time),
+    planes: [ground(-50.4)],
+    camera,
+    lamps: [
+      lamp([-30, 26, -30], [0, -10, 0], [30, 30], 5),
+      lamp([30, 10, 26], [0, -20, 0], [16, 30], 3),
+      // Over the front corner of each hole, where a plate has its first rejected companies. At the end it is needed beside the ring.
+      time < 0.76 ? lamp([6, height + 3, 8], [2.4, height - 8, 3.1], [5, 5], 5 * (1 - between(0.6, 0.76, time))) : lamp([-26, -30, -26], [0, -44, 0], [40, 8], 6 * out),
+      // Two lamps fall with the camera, so that every plate it comes to is lit from the side.
+      lamp([-20, height + 1.5, -9], [0, height - 9, 0], [16, 5], 12 * (1 - out)),
+      lamp([14, height + 1, 18], [0, height - 9, 0], [16, 5], 6 * (1 - out)),
+    ],
+    haze: { density: mix(0.006, 0.003, out), color: [0.7, 0.92, 1.12], light: scale([0.0032, 0.0056, 0.0092], mix(1, 0.5, out)), depth: 220 },
+    grade: { ...grade, exposure: 1.35, bloom: 0.13, vignette: 0.38, contrast: 1.12, shadows: [0.92, 1, 1.12] },
+  };
+}
+
+function fallInTheMorning(model, ratio, time) {
+  const look = morning({ sky: 0.75 });
+  return {
+    ...look,
+    parts: falling(dress(model, look), time),
+    planes: [ground(model.anchors.review[1] - 0.5), { normal: direction(45, 0), distance: -34, material: "wall" }],
+    camera: fallCamera(ratio, time),
+    lamps: [],
+    sun: {
+      towards: direction(-30, 24),
+      size: 0.55,
+      light: scale(SUNLIGHT, 14),
+      window: { at: [0, -22, 0], distance: 90, width: 36, height: 64, bar: 1.6 },
+    },
+  };
+}
+
 /* The pictures of the projects, and the covers of their case studies. */
 
 /** Three lamps behind and beside a model, one above it, as far away as the camera. */
@@ -117,8 +236,8 @@ function studio(model, height, camera, { azimuth, elevation, back = 1.6, backEle
 }
 
 /** The room of the first screen: a wall behind the model, and the sun from the left through a window as wide as the model. */
-function daylight(model, height, camera, { azimuth }) {
-  const look = morning({ sky: 0.8 });
+function daylight(model, height, camera, { azimuth, dull }) {
+  const look = morning({ sky: 0.8, dull });
   const reach = Math.max(...model.outline.map(([x]) => Math.abs(x)));
   const towards = direction(azimuth, 0);
   const back = Math.min(...model.outline.map((point) => dot(point, towards)));
@@ -147,19 +266,20 @@ const project =
     return palette === "dark" ? studio(model, height, lit, view) : daylight(model, height, lit, view);
   };
 
-/** Close to one part of a model, which is sharp. Everything behind it is not. */
+/** Close to one part of a model, which is sharp. Everything behind it is not, and the lines there are darker than in the other pictures. */
 const cover =
-  ({ height, focus, wide, tall }) =>
+  ({ height, focus, wide, tall, spots }) =>
   (model, palette, ratio) => {
     const { at, to, angle, shift } = ratio < 1 ? tall : wide;
     const distance = length(subtract(to, at));
     const camera = { at, to, angle, distance, focus, shift, lens: ((palette === "dark" ? 1.15 : 1) * distance) / 60 };
-    const view = { azimuth: 60, elevation: 20 };
-    return palette === "dark" ? studio(model, height, camera, view) : daylight(model, height, camera, view);
+    const view = { azimuth: 60, elevation: 20, glow: { path: 2.4 }, dull: true };
+    return { ...(palette === "dark" ? studio(model, height, camera, view) : daylight(model, height, camera, view)), spots: spots(model) };
   };
 
 export const shots = {
   home: (model, palette, ratio, time) => (palette === "dark" ? homeAtNight(model, ratio, time) : homeInTheMorning(model, ratio, time)),
+  fall: (model, palette, ratio, time) => (palette === "dark" ? fallAtNight(model, ratio, time) : fallInTheMorning(model, ratio, time)),
   engine: project({
     height: -2.6,
     dark: { azimuth: 24, elevation: 20, angle: 22, aside: [0.02, -0.06] },
@@ -191,5 +311,7 @@ export const shots = {
     focus: [20.8, 1.3, 6.7],
     wide: { at: [33.5, 6.2, 15], to: [14, 0.7, 5.5], angle: 34, shift: [-0.3, 0] },
     tall: { at: [35.5, 6.2, 13.2], to: [15, 1.2, 4.6], angle: 36, shift: [0.02, 0] },
+    // Beside the ring, at the height of its middle.
+    spots: ({ anchors: { review: [x, top, z] } }) => ({ review: [x + 0.45, top - 1.15, z - 1.2] }),
   }),
 };

@@ -1,4 +1,5 @@
 // Places the camera of a shot. A camera stands `at` a point and looks `to` another one. Angles are in degrees.
+// One that looks straight down says with `up` which side of the picture is its top.
 
 import { add, cross, dot, normalize, scale, subtract } from "./vector.mjs";
 
@@ -44,9 +45,9 @@ export function fit(points, { azimuth, elevation, angle, zoom = 1, aside = [0, 0
 }
 
 /** Where a point stands in the picture, in percent from the left and from the top. The page puts a label there. */
-export function spot({ at, to, angle, shift }, ratio, point) {
+export function spot({ at, to, up: top = UP, angle, shift }, ratio, point) {
   const forward = normalize(subtract(to, at));
-  const right = normalize(cross(forward, UP));
+  const right = normalize(cross(forward, top));
   const up = cross(right, forward);
   const offset = subtract(point, at);
   const depth = dot(offset, forward) * Math.tan((angle * RADIANS) / 2);

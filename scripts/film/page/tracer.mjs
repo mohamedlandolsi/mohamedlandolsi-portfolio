@@ -176,7 +176,7 @@ export class Tracer {
   writeScene({ done, samples, row, seed }) {
     const { camera, lamps, planes, sun, sky, background, haze, limit } = this.scene;
     const forward = normalize(subtract(camera.to, camera.at));
-    const right = normalize(cross(forward, [0, 1, 0]));
+    const right = normalize(cross(forward, camera.up ?? [0, 1, 0]));
     const half = Math.tan((camera.angle * Math.PI) / 360);
     const numbers = new Float32Array(200);
     const wholes = new Uint32Array(numbers.buffer);

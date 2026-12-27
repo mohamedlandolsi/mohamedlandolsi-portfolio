@@ -39,10 +39,13 @@ export function night({ passed = 1.6, lit = 1.3, path = 5, human = 7, glowSize =
   };
 }
 
-/** The light palette: white plaster, green glaze and brass in the first sun. `sky` is the light from outside. */
-export function morning({ sky = 0.9 } = {}) {
+/**
+ * The light palette: white plaster, green glaze and brass in the first sun. `sky` is the light from outside. With `dull` nothing
+ * glitters: far out of focus a small bright reflection is a grainy spot, and the end of a brass line a dark one.
+ */
+export function morning({ sky = 0.9, dull = false } = {}) {
   const plaster = { color: [0.74, 0.725, 0.7], rough: 0.7, mirror: 0.035 };
-  const glaze = { color: [0.012, 0.2, 0.155], rough: 0.16, mirror: 0.06 };
+  const glaze = { color: [0.012, 0.2, 0.155], rough: dull ? 0.38 : 0.16, mirror: 0.06 };
   const brass = { color: [0.95, 0.56, 0.14], rough: 0.2, metal: 1 };
   return {
     materials: {
@@ -52,9 +55,9 @@ export function morning({ sky = 0.9 } = {}) {
       item: { color: [0.7, 0.685, 0.66], rough: 0.65, mirror: 0.035 },
       lit: glaze,
       passed: glaze,
-      path: { ...glaze, rough: 0.25, mirror: 0.05 },
+      path: { ...glaze, rough: dull ? 0.4 : 0.25, mirror: 0.05 },
       human: brass,
-      humanPath: brass,
+      humanPath: dull ? { ...brass, rough: 0.55 } : brass,
       wire: { color: [0.42, 0.41, 0.4], rough: 0.5 },
       floor: { color: [0.66, 0.65, 0.63], rough: 0.55, mirror: 0.035 },
       wall: { color: [0.7, 0.69, 0.665], rough: 0.8, mirror: 0.02 },

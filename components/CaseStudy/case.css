@@ -7,6 +7,8 @@
   --bar-height: 57px;
   /* What covers the top of the window: the bar. The site header scrolls away. */
   --stuck: var(--bar-height);
+  /* What stands beside the text: the list of sections, and the room between them. */
+  --beside: 0px;
   --above: clamp(52px, 6vw, 84px);
   padding-bottom: clamp(64px, 8vw, 112px);
 }
@@ -76,6 +78,7 @@
 .case-list a:hover { color: var(--color-text); }
 .case-list a[aria-current] { border-color: var(--color-text); color: var(--color-text); font-weight: 500; }
 @media (min-width: 1080px) {
+  .case { --beside: calc(208px + 64px); }
   .case-sections { display: none; }
   .case-columns { display: grid; grid-template-columns: 208px minmax(0, 1fr); gap: 64px; align-items: start; }
   .case-list {
@@ -83,6 +86,8 @@
     background: none; overflow-y: auto; scrollbar-width: none;
   }
   .case-list::-webkit-scrollbar { display: none; }
+  /* The fall passes over the list, but never over what the keyboard has reached. */
+  .case-list:focus-within { z-index: 2; }
 }
 @media (max-width: 1079.98px) {
   .case-list { inset: var(--under-bar, var(--stuck)) var(--page-margin) auto auto; width: 280px; max-height: calc(100dvh - var(--under-bar, var(--stuck)) - 16px); margin: 0; padding: 14px 18px; border: 1px solid var(--color-line-strong); border-radius: var(--radius-panel); background: var(--color-panel); }
@@ -154,12 +159,18 @@
   .case-numbers { grid-template-columns: max-content minmax(0, 1fr); gap: 12px 20px; }
   .case-numbers > .fact { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: baseline; }
 }
+/* Under a cover that fills the screen the numbers are the statement of this part, larger than its title. */
+.case:has(> .cover) .case-numbers b { font-weight: 400; font-size: clamp(2.25rem, 1.1rem + 4.6cqw, 4.125rem); line-height: 1; letter-spacing: -0.06em; }
 .case-brief > div { align-items: baseline; padding-block: 18px; border-top: 1px solid var(--color-line); }
 .case-brief h3 { font-weight: 500; color: var(--color-dim); }
 .case-brief p { max-width: var(--measure); margin-top: 4px; font-size: 1.125rem; line-height: 1.5; text-wrap: pretty; }
 @container case-text (min-width: 640px) {
   .case-numbers { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 32px; }
+  .case:has(> .cover) .case-numbers { margin-top: 38px; padding-bottom: 44px; }
+  .case:has(> .cover) .case-numbers b { margin-bottom: 14px; }
   .case-numbers:has(> :nth-child(5)) { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  /* Five in a row are a step smaller, so that "3 of 59" stays on one line. */
+  .case:has(> .cover) .case-numbers:has(> :nth-child(5)) b { font-size: clamp(2rem, 5.2cqw, 3.5rem); }
   .case-brief p { margin-top: 0; }
 }
 
@@ -240,6 +251,11 @@
 .case .shot > a { display: block; min-height: 24px; overflow: hidden; border: 1px solid var(--color-line-strong); border-radius: var(--radius-panel); background: var(--color-panel-2); cursor: zoom-in; transition: border-color 0.15s ease; }
 .case .shot > a:hover { border-color: var(--color-text); }
 .case .shot img { display: block; width: 100%; height: auto; }
+/* A white one would be the brightest thing on a dark page. */
+.case .shot[data-bright] img { filter: brightness(0.7); transition: filter 0.2s ease; }
+.case .shot[data-bright] > a:is(:hover, :focus-visible) img, :root[data-theme="light"] .case .shot[data-bright] img { filter: none; }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .case .shot[data-bright] img { filter: none; } }
+@media print { .case .shot[data-bright] img { filter: none !important; } }
 .case .shot[data-upto] img { aspect-ratio: var(--shape); object-fit: cover; object-position: 0 0; }
 .case .shot figcaption { margin-top: 10px; font-size: 0.9375rem; line-height: 1.45; color: var(--color-dim); text-wrap: pretty; }
 .case .shot figcaption p + [data-from] p { margin-top: 6px; }

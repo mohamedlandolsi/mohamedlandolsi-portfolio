@@ -24,7 +24,16 @@
     },
     "cover": {
       "model": "engine-map",
-      "wide_only": true,
+      "film": "engine-cover",
+      "alt": "The engine's workflow, seen from its end. In front, in focus, stands an amber ring: my review. The main path leads to it as a green line, out of focus, over the steps before it.",
+      "labels": [
+        {
+          "at": "review",
+          "value": "My review",
+          "text": "before anything is sent",
+          "tone": "human"
+        }
+      ],
       "fact": {
         "label": "Running cost",
         "claim": "G54",
@@ -196,6 +205,7 @@
       {
         "id": "accounts-sheet",
         "file": "/screenshots/personal-gtm-engine/accounts-sheet.png",
+        "bright": true,
         "alt": "Rows of the accounts tab in Google Sheets. Each row has the run date, the source, the timezone offset, the funding stage, a final score, a priority flag and a text listing why the account matched. The account ID and company name columns are covered.",
         "caption": "The accounts tab. Every account keeps its score, a priority flag and the reasons it matched. Account IDs and company names are covered."
       },
@@ -208,6 +218,7 @@
       {
         "id": "ops-log",
         "file": "/screenshots/personal-gtm-engine/ops-log.png",
+        "bright": true,
         "alt": "Rows of the ops tab in Google Sheets. Each row is one run: a timestamp, the workflow version, the sources read and columns of counters.",
         "caption": "The ops tab: one row per run with its time, the workflow version, the sources it read and its counters."
       },
@@ -232,12 +243,14 @@
       {
         "id": "clay-ops",
         "file": "/screenshots/personal-gtm-engine/clay-ops-c2.png",
+        "bright": true,
         "alt": "The clay_ops tab in Google Sheets: one row per meter reading with a timestamp, a before or after label, the module, the data credit balance and the action balance.",
         "caption": "The meter's log from the first readings to the end of the email batch. The cost of each module is the difference between its before and after rows."
       },
       {
         "id": "hubspot-deals",
         "file": "/screenshots/personal-gtm-engine/hubspot-deals.png",
+        "bright": true,
         "alt": "The deal board in HubSpot with the renamed outbound stages as columns: Approved, Contacted, Replied, Meeting booked, Proposal and Won. Approved holds 7 deal cards created on 27 October 2026; every other column is empty. Deal names and company logos are covered with grey blocks.",
         "caption": "The deal pipeline in HubSpot after the first full sync: every approved account arrived as a deal at stage Approved. Deal names and logos are covered."
       }
@@ -488,6 +501,7 @@
       {
         "id": "signals-tab",
         "file": "/screenshots/signal-machine/signals.png",
+        "bright": true,
         "alt": "The signals tab in Google Sheets, cropped to the scoring columns: fit, signal and recency points, the total, the tier, the route and a route_reason per company, such as tier 1: 85 = fit 40 + signal 35 + recency 10 (phone-first), and one row suppressed as a customer.",
         "caption": "The signals tab: each routed company's score parts, tier, route and the reason for it. Cropped to the scoring columns; company, post and keyword columns are left out."
       }

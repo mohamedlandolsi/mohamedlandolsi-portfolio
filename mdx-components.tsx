@@ -5,6 +5,7 @@ import { Full, Part } from "@/components/CaseStudy/Part";
 import { BuiltWith, ProjectSetup } from "@/components/CaseStudy/ProjectSetup";
 import { Stages } from "@/components/CaseStudy/Stages";
 import { Stories, Story } from "@/components/CaseStudy/Stories";
+import { Fall } from "@/components/Fall/Fall";
 import { Bars } from "@/components/mdx/Bars";
 import { Counts } from "@/components/mdx/Counts";
 import { Decision } from "@/components/mdx/Decision";
@@ -25,6 +26,7 @@ const components: MDXComponents = {
   Counts,
   Decision,
   Diagram,
+  Fall,
   Full,
   Gallery,
   Links,

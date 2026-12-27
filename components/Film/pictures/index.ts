@@ -6,6 +6,10 @@ import engineCoverWideDark from "./engine-cover-wide-dark.webp";
 import engineCoverWideLight from "./engine-cover-wide-light.webp";
 import engineWideDark from "./engine-wide-dark.webp";
 import engineWideLight from "./engine-wide-light.webp";
+import fallNarrowDark from "./fall-narrow-dark.webp";
+import fallNarrowLight from "./fall-narrow-light.webp";
+import fallWideDark from "./fall-wide-dark.webp";
+import fallWideLight from "./fall-wide-light.webp";
 import homeNarrowDark from "./home-narrow-dark.webp";
 import homeNarrowLight from "./home-narrow-light.webp";
 import homeWideDark from "./home-wide-dark.webp";
@@ -30,6 +34,18 @@ export const films = {
       size: [800,960],
       dark: { src: homeNarrowDark.src, spots: { rejected: [[68.44,48.5],[68.46,49.87]], passed: [[66.72,65.16],[67.22,65.16]], review: [[64.28,79.08],[64.7,79.64]] }, clip: "/film/home-narrow-dark.mp4" },
       light: { src: homeNarrowLight.src, spots: { rejected: [[69.11,43.86],[69.11,43.86]], passed: [[66.64,61.3],[66.64,61.3]], review: [[64.4,75.57],[64.4,75.57]] }, clip: "/film/home-narrow-light.mp4" },
+    },
+  },
+  fall: {
+    wide: {
+      size: [1600,1000],
+      dark: { src: fallWideDark.src, spots: {}, reel: "/film/fall-wide-dark.reel" },
+      light: { src: fallWideLight.src, spots: {}, reel: "/film/fall-wide-light.reel" },
+    },
+    narrow: {
+      size: [720,1440],
+      dark: { src: fallNarrowDark.src, spots: {}, reel: "/film/fall-narrow-dark.reel" },
+      light: { src: fallNarrowLight.src, spots: {}, reel: "/film/fall-narrow-light.reel" },
     },
   },
   engine: {
@@ -70,13 +86,13 @@ export const films = {
   "engine-cover": {
     wide: {
       size: [1920,1080],
-      dark: { src: engineCoverWideDark.src, spots: {} },
-      light: { src: engineCoverWideLight.src, spots: {} },
+      dark: { src: engineCoverWideDark.src, spots: { review: [[83.4,60.4],[83.4,60.4]] } },
+      light: { src: engineCoverWideLight.src, spots: { review: [[83.4,60.4],[83.4,60.4]] } },
     },
     narrow: {
       size: [800,960],
-      dark: { src: engineCoverNarrowDark.src, spots: {} },
-      light: { src: engineCoverNarrowLight.src, spots: {} },
+      dark: { src: engineCoverNarrowDark.src, spots: { review: [[66.59,61.31],[66.59,61.31]] } },
+      light: { src: engineCoverNarrowLight.src, spots: { review: [[66.59,61.31],[66.59,61.31]] } },
     },
   },
 } satisfies Record<string, FilmPictures>;

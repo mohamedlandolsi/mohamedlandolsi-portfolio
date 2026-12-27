@@ -36,6 +36,9 @@ const card = { sizes: { wide: [1200, 800] }, samples: 256 };
  * `model` is a figure of components/Model/figures.ts, `facts` everything in content/ that can change its shape.
  * `sizes` are in pixels: `narrow` is the picture for phones, where it needs one of its own. `samples` are the
  * ways of light that are followed for every pixel. The `quality` of a clip is the CRF of H.264: lower is better.
+ *
+ * A `reel` follows the scroll position, so the page needs every picture of it by itself. All are in one file, as AVIF, and
+ * `quality` is their CRF. It has the size of the still, which is its first picture.
  */
 export const films = {
   home: {
@@ -47,6 +50,16 @@ export const films = {
       frames: 96,
       wide: { size: [1280, 800], dark: { samples: 72, quality: 25 }, light: { samples: 128, quality: 24 } },
       narrow: { size: [640, 768], dark: { samples: 80, quality: 26 }, light: { samples: 64, quality: 24 } },
+    },
+  },
+  fall: {
+    model: "sieve",
+    facts: sieve("personal-gtm-engine"),
+    sizes: { wide: [1600, 1000], narrow: [720, 1440] },
+    samples: 256,
+    reel: {
+      wide: { frames: 160, samples: 48, quality: 34 },
+      narrow: { frames: 112, samples: 48, quality: 34 },
     },
   },
   engine: { model: "engine-map", facts: workflow("personal-gtm-engine"), sizes: { wide: [1760, 902] }, samples: 256 },

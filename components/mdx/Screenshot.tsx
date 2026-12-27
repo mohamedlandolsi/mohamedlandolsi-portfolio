@@ -9,7 +9,7 @@ import { getScreenshot } from "@/lib/screenshots";
  * says what it is, the rest belongs to the full text.
  */
 export function Screenshot({ project, id, near = false, upto }: { project: string; id: string; near?: boolean; upto?: number }) {
-  const { file, alt, caption, width, height } = getScreenshot(project, id);
+  const { file, alt, caption, bright, width, height } = getScreenshot(project, id);
   const end = caption.indexOf(". ") + 1;
   const [name, rest] = end > 0 ? [caption.slice(0, end), caption.slice(end + 1)] : [caption, ""];
   return (
@@ -18,6 +18,7 @@ export function Screenshot({ project, id, near = false, upto }: { project: strin
       className="shot"
       data-tall={height > width || undefined}
       data-near={near || undefined}
+      data-bright={bright}
       data-upto={upto}
       style={{ maxWidth: width + 2, "--shape": upto && `${width} / ${upto}` } as CSSProperties}
     >

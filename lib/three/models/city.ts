@@ -39,6 +39,8 @@ const FORWARD = 0.09;
 /** Seconds between two steps of the run, and seconds light needs for one link. */
 const STEP = 0.24;
 const TRAVEL = 0.42;
+/** How far a link bends upwards to clear a node. */
+const OVER = 2.3;
 
 const SHAPES: Record<NodeShape, () => BufferGeometry> = {
   store: () => turned([[0, 0.82], [0.44, 0.82], [0.5, 0.77], [0.5, 0.58], [0.455, 0.555], [0.455, 0.53], [0.5, 0.505], [0.5, 0.32], [0.455, 0.295], [0.455, 0.27], [0.5, 0.245], [0.5, 0]], 28),
@@ -93,11 +95,13 @@ function createTubes(curves: { curve: CubicBezierCurve3; radius: number }[]) {
   };
 }
 
+type Place = { x: number; z: number };
+
 /**
  * The curve n8n draws between two nodes. A link back to the start of the next row flies over the plates.
- * It leaves and lands almost upright, so it does not run through the names.
+ * It leaves and lands almost upright, so it does not run through the names. `lift` is how high the others rise.
  */
-function linkCurve(from: { x: number; z: number }, to: { x: number; z: number }): CubicBezierCurve3 {
+function linkCurve(from: Place, to: Place, lift = 0): CubicBezierCurve3 {
   const y = 0.16;
   const start = from.x + 0.5;
   const end = to.x - 0.5;
@@ -105,7 +109,15 @@ function linkCurve(from: { x: number; z: number }, to: { x: number; z: number })
     return new CubicBezierCurve3(new Vector3(from.x, 0.5, from.z), new Vector3(from.x - 0.5, 6.5, from.z), new Vector3(to.x + 0.5, 6.5, to.z), new Vector3(to.x, 0.9, to.z));
   }
   const bend = end < start + 0.2 ? 0.9 : Math.max(0.35, (end - start) / 2);
-  return new CubicBezierCurve3(new Vector3(start, y, from.z), new Vector3(start + bend, y, from.z), new Vector3(end - bend, y, to.z), new Vector3(end, y, to.z));
+  return new CubicBezierCurve3(new Vector3(start, y, from.z), new Vector3(start + bend, y + lift, from.z), new Vector3(end - bend, y + lift, to.z), new Vector3(end, y, to.z));
+}
+
+/** On the main path a link goes over a node that is not on its way. On the canvas of n8n it runs through behind it. */
+function clearCurve(from: Place, to: Place, nodes: Place[]): CubicBezierCurve3 {
+  const curve = linkCurve(from, to);
+  const others = nodes.filter((node) => node !== from && node !== to);
+  const meets = curve.getPoints(40).some((point) => point.y < 1 && others.some((node) => Math.abs(node.x - point.x) < NODE / 2 && Math.abs(node.z - point.z) < NODE / 2));
+  return meets ? linkCurve(from, to, OVER) : curve;
 }
 
 /** Steps from the start of the workflow: a node runs after everything that feeds it. */
@@ -180,7 +192,10 @@ export function createCity(data: CityData): Model {
     human?: boolean;
     start: number;
   }
-  const links = data.links.map(([from, to], link): Link => ({ curve: linkCurve(nodes[from], nodes[to]), main: mainLinks.has(link), start: depth[from] * STEP }));
+  const links = data.links.map(([from, to], link): Link => {
+    const main = mainLinks.has(link);
+    return { curve: main ? clearCurve(nodes[from], nodes[to], nodes) : linkCurve(nodes[from], nodes[to]), main, start: depth[from] * STEP };
+  });
   const last = nodes[data.end];
   const review = data.review ? new Vector3(reach.x + 3.5, 1.3, last.z) : null;
   if (review) {

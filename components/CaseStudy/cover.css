@@ -1,0 +1,54 @@
+/* The first screen of a case study: one picture of the project from edge to edge, behind the header and the words. The bar with
+   the question how much time a reader has stands on its lower edge. */
+
+:root:has(.cover) { --ground-from: 100svh; }
+.cover { --lid: var(--color-bg); --solid: 55%; position: relative; isolation: isolate; margin: calc(-1 * var(--nav-height)) calc(50% - 50vw) 0; }
+.cover-title { font: 440 var(--size)/0.92 var(--font-sans); letter-spacing: -0.055em; text-wrap: balance; }
+.cover-text { max-width: 27em; color: var(--color-dim); text-wrap: balance; }
+/* What the picture is made of. */
+.cover-note { color: var(--color-dim); }
+.cover-note span { display: inline-block; }
+.cover-facts { display: grid; font-size: 0.9375rem; line-height: 1.45; }
+.cover-facts dt { color: var(--color-dim); }
+/* The fades belong to the picture, so they go with it when it grows (components/ProjectPicture), and never lie over the words.
+   The one at the top is for the header: in the dark palette a lit line can run right behind it. The light one needs a thin one
+   on small screens only. */
+.cover-picture { isolation: isolate; overflow: clip; }
+/* In the middle, or further to the left where the label beside the thing in focus would leave the page. */
+.cover-picture .film { position: absolute; width: var(--wide); left: min((100vw - var(--wide)) / 2, max(100vw - var(--wide), 100vw - var(--wide) * var(--focus) - var(--page-margin) - 112px)); }
+.cover-picture::after {
+  content: ""; position: absolute; z-index: 1; inset: 0 0 -1px; pointer-events: none;
+  background:
+    linear-gradient(transparent 78%, var(--color-bg)),
+    linear-gradient(var(--lid), color-mix(in srgb, var(--lid) 72%, transparent) calc(var(--nav-height) * 0.66), transparent calc(var(--nav-height) * 1.6));
+}
+.cover .film-label { text-shadow: 0 0 8px var(--color-bg), 0 0 8px var(--color-bg), 0 0 3px var(--color-bg); }
+
+:root:has(.cover) .topnav { --color-dim: var(--color-text); }
+:root[data-theme="light"] .cover { --color-dim: var(--color-text); --lid: var(--thin-lid, transparent); --solid: 12%; }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .cover { --color-dim: var(--color-text); --lid: var(--thin-lid, transparent); --solid: 12%; } }
+
+@media (min-width: 1000px) {
+  .cover { container: cover / size; height: calc(100svh - var(--bar-height)); min-height: 620px; overflow: clip; }
+  .cover-picture { position: absolute; inset: 0; }
+  .cover-picture .film { --wide: max(100cqw, 177.8cqh); bottom: 0; }
+  /* Behind the words: the dark palette goes back to its ground, the light one only gets calmer. */
+  .cover-picture::before { content: ""; position: absolute; z-index: 1; inset: 0 40% 0 0; background: linear-gradient(90deg, var(--color-bg) var(--solid), transparent); opacity: 0.9; pointer-events: none; }
+  :root[data-theme="light"] .cover-picture::before { opacity: 0.5; }
+  .cover .film-label { width: 8em; white-space: normal; }
+  .cover-words { --size: clamp(3.5rem, min(7.2cqw, 13.4cqh), 7.5rem); position: absolute; inset: auto max(var(--page-margin), (100cqw - 1360px) / 2) 30px; }
+  .cover-title { max-width: 6em; margin-left: -0.05em; }
+  .cover-text { margin-top: 24px; font-size: 1.3125rem; line-height: 1.42; }
+  .cover-note { margin-top: 16px; font-size: 0.9375rem; line-height: 1.5; }
+  .cover-facts { grid-template-columns: 1.2fr 1.2fr 0.9fr 0.9fr; gap: 28px; margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--color-line-strong); }
+}
+@media (max-width: 999.98px) {
+  .cover { --thin-lid: color-mix(in srgb, var(--color-bg) 40%, transparent); padding: 0 var(--page-margin) 26px; }
+  .cover-picture { position: relative; margin-inline: calc(-1 * var(--page-margin)); height: clamp(300px, 43svh, min(600px, 112vw * var(--shape))); }
+  .cover-picture .film { --focus: var(--focus-x); --wide: 112vw; --high: calc(var(--wide) * var(--shape)); top: max(100% - var(--high), 54% - var(--high) * var(--focus-y)); }
+  .cover-words { --size: clamp(2.6rem, 12.6vw, 5rem); position: relative; z-index: 1; margin-top: -34px; }
+  .cover-text { margin-top: 14px; font-size: 1.0625rem; line-height: 1.45; }
+  .cover-note { margin-top: 10px; font-size: min(0.84375rem, 3.6vw); line-height: 20px; }
+  .cover-facts { grid-template-columns: 1fr 1fr; gap: 14px 20px; margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--color-line-strong); }
+}
+@media (min-width: 1000px) and (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .cover-picture::before { opacity: 0.5; } }

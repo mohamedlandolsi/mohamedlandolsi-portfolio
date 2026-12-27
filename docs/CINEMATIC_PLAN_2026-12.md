@@ -1,6 +1,6 @@
 # Cinematic plan, December 2026
 
-Status, 26 December 2026: Mohamed chose A, "Black glass", for the dark mode and C, "Morning light", for the light mode, with a toggle in the header. Phases 21 (foundations) and 22 (home page) are built, and online since 26 December 2026. Next is phase 23, the GTM Engine case study.
+Status, 27 December 2026: Mohamed chose A, "Black glass", for the dark mode and C, "Morning light", for the light mode, with a toggle in the header. Phases 21 (foundations) and 22 (home page) are built, and online since 26 December 2026. Phase 23 (GTM Engine case study) is built and not online yet. Next is phase 24, the other four case studies.
 
 Changed on 26 December 2026 (ADR P-24): Mohamed wants the live 3D models in the work list, the rendered film only on the first screen, and more animation on the home page. The sections below say so where it changes them. On the same day the ground of every page got a quiet pattern of empty plates (ADR P-25), because Mohamed did not want it fully black.
 
@@ -92,7 +92,7 @@ In brackets: contrast on the page color.
 | **Home, tools, rules, about, contact** | Same content and order. New type and spacing. The timeline keeps its structure from 24 December. A photo if Mohamed sends one | Titles, numbers and marks are lit once, when the reader reaches them (P-24) |
 | **GTM Engine** | Cover: the ring in focus, the whole workflow out of focus behind it, title, one sentence, four facts. Then the reading depth (1 minute, 5 minutes, everything), "In short" with large numbers, the fall, and the parts as they are | The fall |
 | **Other four case studies** | Same template. The cover keeps the one thing in focus that the project is about: the matches (Job Radar), the shared library (Wavess), the stack for a person (Signal Machine), the leads with a named owner (pharmacy) | None |
-| **Workflow models with stages** (GTM Engine, Job Radar) | The part that is being read is lit, the rest is dark | Compared in phase 23: the live model with new light, or one picture per stage. The better one stays |
+| **Workflow models with stages** (GTM Engine, Job Radar) | The part that is being read is lit, the rest is dark | The live model. It answers to the reader, which a picture per stage cannot do (P-26) |
 | **Decisions** | Wide page led by type: title, count, search and filters, entries on hairlines. No picture | None |
 | **CV** | New type and colors on the screen. Print stays as it is | None |
 | **Walkthrough** | The video as it is, large, in a dark room in both palettes, with its captions and text below | The video |
@@ -110,7 +110,7 @@ Texts and numbers do not change. Every new line of text goes through `content-gu
 4. ffmpeg writes WebP stills and H.264 clips (8-bit, starts before it is fully loaded).
 5. The renderer also writes where every label stands at the start and at the end of a clip, so the HTML labels sit on their objects.
 
-Measured on this computer (GTX 1650, 4 GB): a still of 1920 by 1200 takes 17 to 39 seconds. A clip of 96 pictures takes 6 to 7 minutes, in phone size 1.5 to 5. The fall with its 144 pictures takes 10 minutes, in phone size 5.5.
+Measured on this computer (GTX 1650, 4 GB): a still of 1920 by 1200 takes 17 to 39 seconds. A clip of 96 pictures takes 6 to 7 minutes, in phone size 1.5 to 5. The fall has 160 pictures, on a phone 112. It takes 15 minutes in the dark palette and 10 in the light one, in phone size 9 and 5.
 
 When a number, a shape, a shot or the renderer changes, `npm run film` renders only the pictures that depend on it. `npm run check:content` stops the build when a picture does not show the current facts, as the build does for the stills of the live models.
 
@@ -122,9 +122,9 @@ Nothing new is sent to visitors, and nothing new is installed.
 
 | Library | Size (gzip) | Decision |
 |---|---|---|
-| three.js 0.187.0 | 150 KB together with our own models | Stays in the work list of the home page (P-24). In the case studies only if the live stage model wins in phase 23. It is also the tool that builds the shapes of the rendered pictures |
-| Browser view transitions with React 19.3 | 0 | Used for page changes ([Next.js guide](https://nextjs.org/docs/app/guides/view-transitions)) |
-| GSAP with ScrollTrigger | About 33 KB according to one [blog](https://www.hontran.dev/blog/gsap-vs-framer-motion), not checked | Not needed: the one scroll scene is about 40 lines |
+| three.js 0.187.0 | 150 KB together with our own models | Stays in the work list of the home page (P-24) and for the models with stages in the case studies (P-26). It is also the tool that builds the shapes of the rendered pictures |
+| Browser view transitions with React 19.3 | 0 | Used for the growing picture (P-26, [Next.js guide](https://nextjs.org/docs/app/guides/view-transitions)). Back and Forward of the browser change the page without it |
+| GSAP with ScrollTrigger | About 33 KB according to one [blog](https://www.hontran.dev/blog/gsap-vs-framer-motion), not checked | Not needed: the one scroll scene (`components/Fall`) reads the scroll position itself |
 | Lenis (smooth scrolling) | Not checked | No. It changes how the page scrolls |
 | React Three Fiber | 245 KB (P-16) | No |
 | Paid MotionSites designs | None | Not needed |
@@ -135,11 +135,11 @@ Same measuring as P-11: 150 ms delay, 1.6 Mbit/s, processor four times slower, p
 
 | What | Limit | Today |
 |---|---|---|
-| Largest paint | 2.0 s | Home 1.99 s, Wavess 2.14 s, GTM Engine 1.76 s, decisions 1.59 s |
+| Largest paint | 2.0 s | On 24 December: home 1.99 s, Wavess 2.14 s, GTM Engine 1.76 s, decisions 1.59 s. New since then: home 1.65 s (phase 22), GTM Engine 1.49 s (phase 23) |
 | Layout shift | 0.05 | Under 0.002 |
-| Still of a first screen | 45 KB, on a phone 25 KB | Prototype A: 35 KB, on a phone 20 KB |
-| Clip on a page | 1.2 MB, on a phone 0.5 MB, one per page, after the page has loaded | None |
-| The fall | 4 MB, on a phone 2 MB, only when the reader comes within one screen of it | None |
+| Still of a first screen | 45 KB, on a phone 25 KB | Home 33 KB, on a phone 20 KB. GTM Engine 32 KB, on a phone 17 KB |
+| Clip on a page | 1.2 MB, on a phone 0.5 MB, one per page, after the page has loaded | Home 730 KB, on a phone 345 KB |
+| The fall | 4 MB, on a phone 2 MB, only when the reader comes within one screen of it | 2.7 MB, on a phone 1.6 MB |
 | Our own script | 20 KB per route (P-17) | Home and case study pages meet it |
 | 3D file | At most 170 KB, after the page has loaded and only near a model. 0 was the plan for the home page, until P-24 | About 160 KB on every page with a model |
 
@@ -224,9 +224,21 @@ From the review of phase 21:
 - One link of the engine runs through a node that is not on its way. It goes over it.
 - The HubSpot screenshot is too bright on the dark page: crop or dim it.
 
+Result, 27 December 2026: every point passes but one. The fall has not run on a real phone yet.
+- **Cover.** Both versions went to Mohamed side by side, with the advice to take the rendered ring. That is the one on the page (P-26). The model of the project in the work list grows into it, and the links of the site bring it back the same way. The title stays on top in both directions, and under reduced motion the page changes at once.
+- **The fall.** It shows the run of 377 companies: the five rules one after the other, the 23 that moved on, my review. On the simulated phone (four times slower than this computer) it runs with 57 pictures a second, forward and back, and the stage is never empty. Six times slower it is 34 to 40. The file is requested when the scene is 0.8 to 0.9 screens away.
+- **Without the scene.** The link past it works with the keyboard and leads to the chart. Under reduced motion, with Save-Data and without JavaScript there is one still, and the chart below it has all numbers of the scene. On paper there is the chart alone.
+- **Reading depths, links and "back"** work as before. Every old link lands on its heading, and the depth keeps the place on the page.
+- **Texts and numbers** are the same. Every sentence of the live page is there, and new are only the words on the pictures and drawings.
+- **Speed.** Largest paint 1.49 s on the simulated phone (median of five, 1.48 to 1.72), in turns with the live page: 1.62 s. The home page: 1.76 s, the live one 2.06 s. Layout shift 0.000. Before the page has loaded it sends 156 KB of script, the live one 155 KB. three.js comes when the reader is near the model with the stages, and no longer on the first screen.
+- **Contrast.** The words on the cover have at least 5.5 to 1 in 20 windows, the words on the fall at least 5.1 to 1.
+- **From the review of phase 21** everything is done: the two drawings are made of the parts of the other drawings, with a ring on my step, long links pass over the nodes in both workflow models, and bright screenshots are dimmed in the dark palette. The last one from phase 22 as well: that store was not on the main path, its link only ran through it.
+- **The review of the finished page** (the `design-critic` agent) had ten findings, five of them to fix before the commit. All ten are fixed. A line on the cover says what the picture is made of: the note of the model, in the words of the home page. The still of the fall names the 23 cubes that are lit in it, and not all 377. An approved draft is lit in its drawing. The light cover has no grainy spots any more, and the green lines in the dark one are quieter, so that the ring leads. "3 of 59" stays on one line, "Skip to the chart" looks like a link, and the drawing of the agent stands on the columns of the page. Two of its suggestions were not followed: the fall is not shorter, because the way past it is easy to see now, and the key under the rule chart stays, because its words are approved. The edge of the nearest plate in the dark fall is a little grainy. It can get more samples when the scene is rendered again.
+- **Left for phase 24:** the shapes of the engine and the renderer have changed, so `npm run film` without a name renders every picture and clip again (about 30 minutes). They look the same, except the picture `engine`, which stands only on `/parts` and still shows the old links.
+
 ### Phase 24: the other four case studies
 
-The covers follow the choice of phase 23, rendered or live.
+The covers follow phase 23: one rendered picture with one thing in focus, the words on it, and the model of the work list that grows into it. Mohamed can still choose the live model for all of them.
 
 Accept when: every cover has one thing in focus and the text names it, largest paint on Wavess is under 2.0 s (today 2.14 s), and all numbers still come from claims.
 
@@ -257,6 +269,7 @@ New records in `docs/ADR.md`, written in phase 21:
 | P-23 | P-13 and the motion rules of P-16 | The seven motion rules in section 4 |
 | P-24 (phase 22) | P-21, P-22 and P-23 | Live models in the work list, and what moves on the home page |
 | P-25 (after phase 22) | The plain grounds of P-20 | A quiet pattern of empty plates on the ground of every page |
+| P-26 (phase 23) | P-21, P-22 and P-23 | The cover of a case study, the fall as a file of pictures, the growing picture, live models with stages |
 
 P-11 (how speed is measured) and P-19 (the first screen first) stay. P-11 also says that no font is preloaded. That is measured again with one font file instead of three families.
 
@@ -280,7 +293,7 @@ These do not change: facts from `content/` only, the privacy rules, the accessib
 | Dark glass and glow are common on tech sites | What is ours is the data: 354 dark cubes and 23 lit ones, with their numbers on them. No glow without a fact |
 | The home page has no room in its speed budget | The clip and the pictures below never load before the headline. Checked in every phase |
 | iPhones in Low Power Mode block clips and show a play button ([WebKit](https://bugs.webkit.org/show_bug.cgi?id=219889)) | The clip stays invisible until it really runs. The still is always there |
-| The fall stutters on phones | Tested on two real phones before it ships. Phones get the still version if it does |
+| The fall stutters on phones | On a simulated phone, four times slower than this computer, it runs with 57 pictures a second. Two real phones have to confirm it. Phones get the still version if they do not |
 | Bands in dark gradients on cheap screens | Fine grain over the picture, more bits for dark areas in the encoder |
 | Long texts on black tire the eyes | Larger text, a calm ground, and a light palette of the same quality |
 | Pictures no longer match the data | The build stops, as it does for stills today |

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Fact } from "@/components/Fact/Fact";
 import type { FigureName } from "@/components/Model/figures";
 import { Model } from "@/components/Model/Model";
+import { OPENS_PROJECT, ProjectPicture } from "@/components/ProjectPicture/ProjectPicture";
 import { isPublished } from "@/lib/case-studies";
 import { getProjects, type Project } from "@/lib/content";
 import { countWord, upperFirst } from "@/lib/format";
@@ -24,7 +25,9 @@ function Entry({ project: { slug, title, home }, className }: { project: Project
         <h3 className="type-entry">{title}</h3>
         <p>{home.text}</p>
       </div>
-      <Model figure={MODELS[slug]} travels />
+      <ProjectPicture slug={slug}>
+        <Model figure={MODELS[slug]} travels />
+      </ProjectPicture>
       <ul className="work-facts">
         {home.numbers.map((number) => (
           <li key={number.label}>
@@ -34,7 +37,7 @@ function Entry({ project: { slug, title, home }, className }: { project: Project
       </ul>
       {isPublished(slug) && (
         <p className="work-more">
-          <Link href={`/work/${slug}`} className="link">
+          <Link href={`/work/${slug}`} className="link" transitionTypes={[OPENS_PROJECT]}>
             Read the case study<span className="sr-only">: {title}</span>
           </Link>
         </p>

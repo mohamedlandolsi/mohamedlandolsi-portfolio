@@ -1,7 +1,6 @@
 /* The drawings of the case studies: names and notes in the text face, mono only for the names of
    files and tables, amber only on the step where a person decides. HTML and CSS, so the text stays readable
-   on a phone. They stand on the page itself, on the columns of its text (`--label` in case.css). Drawings
-   with lines in all directions are SVG (Draw.tsx), at the end of this file. */
+   on a phone. They stand on the page itself, on the columns of its text (`--label` in case.css). */
 
 .dg { --dg-space: 32px; container: dg / inline-size; }
 .dg :is(ol, ul) { list-style: none; margin: 0; padding: 0; }
@@ -10,14 +9,17 @@
 .dg-title + .dg-note { margin-top: 4px; }
 
 /* A track (Flow): a square for a machine step, a ring only for the step where a person decides, a full square
-   for what the others lead to. A line runs from each step to the next and stops at the last one. Every step
+   for what has passed. A line runs from each step to the next and stops at the last one. Every step
    uses the same four rows (subgrid), so names, notes and sentences line up across. */
 .dg-steps { display: grid; grid-template: repeat(4, auto) / var(--dg-template, repeat(3, minmax(0, 1fr))); gap: 0 var(--dg-space); }
 .dg-st { position: relative; display: grid; grid-row: span 4; grid-template: subgrid / minmax(0, 1fr); }
+.dg-st[data-wide] { grid-column: span 2; }
 .dg-st:not(:last-child)::after { content: ""; position: absolute; top: 6px; left: 21px; right: calc(8px - var(--dg-space)); height: 1px; background: var(--color-line-strong); }
 .dg-mark { width: 13px; height: 13px; border: 2px solid var(--color-faint); border-radius: var(--radius); }
 .dg-st > .dg-title { padding-top: 14px; }
 .dg-writes, .dg-body { max-width: 52ch; margin-top: 5px; font-size: 0.875rem; line-height: 1.5; color: var(--color-dim); }
+.dg-checks > li { padding-left: 14px; text-indent: -14px; }
+.dg-checks > li::before { content: ""; display: inline-block; width: 5px; height: 1px; margin-right: 9px; background: currentColor; vertical-align: 0.3em; }
 .dg-writes > span { display: block; font-family: var(--font-mono); font-size: 0.8125rem; color: var(--color-text); overflow-wrap: anywhere; }
 .dg-st[data-tone="human"] > .dg-mark { border: 2.5px solid var(--color-human-mark); border-radius: 50%; }
 .dg-st[data-tone="human"] > .dg-title { color: var(--color-human); }
@@ -26,7 +28,7 @@
 /* Too narrow for that: from top to bottom. A track of three (`data-across`) fits everywhere. */
 @container dg (max-width: 859.98px) {
   .dg-steps:not([data-across]) { grid-template: none; gap: 18px; }
-  .dg-steps:not([data-across]) > .dg-st { grid-row: auto; grid-template: none / 13px minmax(0, 1fr); column-gap: 16px; }
+  .dg-steps:not([data-across]) > .dg-st { grid-area: auto; grid-template: none / 13px minmax(0, 1fr); column-gap: 16px; }
   .dg-steps:not([data-across]) > .dg-st > :not(.dg-mark) { grid-column: 2; }
   .dg-steps:not([data-across]) > .dg-st:not(:last-child)::after { inset: 25px auto -16px 6px; width: 1px; height: auto; }
   .dg-steps:not([data-across]) .dg-mark { margin-top: 4px; }
@@ -56,23 +58,4 @@
   .dg-layers > .dg-band:first-child li::after, .dg-layers > .dg-band:last-child li::before { content: ""; position: absolute; left: 0; width: 1px; height: 24px; background: var(--color-faint); }
   .dg-layers > .dg-band:first-child li::after { top: calc(100% + 6px); }
   .dg-layers > .dg-band:last-child li::before { bottom: calc(100% + 6px); }
-}
-
-/* Drawings in SVG (Draw.tsx): the same picture twice, wide and narrow. */
-.draw { display: block; width: 100%; height: auto; }
-.draw text { font-family: var(--font-sans); font-size: 15px; fill: var(--color-text); }
-.draw .draw-note { font-size: 13.5px; fill: var(--color-dim); }
-.draw-box { fill: var(--color-panel); stroke: var(--color-line-strong); }
-.draw-wire { fill: none; stroke: var(--color-faint); stroke-width: 1.5; }
-.draw-tip { fill: var(--color-faint); }
-.draw-box[data-tone="pass"] { stroke: var(--color-mark); stroke-width: 1.5; }
-.draw-box[data-tone="human"] { stroke: var(--color-human-mark); stroke-width: 1.5; }
-.draw-wire[data-tone="pass"] { stroke: var(--color-mark); stroke-width: 2; }
-.draw-wire[data-tone="human"] { stroke: var(--color-human-mark); stroke-width: 2; }
-.draw-tip[data-tone="pass"] { fill: var(--color-mark); }
-.draw-tip[data-tone="human"] { fill: var(--color-human-mark); }
-.draw[data-layout="narrow"] { display: none; }
-@media (max-width: 759.98px) {
-  .draw[data-layout="wide"] { display: none; }
-  .draw[data-layout="narrow"] { display: block; max-width: 440px; }
 }

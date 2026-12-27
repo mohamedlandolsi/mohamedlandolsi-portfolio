@@ -3,16 +3,16 @@ import { getSieve } from "@/lib/content";
 import { upperFirst } from "@/lib/format";
 
 /** The rules of a run in the order they ran. */
-function getRules(project: string) {
+export function getRules(project: string) {
   const { order, rejected } = getSieve(project);
   return order.rules.flatMap((key) => rejected.filter(({ short }) => short === key));
 }
 
 /** One real run as a chart: what each rule rejected, and what passed. One square is one company. */
-export function RuleChart({ project }: { project: string }) {
+export function RuleChart({ project, id }: { project: string; id?: string }) {
   const { passed, caption } = getSieve(project);
   return (
-    <figure className="case-figure">
+    <figure id={id} className="case-figure">
       <UnitRows
         rows={[
           ...getRules(project).map(({ count, short }) => ({ count, label: `rejected: ${short}` })),

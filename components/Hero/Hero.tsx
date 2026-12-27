@@ -1,22 +1,11 @@
-import { Fragment } from "react";
 import { Film } from "@/components/Film/Film";
+import { Lines, sentences } from "@/components/Lines/Lines";
 import { getFigure } from "@/components/Model/figures";
 import { getProfile } from "@/lib/content";
 import { getRun } from "./run";
 
-/** Text whose lines end between its parts and never inside one, in the web font and in the font that stands in for it. */
-function Lines({ of }: { of: string[] }) {
-  return of.map((part, index) => (
-    <Fragment key={part}>
-      {index > 0 && " "}
-      <span>{part}</span>
-    </Fragment>
-  ));
-}
-
 /** The clauses of the headline, so that every promise in it reads as one. */
 const clauses = (headline: string) => headline.split(/(?<=[,:.]) | (?=and |that )/);
-const sentences = (text: string) => text.split(/(?<=\.) /);
 
 /** What I build, in one headline and one sentence, on the picture of one real run of the engine. */
 export function Hero() {

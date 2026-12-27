@@ -4,14 +4,14 @@
 //   npm run film -- home    this film again, whatever has changed (the names are in films.mjs)
 //
 // It needs a graphics card, Chrome or Edge (a version with WebGPU) and ffmpeg. A picture takes about half a
-// minute, a clip two to seven. The pictures go to components/Film/pictures/, the clips to public/film/. Both
-// are committed, because the server that builds the site has no graphics card.
+// minute, a clip or a reel two to ten. The pictures go to components/Film/pictures/, the clips and reels to
+// public/film/. All are committed, because the server that builds the site has no graphics card.
 
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { spot } from "./camera.mjs";
-import { openClip, writeStill } from "./encode.mjs";
+import { openClip, openReel, writeStill } from "./encode.mjs";
 import { dataKey, films, keyOf, palettes, RECORD } from "./films.mjs";
 import { openRenderer, program } from "./renderer.mjs";
 import { buildScene } from "./scene.mjs";
@@ -25,6 +25,7 @@ if (unknown) throw new Error(`There is no film "${unknown}". The names are: ${Ob
 
 const pictureFile = (name) => path.join("components", "Film", "pictures", `${name}.webp`);
 const clipFile = (name) => path.join("public", "film", `${name}.mp4`);
+const reelFile = (name) => path.join("public", "film", `${name}.reel`);
 for (const file of [pictureFile("x"), clipFile("x")]) mkdirSync(path.join(root, path.dirname(file)), { recursive: true });
 
 const record = existsSync(path.join(root, RECORD)) ? readJson(RECORD) : {};
@@ -100,25 +101,43 @@ async function renderClips(name) {
   }
 }
 
+async function renderReels(name) {
+  const model = modelOf(films[name].model);
+  for (const picture of picturesOf(name)) {
+    const { size } = picture;
+    const settings = films[name].reel[picture.layout];
+    const { frames, samples } = settings;
+    const scenes = [0, 0.2, 0.4, 0.6, 0.8, 1].map((time) => picture.at(time));
+    await make((recordOf(name).reels ??= {}), picture.name, reelFile(picture.name), sceneKey([program, model.shapes, scenes, size, settings]), async (file) => {
+      const reel = openReel(file, size, settings);
+      for (let frame = 0; frame < frames; frame++) {
+        await reel.add(await draw(model, picture.at(frame / (frames - 1)), { size, samples, seed: seedOf(frame) }));
+        if (frame % 24 === 23) console.log(`  ${picture.name}: picture ${frame + 1} of ${frames}`);
+      }
+      await reel.close();
+    });
+  }
+}
+
 /** The pictures as the page imports them, and where its labels stand at the start and at the end of a clip. */
 function writeIndex() {
   const variable = (name) => name.replace(/-(\w)/g, (_, letter) => letter.toUpperCase());
   const all = Object.keys(films).flatMap((name) => [...picturesOf(name)]);
-  const pictureOf = ({ name, palette, size: [width, height], at }, clip) => {
+  const pictureOf = ({ name, palette, size: [width, height], at }, { clip, reel }) => {
     const [start, end] = [0, 1].map((time) => {
       const { camera, spots = {} } = at(time);
       return Object.fromEntries(Object.entries(spots).map(([label, point]) => [label, spot(camera, width / height, point)]));
     });
     const spots = Object.keys(start).map((label) => `${label}: ${JSON.stringify([start[label], end[label]])}`);
-    const parts = [`src: ${variable(name)}.src`, `spots: {${spots.length > 0 ? ` ${spots.join(", ")} ` : ""}}`, ...(clip ? [`clip: "/film/${name}.mp4"`] : [])];
+    const parts = [`src: ${variable(name)}.src`, `spots: {${spots.length > 0 ? ` ${spots.join(", ")} ` : ""}}`, ...(clip ? [`clip: "/film/${name}.mp4"`] : []), ...(reel ? [`reel: "/film/${name}.reel"`] : [])];
     return `      ${palette}: { ${parts.join(", ")} },`;
   };
   const filmOf = (name) => {
-    const { sizes, clip } = films[name];
+    const { sizes } = films[name];
     const pictures = [...picturesOf(name)];
     const layouts = Object.entries(sizes).map(
       ([layout, size]) =>
-        `    ${layout}: {\n      size: ${JSON.stringify(size)},\n${pictures.filter((picture) => picture.layout === layout).map((picture) => pictureOf(picture, clip)).join("\n")}\n    },`,
+        `    ${layout}: {\n      size: ${JSON.stringify(size)},\n${pictures.filter((picture) => picture.layout === layout).map((picture) => pictureOf(picture, films[name])).join("\n")}\n    },`,
     );
     return `  ${/^\w+$/.test(name) ? name : JSON.stringify(name)}: {\n${layouts.join("\n")}\n  },`;
   };
@@ -139,11 +158,15 @@ const names = wanted.length > 0 ? wanted : Object.keys(films);
 try {
   for (const name of names) {
     await renderPictures(name);
-    if (!films[name].clip) finish(name);
+    if (!films[name].clip && !films[name].reel) finish(name);
   }
   if (Object.keys(films).every((name) => [...picturesOf(name)].every((picture) => existsSync(path.join(root, pictureFile(picture.name)))))) writeIndex();
   for (const name of names.filter((candidate) => films[candidate].clip)) {
     await renderClips(name);
+    finish(name);
+  }
+  for (const name of names.filter((candidate) => films[candidate].reel)) {
+    await renderReels(name);
     finish(name);
   }
 } finally {

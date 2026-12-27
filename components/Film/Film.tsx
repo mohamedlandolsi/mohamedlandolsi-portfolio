@@ -3,7 +3,7 @@ import { preload } from "react-dom";
 import { FilmClip } from "./FilmClip";
 import { NARROW, WIDE } from "./layout";
 import { films } from "./pictures";
-import type { Clips, FilmLayout, FilmPictures } from "./types";
+import type { FilmLayout, FilmPictures, Moves } from "./types";
 import "./film.css";
 
 export type FilmName = keyof typeof films;
@@ -53,10 +53,11 @@ function preloadStill({ wide, narrow }: FilmPictures) {
   }
 }
 
-function clipsOf({ wide, narrow = wide }: FilmPictures): Clips | undefined {
-  const { dark, light } = wide;
-  if (!dark.clip || !light.clip || !narrow.dark.clip || !narrow.light.clip) return undefined;
-  return { wide: { dark: dark.clip, light: light.clip }, narrow: { dark: narrow.dark.clip, light: narrow.light.clip } };
+/** What moves in this film, if it has it for every layout and palette. */
+export function movesOf({ wide, narrow = wide }: FilmPictures, kind: "clip" | "reel"): Moves | undefined {
+  const [wideDark, wideLight, narrowDark, narrowLight] = [wide.dark, wide.light, narrow.dark, narrow.light].map((picture) => picture[kind]);
+  if (!wideDark || !wideLight || !narrowDark || !narrowLight) return undefined;
+  return { wide: { dark: wideDark, light: wideLight }, narrow: { dark: narrowDark, light: narrowLight } };
 }
 
 interface FilmProps {
@@ -68,6 +69,8 @@ interface FilmProps {
   column?: string;
   /** The picture of a first screen: it is fetched ahead of everything else, and its clip runs once the page has loaded. */
   first?: boolean;
+  /** The windows that get the narrow picture, where it is not the width of a phone that decides. Labels do not follow this. */
+  narrowIn?: string;
   className?: string;
 }
 
@@ -75,16 +78,16 @@ interface FilmProps {
  * A rendered picture of real data (ADR P-21), drawn from the same shapes and numbers as the 3D models. It has a
  * version for each palette. The other one stays in the page, but the browser never fetches it.
  */
-export function Film({ film, alt, labels = [], column, first, className = "" }: FilmProps) {
+export function Film({ film, alt, labels = [], column, first, narrowIn = NARROW, className = "" }: FilmProps) {
   const pictures = getFilm(film);
   const { wide, narrow } = pictures;
-  const clips = first ? clipsOf(pictures) : undefined;
+  const clips = first ? movesOf(pictures, "clip") : undefined;
   if (first) preloadStill(pictures);
   return (
     <div className={`film ${className}`}>
       {PALETTES.map((palette) => (
         <picture key={palette} className="film-picture" data-palette={palette}>
-          {narrow && <source media={NARROW} srcSet={narrow[palette].src} width={narrow.size[0]} height={narrow.size[1]} />}
+          {narrow && <source media={narrowIn} srcSet={narrow[palette].src} width={narrow.size[0]} height={narrow.size[1]} />}
           <img src={wide[palette].src} width={wide.size[0]} height={wide.size[1]} alt={alt} loading="lazy" decoding="async" />
         </picture>
       ))}

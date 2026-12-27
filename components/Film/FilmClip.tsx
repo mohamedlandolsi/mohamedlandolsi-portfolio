@@ -2,12 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import { NARROW } from "./layout";
-import type { Clips } from "./types";
+import { getPalette, mayMove, onMediaChange } from "./media";
+import type { Moves } from "./types";
 
 /** The curve of the camera (`ease` in scripts/film/shots.mjs), so that the labels travel with it. */
 const ease = (time: number) => time * time * time * (time * (time * 6 - 15) + 10);
-
-const media = (query: string) => window.matchMedia(query);
 
 /** A browser may refuse, for example on an iPhone that saves power. */
 const play = (clip: HTMLVideoElement, refused: () => void) =>
@@ -16,12 +15,9 @@ const play = (clip: HTMLVideoElement, refused: () => void) =>
   });
 
 /** The clip for this screen. None for readers who want less motion or less data, and none where the labels could not follow it. */
-function choose(clips: Clips) {
-  const { connection } = navigator as Navigator & { connection?: { saveData?: boolean } };
-  const { theme } = document.documentElement.dataset;
-  if (media("(prefers-reduced-motion: reduce)").matches || connection?.saveData || !("requestVideoFrameCallback" in HTMLVideoElement.prototype)) return "";
-  const palette = theme === "light" || (!theme && media("(prefers-color-scheme: light)").matches) ? "light" : "dark";
-  return clips[media(NARROW).matches ? "narrow" : "wide"][palette];
+function choose(clips: Moves) {
+  if (!mayMove() || !("requestVideoFrameCallback" in HTMLVideoElement.prototype)) return "";
+  return clips[window.matchMedia(NARROW).matches ? "narrow" : "wide"][getPalette()];
 }
 
 /**
@@ -29,22 +25,20 @@ function choose(clips: Clips) {
  * first picture and shows only once it really runs, so a browser that refuses to play it leaves the still, and the button
  * offers to play it. It rests out of sight and when the reader pauses it.
  */
-export function FilmClip({ clips }: { clips: Clips }) {
+export function FilmClip({ clips }: { clips: Moves }) {
   const video = useRef<HTMLVideoElement>(null);
   const [src, setSrc] = useState("");
   const [running, setRunning] = useState("");
   const [held, setHeld] = useState(false);
 
   useEffect(() => {
-    const queries = [NARROW, "(prefers-color-scheme: light)", "(prefers-reduced-motion: reduce)"].map(media);
     const update = () => setSrc(choose(clips));
-    const palette = new MutationObserver(update);
+    let end = () => {};
     let timer = 0;
     const start = () => {
       timer = window.setTimeout(() => {
         update();
-        palette.observe(document.documentElement, { attributeFilter: ["data-theme"] });
-        for (const query of queries) query.addEventListener("change", update);
+        end = onMediaChange([NARROW], update);
       }, 200);
     };
     if (document.readyState === "complete") start();
@@ -52,8 +46,7 @@ export function FilmClip({ clips }: { clips: Clips }) {
     return () => {
       window.clearTimeout(timer);
       window.removeEventListener("load", start);
-      palette.disconnect();
-      for (const query of queries) query.removeEventListener("change", update);
+      end();
     };
   }, [clips]);
 
