@@ -11,7 +11,6 @@ export const alt = `Decision log: ${decisions.length} written decisions behind $
 
 export default function Image() {
   return ogCard({
-    kicker: "Decisions",
     title: "Decision log",
     text: `${decisions.length} written decisions behind ${projectNames}: the context, the choice and the trade-offs of each one.`,
   });

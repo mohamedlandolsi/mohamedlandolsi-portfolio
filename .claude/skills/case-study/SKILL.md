@@ -100,4 +100,4 @@ Frontmatter `status: draft` pages build but are excluded from navigation and sit
 
 ## Metadata
 
-Each case study exports `generateMetadata` with a specific title ("Personal GTM Engine: outbound with rules first") and a description from the one-liner. Its structured data (TechArticle, SoftwareSourceCode with the repository) comes from `lib/structured-data.ts`. OG image: generated with `next/og`, title plus the first metric of the project.
+Each case study exports `generateMetadata` with a specific title ("Personal GTM Engine: outbound with rules first") and a description from the one-liner. Its structured data (TechArticle, SoftwareSourceCode with the repository) comes from `lib/structured-data.ts`. Its link preview comes from `lib/og.tsx`: the title, the one-liner (or the sentence of the cover, where the one-liner is longer than 200 characters) and the picture of the cover.

@@ -1,9 +1,7 @@
-# OG card fonts
+# Font of the link previews
 
-Static TTF cuts of the site's fonts, read at build time by `lib/og.tsx` (next/og cannot read the woff2 files next/font serves). Not deployed as web fonts.
+Read at build time by `lib/og.tsx` (next/og cannot read the woff2 files that next/font serves). Not deployed as a web font.
 
-- `SpaceGrotesk-Bold.ttf`: Space Grotesk 700
-- `IBMPlexSans-Regular.ttf`: IBM Plex Sans 400
-- `IBMPlexMono-Regular.ttf`: IBM Plex Mono 400
+- `Geist-Regular.ttf`: Geist 400, the copy that comes with next/og
 
-All three are from Google Fonts and licensed under the SIL Open Font License 1.1.
+Geist is licensed under the SIL Open Font License 1.1.

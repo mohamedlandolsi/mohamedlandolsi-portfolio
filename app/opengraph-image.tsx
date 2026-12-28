@@ -9,11 +9,8 @@ export const alt = `${profile.name}, ${profile.role}: ${profile.hero_headline_op
 
 export default function Image() {
   return ogCard({
-    kicker: "Open to opportunities",
-    status: profile.availability.status === "open",
-    title: profile.name,
-    titleFaint: profile.role,
-    text: profile.hero_headline_options[profile.hero_headline_default],
-    footer: profile.tools.join(", "),
+    title: profile.hero_headline_options[profile.hero_headline_default],
+    text: `${profile.role}. ${profile.availability.short}`,
+    picture: { film: "home" },
   });
 }
