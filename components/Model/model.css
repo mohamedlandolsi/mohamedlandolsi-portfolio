@@ -54,6 +54,7 @@
 .model-label[data-place="column"][data-apart] { padding-top: 18px; }
 .model-label[data-place="column"][data-big] b { font-size: 2.125rem; }
 .model-fit[data-slim] .model-label[data-place="column"] b { font-size: 1.375rem; }
+.model-label .unit-mark { margin-right: 7px; }
 
 /* Centred over their point, but never over the edge of the area. */
 .model-label[data-place="above"] {

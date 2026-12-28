@@ -1,6 +1,8 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Depth, PartLink } from "@/components/CaseStudy/depth";
+import { fillClaims } from "@/lib/content";
+import { getScorecard } from "@/lib/scorecard";
 
 // Frontmatter of content/case-studies/*.mdx, read at build time. A draft case study builds
 // (noindex) but is never linked and never listed in the sitemap.
@@ -30,7 +32,7 @@ export function getCaseStudyMeta(slug: string): CaseStudyMeta | null {
   const source = readSource(slug);
   if (source === null) return null;
   const block = source.match(/^---\n([\s\S]*?)\n---\n/)?.[1] ?? "";
-  const field = (key: string) => block.match(new RegExp(`^${key}:\\s*(.*)$`, "m"))?.[1]?.trim() ?? "";
+  const field = (key: string) => fillClaims(block.match(new RegExp(`^${key}:\\s*(.*)$`, "m"))?.[1]?.trim() ?? "");
   const status = field("status");
   if (status !== "draft" && status !== "published") {
     throw new Error(`content/case-studies/${slug}.mdx: status must be draft or published, found "${status}"`);
@@ -61,7 +63,11 @@ export function getCaseStudyParts(slug: string): { parts: PartLink[]; depths: Re
   const parts: PartLink[] = [];
   const depths: Record<string, Depth> = {};
   let part: PartLink | undefined;
-  for (const [tag, kind] of (readSource(slug) ?? "").matchAll(/<(Part|Full|Video)\b[^>]*>/g)) {
+  for (const [tag, kind] of (readSource(slug) ?? "").matchAll(/<(Part|Full|Video|Predictions)\b[^>]*>/g)) {
+    if (kind === "Predictions") {
+      for (const row of getScorecard().predictions) depths[row.id] = part?.from ?? 1;
+      continue;
+    }
     const id = kind === "Video" ? "walkthrough" : attribute(tag, "id");
     if (kind === "Part") {
       const name = attribute(tag, "name");

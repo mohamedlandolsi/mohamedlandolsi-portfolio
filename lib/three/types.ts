@@ -21,6 +21,8 @@ export interface Palette {
   itemDim: string;
   itemHi: string;
   itemAlt: string;
+  /** The color of the text, for what turned out wrong. */
+  ink: string;
   pass: string;
   passEmit: number;
   human: string;
@@ -99,6 +101,11 @@ export interface CardsData {
   person: number;
 }
 
+/** One card per prediction, in the stack of its grade. `changed` of them got this grade from me, after the second round. */
+export interface GradesData {
+  stacks: { grade: "right" | "half" | "wrong" | "none"; count: number; changed: number }[];
+}
+
 /** Tallest tier first. */
 export interface PinsData {
   tiers: { key: string; count: number }[];
@@ -124,5 +131,6 @@ export type ModelSpec =
   | { kind: "radar"; data: RadarData }
   | { kind: "stack"; data: null }
   | { kind: "cards"; data: CardsData }
+  | { kind: "grades"; data: GradesData }
   | { kind: "pins"; data: PinsData }
   | { kind: "city"; data: CityData };

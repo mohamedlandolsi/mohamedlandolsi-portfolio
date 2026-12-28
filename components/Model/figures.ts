@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { getClaim, getClaimData, getClaimNumber, getSieve } from "@/lib/content";
 import { countWord, formatDate, upperFirst } from "@/lib/format";
+import { getScorecard } from "@/lib/scorecard";
 import type { CityData, NodeShape } from "@/lib/three/types";
 import { getWorkflow } from "@/lib/workflows";
 import type { Figure, FigureLabel } from "./types";
@@ -149,6 +150,34 @@ function leads(): Figure {
   };
 }
 
+/** The prediction scorecard: every card is a prediction, stacked by its grade. */
+function grades(): Figure {
+  const { right, half, wrong, none } = getClaimData("C2", "right", "half", "wrong", "none");
+  const changed = getScorecard().predictions.filter((row) => row.changed);
+  const changedTo = (name: string) => changed.filter(({ grade }) => grade === name).length;
+  const stacks = [
+    { grade: "right" as const, count: right, changed: changedTo("right") },
+    { grade: "half" as const, count: half, changed: changedTo("half") },
+    { grade: "wrong" as const, count: wrong, changed: changedTo("wrong") },
+    { grade: "none" as const, count: none, changed: changedTo("no-data") + changedTo("too-vague") },
+  ];
+  const three = countWord(changed.length);
+  return {
+    spec: { kind: "grades", data: { stacks } },
+    alt: `${getClaim("C1").value} cards in ${countWord(stacks.length)} stacks. ${right} predictions were right, ${half} half right and ${wrong} wrong. ${none} have no grade. ${upperFirst(three)} cards have an amber edge: their grade changed after the second round.`,
+    note: `One card per prediction. The ${three} cards with an amber edge are the grades I changed after the second round.`,
+    short: "One card per prediction.",
+    labels: [
+      { at: "right", place: "column", value: String(right), mark: "pass", text: "right" },
+      { at: "half", place: "column", value: String(half), mark: "half", text: "half right" },
+      { at: "wrong", place: "column", value: String(wrong), mark: "wrong", text: "wrong" },
+      { at: "none", place: "column", value: String(none), mark: "none", text: "no grade" },
+    ],
+    sizes: { wide: PAIR, narrow: [320, 200] },
+    slim: true,
+  };
+}
+
 const figures = {
   sieve,
   "engine-map": () =>
@@ -168,6 +197,7 @@ const figures = {
   platform,
   signals,
   leads,
+  grades,
 } satisfies Record<string, () => Figure>;
 
 export type FigureName = keyof typeof figures;

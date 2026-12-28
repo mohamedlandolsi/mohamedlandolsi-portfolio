@@ -1,0 +1,334 @@
+---
+slug: prediction-scorecard
+title: Prediction Scorecard
+page_title: Prediction Scorecard: {C1} GTM predictions for 2026, checked
+summary: {C1} GTM predictions for 2026, checked against real data with fixed rules and AI agents.
+status: published
+published: 2026-12-28
+updated: 2026-12-28
+---
+
+<Part id="in-short" name="In short" title="In short" from="1">
+
+<Numbers claims="C1,C2,C3,C4" />
+
+<Brief
+  problem="Every winter, people publish predictions about sales for the next year. I wanted to know how many come true, without taking the authors' word for it."
+  built="A scorecard with fixed rules. Each prediction got a written test. Then AI agents looked for 2026 proof and graded it, and a second round graded everything again without seeing the first grades."
+  happened="{C2.right} came true, {C2.half} were half right and {C2.wrong} were wrong. The other {C2.none} have no grade. The bold predictions missed most often."
+/>
+
+<Words title="Words used on this page">
+
+- **GTM:** go-to-market. Everything a company does to sell its product.
+- **B2B:** a business that sells to other businesses.
+- **SDR:** sales development representative, the person who contacts possible buyers first. Some companies say BDR.
+- **AI SDR agent:** software that does part of that job by itself.
+- **Cold email:** an email to someone who has never heard from you.
+- **CRM:** the tool where a company keeps its customers and deals.
+- **RevOps:** the team that runs the data and tools behind sales, marketing and customer service.
+
+</Words>
+
+</Part>
+
+<Part id="score" name="The score" title="{C2.right} of {C1} came true" text="One square is one prediction." from="1">
+
+<Counts
+  title="{C2.graded} got a grade"
+  claim="C2"
+  rows={[
+    { data: "right", label: "right", tone: "pass" },
+    { data: "half", label: "half right", tone: "half" },
+    { data: "wrong", label: "wrong", tone: "wrong" },
+  ]}
+/>
+
+<Counts
+  title="{C2.none} got no grade"
+  claim="C2"
+  rows={[
+    { data: "nodata", label: "can't tell, no 2026 data", tone: "none" },
+    { data: "toovague", label: "too vague to check", tone: "none" },
+  ]}
+/>
+
+<GradeKey />
+
+Half right usually means that one part held and another didn't, or that the change was smaller than predicted.
+
+<Full title="What each grade means">
+
+<Rows
+  heads={["Grade", "Meaning"]}
+  rows={[
+    ["Right", 'Two or more 2026 sources from different organisations meet the "right" line of the test.'],
+    ["Half right", "Part of it held, the change was smaller, or the sources disagree."],
+    ["Wrong", 'Two or more 2026 sources from different organisations meet the "wrong" line of the test.'],
+    ["Can't tell", "The test is clear, but there is no 2026 data to answer it."],
+    ["Too vague", "No result could ever prove it wrong, so it gets no test."],
+  ]}
+  room="last"
+/>
+
+</Full>
+
+</Part>
+
+<Part id="how-it-works" name="How it works" title="Six steps, and the test comes before the proof" text="What counts as right was written down before the search for proof began." from="1">
+
+<Diagram name="prediction-scorecard" alt="Six steps in a row. {C1} predictions are collected from {C1.pages} pages, each one gets a written test, an AI agent grades them, three new agents grade them again without the first grades, I review the {C4.different} predictions where the rounds differ, and a script adds up the numbers. My review is marked as the step of a person. Under all steps stand the rules: only 2026 data decides, right and wrong need two sources from different organisations, and for jobs people count, not job ads." />
+
+<BuiltWith slug="prediction-scorecard" />
+
+<Full title="Who did what">
+
+I set the question and the limits, chose the rules and decided which grades to change. Claude, an AI assistant, collected the predictions, wrote the tests, searched for proof and graded them. Three separate agents did the second round. Each one graded about a third of the list with the claims, the tests, the rules and a list of reports.
+
+<Paragraph text="I haven't checked all {C1} rows by hand. That is why every row shows its test, its proof and its links." />
+
+</Full>
+
+</Part>
+
+<Part id="bold-or-safe" name="Bold or safe" title="The bold predictions missed more often" text="A bold prediction names a number far from today, or says that something dies, flips or takes over. Each one was marked before the grading.">
+
+<BoldOrSafe />
+
+<Paragraph text="{C5.boldwrong} of {C5.bold} bold predictions were wrong, against {C5.safewrong} of {C5.safe} safe ones. A gap that big is unlikely to be luck. The gap in hits, {C5.boldright} of {C5.bold} against {C5.saferight} of {C5.safe}, could be." />
+
+<Paragraph text="In the second round alone the gap in misses was smaller: {C5.boldwrongsecond} of {C5.bold} against {C5.safewrongsecond} of {C5.safe}. Safe predictions are also easier to get right, so this doesn't say who is the better expert." />
+
+<Full title="The luck test">
+
+<Paragraph text="I used Fisher's exact test, which asks how often chance alone would make a gap like this. For the misses it is about 2 times in 1,000 (p = {C8.misses}). For the hits it is about 13 times in 100 (p = {C8.hits}). With only the second round's grades, the gap in misses is less certain (p = {C8.second})." />
+
+</Full>
+
+</Part>
+
+<Part id="up-close" name="Up close" title="Four predictions, up close" text="What was predicted, what the 2026 numbers say, and what points the other way.">
+
+<Cases>
+
+<Case
+  id="P004"
+  number={1}
+  title="AI takes over the SDR job"
+  text="Most SDR teams grew. In a survey of {C10.leaders} SDR leaders, {C10.grew}% of companies grew the team in the past year and {C10.cut}% cut it. Only {C10.agent}% use an AI agent to replace part of the team."
+  other="New job ads for SDRs fell {C11.fell}% in a year at US digital companies. By ads alone this would be half right."
+  sources="Sources: [SDR Leaders Global, September 2026](https://memoryblue.com/collateral/the-state-of-sales-development-2026/) (sponsored by a company that sells SDR services), [Growth Unhinged with Sumble, May 2026](https://www.growthunhinged.com/p/who-s-actually-hiring-in-gtm-right-now)"
+  chart={{
+    title: "What companies did with their SDR team",
+    claim: "C10",
+    rows: [
+      { data: "grew", label: "Grew it", lit: true },
+      { data: "same", label: "Kept it the same" },
+      { data: "cut", label: "Cut it" },
+    ],
+    note: "Rounded, so the total is {C10.sum}.",
+  }}
+/>
+
+<Case
+  id="P040"
+  number={2}
+  title="Shallow personalization in emails stops working"
+  text="One agency compared opening lines written by AI with a plain template, inside the same client, for {C12.clients} clients. The AI line had the better reply rate for {C12.ai} of them and the template for {C12.template}. That is a coin flip."
+  other="The habit isn't dead. The typical sender still personalizes {C15.personalized}% of cold emails."
+  sources="Sources: [Sales.co, September 2026](https://sales.co/research/personalization-no-longer-matters), [Smartlead, 2026](https://www.smartlead.ai/benchmarks/how-much-to-personalize-cold-email). One sells outbound services, the other cold email software."
+  chart={{
+    title: "Which one had the better reply rate, one square per client",
+    claim: "C12",
+    squares: true,
+    rows: [
+      { data: "ai", label: "AI opening line" },
+      { data: "template", label: "Plain template" },
+    ],
+  }}
+/>
+
+<Case
+  id="P006"
+  number={3}
+  title="Deals die because the buyer does nothing, not because a rival wins"
+  text='In a survey of {C16.people} B2B professionals, {C16.nodecision}% said "no decision" is their most common reason for losing a deal. Only {C16.competitor}% said a competitor.'
+  other={`Price and timing are close behind with {C16.price}% each, so "no decision" leads only narrowly. A second survey, with {C17.leaders} revenue leaders, is closer too: {C17.nodecision}% of lost deals ended in no decision and {C17.competitor}% went to a competitor. Both are the sellers' own guesses.`}
+  sources="Sources: [Belkins, October 2026](https://belkins.io/blog/sales-pipeline-statistics) (sells outbound services), [Revenue Innovations, March 2026](https://www.marketscale.com/industries/marketing-tech/why-six-in-ten-sales-methodology-rollouts-fade-within-90-days) (sells sales consulting)"
+  chart={{
+    title: "Most common reason for losing a deal",
+    claim: "C16",
+    rows: [
+      { data: "nodecision", label: "No decision", lit: true },
+      { data: "price", label: "Price or budget" },
+      { data: "timing", label: "Bad timing" },
+      { data: "person", label: "Wrong person, or no power to buy" },
+      { data: "competitor", label: "Lost to a competitor" },
+    ],
+  }}
+/>
+
+<Case
+  id="P028"
+  number={4}
+  title="Bad data holds sales AI back, not weak AI"
+  text="Data problems were the top answer in three separate surveys. In one of them, {C18.data}% of {C18.people} people named data quality and integration. People who resist the change came second with {C18.change}%."
+  other="All three surveys come from companies that sell tools for this problem."
+  sources="Sources: [HockeyStack, February 2026](https://www.hockeystack.com/reports/state-of-ai-in-revops), [LeanData, May 2026](https://martech.org/gtm-teams-are-losing-track-of-their-ai-agents/), [Default, first half of 2026](https://www.default.com/post/ai-2026-part-1)"
+  chart={{
+    title: "Top challenges with AI in RevOps",
+    claim: "C18",
+    rows: [
+      { data: "data", label: "Data quality and integration", lit: true },
+      { data: "change", label: "People resist the change" },
+      { data: "skills", label: "Missing AI skills" },
+      { data: "cost", label: "Cost of AI tools" },
+      { data: "security", label: "Security and trust concerns" },
+    ],
+  }}
+/>
+
+</Cases>
+
+</Part>
+
+<Part id="blind-spot" name="Blind spot" title="None of the {C1} saw the Gmail drop coming">
+
+<Change from="C19" to="C20" text="Tracked email that reached the Gmail inbox, first to third quarter of 2026." />
+
+The closest prediction said that AI inboxes would hide weak senders. The report behind this number blames stricter rules for senders first.
+
+The number comes from a company that sells email delivery tools. Source: [Validity, October 2026](https://www.validity.com/blog/email-radar-the-great-gmail-inbox-placement-crash/)
+
+</Part>
+
+<Part id="two-rounds" name="Two rounds" title="Both rounds gave the same grade {C4.same} times out of {C1}" text="No prediction was right in one round and wrong in the other.">
+
+<Rounds />
+
+### The three changes
+
+<Changes
+  rows={[
+    {
+      id: "P012",
+      name: "Teaching AI how the company works becomes a normal job",
+      why: "The term is in one job ad and one industry report. The big CRM release doesn't use it.",
+    },
+    {
+      id: "P020",
+      name: "AI built into sales tools becomes normal practice",
+      why: "For most of these jobs, {C22.low}% to {C22.high}% use AI. Only lead scoring is above half.",
+    },
+    {
+      id: "P029",
+      name: "Quick, transactional selling fades out",
+      why: "Teams contacted each person more often in 2026, not less.",
+    },
+  ]}
+/>
+
+<Full title="How strong is the match?">
+
+<RoundTotals />
+
+<Paragraph text="The rounds agree on {C9.agreement}% of the rows. Some of that happens by luck. A score called Cohen's kappa takes the luck out: here it is {C9.kappa}, where 1 is perfect and 0 is pure luck. That counts as moderate, so read single grades with care." />
+
+</Full>
+
+</Part>
+
+<Part id="what-broke-and-what-i-changed" name="What broke" title="What broke, and what I changed">
+
+<Stories>
+
+<Story name="One test contradicted itself" fix="Two results overlapped, so the line between them moved." first>
+
+In the prediction about smaller sales teams, the same number could count as half right and as wrong. Now wrong means that under 30% of teams shrank. This fix came after I had seen proof, but the grade is the same with both versions. The test on product-led growth has a similar weakness, and it is one of the closest calls in the list.
+
+</Story>
+
+<Story name="The first comparison was unfair to AI" fix="The page now uses a test inside the same client." first>
+
+<Paragraph text="Overall, opening lines written by AI got {C13} replies and plain templates {C14}. But most of the AI lines went out later, when all replies were lower. Inside the same client, the AI line won {C12.ai} times and the template {C12.template}. That is the fairer number." />
+
+</Story>
+
+<Story name="A pattern looked stronger than it was" fix="I tested it for luck and kept only what held." first>
+
+The first report said that bold predictions did worse in every version of the data. A luck test showed that only the gap in misses is clear. The gap in hits could be chance, so the page says that.
+
+</Story>
+
+<Story name="Job ads and real teams told opposite stories" fix='People count. Job ads go under "the other side".' first>
+
+<Paragraph text="New ads for SDRs fell {C11.fell}%, while {C10.grew}% of companies grew the team. I set the rule after the first ten grades and checked those ten again. One prediction is about hiring itself, so ads count there." />
+
+</Story>
+
+<Story name="Small errors survived both rounds" fix="I had the sources opened again before building this page." first>
+
+That last check led to small fixes in six rows: a date, a wording, a missing link. No grade changed.
+
+</Story>
+
+</Stories>
+
+</Part>
+
+<Part id="decisions-that-mattered" name="Decisions" title="Decisions that mattered" text="What I chose, why, and what I gave up for it.">
+
+<Decision id="ADR-PS-1" open />
+<Decision id="ADR-PS-2" />
+<Decision id="ADR-PS-3" />
+<Decision id="ADR-PS-4" />
+<Decision id="ADR-PS-5" />
+<Decision id="ADR-PS-6" />
+
+</Part>
+
+<Part id="all-predictions" name="All 53" title="All {C1} predictions" text="Open one to see its test, the proof and what points the other way. The wording is mine, not a quote.">
+
+<Predictions />
+
+</Part>
+
+<Part id="limits" name="Limits" title="What this can't tell you">
+
+<Pairs
+  rows={[
+    ["Who predicts best.", "No author has more than six graded predictions. That is too few to rank anyone."],
+    ["A neutral view.", "{C6.sellers} of the {C6.pieces} pieces of proof come from companies that sell to sales teams. They are marked in the list."],
+    [
+      "A human verdict on every row.",
+      "AI did both rounds, and I haven't checked all {C1} by hand. {C7.low} of the {C2.graded} grades have low confidence, and only one has high.",
+    ],
+    ["What the pages first said.", "Four of the {C1.pages} pages were edited after January 2026, and I couldn't see the first version."],
+  ]}
+/>
+
+This isn't the first scorecard. [Several](https://www.jonmiller.com/blog/2026-b2b-gtm-predictions-graded) [authors](https://tomtunguz.com/scoring-2026-predictions/) grade their own predictions, and [Top Search Agency](https://topsearchagency.com/reports/marketing-predictions-scorecard-2026/) graded marketing predictions from many people.
+
+</Part>
+
+<Part id="what-i-would-do-next" name="Next" title="What I would do next">
+
+- Check the ten grades with low confidence by hand.
+- Look at the "can't tell" rows again in spring 2027, when full 2026 numbers on costs and lost customers come out.
+- Grade my own five predictions for 2027 in December 2027, with the same rules. They are opinions, not facts:
+
+<Rows
+  heads={["My prediction for 2027", "How sure I am"]}
+  rows={[
+    ["More companies grow their SDR team than cut it.", "{C21.grow}%"],
+    ["Fewer than 30% of SDR teams use an AI SDR agent.", "{C21.agent}%"],
+    ["Cold email replies drop again in at least two of three public reports.", "{C21.replies}%"],
+    ["AI use grows more in sales forecasting than in outbound, for the second year in a row.", "{C21.forecasting}%"],
+    ["Fewer than one in five sellers let AI bargain with a buyer's AI agent.", "{C21.bargain}%"],
+  ]}
+  room="first"
+/>
+
+</Part>
+
+<Links slug="prediction-scorecard" />

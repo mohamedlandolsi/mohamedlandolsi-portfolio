@@ -4,6 +4,10 @@ import engineMapNarrowDark from "./engine-map-narrow-dark.webp";
 import engineMapNarrowLight from "./engine-map-narrow-light.webp";
 import engineMapWideDark from "./engine-map-wide-dark.webp";
 import engineMapWideLight from "./engine-map-wide-light.webp";
+import gradesNarrowDark from "./grades-narrow-dark.webp";
+import gradesNarrowLight from "./grades-narrow-light.webp";
+import gradesWideDark from "./grades-wide-dark.webp";
+import gradesWideLight from "./grades-wide-light.webp";
 import leadsNarrowDark from "./leads-narrow-dark.webp";
 import leadsNarrowLight from "./leads-narrow-light.webp";
 import leadsWideDark from "./leads-wide-dark.webp";
@@ -64,5 +68,10 @@ export const stills: Partial<Record<string, Still>> = {
     key: "b4ad127d50a1",
     wide: { dark: leadsWideDark.src, light: leadsWideLight.src, labels: {"A":{"y":17.74},"B":{"y":34.35},"C":{"y":50.95}}, leads: "M242.4 72.1H348.0L366.0 51.3M273.5 96.9H348.0L366.0 99.3M321.1 128.8H348.0L366.0 147.3" },
     narrow: { dark: leadsNarrowDark.src, light: leadsNarrowLight.src, labels: {"A":{"y":11.06},"B":{"y":35.79},"C":{"y":60.53}}, leads: "M138.5 50.6H188.0L206.0 20.6M156.9 65.2H188.0L206.0 66.6M184.9 83.9H188.0L206.0 112.6" },
+  },
+  "grades": {
+    key: "650e799a1094",
+    wide: { dark: gradesWideDark.src, light: gradesWideLight.src, labels: {"right":{"y":25.38},"half":{"y":41.99},"wrong":{"y":58.6},"none":{"y":75.21}}, leads: "" },
+    narrow: { dark: gradesNarrowDark.src, light: gradesNarrowLight.src, labels: {"right":{"y":15.93},"half":{"y":38.93},"wrong":{"y":61.93},"none":{"y":84.93}}, leads: "" },
   },
 };

@@ -15,6 +15,7 @@ const MODELS: Record<string, FigureName> = {
   wavess: "platform",
   "signal-machine": "signals",
   "pharmacy-lead-table": "leads",
+  "prediction-scorecard": "grades",
 };
 
 /** One project: what it does in a sentence, its model, the numbers that are not in the model, and the way to the case study. */
@@ -26,7 +27,7 @@ function Entry({ project: { slug, title, home }, className }: { project: Project
         <p>{home.text}</p>
       </div>
       <ProjectPicture slug={slug}>
-        <Model figure={MODELS[slug]} travels />
+        <Model figure={MODELS[slug]} travels short />
       </ProjectPicture>
       <ul className="work-facts">
         {home.numbers.map((number) => (
@@ -46,14 +47,19 @@ function Entry({ project: { slug, title, home }, className }: { project: Project
   );
 }
 
-/** Every project: the first one across the page, the others side by side. */
+const howMany = (projects: Project[], one: string, more: string) => `${countWord(projects.length)} ${projects.length === 1 ? one : more}`;
+
+/** Every project: the first one across the page, the others side by side, and a study in a row of its own. */
 export function Work() {
   const projects = getProjects();
-  const [lead, ...others] = projects;
+  const studies = projects.filter(({ kind }) => kind === "study");
+  const systems = projects.filter(({ kind }) => kind !== "study");
+  const [lead, ...others] = systems;
   return (
     <section id="work" className="shell shell-wide chapter" aria-labelledby="work-title">
       <h2 id="work-title" className="type-chapter">
-        {upperFirst(countWord(projects.length))} systems
+        {upperFirst(howMany(systems, "system", "systems"))}
+        {studies.length > 0 && ` and ${howMany(studies, "study", "studies")}`}
       </h2>
       <Entry project={lead} className="work-lead" />
       <div className="work-pairs">
@@ -61,6 +67,9 @@ export function Work() {
           <Entry key={project.slug} project={project} className="work-entry" />
         ))}
       </div>
+      {studies.map((project) => (
+        <Entry key={project.slug} project={project} className="work-entry work-study" />
+      ))}
     </section>
   );
 }

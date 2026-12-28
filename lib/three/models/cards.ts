@@ -1,19 +1,17 @@
-import { Box3, Euler, InstancedMesh, Matrix4, Mesh, Quaternion, Scene, TorusGeometry, Vector3 } from "three";
+import { Box3, InstancedMesh, Mesh, Scene, TorusGeometry, Vector3 } from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { addGround, addInstances, addLight, addPlate, createMaterials, mix, touch } from "../kit";
 import { NARROW } from "../layout";
-import { createRun, ease, seeded, shuffled } from "../run";
+import { createRun, seeded } from "../run";
 import type { CardsData, Model, Point } from "../types";
+import { CARD, createFlight, deal, flightTime, scatter } from "./flight";
 
 // Signal Machine as a sorter. One card is one job post: the ones dropped by free checks on the left plate,
 // the ones that were routed on the right plate. The last stack goes to a person, so it stands by itself
 // in the amber ring.
 
-const WIDTH = 2.5;
-const DEPTH = 1.75;
-const THICK = 0.12;
-/** Height a card adds to its stack, and the distance between two stacks. */
-const RISE = 0.165;
+const { width: WIDTH, depth: DEPTH, thick: THICK, rise: RISE } = CARD;
+/** The distance between two stacks. */
 const STEP = 3;
 /** From the middle of an outer stack to the edge of its plate, and between the two plates. */
 const MARGIN = 1.9;
@@ -21,9 +19,6 @@ const GAP = 0.9;
 /** The ring, and the extra space it needs on both sides. */
 const RING = 1.75;
 const APART = 0.5;
-/** Seconds between two cards, and seconds a card is in the air. */
-const EVERY = 0.034;
-const FLY = 0.62;
 const AZIMUTH = 24;
 
 export function createCards({ dropped, routed, person }: CardsData): Model {
@@ -51,24 +46,12 @@ export function createCards({ dropped, routed, person }: CardsData): Model {
     { count: person, part: "person", x: right + MARGIN + routed.length * STEP + APART },
   ];
   const cards = stacks.flatMap((stack) =>
-    Array.from({ length: stack.count }, () => ({
-      stack,
-      level: 0,
-      start: 0,
-      x: stack.x + (random() - 0.5) * 0.14,
-      z: (random() - 0.5) * 0.12,
-      turn: (random() - 0.5) * 0.16,
-      tone: 0.9 + random() * 0.18,
-    })),
+    Array.from({ length: stack.count }, () => {
+      const { x, ...rest } = scatter(random);
+      return { stack, level: 0, start: 0, x: stack.x + x, ...rest };
+    }),
   );
-  // Cards arrive in a mixed order, and each lands on top of its stack as it is then.
-  const heights = new Map(stacks.map((stack) => [stack, 0]));
-  shuffled(cards.length, random).forEach((index, turn) => {
-    const card = cards[index];
-    card.level = heights.get(card.stack) ?? 0;
-    card.start = 0.1 + turn * EVERY;
-    heights.set(card.stack, card.level + 1);
-  });
+  deal(cards, random);
 
   const lit = cards.filter((card) => card.stack.part === "person");
   const grey = cards.filter((card) => card.stack.part !== "person");
@@ -88,33 +71,19 @@ export function createCards({ dropped, routed, person }: CardsData): Model {
   const light = addLight(scene, bounds, { from: [-0.85, 1.1, 0.75] });
   const ground = addGround(scene, -2.6, bounds, 0.08);
 
-  const matrix = new Matrix4();
-  const position = new Vector3();
-  const rotation = new Quaternion();
-  const euler = new Euler();
-  const scale = new Vector3();
-  const pose = (card: (typeof cards)[number], time: number): number => {
-    const part = ease.clamp((time - card.start) / FLY);
-    const there = ease.inOut(part);
-    const rest = card.level * RISE + THICK / 2 + 0.005;
-    position.set(source + (card.x - source) * there, 9.4 + (rest - 9.4) * ease.out(part) + Math.sin(Math.PI * part) * 0.5, card.z);
-    rotation.setFromEuler(euler.set((1 - there) * 1.3, card.turn + (1 - there) * 1.1, 0));
-    scale.setScalar(part <= 0 ? 0.0001 : Math.min(1, part * 6));
-    return there;
-  };
+  const { matrix, pose } = createFlight(source);
 
   let focus: string | null = null;
-  const length = cards.length * EVERY + FLY + 0.5;
-  const run = createRun(length, (time) => {
+  const run = createRun(flightTime(cards.length), (time) => {
     grey.forEach((card, index) => {
       const there = pose(card, time);
-      greyMesh.setMatrixAt(index, matrix.compose(position, rotation, scale));
+      greyMesh.setMatrixAt(index, matrix);
       const rest = focus === card.stack.part ? colors.itemHi : card.stack.part === "dropped" || focus ? colors.itemDim : colors.itemAlt;
       greyMesh.setColorAt(index, mix.copy(colors.itemHi).lerp(rest, there).multiplyScalar(card.tone));
     });
     lit.forEach((card, index) => {
       pose(card, time);
-      litMesh.setMatrixAt(index, matrix.compose(position, rotation, scale));
+      litMesh.setMatrixAt(index, matrix);
     });
     touch(greyMesh, litMesh);
   });

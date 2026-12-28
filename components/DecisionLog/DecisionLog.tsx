@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useId, useMemo, useState, useSyncExternalStore } from "react";
+import { useEffect, useId, useMemo, useState } from "react";
 import { DecisionBody, type DecisionRef, type DecisionText } from "@/components/DecisionBody/DecisionBody";
+import { Segmented } from "@/components/Filters/Segmented";
+import { useHash } from "@/components/Filters/useHash";
 import type { DecisionStatus } from "@/lib/content";
 import "./decision-log.css";
 
@@ -23,54 +25,6 @@ const ALL = "all";
 
 const plural = (count: number) => `${count} decision${count === 1 ? "" : "s"}`;
 const upperFirst = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
-
-// The URL hash names the decision a link points at.
-function subscribeToHash(notify: () => void) {
-  window.addEventListener("hashchange", notify);
-  return () => window.removeEventListener("hashchange", notify);
-}
-function readHash() {
-  try {
-    return decodeURIComponent(window.location.hash.slice(1));
-  } catch {
-    return "";
-  }
-}
-const noHash = () => "";
-
-function Segmented({
-  legend,
-  name,
-  value,
-  options,
-  onChange,
-}: {
-  legend: string;
-  name: string;
-  value: string;
-  options: { value: string; label: string }[];
-  onChange: (value: string) => void;
-}) {
-  return (
-    <fieldset className="tool-group">
-      <legend className="spec-label">{legend}</legend>
-      <div className="seg">
-        {options.map((option) => (
-          <label key={option.value} className="seg-option">
-            <input
-              type="radio"
-              name={name}
-              value={option.value}
-              checked={value === option.value}
-              onChange={() => onChange(option.value)}
-            />
-            <span>{option.label}</span>
-          </label>
-        ))}
-      </div>
-    </fieldset>
-  );
-}
 
 function DecisionRow({ decision, current }: { decision: LogDecision; current: boolean }) {
   return (
@@ -134,7 +88,7 @@ export function DecisionLog({ groups }: { groups: DecisionGroup[] }) {
     (status === ALL || status === item.status) &&
     terms.every((term) => haystacks.get(item.id)?.includes(term));
 
-  const hash = useSyncExternalStore(subscribeToHash, readHash, noHash);
+  const hash = useHash();
   const targetGroup = groups.find((group) => group.decisions.some((item) => item.id === hash));
   const target = targetGroup?.decisions.find((item) => item.id === hash);
   const current = target ? target.id : null;

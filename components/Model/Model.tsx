@@ -1,5 +1,6 @@
 import { Fragment, type CSSProperties } from "react";
 import { preload } from "react-dom";
+import { Mark } from "@/components/charts/Units";
 import type { Layout } from "@/lib/three/layout";
 import { figureKey, getFigure, type FigureName } from "./figures";
 import { ModelFrame } from "./ModelFrame";
@@ -60,6 +61,8 @@ interface ModelProps {
   className?: string;
   /** Adds the button "Run it again". */
   replay?: boolean;
+  /** The short line under the model, where it has one. */
+  short?: boolean;
   /** The camera swings in when the model comes on the screen, every time, and goes along with its place on it (ADR P-24). */
   travels?: boolean;
   /** The model of the first screen: its picture is fetched with the page. A number is the width from which the page shows it. */
@@ -73,7 +76,7 @@ interface ModelProps {
  * its labels in place; the page is complete with that. The 3D version takes over when the model comes
  * near the screen. A model has the shape of its picture; the class name can give it another height.
  */
-export function Model({ figure: name, className = "", replay, travels, first, largest }: ModelProps) {
+export function Model({ figure: name, className = "", replay, short, travels, first, largest }: ModelProps) {
   const figure = getFigure(name);
   const still = stills[name];
   if (still?.key !== figureKey(figure) && process.env.NODE_ENV === "production") {
@@ -95,7 +98,7 @@ export function Model({ figure: name, className = "", replay, travels, first, la
       spec={figure.spec}
       sizes={figure.sizes}
       alt={figure.alt}
-      note={figure.note}
+      note={(short && figure.short) || figure.note}
       names={<Names figure={figure} still={still} />}
       className={className}
       style={frame}
@@ -144,7 +147,8 @@ export function Model({ figure: name, className = "", replay, travels, first, la
             data-apart={label.apart || undefined}
             style={placement(label, still)}
           >
-            {label.value && <b>{label.value}</b>} {label.text && <span>{label.text}</span>}
+            {label.value && <b>{label.value}</b>} {label.mark && <Mark tone={label.mark} />}
+            {label.text && <span>{label.text}</span>}
           </div>
         ))}
       </div>

@@ -119,7 +119,7 @@ export function turned(outline: [radius: number, y: number][], segments = 32): L
   return new LatheGeometry(outline.map(([x, y]) => new Vector2(x, y)).reverse(), segments);
 }
 
-const COLORS = ["plate", "edge", "line", "item", "itemDim", "itemHi", "itemAlt", "pass", "human"] as const;
+const COLORS = ["plate", "edge", "line", "item", "itemDim", "itemHi", "itemAlt", "ink", "pass", "human"] as const;
 
 export interface Materials {
   plate: MeshStandardMaterial;

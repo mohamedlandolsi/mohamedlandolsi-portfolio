@@ -1320,5 +1320,302 @@
     "source": "CV",
     "date": "2025",
     "status": "self-reported"
+  },
+  {
+    "id": "C1",
+    "value": "{scorecard.predictions}",
+    "label": "predictions checked, from {scorecard.pages} web pages",
+    "inline": "{scorecard.predictions} predictions checked, from {scorecard.pages} web pages",
+    "data": {
+      "all": "{scorecard.predictions}",
+      "pages": "{scorecard.pages}"
+    },
+    "source": "Scorecard data",
+    "date": "2026-12-28",
+    "status": "verified"
+  },
+  {
+    "id": "C2",
+    "value": "{scorecard.right}",
+    "label": "came true",
+    "inline": "{scorecard.graded} with a grade: {scorecard.right} right, {scorecard.half} half right and {scorecard.wrong} wrong; {scorecard.none} without one: {scorecard.nodata} with no 2026 data and {scorecard.toovague} too vague to check",
+    "data": {
+      "graded": "{scorecard.graded}",
+      "right": "{scorecard.right}",
+      "half": "{scorecard.half}",
+      "wrong": "{scorecard.wrong}",
+      "none": "{scorecard.none}",
+      "nodata": "{scorecard.nodata}",
+      "toovague": "{scorecard.toovague}"
+    },
+    "source": "Final grades",
+    "date": "2026-12-28",
+    "status": "verified"
+  },
+  {
+    "id": "C3",
+    "value": "{scorecard.boldwrong} of {scorecard.wrong}",
+    "label": "wrong predictions were bold ones",
+    "inline": "{scorecard.boldwrong} of {scorecard.wrong} wrong predictions were bold ones",
+    "source": "Final grades",
+    "date": "2026-12-28",
+    "status": "verified"
+  },
+  {
+    "id": "C4",
+    "value": "{scorecard.same} of {scorecard.predictions}",
+    "label": "got the same grade in both rounds",
+    "inline": "{scorecard.same} of {scorecard.predictions} got the same grade in both rounds; {scorecard.different} differ, and of those {scorecard.kept} kept the first grade and {scorecard.changed} were changed",
+    "data": {
+      "same": "{scorecard.same}",
+      "different": "{scorecard.different}",
+      "kept": "{scorecard.kept}",
+      "changed": "{scorecard.changed}"
+    },
+    "source": "First and second round, before any change",
+    "date": "2026-12-25",
+    "status": "verified"
+  },
+  {
+    "id": "C5",
+    "value": "{scorecard.boldwrong} of {scorecard.bold} against {scorecard.safewrong} of {scorecard.safe}",
+    "label": "bold and safe predictions that were wrong",
+    "inline": "{scorecard.boldwrong} of {scorecard.bold} bold predictions were wrong against {scorecard.safewrong} of {scorecard.safe} safe ones, and {scorecard.boldright} against {scorecard.saferight} were right; in the second round alone {scorecard.boldwrongsecond} bold and {scorecard.safewrongsecond} safe ones were wrong",
+    "data": {
+      "bold": "{scorecard.bold}",
+      "safe": "{scorecard.safe}",
+      "boldwrong": "{scorecard.boldwrong}",
+      "safewrong": "{scorecard.safewrong}",
+      "boldright": "{scorecard.boldright}",
+      "saferight": "{scorecard.saferight}",
+      "boldwrongsecond": "{scorecard.boldwrongsecond}",
+      "safewrongsecond": "{scorecard.safewrongsecond}"
+    },
+    "source": "Final grades",
+    "date": "2026-12-28",
+    "status": "verified"
+  },
+  {
+    "id": "C6",
+    "value": "{scorecard.sellers} of {scorecard.pieces}",
+    "label": "pieces of proof come from companies that sell to sales teams",
+    "inline": "{scorecard.sellers} of the {scorecard.pieces} pieces of proof come from companies that sell to sales teams",
+    "data": {
+      "sellers": "{scorecard.sellers}",
+      "pieces": "{scorecard.pieces}"
+    },
+    "source": "Scorecard data",
+    "date": "2026-12-28",
+    "status": "verified"
+  },
+  {
+    "id": "C7",
+    "value": "{scorecard.low} of {scorecard.graded}",
+    "label": "grades have low confidence",
+    "inline": "{scorecard.low} of the {scorecard.graded} grades have low confidence and {scorecard.high} has high; no author has more than {scorecard.perpage} graded predictions; {scorecard.edited} of the {scorecard.pages} pages were edited after January 2026",
+    "data": {
+      "low": "{scorecard.low}",
+      "high": "{scorecard.high}",
+      "perpage": "{scorecard.perpage}",
+      "edited": "{scorecard.edited}"
+    },
+    "source": "Scorecard data",
+    "date": "2026-12-28",
+    "status": "verified"
+  },
+  {
+    "id": "C8",
+    "value": "p = 0.002",
+    "label": "how often chance alone would make the gap in misses",
+    "inline": "Fisher's exact test, bold against safe: about 2 times in 1,000 for the misses (p = 0.002), about 13 times in 100 for the hits (p = 0.13), and p = 0.08 for the misses of the second round alone",
+    "data": {
+      "misses": 0.002,
+      "hits": 0.13,
+      "second": 0.08
+    },
+    "source": "Fisher's exact test on the counts of the scorecard",
+    "date": "2026-12-28",
+    "status": "verified"
+  },
+  {
+    "id": "C9",
+    "value": "0.54",
+    "label": "Cohen's kappa between the two rounds",
+    "inline": "the rounds agree on {scorecard.agreement}% of the rows, with a Cohen's kappa of 0.54",
+    "data": {
+      "agreement": "{scorecard.agreement}",
+      "kappa": 0.54
+    },
+    "source": "First and second round, before any change",
+    "date": "2026-12-25",
+    "status": "verified"
+  },
+  {
+    "id": "C10",
+    "value": "53%",
+    "label": "of companies grew their SDR team in the past year",
+    "inline": "53% of companies grew their SDR team in the past year, 25% kept it the same and 23% cut it (rounded, so the total is 101); 3% use an AI agent to replace part of the team, in a survey of 574 SDR leaders",
+    "data": {
+      "leaders": 574,
+      "grew": 53,
+      "same": 25,
+      "cut": 23,
+      "sum": 101,
+      "agent": 3
+    },
+    "source": "SDR Leaders Global, The State of Sales Development 2026",
+    "date": "2026-09",
+    "status": "verified"
+  },
+  {
+    "id": "C11",
+    "value": "21%",
+    "label": "fewer new job ads for SDRs in a year at US digital companies",
+    "inline": "new job ads for SDRs fell 21% in a year at US digital companies",
+    "data": {
+      "fell": 21
+    },
+    "source": "Growth Unhinged with Sumble",
+    "date": "2026-05-20",
+    "status": "verified"
+  },
+  {
+    "id": "C12",
+    "value": "10 of 19",
+    "label": "clients where the opening line written by AI had the better reply rate",
+    "inline": "of 19 clients, 10 had the better reply rate with an opening line written by AI and 9 with a plain template",
+    "data": {
+      "clients": 19,
+      "ai": 10,
+      "template": 9
+    },
+    "source": "Sales.co, own campaigns",
+    "date": "2026-09",
+    "status": "verified"
+  },
+  {
+    "id": "C13",
+    "value": "0.53%",
+    "label": "replies to opening lines written by AI, over all clients",
+    "inline": "0.53% replies to opening lines written by AI, over all clients",
+    "source": "Sales.co, own campaigns",
+    "date": "2026-09",
+    "status": "verified"
+  },
+  {
+    "id": "C14",
+    "value": "1.00%",
+    "label": "replies to plain templates, over all clients",
+    "inline": "1.00% replies to plain templates, over all clients",
+    "source": "Sales.co, own campaigns",
+    "date": "2026-09",
+    "status": "verified"
+  },
+  {
+    "id": "C15",
+    "value": "75%",
+    "label": "of cold emails are personalized by the typical sender",
+    "inline": "the typical sender personalizes 75% of cold emails",
+    "data": {
+      "personalized": 75
+    },
+    "source": "Smartlead",
+    "date": "2026",
+    "status": "verified"
+  },
+  {
+    "id": "C16",
+    "value": "27%",
+    "label": "name no decision as their most common reason for losing a deal",
+    "inline": "most common reason for losing a deal, among 164 B2B professionals: 27% no decision, 21% price or budget, 21% bad timing, 11% wrong person or no power to buy, 9% a competitor",
+    "data": {
+      "people": 164,
+      "nodecision": 27,
+      "price": 21,
+      "timing": 21,
+      "person": 11,
+      "competitor": 9
+    },
+    "source": "Belkins",
+    "date": "2026-10",
+    "status": "verified"
+  },
+  {
+    "id": "C17",
+    "value": "19% against 16%",
+    "label": "lost deals that ended in no decision, against those that went to a competitor",
+    "inline": "among 419 revenue leaders, 19% of lost deals ended in no decision and 16% went to a competitor",
+    "data": {
+      "leaders": 419,
+      "nodecision": 19,
+      "competitor": 16
+    },
+    "source": "Revenue Innovations, reported by MarketScale",
+    "date": "2026-03",
+    "status": "verified"
+  },
+  {
+    "id": "C18",
+    "value": "61%",
+    "label": "name data quality and integration as a top challenge with AI in RevOps",
+    "inline": "top challenges with AI in RevOps, among 315 people: 61% data quality and integration, 43% people who resist the change, 30% missing AI skills, 26% cost of AI tools, 26% security and trust concerns",
+    "data": {
+      "people": 315,
+      "data": 61,
+      "change": 43,
+      "skills": 30,
+      "cost": 26,
+      "security": 26
+    },
+    "source": "HockeyStack, State of AI in RevOps",
+    "date": "2026-02",
+    "status": "verified"
+  },
+  {
+    "id": "C19",
+    "value": "91.0%",
+    "label": "of tracked email reached the Gmail inbox in the first quarter of 2026",
+    "inline": "91.0% of tracked email reached the Gmail inbox in the first quarter of 2026",
+    "source": "Validity",
+    "date": "2026-10",
+    "status": "verified"
+  },
+  {
+    "id": "C20",
+    "value": "81.6%",
+    "label": "of tracked email reached the Gmail inbox in the third quarter of 2026",
+    "inline": "81.6% of tracked email reached the Gmail inbox in the third quarter of 2026",
+    "source": "Validity",
+    "date": "2026-10",
+    "status": "verified"
+  },
+  {
+    "id": "C21",
+    "value": "5",
+    "label": "predictions of my own for 2027",
+    "inline": "my own predictions for 2027 and how sure I am: more companies grow their SDR team than cut it (80%), fewer than 30% of SDR teams use an AI SDR agent (70%), cold email replies drop again (60%), AI use grows more in sales forecasting than in outbound (70%), fewer than one in five sellers let AI bargain with a buyer's AI agent (85%)",
+    "data": {
+      "grow": 80,
+      "agent": 70,
+      "replies": 60,
+      "forecasting": 70,
+      "bargain": 85
+    },
+    "source": "My own opinion",
+    "date": "2026-12-28",
+    "status": "self-reported"
+  },
+  {
+    "id": "C22",
+    "value": "22% to 43%",
+    "label": "use AI for most jobs it could do inside sales tools",
+    "inline": "22% to 43% use AI for most of these jobs, and only lead scoring is above half",
+    "data": {
+      "low": 22,
+      "high": 43
+    },
+    "source": "Scorecard data, prediction P020",
+    "date": "2026-12-28",
+    "status": "verified"
   }
 ]

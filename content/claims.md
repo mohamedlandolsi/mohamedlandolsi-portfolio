@@ -276,6 +276,43 @@ Numbers quoted inside the pharmacy decisions ADR-PH-1 to ADR-PH-4 (source: Clay 
 
 TODO (Mohamed): the Part 2 submission PDF says the Maps scrape cost about $2. The connected Apify account has no Google Maps run, so the cost has no record yet; it stays off the site until there is one. The same PDF says "about 80% fewer input tokens"; use it only after measuring the average Impressum length in the import file.
 
+## Prediction Scorecard
+
+Source: `content/scorecard.json`, a copy of the file that belongs to the study, with one row per prediction. The same rows are online as `public/gtm-predictions-2026.csv`. The counts below are not typed anywhere: `claims.json` names them (`{scorecard.right}`) and `lib/scorecard-counts.mjs` reads or counts them. `npm run check:content` compares the totals of the file with its rows.
+
+To correct a prediction, change it in the study first, then copy both files again.
+
+| ID | Claim | Value | Source | Date | Status |
+|---|---|---|---|---|---|
+| C1 | Predictions checked, from 12 web pages | 53 | Scorecard data (filled from the file) | 2026-12-28 | verified |
+| C2 | Came true | 9 | Final grades (filled from the file) | 2026-12-28 | verified |
+| C3 | Wrong predictions were bold ones | 7 of 8 | Final grades (filled from the file) | 2026-12-28 | verified |
+| C4 | Got the same grade in both rounds | 35 of 53 | First and second round, before any change (filled from the file) | 2026-12-25 | verified |
+| C5 | Bold and safe predictions that were wrong | 7 of 19 against 1 of 34 | Final grades (filled from the file) | 2026-12-28 | verified |
+| C6 | Pieces of proof come from companies that sell to sales teams | 68 of 107 | Scorecard data (filled from the file) | 2026-12-28 | verified |
+| C7 | Grades have low confidence | 10 of 38 | Scorecard data (filled from the file) | 2026-12-28 | verified |
+| C8 | How often chance alone would make the gap in misses | p = 0.002 | Fisher's exact test on the counts of the scorecard | 2026-12-28 | verified |
+| C9 | Cohen's kappa between the two rounds | 0.54 | First and second round, before any change (filled from the file) | 2026-12-25 | verified |
+| C10 | Of companies grew their SDR team in the past year | 53% | SDR Leaders Global, The State of Sales Development 2026 | 2026-09 | verified |
+| C11 | Fewer new job ads for SDRs in a year at US digital companies | 21% | Growth Unhinged with Sumble | 2026-05-20 | verified |
+| C12 | Clients where the opening line written by AI had the better reply rate | 10 of 19 | Sales.co, own campaigns | 2026-09 | verified |
+| C13 | Replies to opening lines written by AI, over all clients | 0.53% | Sales.co, own campaigns | 2026-09 | verified |
+| C14 | Replies to plain templates, over all clients | 1.00% | Sales.co, own campaigns | 2026-09 | verified |
+| C15 | Of cold emails are personalized by the typical sender | 75% | Smartlead | 2026 | verified |
+| C16 | Name no decision as their most common reason for losing a deal | 27% | Belkins | 2026-10 | verified |
+| C17 | Lost deals that ended in no decision, against those that went to a competitor | 19% against 16% | Revenue Innovations, reported by MarketScale | 2026-03 | verified |
+| C18 | Name data quality and integration as a top challenge with AI in RevOps | 61% | HockeyStack, State of AI in RevOps | 2026-02 | verified |
+| C19 | Of tracked email reached the Gmail inbox in the first quarter of 2026 | 91.0% | Validity | 2026-10 | verified |
+| C20 | Of tracked email reached the Gmail inbox in the third quarter of 2026 | 81.6% | Validity | 2026-10 | verified |
+| C21 | Predictions of my own for 2027 | 5 | My own opinion | 2026-12-28 | self-reported |
+| C22 | Use AI for most jobs it could do inside sales tools | 22% to 43% | Scorecard data, prediction P020 | 2026-12-28 | verified |
+
+C8 and the kappa in C9 were computed again from the counts on 2026-12-28 and match. C10 to C20 are numbers other companies published, most of them sell to sales teams: the page links each source and says who is behind it. C21 is an opinion, never show it as a finding.
+
+Name no authors of predictions. Every row says the prediction in Mohamed's words and links to the original page.
+
+Numbers quoted inside the scorecard decisions ADR-PS-1 to ADR-PS-6: "nine predictions end as can't tell" is in C2, all others are filled from C1 and C2.
+
 ## Other
 
 | ID | Claim | Value | Source | Status |

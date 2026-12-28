@@ -4,6 +4,8 @@ import experienceJson from "@/content/experience.json";
 import profileJson from "@/content/profile.json";
 import projectsJson from "@/content/projects.json";
 import skillsJson from "@/content/skills.json";
+import { scorecardCounts } from "./scorecard";
+import { fillScorecard } from "./scorecard-counts.mjs";
 
 // Types: one per file in content/
 
@@ -100,8 +102,8 @@ export interface ProjectCover {
   text?: string;
   /** The same model follows in the next part, so a phone does not show it twice. */
   wide_only?: boolean;
-  /** One fact next to role and period. A number in it comes from the claim. */
-  fact?: { label: string; claim?: string; text: string };
+  /** What stands next to role and period. A number in it comes from the claim. `href` makes the text a link. */
+  facts?: { label: string; claim?: string; text: string; href?: string }[];
 }
 
 export interface SieveBin {
@@ -156,6 +158,8 @@ export interface Screenshot {
 export interface Project {
   slug: string;
   title: string;
+  /** Not a running system. A study stands after the systems on the home page, in a row of its own. */
+  kind?: "study";
   one_liner: string;
   home: ProjectHome;
   /** Set once the case study is written in parts (components/CaseStudy). */
@@ -170,7 +174,8 @@ export interface Project {
   sieve?: Sieve;
   screenshots?: Screenshot[];
   video?: Video;
-  links: { repo?: string; loom?: string };
+  /** `data` is a file under public/ that holds the data of the project. */
+  links: { repo?: string; loom?: string; data?: string };
   /** On the CV. The home page shows every project. */
   featured: boolean;
   order: number;
@@ -218,13 +223,28 @@ export interface Claim {
 
 const profile: Profile = profileJson;
 const experience: Experience[] = experienceJson;
-const projects = (projectsJson as Project[]).toSorted((a, b) => a.order - b.order);
 const skills: Skills = skillsJson;
-const decisions = decisionsJson as Decision[];
-const claims = claimsJson as Claim[];
+// The numbers of the scorecard stand in its own file, and its claims read them from there.
+const claims = (claimsJson as Claim[]).map((claim) => fillScorecard(claim, scorecardCounts));
 
 const claimsById = new Map(claims.map((claim) => [claim.id, claim]));
+
+// A text can hold the number of a claim as "{G1}".
+const projects = (projectsJson as Project[]).map(fillProject).toSorted((a, b) => a.order - b.order);
+const decisions = (decisionsJson as Decision[]).map((entry) => ({ ...entry, decision: fillClaims(entry.decision), tradeoffs: fillClaims(entry.tradeoffs) }));
 const decisionsById = new Map(decisions.map((decision) => [decision.id, decision]));
+
+function fillProject(project: Project): Project {
+  const { one_liner, home, cover } = project;
+  return {
+    ...project,
+    one_liner: fillClaims(one_liner),
+    home: { ...home, text: fillClaims(home.text) },
+    ...(cover && {
+      cover: { ...cover, ...(cover.text && { text: fillClaims(cover.text) }), facts: cover.facts?.map((fact) => ({ ...fact, text: fillClaims(fact.text) })) },
+    }),
+  };
+}
 
 export function getProfile(): Profile {
   return profile;

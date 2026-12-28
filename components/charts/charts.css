@@ -1,20 +1,25 @@
 /* Charts in plain HTML and CSS. Every value also stands in text beside its mark. Mark colors (tokens in app/globals.css):
    green passed a check, amber was my own step, grey is the rest. What counts without a check has the color of the text:
-   a tool that was used, a month of work, the better of two results. */
+   a tool that was used, a month of work, the better of two results. On the prediction scorecard that color says wrong, a square
+   with two halves says half right, and an empty one has no grade. */
 
-.units i, .bars i, .dots-dot, .timeline-months i, .tool-grid td::before, .unit-key i { print-color-adjust: exact; -webkit-print-color-adjust: exact; forced-color-adjust: none; }
+.units i, .unit-mark, .bars i, .dots-dot, .timeline-months i, .tool-grid td::before, .unit-key i { print-color-adjust: exact; -webkit-print-color-adjust: exact; forced-color-adjust: none; }
 
 /* Unit squares. A line holds 10, 20, 30, 40 or 50 of them, whatever fits. */
 .units { container-type: inline-size; }
 .units > div { --per-line: 10; --cell: 11px; display: grid; grid-template-columns: repeat(var(--per-line), var(--cell)); gap: 3px; }
+@container (max-width: 136.98px) { .units > div { --per-line: 5; } }
 @container (min-width: 277px) { .units > div { --per-line: 20; } }
 @container (min-width: 417px) { .units > div { --per-line: 30; } }
 @container (min-width: 557px) { .units > div { --per-line: 40; } }
 @container (min-width: 697px) { .units > div { --per-line: 50; } }
 .units i { width: var(--cell); height: var(--cell); }
-:is(.units, .unit-key) i { border-radius: 2px; background: var(--color-mark-off); }
-:is(.units, .unit-key) i[data-tone="pass"] { background: var(--color-mark); }
-:is(.units, .unit-key) i[data-tone="human"] { background: var(--color-human-mark); }
+:is(.units i, .unit-key i, .unit-mark) { border-radius: 2px; background: var(--color-mark-off); }
+:is(.units i, .unit-key i, .unit-mark)[data-tone="pass"] { background: var(--color-mark); }
+:is(.units i, .unit-key i, .unit-mark)[data-tone="human"] { background: var(--color-human-mark); }
+:is(.units i, .unit-key i, .unit-mark)[data-tone="half"] { background: linear-gradient(90deg, var(--color-mark) 50%, var(--color-mark-off) 50%); }
+:is(.units i, .unit-key i, .unit-mark)[data-tone="wrong"] { background: var(--color-text); }
+:is(.units i, .unit-key i, .unit-mark)[data-tone="none"] { border: 1px solid var(--color-mark-off); background: none; }
 
 .unit-rows { display: grid; gap: 14px; }
 .unit-rows > li { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 4px 24px; align-items: start; }
@@ -26,6 +31,8 @@
 
 .unit-key { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 0.9375rem; color: var(--color-dim); }
 .unit-key i { display: inline-block; width: 11px; height: 11px; margin-right: 8px; }
+/* One square beside a word. */
+.unit-mark { display: inline-block; flex: none; width: 11px; height: 11px; }
 
 /* Two results per line, on one scale from 0 to 100. */
 .dots-row { display: grid; grid-template-columns: 11.5rem minmax(0, 1fr); gap: 24px; align-items: center; padding-block: 16px; border-top: 1px solid var(--color-line); }
@@ -51,6 +58,7 @@
 .bars i { width: calc(var(--share) * 78%); height: 18px; border-radius: 0 var(--radius) var(--radius) 0; background: var(--color-mark-off); }
 .bars [data-lit] dt { color: var(--color-text); }
 .bars [data-lit] i { background: var(--color-text); }
+.bars [data-lit="pass"] i { background: var(--color-mark); }
 
 /* A table of marks stands on the plain color with a soft edge, so that no plate of the ground (ADR P-25) looks like a mark in it. */
 .tool-grid, .timeline { background: var(--color-bg); box-shadow: 0 0 16px 20px var(--color-bg); }
@@ -129,7 +137,7 @@
    at the top of the window. The table keeps its roles in ToolGrid.tsx. */
 @media (max-width: 520px) {
   .tool-grid, .tool-grid :is(thead, tbody) { display: block; }
-  .tool-grid tr { display: grid; grid-template-columns: repeat(var(--projects), minmax(0, 1fr)); align-items: end; }
+  .tool-grid tr { display: grid; grid-template-columns: var(--columns); align-items: end; }
   /* On the color of the page, from edge to edge and with a line below, so the table passes under it. */
   .tool-grid thead {
     position: sticky; top: 0; z-index: 1; margin-inline: calc(-1 * var(--page-margin)); padding: 10px var(--page-margin) 0;
@@ -137,6 +145,7 @@
   }
   .tool-grid tbody tr:first-child { border-top: 0; }
   .tool-grid thead td { display: none; }
+  .tool-grid thead th { padding-inline: 0; letter-spacing: -0.02em; }
   .tool-grid tbody tr { row-gap: 4px; padding-block: 7px 8px; }
   .tool-grid tbody th { grid-column: 1 / -1; padding: 0; }
 }

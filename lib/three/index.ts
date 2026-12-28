@@ -1,5 +1,6 @@
 import { createCards } from "./models/cards";
 import { createCity } from "./models/city";
+import { createGrades } from "./models/grades";
 import { createPins } from "./models/pins";
 import { createRadar } from "./models/radar";
 import { createSieve } from "./models/sieve";
@@ -22,6 +23,8 @@ export function createModel(spec: ModelSpec): Model {
       return createStack();
     case "cards":
       return createCards(spec.data);
+    case "grades":
+      return createGrades(spec.data);
     case "pins":
       return createPins(spec.data);
     case "city":

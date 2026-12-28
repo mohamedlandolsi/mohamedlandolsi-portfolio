@@ -68,3 +68,15 @@
   .work-pairs { column-gap: 56px; }
   .work-entry .model-figure { align-self: end; }
 }
+
+/* A row of its own on the same two columns: the model in the first one, the words in the second. */
+.work-study { margin-top: 60px; }
+@media (min-width: 760px) {
+  .work-study { grid-template: 1fr auto auto auto 1fr / repeat(2, minmax(0, 1fr)); column-gap: 28px; margin-top: 96px; }
+  .work-study .model-figure { grid-area: 1 / 1 / -1 / 2; align-self: center; }
+  .work-study .work-head { grid-row: 2; margin-top: 0; }
+  .work-study .work-facts { grid-row: 3; }
+  .work-study .work-more { grid-row: 4; }
+  .work-study > :not(.model-figure) { grid-column: 2; }
+}
+@media (min-width: 1000px) { .work-study { column-gap: 56px; } }

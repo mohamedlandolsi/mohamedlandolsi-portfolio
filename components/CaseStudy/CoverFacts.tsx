@@ -2,7 +2,7 @@ import { useId } from "react";
 import { Source } from "@/components/mdx/Source";
 import { getClaim, getProject, isTodo, type ProjectCover } from "@/lib/content";
 
-function CoverFact({ fact: { label, claim: id, text } }: { fact: NonNullable<ProjectCover["fact"]> }) {
+function CoverFact({ fact: { label, claim: id, text, href } }: { fact: NonNullable<ProjectCover["facts"]>[number] }) {
   const sourceId = useId();
   const claim = id ? getClaim(id) : null;
   return (
@@ -14,6 +14,10 @@ function CoverFact({ fact: { label, claim: id, text } }: { fact: NonNullable<Pro
             {claim.value} {text}
             <Source id={sourceId} claim={claim} />
           </span>
+        ) : href ? (
+          <a href={href} download>
+            {text}
+          </a>
         ) : (
           text
         )}
@@ -22,7 +26,7 @@ function CoverFact({ fact: { label, claim: id, text } }: { fact: NonNullable<Pro
   );
 }
 
-/** My role, the time, one fact of the project and its code. */
+/** My role, the time, what else a reader needs to know first, and the code. */
 export function CoverFacts({ slug, className }: { slug: string; className: string }) {
   const { role, period, links, cover } = getProject(slug);
   return (
@@ -35,7 +39,9 @@ export function CoverFacts({ slug, className }: { slug: string; className: strin
         <dt>When</dt>
         <dd>{period}</dd>
       </div>
-      {cover?.fact && <CoverFact fact={cover.fact} />}
+      {cover?.facts?.map((fact) => (
+        <CoverFact key={fact.label} fact={fact} />
+      ))}
       {!isTodo(links.repo) && (
         <div>
           <dt>Code</dt>

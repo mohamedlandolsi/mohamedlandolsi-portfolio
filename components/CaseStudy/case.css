@@ -16,7 +16,7 @@
 /* Before the page is interactive. After that the blocks are hidden by their own attribute (Reader.tsx). */
 :root[data-depth="1"] .case :is([data-from="2"], [data-from="3"]):not([hidden], [data-shown]),
 :root[data-depth="2"] .case [data-from="3"]:not([hidden], [data-shown]) { display: none; }
-:root[data-depth="3"] .case-text:not([data-ready]) .case-story::details-content { content-visibility: visible; }
+:root[data-depth="3"] .case-text:not([data-ready]) .case-story:not([data-closed])::details-content { content-visibility: visible; }
 
 /* What a link jumps to, and what the keyboard reaches, stops below the bar. */
 .case-text [id] { scroll-margin-top: calc(var(--stuck) + 20px); }
@@ -120,7 +120,7 @@
 .case-figure-title { margin-bottom: 14px; font-weight: 500; }
 .case-figure-title code { white-space: nowrap; }
 .case-figure > figcaption:last-child, .diagram > figcaption { max-width: var(--measure); margin-top: 18px; font-size: 0.9375rem; line-height: 1.5; color: var(--color-dim); text-wrap: pretty; }
-.case-figure > .unit-key { margin-top: 18px; }
+:is(.case-figure, .case-part > div) > .unit-key { margin-top: 18px; }
 .case-part > div > .decision:first-of-type { margin-top: 26px; }
 
 /* The full text. A subhead stands beside its first paragraph, what is wide takes both columns. */
@@ -206,6 +206,9 @@
 @media (min-width: 760px) {
   .case-table[data-room="last"] td:nth-child(2) { width: var(--axis); }
   .case-table[data-room] td:last-child { width: auto; }
+  .case-table[data-room="first"] tbody th { width: auto; }
+  .case-table[data-room="first"] td:last-child { width: 14rem; }
+  .case-table[data-room="end"] td:not(:last-child) { width: 8rem; }
 }
 :is(.case-shares, .case-table[data-room="same"]) { table-layout: fixed; }
 :is(.case-shares, .case-table[data-room="same"]) thead th:first-child { width: var(--axis); }
@@ -230,6 +233,10 @@
   .case-story > summary::after { grid-area: auto; }
   .case-story > div { max-width: none; margin-left: calc(50cqw + 16px); }
 }
+/* A list of words has nothing on the right, and its text starts on the axis. */
+.case .case-words > summary { grid-template-columns: minmax(0, 1fr) 1.2rem; }
+.case-words li + li { margin-top: 8px; }
+@container case-text (min-width: 640px) { .case .case-words > div { max-width: calc(var(--axis) + var(--measure)); margin-left: var(--axis); } }
 .case-stories > .button { margin-top: 22px; }
 :root:not([data-depth="2"]) .case [data-show-rest] { display: none; }
 
@@ -316,8 +323,8 @@
   .case-table td { margin-top: 6px; }
   .case-table td::before { content: attr(data-head); display: block; font-size: 0.875rem; color: var(--color-faint); }
   /* Two columns to compare stay side by side. */
-  .case-table[data-room="same"] tbody tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; }
-  .case-table[data-room="same"] tbody th { grid-column: 1 / -1; }
+  .case-table:is([data-room="same"], [data-room="end"]) tbody tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; }
+  .case-table:is([data-room="same"], [data-room="end"]) tbody th, .case-table[data-room="end"] td:last-child { grid-column: 1 / -1; }
   .case-shares td { margin-top: 14px; }
   .case-shares td::before { margin-bottom: 6px; }
 

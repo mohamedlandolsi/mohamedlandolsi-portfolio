@@ -2,7 +2,8 @@ import type { CSSProperties } from "react";
 import "./charts.css";
 
 interface Props {
-  rows: { label: string; value: number; text: string; lit?: boolean }[];
+  /** `lit` is the case that counts. "pass" says that it is also the one that turned out right. */
+  rows: { label: string; value: number; text: string; lit?: boolean | "pass" }[];
   /** What a bar over the whole width stands for. Without it, the longest bar fills the width. */
   full?: number;
 }

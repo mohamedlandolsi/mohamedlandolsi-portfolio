@@ -91,7 +91,7 @@ export default function PartsPage() {
             <Model figure="radar-map" replay />
           </Part>
           <div className="mt-16 grid gap-x-14 gap-y-16 lg:grid-cols-2">
-            {(["radar", "platform", "signals", "leads"] as const).map((name) => (
+            {(["radar", "platform", "signals", "leads", "grades"] as const).map((name) => (
               <div key={name}>
                 <h3 className="type-entry mb-6">{upperFirst(name)}</h3>
                 <Model figure={name} replay />

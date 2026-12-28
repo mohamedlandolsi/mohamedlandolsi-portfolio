@@ -1,3 +1,4 @@
+import type { Tone } from "@/components/charts/Units";
 import type { Layout, Sizes } from "@/lib/three/layout";
 import type { ModelSpec } from "@/lib/three/types";
 
@@ -12,6 +13,8 @@ export interface FigureLabel {
   text?: string;
   /** Passed a check, or the human step. */
   tone?: "pass" | "human";
+  /** The square of the charts in front of the text, where the label is the key to a color. */
+  mark?: Tone;
   /** For the first and the last number of a column. */
   big?: boolean;
   /** Stands further from the label above it, because it counts something else. */
@@ -26,6 +29,8 @@ export interface Figure {
   alt: string;
   /** The line under the model. It says what one object is. */
   note: string;
+  /** A shorter line, for the home page. */
+  short?: string;
   labels: FigureLabel[];
   /** What the printed names name. Where the picture is too small to print them, they stand under the note after this word. */
   names?: string;

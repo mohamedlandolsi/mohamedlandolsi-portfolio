@@ -2253,5 +2253,71 @@
     "decision": "p3_owner_manual and p2_email_manual sit next to the automated columns. A filled value wins over the automation and survives reruns, and \"-\" forces a blank.",
     "tradeoffs": "Manual values do not update when the source changes, so they need a recheck on a refresh. In return every fix is visible in its own column and auditable.",
     "source_internal": "Clay Build Guide and Part 1 and Part 2 submission PDFs (take-home folder, 2026-12-09 to 2026-12-11); "
+  },
+  {
+    "id": "ADR-PS-1",
+    "project": "prediction-scorecard",
+    "title": "The test comes before the proof",
+    "status": "accepted",
+    "superseded_by": null,
+    "context": "If you read the news first, it is easy to bend a prediction until it fits.",
+    "decision": "Every prediction gets a written line for right, half right and wrong before the search starts. A prediction that can never be wrong is marked too vague.",
+    "tradeoffs": "Some tests turned out clumsy, and I had to live with them. One had a real overlap and was fixed later, in the open.",
+    "source_internal": "Prediction Scorecard, page text of 2026-12-28 and content/scorecard.json"
+  },
+  {
+    "id": "ADR-PS-2",
+    "project": "prediction-scorecard",
+    "title": "Only 2026 data, and two sources",
+    "status": "accepted",
+    "superseded_by": null,
+    "context": "Several reports from 2026 use numbers collected in 2025, and some numbers that are all over the web have no study behind them.",
+    "decision": "Only data collected in 2026 can decide a grade. Right and wrong need two sources from different organisations. The author's own review is never enough.",
+    "tradeoffs": "Nine predictions end as \"can't tell\", even when older data gives a hint.",
+    "source_internal": "Prediction Scorecard, page text of 2026-12-28 and content/scorecard.json"
+  },
+  {
+    "id": "ADR-PS-3",
+    "project": "prediction-scorecard",
+    "title": "Count people, not job ads",
+    "status": "accepted",
+    "superseded_by": null,
+    "context": "Ads for SDRs fell in 2026 while most SDR teams grew. The two numbers lead to different grades.",
+    "decision": "For predictions about jobs, the number of people decides. Ads are shown as the other side.",
+    "tradeoffs": "Ads can move before teams do, so this rule may miss an early sign.",
+    "source_internal": "Prediction Scorecard, page text of 2026-12-28 and content/scorecard.json"
+  },
+  {
+    "id": "ADR-PS-4",
+    "project": "prediction-scorecard",
+    "title": "A second round that can't see the first",
+    "status": "accepted",
+    "superseded_by": null,
+    "context": "An AI agent can sound sure and still be wrong. Asking the same one again proves little.",
+    "decision": "Three new agents grade all {C1} with the same tests and rules, without the first grades or reasons. Every difference gets a review.",
+    "tradeoffs": "Both rounds are AI, so they can share a blind spot. A second person would be better.",
+    "source_internal": "Prediction Scorecard, page text of 2026-12-28 and content/scorecard.json"
+  },
+  {
+    "id": "ADR-PS-5",
+    "project": "prediction-scorecard",
+    "title": "\"Can't tell\" is a real result",
+    "status": "accepted",
+    "superseded_by": null,
+    "context": "A scorecard looks better when every row has a verdict.",
+    "decision": "A row without enough proof gets no grade, and the page says what is missing.",
+    "tradeoffs": "With the too vague ones, {C2.none} of {C1} rows have no verdict. The result is less neat, but you can trust the rest more.",
+    "source_internal": "Prediction Scorecard, page text of 2026-12-28 and content/scorecard.json"
+  },
+  {
+    "id": "ADR-PS-6",
+    "project": "prediction-scorecard",
+    "title": "Grade the prediction, not the person",
+    "status": "accepted",
+    "superseded_by": null,
+    "context": "Making a public guess that others can check takes courage.",
+    "decision": "The page names no authors. Each row says the prediction in my own words and links to the original page.",
+    "tradeoffs": "Readers need one more click to see who said it, and my words can miss a detail.",
+    "source_internal": "Prediction Scorecard, page text of 2026-12-28 and content/scorecard.json"
   }
 ]

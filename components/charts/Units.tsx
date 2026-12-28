@@ -1,7 +1,12 @@
 import "./charts.css";
 
-/** Did not pass, passed, or was my own step. */
-export type Tone = "off" | "pass" | "human";
+/** Did not pass, passed, or was my own step. A graded thing can also be half right, wrong or without a grade. */
+export type Tone = "off" | "pass" | "human" | "half" | "wrong" | "none";
+
+/** One square beside a word, which says the same. */
+export function Mark({ tone }: { tone: Tone }) {
+  return <i className="unit-mark" data-tone={tone} aria-hidden="true" />;
+}
 
 /**
  * One square is one thing. A line of squares breaks after a round number, so it can be counted. The

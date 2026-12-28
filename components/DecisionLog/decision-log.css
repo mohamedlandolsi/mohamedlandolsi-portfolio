@@ -1,4 +1,4 @@
-/* Decision log: search and filters on top, then one panel of rows per project. The row itself
+/* Decision log: search and filters on top (components/Filters), then one panel of rows per project. The row itself
    (.decision, summary, chevron, height transition) is defined in globals.css. */
 .decision-log { padding-bottom: 72px; }
 
@@ -8,34 +8,6 @@
 
 /* Search and filters */
 .decision-tools { display: grid; gap: 22px; padding-top: 40px; }
-.tool-input {
-  width: 100%; min-height: 52px; padding: 0 18px;
-  border: 1px solid var(--color-line-strong); border-radius: var(--radius-panel); background: var(--color-panel);
-  font-size: 1.0625rem; color: var(--color-text);
-  transition: border-color 0.2s ease;
-}
-.tool-input::placeholder { color: var(--color-faint); opacity: 1; }
-.tool-input:hover { border-color: var(--color-text); }
-/* The browser's clear button, toned down to the weight of the row chevrons. */
-.tool-input::-webkit-search-cancel-button { opacity: 0.55; }
-.tool-filters { display: flex; flex-wrap: wrap; gap: 20px 40px; }
-.tool-group { min-width: 0; }
-.tool-group legend { padding: 0; }
-
-/* One choice per group: radio inputs drawn as chips. The chosen one looks like the chosen reading depth of a case study. */
-.seg { display: flex; flex-wrap: wrap; gap: 6px; }
-.seg-option { position: relative; display: block; }
-.seg-option input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.seg-option span {
-  display: block; padding: 9px 16px;
-  border: 1px solid var(--color-line-strong); border-radius: 99px;
-  font-size: 0.9375rem; line-height: 1.35; color: var(--color-dim);
-  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
-}
-.seg-option:hover span { color: var(--color-text); border-color: var(--color-text); }
-.seg-option input:checked + span { border-color: var(--color-text); background: color-mix(in srgb, var(--color-text) 14%, transparent); color: var(--color-text); }
-.seg-option input:focus-visible + span { outline: 2px solid var(--color-human); outline-offset: 2px; }
-
 /* A project and its rows */
 .decision-group { padding-top: 56px; }
 .decision-group .sec-head { margin-bottom: 14px; }

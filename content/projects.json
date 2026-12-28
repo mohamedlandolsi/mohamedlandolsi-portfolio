@@ -34,11 +34,13 @@
           "tone": "human"
         }
       ],
-      "fact": {
-        "label": "Running cost",
-        "claim": "G54",
-        "text": "per month"
-      }
+      "facts": [
+        {
+          "label": "Running cost",
+          "claim": "G54",
+          "text": "per month"
+        }
+      ]
     },
     "role": "Solo: design, build, operation",
     "period": "September to December 2026",
@@ -291,11 +293,13 @@
     "cover": {
       "model": "radar",
       "text": "Reads job postings for my own job search every day. Rules drop most of them and keep the reason, and an LLM checks the best of the rest.",
-      "fact": {
-        "label": "Schedule",
-        "claim": "J15",
-        "text": "run a day"
-      }
+      "facts": [
+        {
+          "label": "Schedule",
+          "claim": "J15",
+          "text": "run a day"
+        }
+      ]
     },
     "role": "Solo: design, build, deployment",
     "period": "September 2026 to present",
@@ -378,11 +382,13 @@
     "cover": {
       "model": "platform",
       "text": "Turns market signals into LinkedIn content and GTM actions for small B2B teams. Three services stand on one shared library.",
-      "fact": {
-        "label": "Delivered in",
-        "claim": "W7",
-        "text": "sprints"
-      }
+      "facts": [
+        {
+          "label": "Delivered in",
+          "claim": "W7",
+          "text": "sprints"
+        }
+      ]
     },
     "role": "Software engineering intern: analysis, architecture, full-stack build",
     "period": "December 2025 to May 2026",
@@ -448,10 +454,12 @@
     "cover": {
       "model": "signals",
       "text": "Reads public job posts to find companies that may soon need contact data. Free checks come first, and only the strongest matches go to a person.",
-      "fact": {
-        "label": "Status",
-        "text": "Prototype, not on a schedule"
-      }
+      "facts": [
+        {
+          "label": "Status",
+          "text": "Prototype, not on a schedule"
+        }
+      ]
     },
     "role": "Solo: design and build",
     "period": "November 2026",
@@ -528,10 +536,12 @@
     },
     "cover": {
       "model": "leads",
-      "fact": {
-        "label": "Made for",
-        "text": "A take-home assignment"
-      }
+      "facts": [
+        {
+          "label": "Made for",
+          "text": "A take-home assignment"
+        }
+      ]
     },
     "role": "Solo: design and build",
     "period": "December 2026",
@@ -581,5 +591,57 @@
     "featured": false,
     "order": 5,
     "notes": "A take-home for a GTM agency; never name the agency. Never show owner names, pharmacy names, phone numbers, emails or place IDs. Screenshots are video frames cropped to columns without any of these. The walkthrough video itself is not published (it shows them)."
+  },
+  {
+    "slug": "prediction-scorecard",
+    "title": "Prediction Scorecard",
+    "kind": "study",
+    "one_liner": "{C1} GTM predictions for 2026, checked against real data with fixed rules and AI agents. {C2.right} came true, {C2.half} were half right, {C2.wrong} were wrong. All {C1} with proof.",
+    "home": {
+      "short_name": "Score\u00adcard",
+      "text": "Checks {C1} published predictions about B2B sales in 2026. The test comes first, and every one is graded twice.",
+      "note": "Study",
+      "numbers": [
+        {
+          "claim": "C2",
+          "data": "right",
+          "of": "C1",
+          "label": "came true"
+        },
+        {
+          "claim": "C4",
+          "label": "got the same grade in both rounds"
+        }
+      ]
+    },
+    "cover": {
+      "model": "grades",
+      "text": "Checks {C1} published predictions about B2B sales in 2026 against what really happened. Each one got a written test first and was graded twice.",
+      "facts": [
+        {
+          "label": "Status",
+          "text": "Finished. Next check in December 2027"
+        },
+        {
+          "label": "Data",
+          "text": "Download all {C1} (CSV)",
+          "href": "/gtm-predictions-2026.csv"
+        }
+      ]
+    },
+    "role": "Question, rules and final say. AI agents did the research.",
+    "period": "December 2026",
+    "status": "Finished. Next check in December 2027.",
+    "stack": [
+      "Claude",
+      "Python"
+    ],
+    "metrics": [],
+    "links": {
+      "data": "/gtm-predictions-2026.csv"
+    },
+    "featured": false,
+    "order": 6,
+    "notes": "Name no authors of predictions in the text: every row links to the original page. All totals and rows come from content/scorecard.json."
   }
 ]

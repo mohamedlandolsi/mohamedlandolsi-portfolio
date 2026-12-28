@@ -6,6 +6,7 @@ import * as JobRadar from "./JobRadarOverview";
 import * as JobRadarRules from "./JobRadarRules";
 import * as JobRadarV2 from "./JobRadarV2";
 import * as PharmacyLeadTable from "./PharmacyLeadTable";
+import * as PredictionScorecard from "./PredictionScorecard";
 import * as SignalMachine from "./SignalMachine";
 import * as WavessAccess from "./WavessAccess";
 import * as Wavess from "./WavessArchitecture";
@@ -25,6 +26,7 @@ export const diagrams = {
   "job-radar-rules": { Drawing: JobRadarRules.JobRadarRules },
   "job-radar-v2": { Drawing: JobRadarV2.JobRadarV2 },
   "pharmacy-lead-table": { Drawing: PharmacyLeadTable.PharmacyLeadTable },
+  "prediction-scorecard": { Drawing: PredictionScorecard.PredictionScorecard },
   "signal-machine": { Drawing: SignalMachine.SignalMachine },
   "wavess-access": { Drawing: WavessAccess.WavessAccess },
   "wavess-architecture": { Drawing: Wavess.WavessArchitecture, caption: Wavess.caption },

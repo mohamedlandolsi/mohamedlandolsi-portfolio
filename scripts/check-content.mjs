@@ -19,9 +19,11 @@
 //      does not state, or a number without a claim on the first screen of a case study
 //  14. a rendered picture or clip (components/Film/) that is missing or was drawn from other facts than
 //      content/ holds now
+//  15. totals of the prediction scorecard that its rows do not give
 
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { extname, join, relative } from "node:path";
+import { checkScorecard, countScorecard, fillScorecard } from "../lib/scorecard-counts.mjs";
 import { dataKey, films, RECORD } from "./film/films.mjs";
 
 const root = process.cwd();
@@ -44,6 +46,8 @@ const BANNED = [
   ["Hi, I'm", /\bHi, I['’]m\b/i],
   ["I'm a ... who loves ...", /\bI['’]m an? [^.]{0,80}? who loves\b/i],
 ];
+/** Words that are not my copy. In the scorecard, "the buyer's journey" is what two of the predictions are about. */
+const ALLOWED = { "content/scorecard.json": ["journey"] };
 
 const errors = [];
 const fail = (file, message) => errors.push(`${file}: ${message}`);
@@ -59,7 +63,8 @@ function walk(dir) {
 
 const readJson = (path) => JSON.parse(readFileSync(join(root, path), "utf8"));
 
-const claims = readJson("content/claims.json");
+const scorecard = readJson("content/scorecard.json");
+const claims = readJson("content/claims.json").map((claim) => fillScorecard(claim, countScorecard(scorecard)));
 const decisions = readJson("content/decisions.json");
 const projects = readJson("content/projects.json");
 const profile = readJson("content/profile.json");
@@ -106,7 +111,8 @@ for (const path of files) {
       [...match[1].matchAll(/"([^"]+)"/g)].map((inner) => inner[1]),
     ),
   ].map((id) => id.trim());
-  for (const id of usedClaims) {
+  // In the scorecard, "claim" is what somebody predicted.
+  for (const id of file === "content/scorecard.json" ? [] : usedClaims) {
     if (!claimIds.has(id)) fail(file, `claim "${id}" is not in content/claims.json`);
   }
   if (ext === ".mdx" || ext === ".json") {
@@ -130,7 +136,7 @@ for (const path of files) {
   if (isCopySource) {
     lines.forEach((line, index) => {
       for (const [word, pattern] of BANNED) {
-        if (pattern.test(line)) fail(`${file}:${index + 1}`, `banned word or pattern: ${word}`);
+        if (pattern.test(line) && !ALLOWED[file]?.includes(word)) fail(`${file}:${index + 1}`, `banned word or pattern: ${word}`);
       }
       if (EMOJI.test(line)) fail(`${file}:${index + 1}`, "contains an emoji");
     });
@@ -252,12 +258,17 @@ for (const [file, where, { claim: id, data, of, label }] of homeNumbers) {
   }
 }
 
+/** The numbers a cover types itself: not those of a claim ("{C1}"), and not a year. */
+const typedNumbers = (text) => text.replace(/\{[A-Z]+\d+(\.\w+)?\}|\b20\d\d\b/g, "").match(/\b\d+/g) ?? [];
 for (const { slug, cover } of projects) {
-  if (cover?.text && /\b\d/.test(cover.text)) fail("content/projects.json", `${slug} has a number in the sentence of its cover, where no claim can stand behind it`);
-  if (cover?.fact && !cover.fact.claim && /\d/.test(cover.fact.text)) {
-    fail("content/projects.json", `${slug} says "${cover.fact.text}" on its first screen without a claim for the number`);
+  if (cover?.text && typedNumbers(cover.text).length > 0) fail("content/projects.json", `${slug} has a number in the sentence of its cover, where no claim can stand behind it`);
+  for (const { claim, text } of cover?.facts ?? []) {
+    if (!claim && typedNumbers(text).length > 0) fail("content/projects.json", `${slug} says "${text}" on its first screen without a claim for the number`);
   }
 }
+
+// 15. The scorecard: its totals are counted once more from its rows
+for (const problem of checkScorecard(scorecard)) fail("content/scorecard.json", problem);
 
 // 12. Workflows: written by scripts/extract-workflow.mjs from the public exports
 const only = (object, keys) => Object.keys(object).join() === keys.join();

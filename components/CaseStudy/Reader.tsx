@@ -20,7 +20,7 @@ function show(text: HTMLElement, depth: Depth): void {
     if (Number(block.dataset.from) <= depth || block.hasAttribute("data-shown")) block.removeAttribute("hidden");
     else block.setAttribute("hidden", "until-found");
   }
-  for (const story of text.querySelectorAll<HTMLDetailsElement>(".case-story")) story.open = depth === 3;
+  for (const story of text.querySelectorAll<HTMLDetailsElement>(".case-story:not([data-closed])")) story.open = depth === 3;
   text.dataset.ready = "";
   setDepth(depth);
 }

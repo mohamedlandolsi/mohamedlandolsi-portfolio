@@ -1,0 +1,1948 @@
+{
+ "updated": "2026-12-28",
+ "totals": {
+  "predictions": 53,
+  "pages": 12,
+  "right": 9,
+  "half": 21,
+  "wrong": 8,
+  "no-data": 9,
+  "too-vague": 6
+ },
+ "bold": {
+  "predictions": 19,
+  "right": 1,
+  "half": 7,
+  "wrong": 7,
+  "no-data": 4,
+  "too-vague": 0
+ },
+ "safe": {
+  "predictions": 34,
+  "right": 8,
+  "half": 14,
+  "wrong": 1,
+  "no-data": 5,
+  "too-vague": 6
+ },
+ "rounds": {
+  "same": 35,
+  "different": 18,
+  "changed": 3,
+  "first": {
+   "right": 11,
+   "half": 19,
+   "wrong": 7,
+   "no-data": 10,
+   "too-vague": 6
+  },
+  "second": {
+   "right": 11,
+   "half": 24,
+   "wrong": 7,
+   "no-data": 8,
+   "too-vague": 3
+  }
+ },
+ "proof": {
+  "pieces": 107,
+  "fromSellers": 68
+ },
+ "topics": [
+  "RevOps",
+  "Cold email",
+  "Sales hiring",
+  "AI SDRs",
+  "Buyers and deals",
+  "Outbound",
+  "Sales data",
+  "Go-to-market model",
+  "Buying signals",
+  "CRM",
+  "GTM engineering"
+ ],
+ "predictions": [
+  {
+   "id": "P001",
+   "claim": "Most B2B companies end 2026 with fewer salespeople than a year earlier.",
+   "topic": "Sales hiring",
+   "bold": true,
+   "grade": "wrong",
+   "gradeLabel": "Wrong",
+   "confidence": "Medium",
+   "why": "Three 2026 surveys found that only 12 to 14% of companies got smaller because of AI or its cost, far from half.",
+   "test": {
+    "right": "A broad 2026 survey or headcount dataset shows over 50% of B2B sales teams shrank.",
+    "half": "Teams shrank on average, or 30 to 50% of them shrank.",
+    "wrong": "Under 30% of them shrank. (Changed after the first proof was in: the old line said that most teams held steady or grew, which overlapped with half right.)"
+   },
+   "evidence": [
+    {
+     "source": "Growth Unhinged and GTM Strategist",
+     "text": "Growth Unhinged and GTM Strategist, 300 software GTM leaders, September 2026: 12% cut sales jobs or open roles as AI spending grew.",
+     "url": "https://www.growthunhinged.com/p/self-driving-gtm",
+     "seller": "no"
+    },
+    {
+     "source": "Norwest",
+     "text": "Norwest, 190 B2B leaders, 30 July to 25 September 2026: AI led 13% of sales teams to cut people and 26% to leave open roles empty.",
+     "url": "https://www.norwest.com/2026-sales-and-marketing-benchmark-report/",
+     "seller": "indirect"
+    },
+    {
+     "source": "McKinsey",
+     "text": "McKinsey, 1,719 people in 97 countries, 4 May to 8 June 2026: 14% of those whose company uses AI say it helped shrink the workforce. This covers all jobs, not only sales.",
+     "url": "https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai",
+     "seller": "indirect"
+    }
+   ],
+   "otherSide": "Adding the roles left empty, up to 39% of sales teams in the Norwest survey may be smaller. That would be Half right. Median staff, all jobs together, fell in every revenue band in the 2026 Startup Benchmarks ([link](https://visible.vc/startup-benchmarks/)). No survey counts cuts made for other reasons.",
+   "firstRound": "Wrong",
+   "secondRound": "Wrong",
+   "changed": false,
+   "published": "25 December 2025",
+   "originalUrl": "https://www.saastr.com/top-10-saastr-ai-predictions-for-2026/",
+   "pageEditedLater": false
+  },
+  {
+   "id": "P002",
+   "claim": "Companies built around AI sell with teams about half the usual size, and revenue does not suffer.",
+   "topic": "Sales hiring",
+   "bold": true,
+   "grade": "half",
+   "gradeLabel": "Half right",
+   "confidence": "Medium",
+   "why": "Companies that use AI heavily run go-to-market teams 20 to 30% smaller and sell more per person, but only the smallest group got near half.",
+   "test": {
+    "right": "2026 benchmarks put sales or GTM headcount at AI-native companies at least 40% lower at similar revenue.",
+    "half": "The gap is 15 to 40%.",
+    "wrong": "The gap is under 15%, or AI-native companies have more sales staff."
+   },
+   "evidence": [
+    {
+     "source": "ICONIQ",
+     "text": "ICONIQ, 150+ B2B software GTM leaders, 2026 report: heavy AI users run teams 20 to 30% leaner, with 640K against 370K dollars of new yearly revenue per person.",
+     "url": "https://www.iconiq.com/growth/reports/gtm-org-structure-ai-2026",
+     "seller": "indirect"
+    },
+    {
+     "source": "SaaStr",
+     "text": "SaaStr, 10 November 2026, with ICONIQ and Pave data: the gap is 43% at 10 to 25M dollars of yearly revenue and 21% at the largest size. Sales is 18.4% of staff at fast-growing AI companies and 20.7% in the rest of tech.",
+     "url": "https://www.saastr.com/ai-startups-may-have-fewer-sales-reps-but-not-as-a-percent-of-the-team-has-the-playbook-really-changed-all-that-much/",
+     "seller": "yes"
+    }
+   ],
+   "otherSide": "ICONIQ compares heavy and light AI users, not AI-native and older companies, and counts the whole GTM team, not sales alone.",
+   "firstRound": "Half right",
+   "secondRound": "Half right",
+   "changed": false,
+   "published": "25 December 2025",
+   "originalUrl": "https://www.saastr.com/top-10-saastr-ai-predictions-for-2026/",
+   "pageEditedLater": false
+  },
+  {
+   "id": "P003",
+   "claim": "By December 2026, bots make 40 to 60% of first contacts at the strongest B2B companies.",
+   "topic": "AI SDRs",
+   "bold": true,
+   "grade": "no-data",
+   "gradeLabel": "Can't tell",
+   "confidence": "Medium",
+   "why": "No 2026 source in this check measures who makes the first contact at the strongest companies.",
+   "test": {
+    "right": "2026 data on top performers shows AI agents doing 40% or more of first contacts, in sales as well as support.",
+    "half": "It holds for support or website chat only, or the share is 20 to 40%.",
+    "wrong": "The share is under 20%."
+   },
+   "evidence": [
+    {
+     "source": "SDR Leaders Global",
+     "text": "SDR Leaders Global, 574 SDR leaders, 26 August to 20 September 2026: 16% use AI SDR agents and 59% never have.",
+     "url": "https://memoryblue.com/collateral/the-state-of-sales-development-2026/",
+     "seller": "yes"
+    },
+    {
+     "source": "Norwest",
+     "text": "Norwest, 2026: 32% of AI-native sales teams let agents run sales processes end to end, and 9% of all other sales teams do.",
+     "url": "https://www.norwest.com/2026-sales-and-marketing-benchmark-report/",
+     "seller": "indirect"
+    },
+    {
+     "source": "Amplemarket",
+     "text": "Amplemarket, customer data, September 2026: AI helped with the outreach to 37% of new prospects, and did both the picking and the writing for 12.5%.",
+     "url": "https://www.amplemarket.com/reports/state-of-agentic-sales-2026",
+     "seller": "yes"
+    }
+   ],
+   "otherSide": "The Amplemarket share is close to the 20 to 40% band, but it covers all its customers, not the strongest ones, and a person may still press send. In customer support the share is probably higher. The post also counts being on the way there, which can't fail, so only the number is tested.",
+   "firstRound": "Can't tell",
+   "secondRound": "Half right",
+   "changed": false,
+   "published": "25 December 2025",
+   "originalUrl": "https://www.saastr.com/top-10-saastr-ai-predictions-for-2026/",
+   "pageEditedLater": false
+  },
+  {
+   "id": "P004",
+   "claim": "AI takes over the classic SDR and BDR job.",
+   "topic": "AI SDRs",
+   "bold": true,
+   "grade": "wrong",
+   "gradeLabel": "Wrong",
+   "confidence": "Medium",
+   "why": "More than half of companies grew their SDR teams, and only 3% use AI agents to replace part of the team.",
+   "test": {
+    "right": "SDR and BDR headcount or job posts fall 50% or more against 2025, with AI as a main reason.",
+    "half": "They fall 10 to 50%.",
+    "wrong": "They fall less than 10%, hold steady or grow."
+   },
+   "evidence": [
+    {
+     "source": "SDR Leaders Global",
+     "text": "SDR Leaders Global, 574 SDR leaders, 26 August to 20 September 2026: 53% grew their SDR team, 25% kept it, 23% cut it. 3% use AI SDR agents as a partial replacement.",
+     "url": "https://memoryblue.com/collateral/the-state-of-sales-development-2026/",
+     "seller": "yes"
+    },
+    {
+     "source": "6sense and MarketOne",
+     "text": "6sense and MarketOne, State of the BDR 2026, 872 BDRs, published April 2026: about 58% say their company grew the team and 8% cut it.",
+     "url": "https://www.marketone.com/articles/872-bdrs-told-us-performance-2026-organizations-getting-wrong",
+     "seller": "yes"
+    }
+   ],
+   "otherSide": "New SDR job ads fell 21% in a year at US digital-native B2B companies ([Growth Unhinged with Sumble, 20 May 2026](https://www.growthunhinged.com/p/who-s-actually-hiring-in-gtm-right-now)). SDRs went from 11.2% of sales job ads in 2024 to 7.5% in 2026 at 855 US software companies ([ZoomInfo, 23 November 2026](https://pipeline.zoominfo.com/gtm/sdrs-technical-sellers-2027)). By job ads this would be Half right.",
+   "firstRound": "Wrong",
+   "secondRound": "Wrong",
+   "changed": false,
+   "published": "25 December 2025",
+   "originalUrl": "https://www.saastr.com/top-10-saastr-ai-predictions-for-2026/",
+   "pageEditedLater": false
+  },
+  {
+   "id": "P005",
+   "claim": "Engineers who work on site with customers start closing deals, not only account executives.",
+   "topic": "Sales hiring",
+   "bold": false,
+   "grade": "half",
+   "gradeLabel": "Half right",
+   "confidence": "Medium",
+   "why": "Hiring for these engineers exploded, but very few job ads give them a sales target.",
+   "test": {
+    "right": "2026 hiring data shows these roles growing much faster than account executive roles, and named companies let them close or carry a target.",
+    "half": "Only one of the two holds.",
+    "wrong": "Neither holds."
+   },
+   "evidence": [
+    {
+     "source": "Revelio Labs",
+     "text": "Revelio Labs, 22 December 2026: new job ads up more than 60 times since the start of 2025, to over 7,500 in October 2026.",
+     "url": "https://www.reveliolabs.com/news/tech/forward-deployed-engineer-jobs-salary",
+     "seller": "no"
+    },
+    {
+     "source": "Recruiting from Scratch",
+     "text": "Recruiting from Scratch, 141 job descriptions at young US startups, October 2026: 6% mention commission.",
+     "url": "https://www.recruitingfromscratch.com/blog/forward-deployed-engineer-salary-in-2026-full-guide",
+     "seller": "yes"
+    },
+    {
+     "source": "ZoomInfo",
+     "text": "ZoomInfo, 855 US software companies: these engineers went from 0.3% of sales job ads in 2024 to 2.2% in 2026, account executives from 42.4% to 39.6%.",
+     "url": "https://pipeline.zoominfo.com/gtm/sdrs-technical-sellers-2027",
+     "seller": "yes"
+    }
+   ],
+   "otherSide": "Tailscale ties their pay to quarterly sales targets ([link](https://job-boards.greenhouse.io/tailscale/jobs/4724854005)), and Together AI offers on-target earnings without naming a sales target ([link](https://job-boards.greenhouse.io/togetherai/jobs/5131941007)). A second confirmed company would make this Right.",
+   "firstRound": "Half right",
+   "secondRound": "Half right",
+   "changed": false,
+   "published": "25 December 2025",
+   "originalUrl": "https://www.saastr.com/top-10-saastr-ai-predictions-for-2026/",
+   "pageEditedLater": false
+  },
+  {
+   "id": "P006",
+   "claim": "The main reason deals die in 2026 is that the buyer does nothing, not that a rival wins.",
+   "topic": "Buyers and deals",
+   "bold": false,
+   "grade": "right",
+   "gradeLabel": "Right",
+   "confidence": "Medium",
+   "why": "In two 2026 surveys, sellers blame buyers who never decide more often than rivals.",
+   "test": {
+    "right": "2026 data on lost deals puts no decision ahead of losses to competitors.",
+    "half": "Sources disagree, or it leads only in some segments.",
+    "wrong": "Losses to competitors lead."
+   },
+   "evidence": [
+    {
+     "source": "Revenue Innovations",
+     "text": "Revenue Innovations, 419 B2B revenue leaders, March 2026 (reported by MarketScale, 15 November 2026): 16% of lost deals went to a competitor, 19% ended in plain no decision, and 44% in all died inside the buyer's company.",
+     "url": "https://www.marketscale.com/industries/marketing-tech/why-six-in-ten-sales-methodology-rollouts-fade-within-90-days",
+     "seller": "yes"
+    },
+    {
+     "source": "Belkins",
+     "text": "Belkins, 164 people, 31 July to 6 October 2026: 27% name no decision as the most common reason for losing, 9% name a competitor.",
+     "url": "https://belkins.io/blog/sales-pipeline-statistics",
+     "seller": "yes"
+    },
+    {
+     "source": "Norwest",
+     "text": "Norwest, 2026: 76% of sales leaders put long sales cycles and no decisions among their top three problems.",
+     "url": "https://www.norwest.com/2026-sales-and-marketing-benchmark-report/",
+     "seller": "indirect"
+    }
+   ],
+   "otherSide": "These are sellers' own guesses. The strict count is close (19% against 16%), and budget going to other priorities was the largest single cause in the first survey.",
+   "firstRound": "Right",
+   "secondRound": "Right",
+   "changed": false,
+   "published": "3 January 2026",
+   "originalUrl": "https://gtm.stage2.capital/p/4-predictions-for-gtm-in-2026",
+   "pageEditedLater": false
+  },
+  {
+   "id": "P007",
+   "claim": "Buying gets more scattered: more people join early, teams research apart, and buyers test products in their own time.",
+   "topic": "Buyers and deals",
+   "bold": false,
+   "grade": "half",
+   "gradeLabel": "Half right",
+   "confidence": "Low",
+   "why": "Two of three sources show more people joining the purchase, but nobody measured teams researching apart, and the number on self-service testing dates from 2025.",
+   "test": {
+    "right": "2026 buyer surveys show at least two of the three rising against 2025.",
+    "half": "One of the three is rising.",
+    "wrong": "None is rising, or the reverse happened."
+   },
+   "evidence": [
+    {
+     "source": "G2",
+     "text": "G2, 1,000+ B2B software buyers, 22 July 2026: finance took part in 46% of software decisions, up from 31% a year before.",
+     "url": "https://company.g2.com/news/buyer-behavior-2026",
+     "seller": "indirect"
+    },
+    {
+     "source": "6sense Buyer Experience Report 2026",
+     "text": "6sense Buyer Experience Report 2026: buying groups stayed at about 10 people.",
+     "url": "https://6sense.com/buyer-experience-report-2026",
+     "seller": "yes"
+    },
+    {
+     "source": "Forrester",
+     "text": "Forrester, 28 October 2026: buying teams went from 8 to 13 people.",
+     "url": "https://www.forrester.com/blogs/predictions-2027-ai-takes-over-business-buying-but-humans-retain-control/",
+     "seller": "indirect"
+    }
+   ],
+   "otherSide": "6sense says group size did not grow. Gartner found 67% of buyers prefer to buy without a rep, up from 61% ([link](https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-sales-survey-finds-61-percent-of-b2b-buyers-prefer-a-rep-free-buying-experience)), but collected it in August and September 2025 ([link](https://www.gartner.com/en/newsroom/press-releases/2026-03-09-gartner-sales-survey-finds-67-percent-of-b2b-buyers-prefer-a-rep-free-experience)).",
+   "firstRound": "Half right",
+   "secondRound": "Half right",
+   "changed": false,
+   "published": "3 January 2026",
+   "originalUrl": "https://gtm.stage2.capital/p/4-predictions-for-gtm-in-2026",
+   "pageEditedLater": false
+  },
+  {
+   "id": "P008",
+   "claim": "The strongest revenue leaders act like an operations chief for all of go-to-market, not like a sales VP.",
+   "topic": "Sales hiring",
+   "bold": false,
+   "grade": "too-vague",
+   "gradeLabel": "Too vague",
+   "confidence": null,
+   "why": "Nobody defines the best leaders or how to measure what they act like.",
+   "test": null,
+   "evidence": [],
+   "otherSide": null,
+   "firstRound": "Too vague",
+   "secondRound": "Too vague",
+   "changed": false,
+   "published": "3 January 2026",
+   "originalUrl": "https://gtm.stage2.capital/p/4-predictions-for-gtm-in-2026",
+   "pageEditedLater": false
+  },
+  {
+   "id": "P009",
+   "claim": "Outbound splits in two: SDR teams keep working for industry-specific software, and founders do the prospecting for general or brand new products.",
+   "topic": "Outbound",
+   "bold": true,
+   "grade": "no-data",
+   "gradeLabel": "Can't tell",
+   "confidence": "Medium",
+   "why": "No 2026 data turned up that compares SDR results in industry-specific and general software.",
+   "test": {
+    "right": "2026 data backs both halves.",
+    "half": "2026 data backs one half.",
+    "wrong": "2026 data shows no difference, or the reverse."
+   },
+   "evidence": [
+    {
+     "source": "Growth Unhinged and GTM Strategist",
+     "text": "Growth Unhinged and GTM Strategist, 300 software GTM leaders, September 2026: founder-led selling is the most common approach (44% of companies up to 1M dollars of yearly revenue), with no split by type of product and no number for the year before.",
+     "url": "https://www.growthunhinged.com/p/2026-state-of-b2b-gtm-report",
+     "seller": "no"
+    }
+   ],
+   "otherSide": "The founder number fits the second half of the claim for young companies. It does not show a split, or a change.",
+   "firstRound": "Can't tell",
+   "secondRound": "Half right",
+   "changed": false,
+   "published": "3 January 2026",
+   "originalUrl": "https://gtm.stage2.capital/p/4-predictions-for-gtm-in-2026",
+   "pageEditedLater": false
+  },
+  {
+   "id": "P010",
+   "claim": "AI does not remake go-to-market software in 2026: agents run next to the usual tools and people still approve the work.",
+   "topic": "RevOps",
+   "bold": false,
+   "grade": "right",
+   "gradeLabel": "Right",
+   "confidence": "Medium",
+   "why": "Few teams let AI agents work alone in 2026, and the biggest sales platform kept growing.",
+   "test": {
+    "right": "2026 surveys show fewer than 25% of teams let agents act alone, and core platforms stay in place.",
+    "half": "25 to 50% let agents act alone, or only one of the two holds.",
+    "wrong": "Over half let agents act alone, or core platforms are replaced at scale."
+   },
+   "evidence": [
+    {
+     "source": "Norwest",
+     "text": "Norwest, 2026: 32% of AI-native sales teams let agents run sales processes end to end, and 9% of all other sales teams do.",
+     "url": "https://www.norwest.com/2026-sales-and-marketing-benchmark-report/",
+     "seller": "indirect"
+    },
+    {
+     "source": "McKinsey",
+     "text": "McKinsey, 1,719 people, 4 May to 8 June 2026 (function numbers reported by IDM): 8% say their company is scaling AI agents in marketing and sales.",
+     "url": "https://idm.net.au/article/0015761-agent-use-follows-industry-value-not-hype",
+     "seller": "indirect"
+    },
+    {
+     "source": "Salesforce",
+     "text": "Salesforce, 2 December 2026: quarterly revenue up 13% to 11.6 billion dollars.",
+     "url": "https://www.sec.gov/Archives/edgar/data/0001108524/000110852426000258/crm-q3fy27xexhibit991.htm",
+     "seller": "yes"
+    }
+   ],
+   "otherSide": "Adding the top three levels in Growth Unhinged's survey of 300 GTM leaders, up to 66% have an end-to-end workflow run by agents (33% + 20% + 13%) ([source](https://www.growthunhinged.com/p/self-driving-gtm)). In the Norwest survey, sales teams that call themselves AI-first or agent-led went from 22% to 33%.",
+   "firstRound": "Right",
+   "secondRound": "Right",
+   "changed": false,
+   "published": "6 January 2026",
+   "originalUrl": "https://chiefmartec.com/2026/01/jon-millers-predictions-for-b2b-go-to-market-in-2026/",
+   "pageEditedLater": false
+  },
+  {
+   "id": "P011",
+   "claim": "Fully modular tool stacks stay rare in B2B in 2026, with under 20% of teams.",
+   "topic": "RevOps",
+   "bold": false,
+   "grade": "no-data",
+   "gradeLabel": "Can't tell",
+   "confidence": "Medium",
+   "why": "No 2026 survey turned up that counts fully modular stacks in B2B.",
+   "test": {
+    "right": "2026 survey data puts full adoption in B2B below 20%.",
+    "half": "Surveys disagree around the 20% line.",
+    "wrong": "2026 survey data puts it at 20% or more."
+   },
+   "evidence": [
+    {
+     "source": "MartechTribe",
+     "text": "MartechTribe, 2025 survey: a custom-built platform is the centre of the stack for 10% of teams. Support only, collected in 2025.",
+     "url": "https://www.emailvendorselection.com/crm-marketing-automation-martech-stacks/",
+     "seller": "no"
+    },
+    {
+     "source": "LXA and LeanData",
+     "text": "LXA and LeanData, 201 enterprise leaders, April 2026: 74% prefer to pick the best tool for each job. That is a taste, not a count of modular stacks.",
+     "url": "https://www.leandata.com/blog/b2b-state-of-martech-and-revenue-operations-report/",
+     "seller": "yes"
+    }
+   ],
+   "otherSide": "The one older number (10%) points to Right.",
+   "firstRound": "Can't tell",
+   "secondRound": "Can't tell",
+   "changed": false,
+   "published": "6 January 2026",
+   "originalUrl": "https://chiefmartec.com/2026/01/jon-millers-predictions-for-b2b-go-to-market-in-2026/",
+   "pageEditedLater": false
+  },
+  {
+   "id": "P012",
+   "claim": "Teaching AI how the company works, known as context engineering, becomes a normal job for GTM operations teams.",
+   "topic": "GTM engineering",
+   "bold": false,
+   "grade": "half",
+   "gradeLabel": "Half right",
+   "confidence": "Low",
+   "why": "Two of the three signs hold: the term is in a GTM job ad and in an industry report. The big CRM release only uses the word context.",
+   "test": {
+    "right": "The term appears in GTM or RevOps job posts, in shipped GTM products and in at least one independent industry report.",
+    "half": "Two of the three hold.",
+    "wrong": "The term stays inside software and AI teams."
+   },
+   "evidence": [
+    {
+     "source": "1Password",
+     "text": "1Password, job ad for a senior GTM engineer in RevOps, 20 December 2026: asks for prompt and context engineering.",
+     "url": "https://www.canadajobs.works/job/1password-staff-gtm-engineer-remote",
+     "seller": "no"
+    },
+    {
+     "source": "State of Martech 2026",
+     "text": "State of Martech 2026, 5 May 2026: names context engineer as the next role in marketing operations.",
+     "url": "https://content.martechday.com/state-of-martech-2026.pdf",
+     "seller": "indirect"
+    },
+    {
+     "source": "HubSpot",
+     "text": "HubSpot, 16 September 2026: rebuilt its CRM around company context for AI, without the full term.",
+     "url": "https://ir.hubspot.com/news-releases/news-release-details/fall-26-spotlight-hubspot-just-made-its-most-foundational",
+     "seller": "yes"
+    }
+   ],
+   "otherSide": "It is one job ad. The second grader opened three others, and none used the term. In their own review, the author says only a few companies made it a formal practice. The practice itself is wider: 65% of 300 software GTM leaders keep shared context files for their AI ([Growth Unhinged, September 2026](https://www.growthunhinged.com/p/self-driving-gtm)).",
+   "firstRound": "Right",
+   "secondRound": "Half right",
+   "changed": true,
+   "published": "6 January 2026",
+   "originalUrl": "https://chiefmartec.com/2026/01/jon-millers-predictions-for-b2b-go-to-market-in-2026/",
+   "pageEditedLater": false
+  },
+  {
+   "id": "P013",
+   "claim": "AI that reasons starts to take over from fixed rules, first in data cleanup, lead scoring and journeys.",
+   "topic": "RevOps",
+   "bold": false,
+   "grade": "right",
+   "gradeLabel": "Right",
+   "confidence": "Medium",
+   "why": "Well over a quarter of teams use AI for lead scoring or data cleanup, and lead scoring grew by 16 points in a year.",
+   "test": {
+    "right": "25% or more of B2B teams use AI instead of fixed rules for at least one of the three jobs.",
+    "half": "10 to 25% do.",
+    "wrong": "Under 10% do."
+   },
+   "evidence": [
+    {
+     "source": "ICONIQ",
+     "text": "ICONIQ, 150+ B2B software leaders, January 2026: 63% use AI for lead scoring, up from 47% in 2025.",
+     "url": "https://www.iconiq.com/growth/reports/state-of-go-to-market-2026",
+     "seller": "indirect"
+    },
+    {
+     "source": "DealHub and RevOps Co-op",
+     "text": "DealHub and RevOps Co-op, 102 RevOps leaders, 18 August to 10 September 2026: 27% run AI for data cleanup in daily work and 30% test it.",
+     "url": "https://dealhub.io/resource-center/reports/revops-ai-authority-benchmark/",
+     "seller": "yes"
+    },
+    {
+     "source": "HockeyStack",
+     "text": "HockeyStack, 315 GTM people, 20 January to 19 February 2026: 61% use AI for data quality and 57% for lead scoring.",
+     "url": "https://www.hockeystack.com/reports/state-of-ai-in-revops",
+     "seller": "yes"
+    }
+   ],
+   "otherSide": "No survey asks if the old rules were switched off, and AI often writes the rules. Only 11% use agents for lead routing ([LXA and LeanData, April 2026](https://www.leandata.com/blog/b2b-state-of-martech-and-revenue-operations-report/)).",
+   "firstRound": "Right",
+   "secondRound": "Right",
+   "changed": false,
+   "published": "6 January 2026",
+   "originalUrl": "https://chiefmartec.com/2026/01/jon-millers-predictions-for-b2b-go-to-market-in-2026/",
+   "pageEditedLater": false
+  },
+  {
+   "id": "P014",
+   "claim": "The first companies let AI pick each buyer's next steps live, instead of using fixed journeys.",
+   "topic": "Buying signals",
+   "bold": false,
+   "grade": "right",
+   "gradeLabel": "Right",
+   "confidence": "Low",
+   "why": "Two named companies and one large customer base show AI picking who to contact and what to send, though mostly in weekly rounds, not live.",
+   "test": {
+    "right": "A survey or at least two named companies show real use in 2026.",
+    "half": "Only one named case, or only pilots.",
+    "wrong": "Only vendor demos."
+   },
+   "evidence": [
+    {
+     "source": "Growth Unhinged",
+     "text": "Growth Unhinged, 16 December 2026: at ZenABM an AI agent picks the company, the person and the sequence each week, and monday.com lets agents handle incoming leads.",
+     "url": "https://www.growthunhinged.com/p/self-driving-gtm",
+     "seller": "no"
+    },
+    {
+     "source": "Amplemarket",
+     "text": "Amplemarket, customer data, September 2026: AI both picked and wrote to 12.5% of new prospects.",
+     "url": "https://www.amplemarket.com/reports/state-of-agentic-sales-2026",
+     "seller": "yes"
+    }
+   ],
+   "otherSide": "These are early users. Only 17% of enterprise leaders have AI built into several parts of the business ([LXA and LeanData, April 2026](https://www.leandata.com/blog/b2b-state-of-martech-and-revenue-operations-report/)).",
+   "firstRound": "Right",
+   "secondRound": "Right",
+   "changed": false,
+   "published": "6 January 2026",
+   "originalUrl": "https://chiefmartec.com/2026/01/jon-millers-predictions-for-b2b-go-to-market-in-2026/",
+   "pageEditedLater": false
+  },
+  {
+   "id": "P015",
+   "claim": "AI in the inbox means senders must earn attention, because a list alone no longer gets them seen.",
+   "topic": "Cold email",
+   "bold": false,
+   "grade": "half",
+   "gradeLabel": "Half right",
+   "confidence": "Medium",
+   "why": "Senders lost a lot of reach in Gmail during 2026, but the AI inbox is still a separate view that people have to open.",
+   "test": {
+    "right": "Big inbox providers sort or hide email by relevance with AI by default in 2026, and sender data shows weak senders losing reach.",
+    "half": "Only one of the two holds.",
+    "wrong": "Neither holds."
+   },
+   "evidence": [
+    {
+     "source": "Validity",
+     "text": "Validity, 28 October 2026: mail reaching the Gmail inbox fell from 91.0% in the first quarter to 81.6% in the third.",
+     "url": "https://www.validity.com/blog/email-radar-the-great-gmail-inbox-placement-crash/",
+     "seller": "yes"
+    },
+    {
+     "source": "Unspam",
+     "text": "Unspam, own tests, January to September 2026: Gmail main inbox placement went from 77.3% in February to 51.7% in August.",
+     "url": "https://unspam.email/articles/email-deliverability-report",
+     "seller": "yes"
+    },
+    {
+     "source": "Google",
+     "text": "Google, October 2026: AI Inbox opened to paid work accounts, reached from the Gmail menu.",
+     "url": "https://workspaceupdates.googleblog.com/2026/10/gmails-ai-inbox-is-rolling-out-to-paid-Workspace-users.html",
+     "seller": "yes"
+    }
+   ],
+   "otherSide": "Gmail does sort its Promotions tab by relevance by default on phones since autumn 2025 ([link](https://www.spamresource.com/2025/09/relevance-comes-to-gmail-promo-tab.html)). Microsoft went the other way and is removing its AI inbox sorting ([link](https://office365itpros.com/2026/11/04/prioritize-my-inbox-retirement/)). Unspam also found better placement across all providers than in 2025.",
+   "firstRound": "Half right",
+   "secondRound": "Half right",
+   "changed": false,
+   "published": "6 January 2026",
+   "originalUrl": "https://chiefmartec.com/2026/01/jon-millers-predictions-for-b2b-go-to-market-in-2026/",
+   "pageEditedLater": false
+  },
+  {
+   "id": "P016",
+   "claim": "By January 2028, signals from public data, such as job changes and funding news, give nobody an edge.",
+   "topic": "Buying signals",
+   "bold": true,
+   "grade": "no-data",
+   "gradeLabel": "Can't tell",
+   "confidence": "Medium",
+   "why": "The deadline is January 2028, and in 2026 public signals still help.",
+   "test": {
+    "right": "2026 data already shows public signals adding nothing against outreach without them.",
+    "half": "2026 data shows the edge shrinking.",
+    "wrong": "Not due yet. It can't be wrong before January 2028."
+   },
+   "evidence": [
+    {
+     "source": "Amplemarket",
+     "text": "Amplemarket, 2026: people who just changed jobs accept LinkedIn requests 1.55 times as often, and people at newly funded companies 1.19 times.",
+     "url": "https://www.amplemarket.com/reports/state-of-agentic-sales-2026",
+     "seller": "yes"
+    },
+    {
+     "source": "Growth Unhinged and GTM Strategist survey of 300 leaders",
+     "text": "Growth Unhinged and GTM Strategist survey of 300 leaders, September 2026 (summary by Salesforge): signal-based outbound rated very good for deals above 5K dollars.",
+     "url": "https://www.salesforge.ai/blog/gtm-statistics",
+     "seller": "yes"
+    }
+   ],
+   "otherSide": "Funding news gives a much smaller lift than a job change, which may be a first sign of a shrinking edge.",
+   "firstRound": "Can't tell",
+   "secondRound": "Can't tell",
+   "changed": false,
+   "published": "6 January 2026",
+   "originalUrl": "https://chiefmartec.com/2026/01/jon-millers-predictions-for-b2b-go-to-market-in-2026/",
+   "pageEditedLater": false
+  },
+  {
+   "id": "P017",
+   "claim": "Companies test many AI tools, then drop the add-on ones quickly.",
+   "topic": "RevOps",
+   "bold": false,
+   "grade": "no-data",
+   "gradeLabel": "Can't tell",
+   "confidence": "Medium",
+   "why": "The numbers on how long companies keep AI tools were collected in 2025, and no full 2026 year is public yet.",
+   "test": {
+    "right": "2026 data shows more AI tool trials and worse retention for AI add-ons than for core platforms.",
+    "half": "Only one of the two holds.",
+    "wrong": "AI add-ons keep customers as well as core platforms do."
+   },
+   "evidence": [
+    {
+     "source": "ChartMogul",
+     "text": "ChartMogul, 2025 data: after a year AI products kept 40% of their revenue, against 63% for other B2B software. Support only.",
+     "url": "https://chartmogul.com/reports/saas-retention-the-ai-churn-wave/",
+     "seller": "indirect"
+    },
+    {
+     "source": "Okaneland.com",
+     "text": "Okaneland.com, 2026 review: found no public data that follows 2026 buyers for a full year.",
+     "url": "https://okaneland.com/study/do-ai-apps-keep-subscribers/",
+     "seller": "no"
+    }
+   ],
+   "otherSide": "The older data points to Right.",
+   "firstRound": "Can't tell",
+   "secondRound": "Half right",
+   "changed": false,
+   "published": "6 January 2026",
+   "originalUrl": "https://chiefmartec.com/2026/01/jon-millers-predictions-for-b2b-go-to-market-in-2026/",
+   "pageEditedLater": false
+  },
+  {
+   "id": "P018",
+   "claim": "Senior GTM jobs survive AI in 2026, but entry-level ones keep shrinking.",
+   "topic": "Sales hiring",
+   "bold": false,
+   "grade": "half",
+   "gradeLabel": "Half right",
+   "confidence": "Medium",
+   "why": "Ads for entry-level SDR jobs fell faster than other go-to-market ads, but there was no proof that senior roles held.",
+   "test": {
+    "right": "2026 hiring data shows SDR and BDR roles falling while senior GTM roles hold.",
+    "half": "Only one of the two holds.",
+    "wrong": "Entry-level hiring rises, or senior roles fall just as fast."
+   },
+   "evidence": [
+    {
+     "source": "Growth Unhinged with Sumble",
+     "text": "Growth Unhinged with Sumble, 20 May 2026: SDR job ads down 21% in a year, all go-to-market ads down 15%.",
+     "url": "https://www.growthunhinged.com/p/who-s-actually-hiring-in-gtm-right-now",
+     "seller": "indirect"
+    },
+    {
+     "source": "ZoomInfo",
+     "text": "ZoomInfo, 855 US software companies, 23 November 2026: SDRs went from 11.2% of sales job ads in 2024 to 7.5% in 2026.",
+     "url": "https://pipeline.zoominfo.com/gtm/sdrs-technical-sellers-2027",
+     "seller": "yes"
+    },
+    {
+     "source": "PredictLeads",
+     "text": "PredictLeads, 30 days to 5 September 2026: ads for sales directors down 15.2% and for sales VPs down 10.2% on the 30 days before.",
+     "url": "https://predictleads.com/blog/sales-revops-hiring-statistics/",
+     "seller": "indirect"
+    }
+   ],
+   "otherSide": "Counting people, SDR teams grew at 53% of companies ([link](https://memoryblue.com/collateral/the-state-of-sales-development-2026/)). PredictLeads also saw ads for junior sales jobs rise 5.9% in that month.",
+   "firstRound": "Half right",
+   "secondRound": "Right",
+   "changed": false,
+   "published": "6 January 2026",
+   "originalUrl": "https://chiefmartec.com/2026/01/jon-millers-predictions-for-b2b-go-to-market-in-2026/",
+   "pageEditedLater": false
+  },
+  {
+   "id": "P019",
+   "claim": "Teams aim at fewer customer types, chosen from their own win and loss data.",
+   "topic": "Sales data",
+   "bold": false,
+   "grade": "no-data",
+   "gradeLabel": "Can't tell",
+   "confidence": "Medium",
+   "why": "No 2026 survey turned up that asks if companies narrowed their customer profile.",
+   "test": {
+    "right": "2026 surveys show most B2B teams narrowed their ideal customer profile or segments.",
+    "half": "A large minority (25 to 50%) did.",
+    "wrong": "Most kept or widened it."
+   },
+   "evidence": [],
+   "otherSide": null,
+   "firstRound": "Can't tell",
+   "secondRound": "Can't tell",
+   "changed": false,
+   "published": "14 December 2025",
+   "originalUrl": "https://forabilis.com/how-b2b-gtm-will-change-in-2026/",
+   "pageEditedLater": true
+  },
+  {
+   "id": "P020",
+   "claim": "Built-in AI in the CRM and sales tools picks accounts, suggests next steps and changes sequences as normal practice.",
+   "topic": "CRM",
+   "bold": false,
+   "grade": "half",
+   "gradeLabel": "Half right",
+   "confidence": "Medium",
+   "why": "Between 22% and 43% use AI for most of these jobs. Only lead scoring is above half, and those surveys don't say if the AI is built in.",
+   "test": {
+    "right": "Over 50% of B2B sales teams use built-in AI for at least one of the three jobs in 2026.",
+    "half": "25 to 50% do, or they use it mainly to write drafts.",
+    "wrong": "Under 25% do."
+   },
+   "evidence": [
+    {
+     "source": "LXA and LeanData",
+     "text": "LXA and LeanData, 201 enterprise leaders, April 2026: 36% use or test AI agents to choose targets, 25% for outreach and 22% for deal coaching.",
+     "url": "https://www.leandata.com/blog/b2b-state-of-martech-and-revenue-operations-report/",
+     "seller": "yes"
+    },
+    {
+     "source": "HockeyStack",
+     "text": "HockeyStack, 315 GTM people, 20 January to 19 February 2026: 43% use AI for deal analysis and 57% for lead scoring.",
+     "url": "https://www.hockeystack.com/reports/state-of-ai-in-revops",
+     "seller": "yes"
+    },
+    {
+     "source": "ICONIQ",
+     "text": "ICONIQ, 150+ B2B software leaders, January 2026: 63% use AI for lead scoring, up from 47%.",
+     "url": "https://www.iconiq.com/growth/reports/state-of-go-to-market-2026",
+     "seller": "indirect"
+    }
+   ],
+   "otherSide": "69% of 157 GTM people use AI that comes built into their tools ([LeanData, May 2026](https://martech.org/gtm-teams-are-losing-track-of-their-ai-agents/)). With lead scoring above half, that points to Right.",
+   "firstRound": "Right",
+   "secondRound": "Half right",
+   "changed": true,
+   "published": "14 December 2025",
+   "originalUrl": "https://forabilis.com/how-b2b-gtm-will-change-in-2026/",
+   "pageEditedLater": true
+  },
+  {
+   "id": "P021",
+   "claim": "Sales and marketing tool stacks shrink as the big platforms absorb small tools.",
+   "topic": "RevOps",
+   "bold": true,
+   "grade": "half",
+   "gradeLabel": "Half right",
+   "confidence": "Low",
+   "why": "One report shows far fewer tools and many teams plan cuts, but no second source counts tools.",
+   "test": {
+    "right": "2026 data shows companies using fewer GTM tools than in 2025.",
+    "half": "Companies plan to cut tools, but the count is flat.",
+    "wrong": "The count went up."
+   },
+   "evidence": [
+    {
+     "source": "LXA and LeanData",
+     "text": "LXA and LeanData, 201 enterprise leaders, April 2026: the average stack went from 62 tools to 37 in a year.",
+     "url": "https://www.leandata.com/blog/b2b-state-of-martech-and-revenue-operations-report/",
+     "seller": "yes"
+    },
+    {
+     "source": "DealHub and RevOps Co-op",
+     "text": "DealHub and RevOps Co-op, 102 RevOps leaders, 2026: 57% plan to merge or replace tools in the next 12 months.",
+     "url": "https://dealhub.io/resource-center/reports/revops-ai-authority-benchmark/",
+     "seller": "yes"
+    }
+   ],
+   "otherSide": "Technology went from 10% to 24% of marketing budgets in the Norwest survey ([link](https://www.norwest.com/2026-sales-and-marketing-benchmark-report/)), and 79% of LXA's leaders expect to spend more on technology. LXA's sample changed between the two years.",
+   "firstRound": "Half right",
+   "secondRound": "Half right",
+   "changed": false,
+   "published": "14 December 2025",
+   "originalUrl": "https://forabilis.com/how-b2b-gtm-will-change-in-2026/",
+   "pageEditedLater": true
+  },
+  {
+   "id": "P022",
+   "claim": "AI does the lists, scores and first drafts, so an SDR is valued for judgment, not volume.",
+   "topic": "AI SDRs",
+   "bold": false,
+   "grade": "half",
+   "gradeLabel": "Half right",
+   "confidence": "Medium",
+   "why": "Most SDR teams use AI for research and drafts, but they are still measured on volume.",
+   "test": {
+    "right": "Most SDR teams use AI for that work, and targets move from activity to quality.",
+    "half": "Only one of the two holds.",
+    "wrong": "Neither holds."
+   },
+   "evidence": [
+    {
+     "source": "SDR Leaders Global",
+     "text": "SDR Leaders Global, 574 SDR leaders, 2026: 78% use AI, mostly for research, messages and lists. The typical target is still 90 activities a day.",
+     "url": "https://memoryblue.com/collateral/the-state-of-sales-development-2026/",
+     "seller": "yes"
+    },
+    {
+     "source": "ICONIQ",
+     "text": "ICONIQ, 150+ B2B software leaders, January 2026: 55% use AI for outbound, about the same as in 2025 (58%).",
+     "url": "https://www.iconiq.com/growth/reports/state-of-go-to-market-2026",
+     "seller": "indirect"
+    }
+   ],
+   "otherSide": null,
+   "firstRound": "Half right",
+   "secondRound": "Half right",
+   "changed": false,
+   "published": "14 December 2025",
+   "originalUrl": "https://forabilis.com/how-b2b-gtm-will-change-in-2026/",
+   "pageEditedLater": true
+  },
+  {
+   "id": "P023",
+   "claim": "Go-to-market runs as a chain of experiments, not one yearly plan.",
+   "topic": "RevOps",
+   "bold": false,
+   "grade": "too-vague",
+   "gradeLabel": "Too vague",
+   "confidence": null,
+   "why": "No measure of what running as experiments means, or how many teams should do it.",
+   "test": null,
+   "evidence": [],
+   "otherSide": null,
+   "firstRound": "Too vague",
+   "secondRound": "Half right",
+   "changed": false,
+   "published": "14 December 2025",
+   "originalUrl": "https://forabilis.com/how-b2b-gtm-will-change-in-2026/",
+   "pageEditedLater": true
+  },
+  {
+   "id": "P024",
+   "claim": "Executives start to expect sales systems that tell people what to do next.",
+   "topic": "RevOps",
+   "bold": false,
+   "grade": "too-vague",
+   "gradeLabel": "Too vague",
+   "confidence": null,
+   "why": "Starting to expect something can't fail and has no measure.",
+   "test": null,
+   "evidence": [],
+   "otherSide": null,
+   "firstRound": "Too vague",
+   "secondRound": "Too vague",
+   "changed": false,
+   "published": "10 November 2025",
+   "originalUrl": "https://www.highspot.com/en-gb/blog/sales-technology-trends/",
+   "pageEditedLater": true
+  },
+  {
+   "id": "P025",
+   "claim": "Sales reports stop explaining last quarter and start warning about deals at risk.",
+   "topic": "RevOps",
+   "bold": false,
+   "grade": "half",
+   "gradeLabel": "Half right",
+   "confidence": "Medium",
+   "why": "AI forecasting grew fast in 2026, but fewer than half of companies use it.",
+   "test": {
+    "right": "Over 50% of revenue teams use AI deal-risk or forecasting tools in 2026, up from 2025.",
+    "half": "Use grows but stays under 50%.",
+    "wrong": "Use is flat or down."
+   },
+   "evidence": [
+    {
+     "source": "ICONIQ",
+     "text": "ICONIQ, 150+ B2B software leaders, January 2026: 38% use AI for forecasting, up from 26%.",
+     "url": "https://www.iconiq.com/growth/reports/state-of-go-to-market-2026",
+     "seller": "indirect"
+    },
+    {
+     "source": "DealHub and RevOps Co-op",
+     "text": "DealHub and RevOps Co-op, 102 RevOps leaders, 2026: 30% run AI forecasting in daily work and 12% test it.",
+     "url": "https://dealhub.io/resource-center/reports/revops-ai-authority-benchmark/",
+     "seller": "yes"
+    }
+   ],
+   "otherSide": "HockeyStack found 57% using AI for forecasting and pipeline together ([315 people, early 2026](https://www.hockeystack.com/reports/state-of-ai-in-revops)). That would be Right.",
+   "firstRound": "Half right",
+   "secondRound": "Half right",
+   "changed": false,
+   "published": "10 November 2025",
+   "originalUrl": "https://www.highspot.com/en-gb/blog/sales-technology-trends/",
+   "pageEditedLater": true
+  },
+  {
+   "id": "P026",
+   "claim": "Teams judge pipeline by signals they can act on, not by size.",
+   "topic": "Buying signals",
+   "bold": false,
+   "grade": "wrong",
+   "gradeLabel": "Wrong",
+   "confidence": "Low",
+   "why": "Teams act on signals, but the numbers leaders are judged on are still pipeline, leads and activity.",
+   "test": {
+    "right": "2026 surveys show most revenue teams use signals as a main pipeline measure.",
+    "half": "A large minority (25 to 50%) do.",
+    "wrong": "Volume (leads, meetings, activity) is still the main measure for most."
+   },
+   "evidence": [
+    {
+     "source": "Norwest",
+     "text": "Norwest, 112 marketing leaders, 2026: the top measures are inbound pipeline (46%) and qualified leads (44%).",
+     "url": "https://www.norwest.com/2026-sales-and-marketing-benchmark-report/",
+     "seller": "indirect"
+    },
+    {
+     "source": "SDR Leaders Global",
+     "text": "SDR Leaders Global, 574 SDR leaders, 2026: the typical SDR target is 90 activities a day.",
+     "url": "https://memoryblue.com/collateral/the-state-of-sales-development-2026/",
+     "seller": "yes"
+    }
+   ],
+   "otherSide": "52% of GTM teams act on content engagement and 42% on website visits ([Growth Unhinged, September 2026](https://www.growthunhinged.com/p/2026-state-of-b2b-gtm-report)). Acting on a signal is not the same as judging pipeline by it.",
+   "firstRound": "Wrong",
+   "secondRound": "Wrong",
+   "changed": false,
+   "published": "10 November 2025",
+   "originalUrl": "https://www.highspot.com/en-gb/blog/sales-technology-trends/",
+   "pageEditedLater": true
+  },
+  {
+   "id": "P027",
+   "claim": "Automated outreach has to sound more personal and stay on brand.",
+   "topic": "Outbound",
+   "bold": false,
+   "grade": "too-vague",
+   "gradeLabel": "Too vague",
+   "confidence": null,
+   "why": "Says the bar will rise, with no measure of the bar.",
+   "test": null,
+   "evidence": [],
+   "otherSide": null,
+   "firstRound": "Too vague",
+   "secondRound": "Too vague",
+   "changed": false,
+   "published": "10 November 2025",
+   "originalUrl": "https://www.highspot.com/en-gb/blog/sales-technology-trends/",
+   "pageEditedLater": true
+  },
+  {
+   "id": "P028",
+   "claim": "Bad data, not weak AI, is what holds sales AI back.",
+   "topic": "Sales data",
+   "bold": false,
+   "grade": "right",
+   "gradeLabel": "Right",
+   "confidence": "Medium",
+   "why": "Bad data is the top barrier to AI in three separate 2026 surveys of revenue teams.",
+   "test": {
+    "right": "2026 surveys rank data quality as the top barrier to AI in sales or GTM.",
+    "half": "It is in the top three, but not first.",
+    "wrong": "It is outside the top three."
+   },
+   "evidence": [
+    {
+     "source": "HockeyStack",
+     "text": "HockeyStack, 315 GTM people, 20 January to 19 February 2026: 61% name data quality and integration, the top answer. The next one, change resistance, has 43%.",
+     "url": "https://www.hockeystack.com/reports/state-of-ai-in-revops",
+     "seller": "yes"
+    },
+    {
+     "source": "LeanData",
+     "text": "LeanData, 157 GTM people, May 2026: 55% name data quality and readiness for AI, the top answer.",
+     "url": "https://martech.org/gtm-teams-are-losing-track-of-their-ai-agents/",
+     "seller": "yes"
+    },
+    {
+     "source": "Default",
+     "text": "Default, 300+ RevOps leaders, first half of 2026, exact dates not given: poor data is first at 19%, just ahead of missing know-how at 18%.",
+     "url": "https://www.default.com/post/ai-2026-part-1",
+     "seller": "yes"
+    }
+   ],
+   "otherSide": "When LXA asked about barriers to maturity in general, linking tools came first (51%) and data quality lower (44%) ([source](https://www.leandata.com/blog/b2b-state-of-martech-and-revenue-operations-report/)).",
+   "firstRound": "Right",
+   "secondRound": "Right",
+   "changed": false,
+   "published": "10 November 2025",
+   "originalUrl": "https://www.highspot.com/en-gb/blog/sales-technology-trends/",
+   "pageEditedLater": true
+  },
+  {
+   "id": "P029",
+   "claim": "Quick, transactional selling fades out in 2026.",
+   "topic": "Outbound",
+   "bold": true,
+   "grade": "wrong",
+   "gradeLabel": "Wrong",
+   "confidence": "Medium",
+   "why": "Outreach went up in 2026, not down. No survey measures transactional selling itself.",
+   "test": {
+    "right": "2026 data shows transactional selling or mass outreach down by half or more.",
+    "half": "Down 10 to 50%.",
+    "wrong": "Flat or up."
+   },
+   "evidence": [
+    {
+     "source": "6sense and MarketOne",
+     "text": "6sense and MarketOne, State of the BDR 2026, 872 BDRs, published 24 April 2026: 34 touches per contact, up from 21 a year earlier and 17 the year before.",
+     "url": "https://www.marketone.com/articles/872-bdrs-told-us-performance-2026-organizations-getting-wrong",
+     "seller": "yes"
+    },
+    {
+     "source": "Amplemarket",
+     "text": "Amplemarket, customer data, January to July 2026: outreach built with AI runs 7.9 steps, against 5.6 before AI in 2023.",
+     "url": "https://www.amplemarket.com/reports/state-of-agentic-sales-2026",
+     "seller": "yes"
+    },
+    {
+     "source": "Sales.co",
+     "text": "Sales.co, own campaigns: 856,746 new people emailed from January to September 2026, against 422,407 from April to December 2025.",
+     "url": "https://sales.co/research/cold-email-reply-rates-by-year",
+     "seller": "yes"
+    }
+   ],
+   "otherSide": "Half of software teams test outreach based on buying signals ([Growth Unhinged, 2026](https://www.growthunhinged.com/p/2026-state-of-b2b-gtm-report)), a sign of more careful outreach. Sales.co's own rise may come from new clients.",
+   "firstRound": "Can't tell",
+   "secondRound": "Wrong",
+   "changed": true,
+   "published": "10 November 2025",
+   "originalUrl": "https://www.highspot.com/en-gb/blog/sales-technology-trends/",
+   "pageEditedLater": true
+  },
+  {
+   "id": "P030",
+   "claim": "RevOps teams choose modular tools they can rearrange fast.",
+   "topic": "RevOps",
+   "bold": false,
+   "grade": "half",
+   "gradeLabel": "Half right",
+   "confidence": "Medium",
+   "why": "Most leaders still like to pick single tools, but they are also cutting tools and building on one platform.",
+   "test": {
+    "right": "2026 data shows RevOps moving to modular or best-of-breed stacks.",
+    "half": "The data is mixed.",
+    "wrong": "2026 data shows them moving to single suites."
+   },
+   "evidence": [
+    {
+     "source": "LXA and LeanData",
+     "text": "LXA and LeanData, 201 enterprise leaders, April 2026: 74% prefer the best tool for each job, while the average stack shrank from 62 tools to 37.",
+     "url": "https://www.leandata.com/blog/b2b-state-of-martech-and-revenue-operations-report/",
+     "seller": "yes"
+    },
+    {
+     "source": "DealHub and RevOps Co-op",
+     "text": "DealHub and RevOps Co-op, 102 RevOps leaders, 2026: 43% plan to build on a vendor's platform and 57% plan to merge or replace tools.",
+     "url": "https://dealhub.io/resource-center/reports/revops-ai-authority-benchmark/",
+     "seller": "yes"
+    }
+   ],
+   "otherSide": null,
+   "firstRound": "Half right",
+   "secondRound": "Half right",
+   "changed": false,
+   "published": "10 November 2025",
+   "originalUrl": "https://www.highspot.com/en-gb/blog/sales-technology-trends/",
+   "pageEditedLater": true
+  },
+  {
+   "id": "P031",
+   "claim": "RevOps ends up in charge of the AI agents used by marketing, sales and customer success.",
+   "topic": "RevOps",
+   "bold": false,
+   "grade": "half",
+   "gradeLabel": "Half right",
+   "confidence": "Medium",
+   "why": "RevOps is one of the top three owners, but a committee or nobody comes first.",
+   "test": {
+    "right": "A 2026 survey names RevOps as the most common owner of GTM AI agents.",
+    "half": "RevOps is in the top three owners.",
+    "wrong": "RevOps is rarely the owner."
+   },
+   "evidence": [
+    {
+     "source": "LeanData",
+     "text": "LeanData, 157 GTM people, May 2026: AI plans are owned by a committee at 42%, by nobody at 19% and by RevOps at 18%.",
+     "url": "https://martech.org/gtm-teams-are-losing-track-of-their-ai-agents/",
+     "seller": "yes"
+    },
+    {
+     "source": "Revenue Wizards",
+     "text": "Revenue Wizards, 123 RevOps people, May 2026: RevOps owns AI rules at 19% of companies, nobody does at 20%.",
+     "url": "https://revenuewizards.com/blog/revops-in-2026-ai-revenue-operations",
+     "seller": "yes"
+    }
+   ],
+   "otherSide": "Default also found that the most common answer is no owner ([link](https://www.default.com/post/ai-2026-part-1)).",
+   "firstRound": "Half right",
+   "secondRound": "Half right",
+   "changed": false,
+   "published": "17 January 2026",
+   "originalUrl": "https://databar.ai/blog/article/5-revops-predictions-for-2026",
+   "pageEditedLater": false
+  },
+  {
+   "id": "P032",
+   "claim": "Companies spend real money on clean data, because AI projects fail without it.",
+   "topic": "Sales data",
+   "bold": false,
+   "grade": "no-data",
+   "gradeLabel": "Can't tell",
+   "confidence": "Medium",
+   "why": "The only budget number that turned up is a plan, with no survey date or sample size.",
+   "test": {
+    "right": "2026 surveys show most revenue teams raised data quality or enrichment budgets.",
+    "half": "A large minority (25 to 50%) did.",
+    "wrong": "Most kept or cut them."
+   },
+   "evidence": [
+    {
+     "source": "Demand Gen Report",
+     "text": "Demand Gen Report, January 2026: 57 to 58% planned to invest more in their database in 2026. No date and no sample size given.",
+     "url": "https://53a3b3d3789413ab876e-c1e3bb10b0333d7ff7aa972d61f8c669.ssl.cf1.rackcdn.com/DGR_DG341_SURV_Database_Jan_2026_Final.pdf",
+     "seller": "no"
+    }
+   ],
+   "otherSide": "A July 2026 survey of 500 marketers says bad data hurts AI decisions, but gives no budget number ([link](https://martech.org/marketers-know-ai-is-using-bad-data-to-make-decisions/)).",
+   "firstRound": "Can't tell",
+   "secondRound": "Can't tell",
+   "changed": false,
+   "published": "17 January 2026",
+   "originalUrl": "https://databar.ai/blog/article/5-revops-predictions-for-2026",
+   "pageEditedLater": false
+  },
+  {
+   "id": "P033",
+   "claim": "GTM engineering turns into a core RevOps skill.",
+   "topic": "GTM engineering",
+   "bold": false,
+   "grade": "half",
+   "gradeLabel": "Half right",
+   "confidence": "Medium",
+   "why": "The number of GTM engineers doubled, but most of them do not work under RevOps.",
+   "test": {
+    "right": "2026 data shows GTM engineer hiring clearly up, and the role mostly sits in RevOps.",
+    "half": "Hiring is up, but the role mostly sits elsewhere.",
+    "wrong": "Hiring is flat or down."
+   },
+   "evidence": [
+    {
+     "source": "Growth Unhinged with Sumble",
+     "text": "Growth Unhinged with Sumble, 20 May 2026: the number of GTM engineers has doubled, to more than 400 at US digital-native companies. The page does not say since when.",
+     "url": "https://www.growthunhinged.com/p/who-s-actually-hiring-in-gtm-right-now",
+     "seller": "indirect"
+    },
+    {
+     "source": "Cargo",
+     "text": "Cargo, job ads, 28 September 2026: 30% report to a GTM engineering or systems lead, 23% to RevOps.",
+     "url": "https://www.getcargo.ai/blog/who-should-gtm-engineering-report-to",
+     "seller": "yes"
+    },
+    {
+     "source": "State of GTME",
+     "text": "State of GTME, 228 GTM engineers, January to March 2026: 31.6% report to a top executive, 18.4% to RevOps.",
+     "url": "https://stateofgtme.com/gtm-engineer-vs-revops/",
+     "seller": "yes"
+    }
+   ],
+   "otherSide": null,
+   "firstRound": "Half right",
+   "secondRound": "Half right",
+   "changed": false,
+   "published": "17 January 2026",
+   "originalUrl": "https://databar.ai/blog/article/5-revops-predictions-for-2026",
+   "pageEditedLater": false
+  },
+  {
+   "id": "P034",
+   "claim": "AI workflows move past lead generation into deals, forecasting and customer success.",
+   "topic": "CRM",
+   "bold": false,
+   "grade": "right",
+   "gradeLabel": "Right",
+   "confidence": "High",
+   "why": "AI in forecasting and churn passed a quarter of the teams asked in 2026 and clearly grew.",
+   "test": {
+    "right": "25% or more of teams use AI for deal risk, forecasting or churn in 2026, up from 2025.",
+    "half": "Use grows but stays under 25%.",
+    "wrong": "AI use stays almost only in lead generation."
+   },
+   "evidence": [
+    {
+     "source": "ICONIQ",
+     "text": "ICONIQ, 150+ B2B software leaders, January 2026: AI for forecasting went from 26% to 38%, and for spotting customers at risk from 29% to 36%.",
+     "url": "https://www.iconiq.com/growth/reports/state-of-go-to-market-2026",
+     "seller": "indirect"
+    },
+    {
+     "source": "DealHub and RevOps Co-op",
+     "text": "DealHub and RevOps Co-op, 102 RevOps leaders, 18 August to 10 September 2026: 30% run AI forecasting in daily work.",
+     "url": "https://dealhub.io/resource-center/reports/revops-ai-authority-benchmark/",
+     "seller": "yes"
+    },
+    {
+     "source": "LXA and LeanData",
+     "text": "LXA and LeanData, 201 enterprise leaders, April 2026: 29% use or test AI agents for forecasting.",
+     "url": "https://www.leandata.com/blog/b2b-state-of-martech-and-revenue-operations-report/",
+     "seller": "yes"
+    }
+   ],
+   "otherSide": "Lead generation is still the bigger use (74% in the ICONIQ survey), and only 12% use AI for renewals at DealHub.",
+   "firstRound": "Right",
+   "secondRound": "Right",
+   "changed": false,
+   "published": "17 January 2026",
+   "originalUrl": "https://databar.ai/blog/article/5-revops-predictions-for-2026",
+   "pageEditedLater": false
+  },
+  {
+   "id": "P035",
+   "claim": "RevOps is judged like a product team, on whether the system works.",
+   "topic": "RevOps",
+   "bold": false,
+   "grade": "too-vague",
+   "gradeLabel": "Too vague",
+   "confidence": null,
+   "why": "No measure of what judged like a product team means.",
+   "test": null,
+   "evidence": [],
+   "otherSide": null,
+   "firstRound": "Too vague",
+   "secondRound": "Can't tell",
+   "changed": false,
+   "published": "17 January 2026",
+   "originalUrl": "https://databar.ai/blog/article/5-revops-predictions-for-2026",
+   "pageEditedLater": false
+  },
+  {
+   "id": "P036",
+   "claim": "Haggling with a buyer's AI agent becomes normal for 20% of B2B sellers, who answer with agents of their own.",
+   "topic": "Buyers and deals",
+   "bold": true,
+   "grade": "wrong",
+   "gradeLabel": "Wrong",
+   "confidence": "Medium",
+   "why": "Under 10% of sellers use AI in negotiations, and only 9% of buyers would let an agent buy inside set limits.",
+   "test": {
+    "right": "2026 data shows 20% or more of B2B sellers dealt with a buyer's AI agent on price.",
+    "half": "10 to 20% did.",
+    "wrong": "Under 10% did."
+   },
+   "evidence": [
+    {
+     "source": "DealHub and RevOps Co-op",
+     "text": "DealHub and RevOps Co-op, 102 RevOps leaders, 18 August to 10 September 2026: 8% use AI in negotiations, and 75% would not let AI negotiate in the next 12 months.",
+     "url": "https://dealhub.io/resource-center/reports/revops-ai-authority-benchmark/",
+     "seller": "yes"
+    },
+    {
+     "source": "G2",
+     "text": "G2, 1,000+ B2B software buyers, 22 July 2026: 9% would let an agent buy inside set limits, and 2% without approval.",
+     "url": "https://company.g2.com/news/buyer-behavior-2026",
+     "seller": "indirect"
+    }
+   ],
+   "otherSide": "38% of the DealHub group say buyers' AI agents already look at them, so the first step has started.",
+   "firstRound": "Wrong",
+   "secondRound": "Can't tell",
+   "changed": false,
+   "published": "28 October 2025",
+   "originalUrl": "https://www.forrester.com/press-newsroom/forrester-b2b-marketing-sales-product-2026-predictions/",
+   "pageEditedLater": false
+  },
+  {
+   "id": "P037",
+   "claim": "Careless use of AI in GTM apps costs B2B companies over 10 billion dollars in value.",
+   "topic": "RevOps",
+   "bold": true,
+   "grade": "no-data",
+   "gradeLabel": "Can't tell",
+   "confidence": "Medium",
+   "why": "Nobody has published a count of these losses with a method that can be checked.",
+   "test": {
+    "right": "An independent 2026 count ties more than 10 billion dollars of losses, settlements and fines to it.",
+    "half": "A count shows 1 to 10 billion dollars.",
+    "wrong": "A count shows under 1 billion dollars."
+   },
+   "evidence": [],
+   "otherSide": "A 67.4 billion dollar number is all over the web, but no study behind it turned up, so it is not used.",
+   "firstRound": "Can't tell",
+   "secondRound": "Can't tell",
+   "changed": false,
+   "published": "28 October 2025",
+   "originalUrl": "https://www.forrester.com/press-newsroom/forrester-b2b-marketing-sales-product-2026-predictions/",
+   "pageEditedLater": false
+  },
+  {
+   "id": "P038",
+   "claim": "When buyers want to be sure, talking to a human expert matters about as much as asking AI.",
+   "topic": "Buyers and deals",
+   "bold": true,
+   "grade": "right",
+   "gradeLabel": "Right",
+   "confidence": "Low",
+   "why": "Buyers in one 2026 survey rate analysts and consultants slightly above AI tools, and in another only 13% trust AI advice.",
+   "test": {
+    "right": "In 2026 buyer surveys, experts score within 5 points of AI tools, or higher (2025: 17% against 30%).",
+    "half": "The gap shrinks but stays above 5 points.",
+    "wrong": "The gap is the same or wider."
+   },
+   "evidence": [
+    {
+     "source": "6sense Buyer Experience Report 2026",
+     "text": "6sense Buyer Experience Report 2026: when buyers choose, 24.5% rate analysts or consultants as a strong influence and 21.2% rate AI tools. Use of AI chat tools fell from 94% to 81% in a year.",
+     "url": "https://6sense.com/buyer-experience-report-2026",
+     "seller": "yes"
+    },
+    {
+     "source": "Forrester buyer survey 2026",
+     "text": "Forrester buyer survey 2026: 13% trust AI recommendations, and a third already check with a person.",
+     "url": "https://www.forrester.com/blogs/the-more-ai-reshapes-b2b-the-more-human-it-needs-to-become/",
+     "seller": "indirect"
+    }
+   ],
+   "otherSide": "No 2026 survey repeats Forrester's own question, and 51.8% of buyers in the 6sense study say they trust AI tools a lot. Gartner ([69% check AI answers with a rep](https://www.gartner.com/en/newsroom/press-releases/2026-05-20-gartner-survey-finds-sixty-nine-percent-of-b-two-b-buyers-turn-to-sales-reps-to-validate-ai-generated-insights)) and SurveyMonkey ([link](https://www.surveymonkey.com/newsroom/surveymonkey-and-reddit-the-hidden-b2b-journey-2026/)) point the same way, but collected their data before 8 January 2026.",
+   "firstRound": "Right",
+   "secondRound": "Right",
+   "changed": false,
+   "published": "28 October 2025",
+   "originalUrl": "https://www.forrester.com/press-newsroom/forrester-b2b-marketing-sales-product-2026-predictions/",
+   "pageEditedLater": false
+  },
+  {
+   "id": "P039",
+   "claim": "Winning a new customer gets cheaper in 2026, after ten years of rising costs.",
+   "topic": "Go-to-market model",
+   "bold": true,
+   "grade": "half",
+   "gradeLabel": "Half right",
+   "confidence": "Low",
+   "why": "It got cheaper for young companies that answered one survey, but public software companies ended the year slower than they started.",
+   "test": {
+    "right": "2026 B2B software benchmarks show a better median cost of acquisition than 2025.",
+    "half": "Better only for some company sizes, or flat.",
+    "wrong": "The same source shows it got worse."
+   },
+   "evidence": [
+    {
+     "source": "Clouded Judgement",
+     "text": "Clouded Judgement, public software companies: the typical time to earn back the cost of a customer was 41 months on 18 December 2026, against 36 months on 26 December 2025 ([link](https://cloudedjudgement.substack.com/p/clouded-judgement-122625-exuberance)).",
+     "url": "https://cloudedjudgement.substack.com/p/clouded-judgement-121826-price-per",
+     "seller": "indirect"
+    },
+    {
+     "source": "Mercury Fund",
+     "text": "Mercury Fund, 125+ early-stage B2B software leaders, 2026: they report earning the cost back faster than the year before.",
+     "url": "https://www.mercuryfund.com/gtm-report",
+     "seller": "indirect"
+    }
+   ],
+   "otherSide": "The public number jumped between 31 and 44 months during the autumn, so the direction is not solid. Benchmarkit shows costs falling from 2.00 to 1.63 dollars, but for 2025.",
+   "firstRound": "Half right",
+   "secondRound": "Half right",
+   "changed": false,
+   "published": "23 December 2025",
+   "originalUrl": "https://www.demandgenreport.com/demanding-views/demand-gen-report-2025-reflections-redcars-cj-jiang/51214/",
+   "pageEditedLater": false
+  },
+  {
+   "id": "P040",
+   "claim": "Shallow personalization, like a line about a LinkedIn post, stops working completely.",
+   "topic": "Cold email",
+   "bold": true,
+   "grade": "half",
+   "gradeLabel": "Half right",
+   "confidence": "Medium",
+   "why": "AI-written first lines did no better than plain templates in one large test, but the typical sender still personalizes most emails.",
+   "test": {
+    "right": "2026 reply data shows it does no better than generic email, and most senders drop it.",
+    "half": "It works less than before, but many still use it.",
+    "wrong": "It still clearly lifts replies."
+   },
+   "evidence": [
+    {
+     "source": "Sales.co",
+     "text": "Sales.co, own campaigns, 2025 to 2026: 0.53% human replies with an AI first line, 1.00% with a plain template.",
+     "url": "https://sales.co/research/personalization-no-longer-matters",
+     "seller": "yes"
+    },
+    {
+     "source": "Smartlead",
+     "text": "Smartlead, 850M+ emails, January to June 2026: the typical sender personalizes 75% of emails.",
+     "url": "https://www.smartlead.ai/benchmarks/how-much-to-personalize-cold-email",
+     "seller": "yes"
+    }
+   ],
+   "otherSide": "Inside the same client, the AI line won 10 times and the template 9, which is a coin flip. Sales.co calls the overall numbers (0.53% against 1.00%) unfair to personalization, because most AI lines went out later, when all replies were lower.",
+   "firstRound": "Half right",
+   "secondRound": "Half right",
+   "changed": false,
+   "published": "23 December 2025",
+   "originalUrl": "https://www.demandgenreport.com/demanding-views/demand-gen-report-2025-reflections-redcars-cj-jiang/51214/",
+   "pageEditedLater": false
+  },
+  {
+   "id": "P041",
+   "claim": "One fixed ideal customer profile gives way to many small ones that AI keeps updating.",
+   "topic": "Sales data",
+   "bold": true,
+   "grade": "half",
+   "gradeLabel": "Half right",
+   "confidence": "Low",
+   "why": "Just over a third of teams use AI to build customer segments, but nobody asked how many profiles they keep.",
+   "test": {
+    "right": "2026 surveys show most B2B teams work with several AI-updated segments.",
+    "half": "A large minority (25 to 50%) do.",
+    "wrong": "Most still use one fixed profile."
+   },
+   "evidence": [
+    {
+     "source": "HockeyStack",
+     "text": "HockeyStack, 315 GTM people, 20 January to 19 February 2026: 35% use AI to split customers into segments.",
+     "url": "https://www.hockeystack.com/reports/state-of-ai-in-revops",
+     "seller": "yes"
+    },
+    {
+     "source": "LXA and LeanData",
+     "text": "LXA and LeanData, 201 enterprise leaders, April 2026: 36% use or test AI agents to choose and segment targets.",
+     "url": "https://www.leandata.com/blog/b2b-state-of-martech-and-revenue-operations-report/",
+     "seller": "yes"
+    }
+   ],
+   "otherSide": null,
+   "firstRound": "Half right",
+   "secondRound": "Half right",
+   "changed": false,
+   "published": "23 December 2025",
+   "originalUrl": "https://www.demandgenreport.com/demanding-views/demand-gen-report-2025-reflections-redcars-cj-jiang/51214/",
+   "pageEditedLater": false
+  },
+  {
+   "id": "P042",
+   "claim": "Self-serve and sales-led growth melt into one motion that AI runs.",
+   "topic": "Go-to-market model",
+   "bold": true,
+   "grade": "wrong",
+   "gradeLabel": "Wrong",
+   "confidence": "Medium",
+   "why": "In two yearly surveys the share of companies that mix self-serve and sales did not rise in 2026.",
+   "test": {
+    "right": "2026 benchmarks show most B2B software companies run both together, more than in 2025.",
+    "half": "More do than in 2025, but not most.",
+    "wrong": "No rise against 2025."
+   },
+   "evidence": [
+    {
+     "source": "ICONIQ",
+     "text": "ICONIQ, 150+ B2B software leaders, January 2026: 60% mix both, against 63% in 2025.",
+     "url": "https://www.iconiq.com/growth/reports/state-of-go-to-market-2026",
+     "seller": "indirect"
+    },
+    {
+     "source": "Benchmarkit",
+     "text": "Benchmarkit, 342 software companies, 2026 report: 30.4% mix both, against 33.3% in its 2025 report ([link](https://www.hibob.com/wp-content/uploads/2025-SaaS-Performance-Metrics-Benchmarks.pdf#page=65)).",
+     "url": "https://www.benchmarkit.ai/_files/ugd/2a084b_f19d7f96a9e24aba9202e01224d0dbcc.pdf#page=107",
+     "seller": "indirect"
+    }
+   ],
+   "otherSide": "At ICONIQ's companies most already mix the two, so half of the claim was true before 2026 began. Self-serve also earned a growing share of revenue there (9% in late 2025, 11% planned for 2026).",
+   "firstRound": "Wrong",
+   "secondRound": "Can't tell",
+   "changed": false,
+   "published": "23 December 2025",
+   "originalUrl": "https://www.demandgenreport.com/demanding-views/demand-gen-report-2025-reflections-redcars-cj-jiang/51214/",
+   "pageEditedLater": false
+  },
+  {
+   "id": "P043",
+   "claim": "Sales and marketing merge into one team with one AI layer.",
+   "topic": "Go-to-market model",
+   "bold": true,
+   "grade": "wrong",
+   "gradeLabel": "Wrong",
+   "confidence": "Low",
+   "why": "Most companies still run sales and marketing under different leaders, and the one survey with a trend shows almost no change.",
+   "test": {
+    "right": "2026 data shows most B2B companies merged the two teams or put them under one leader.",
+    "half": "A growing minority did.",
+    "wrong": "Most still run them apart, with no rise."
+   },
+   "evidence": [
+    {
+     "source": "The CMO Survey",
+     "text": "The CMO Survey, 308 US marketing leaders, 7 to 29 January 2026: marketing runs sales at 19.4% of companies, down 0.1 points from 2025.",
+     "url": "https://cmosurvey.org/wp-content/uploads/2026/04/The_CMO_Survey-Highlights_and_Insights_Report-2026.pdf#page=42",
+     "seller": "no"
+    },
+    {
+     "source": "Anteriad and Ascend2",
+     "text": "Anteriad and Ascend2, 631 B2B marketing leaders, March 2026: the marketing head reports to a sales leader at 33% of companies and to the CEO at 36%.",
+     "url": "https://anteriad.com/2026-b2b-marketing-edge",
+     "seller": "yes"
+    }
+   ],
+   "otherSide": "A third under one sales leader is a real minority. If later data shows it growing, this becomes Half right.",
+   "firstRound": "Wrong",
+   "secondRound": "Half right",
+   "changed": false,
+   "published": "23 December 2025",
+   "originalUrl": "https://www.demandgenreport.com/demanding-views/demand-gen-report-2025-reflections-redcars-cj-jiang/51214/",
+   "pageEditedLater": false
+  },
+  {
+   "id": "P044",
+   "claim": "Product-led growth goes out of fashion again as AI companies chase bigger, stickier customers.",
+   "topic": "Go-to-market model",
+   "bold": true,
+   "grade": "half",
+   "gradeLabel": "Half right",
+   "confidence": "Medium",
+   "why": "AI companies did build sales teams in 2026, but product-led growth held steady.",
+   "test": {
+    "right": "2026 data shows AI companies moving to sales-led, and a smaller share relying on product-led growth.",
+    "half": "Only one of the two holds.",
+    "wrong": "Product-led growth holds or grows."
+   },
+   "evidence": [
+    {
+     "source": "Growth Unhinged with Sumble",
+     "text": "Growth Unhinged with Sumble, 20 May 2026: AI-native companies more than doubled their SDR teams and raised go-to-market hiring by nearly 50%.",
+     "url": "https://www.growthunhinged.com/p/who-s-actually-hiring-in-gtm-right-now",
+     "seller": "indirect"
+    },
+    {
+     "source": "Lusha",
+     "text": "Lusha, 25 AI-native companies, 1 January to 22 June 2026: 23 showed a jump in sales hiring.",
+     "url": "https://www.lusha.com/blog/ai-native-gtm-hiring-report/",
+     "seller": "yes"
+    },
+    {
+     "source": "ICONIQ",
+     "text": "ICONIQ, 150+ B2B software leaders, January 2026: 9% win customers mainly bottom-up, against 8% in 2025.",
+     "url": "https://www.iconiq.com/growth/reports/state-of-go-to-market-2026",
+     "seller": "indirect"
+    }
+   ],
+   "otherSide": "Benchmarkit shows product-led companies going from 11.5% to 10.5%, and product-led growth lost share in the predictor's own 2026 survey. Those two would point to Right.",
+   "firstRound": "Half right",
+   "secondRound": "Wrong",
+   "changed": false,
+   "published": "12 December 2025",
+   "originalUrl": "https://substack.com/@kylepoyar/note/c-187030572",
+   "pageEditedLater": false
+  },
+  {
+   "id": "P045",
+   "claim": "Teams stop showing off automation and choose AI that improves results.",
+   "topic": "RevOps",
+   "bold": false,
+   "grade": "too-vague",
+   "gradeLabel": "Too vague",
+   "confidence": null,
+   "why": "Bragging has no measure, and choosing better results fits every team.",
+   "test": null,
+   "evidence": [],
+   "otherSide": null,
+   "firstRound": "Too vague",
+   "secondRound": "Half right",
+   "changed": false,
+   "published": "12 December 2025",
+   "originalUrl": "https://substack.com/@kylepoyar/note/c-187030572",
+   "pageEditedLater": false
+  },
+  {
+   "id": "P046",
+   "claim": "Gifts and paper mail return as a way to get a buyer's attention.",
+   "topic": "Outbound",
+   "bold": true,
+   "grade": "half",
+   "gradeLabel": "Half right",
+   "confidence": "Low",
+   "why": "A direct mail vendor reports bigger budgets, but nobody measured B2B teams.",
+   "test": {
+    "right": "2026 data shows more B2B teams, or more spend, on direct mail and gifting than in 2025.",
+    "half": "Signs of growth from vendors only.",
+    "wrong": "Use is flat or down."
+   },
+   "evidence": [
+    {
+     "source": "Lob",
+     "text": "Lob, 250 marketing and operations leaders, 2026: 90% raised their direct mail budget. Not only B2B.",
+     "url": "https://www.lob.com/blog/state-of-direct-mail-2026-what-leaders-are-rethinking",
+     "seller": "yes"
+    },
+    {
+     "source": "US Postal Service",
+     "text": "US Postal Service, fiscal year 2026: marketing mail earned 5.3% more, but the number of pieces fell 1.1%.",
+     "url": "https://about.usps.com/newsroom/national-releases/2026/1110-usps-reports-fiscal-year-2026-results.htm",
+     "seller": "yes"
+    }
+   ],
+   "otherSide": "The postal numbers suggest higher prices, not more mail.",
+   "firstRound": "Half right",
+   "secondRound": "Half right",
+   "changed": false,
+   "published": "12 December 2025",
+   "originalUrl": "https://substack.com/@kylepoyar/note/c-187030572",
+   "pageEditedLater": false
+  },
+  {
+   "id": "P047",
+   "claim": "2026 ends without a new software category that joins CRM and contact center tools.",
+   "topic": "CRM",
+   "bold": false,
+   "grade": "right",
+   "gradeLabel": "Right",
+   "confidence": "Medium",
+   "why": "Gartner and Forrester both still rate CRM service tools and contact centers in separate reports.",
+   "test": {
+    "right": "By December 2026 no big analyst firm has opened such a category.",
+    "half": "One firm has proposed it, without a market report.",
+    "wrong": "At least one big analyst firm has opened it."
+   },
+   "evidence": [
+    {
+     "source": "Microsoft",
+     "text": "Microsoft, 10 November 2026: Gartner published one report on CRM service tools and another on contact centers, and Microsoft is the only vendor in both.",
+     "url": "https://www.microsoft.com/en-us/dynamics-365/blog/business-leader/2026/11/10/microsoft-is-named-a-leader-in-2026-gartner-magic-quadrant-for-crm-customer-engagement-center/",
+     "seller": "yes"
+    },
+    {
+     "source": "Forrester",
+     "text": "Forrester, 11 December 2026: a new report covers contact center platforms on their own, and names CRM vendors as newcomers to that market.",
+     "url": "https://www.forrester.com/blogs/ccaas-is-at-an-inflection-point-ai-is-redrawing-the-competitive-landscape/",
+     "seller": "indirect"
+    }
+   ],
+   "otherSide": "Aragon Research, a smaller firm, opened a new category in September 2026 that joins contact center and meeting tools, without CRM ([link](https://aragonresearch.com/?p=57776)).",
+   "firstRound": "Right",
+   "secondRound": "Right",
+   "changed": false,
+   "published": "23 December 2025",
+   "originalUrl": "https://www.infotech.com/software-reviews/vendor-technology-notes/three-predictions-for-cx-technology-markets-in-2026",
+   "pageEditedLater": false
+  },
+  {
+   "id": "P048",
+   "claim": "Companies take up AI agents slowly, far behind the pace of new releases.",
+   "topic": "AI SDRs",
+   "bold": false,
+   "grade": "half",
+   "gradeLabel": "Half right",
+   "confidence": "Medium",
+   "why": "The answer depends on who asks: use is 8 to 25% in sales surveys and about two thirds in customer service or among software companies.",
+   "test": {
+    "right": "2026 surveys show under 40% of companies with AI agents live in sales or service.",
+    "half": "Surveys disagree around the 40% line.",
+    "wrong": "Surveys show a clear majority live."
+   },
+   "evidence": [
+    {
+     "source": "SDR Leaders Global",
+     "text": "SDR Leaders Global, 574 SDR leaders, 26 August to 20 September 2026: 16% use AI SDR agents.",
+     "url": "https://memoryblue.com/collateral/the-state-of-sales-development-2026/",
+     "seller": "yes"
+    },
+    {
+     "source": "McKinsey",
+     "text": "McKinsey, 1,719 people, 4 May to 8 June 2026 (function numbers reported by IDM): 8% are scaling AI agents in marketing and sales, 9% in service.",
+     "url": "https://idm.net.au/article/0015761-agent-use-follows-industry-value-not-hype",
+     "seller": "indirect"
+    },
+    {
+     "source": "Salesforce",
+     "text": "Salesforce, 3,075 service workers, 9 March to 4 April 2026: 66% say their company uses AI agents, up from 39% in 2025.",
+     "url": "https://www.salesforce.com/news/stories/ai-service-agents-improve-customer-satisfaction/",
+     "seller": "yes"
+    }
+   ],
+   "otherSide": "67% of 300 software GTM leaders use agents ([link](https://www.growthunhinged.com/p/self-driving-gtm)). The high numbers come from sellers or from software companies.",
+   "firstRound": "Half right",
+   "secondRound": "Half right",
+   "changed": false,
+   "published": "23 December 2025",
+   "originalUrl": "https://www.infotech.com/software-reviews/vendor-technology-notes/three-predictions-for-cx-technology-markets-in-2026",
+   "pageEditedLater": false
+  },
+  {
+   "id": "P049",
+   "claim": "Cold email still gets results in 2026 for people who follow stricter rules.",
+   "topic": "Cold email",
+   "bold": false,
+   "grade": "right",
+   "gradeLabel": "Right",
+   "confidence": "Medium",
+   "why": "Reply rates held close to 2025 at two large senders, and agencies with tight lists still get about 10%.",
+   "test": {
+    "right": "2026 benchmarks from at least two senders show targeted cold email holding close to 2025 reply rates.",
+    "half": "It works, but clearly worse than in 2025, even when targeted.",
+    "wrong": "Reply rates collapse even for targeted campaigns."
+   },
+   "evidence": [
+    {
+     "source": "Amplemarket",
+     "text": "Amplemarket, customer data: replies to email written without AI stayed between about 1.6 and 1.9% through 2025 and 2026 (read from its chart).",
+     "url": "https://www.amplemarket.com/reports/state-of-agentic-sales-2026",
+     "seller": "yes"
+    },
+    {
+     "source": "SmartReach",
+     "text": "SmartReach, 40M+ emails, January to June 2026: agencies on its platform get about 10% replies, close to 2025 (read from its chart).",
+     "url": "https://smartreach.io/reports/state-of-cold-email/",
+     "seller": "yes"
+    }
+   ],
+   "otherSide": "At Sales.co, human replies fell from 1.15% to 0.67% ([link](https://sales.co/research/cold-email-reply-rates-by-year)), and Gmail got harder to reach in 2026 ([link](https://www.validity.com/blog/email-radar-the-great-gmail-inbox-placement-crash/)).",
+   "firstRound": "Right",
+   "secondRound": "Half right",
+   "changed": false,
+   "published": "28 November 2025",
+   "originalUrl": "https://mailshake.com/blog/will-cold-email-still-work-in-2026/",
+   "pageEditedLater": true
+  },
+  {
+   "id": "P050",
+   "claim": "Emails that swap one word in a template get filtered by AI and skipped by people.",
+   "topic": "Cold email",
+   "bold": false,
+   "grade": "no-data",
+   "gradeLabel": "Can't tell",
+   "confidence": "Low",
+   "why": "One test found plain templates did as well or better, another sender's data points slightly the other way, and nobody tested the spam folder.",
+   "test": {
+    "right": "2026 tests show template-style email lands in spam more often, or gets far fewer replies.",
+    "half": "The effect shows in replies only, from one source.",
+    "wrong": "Tests show no difference."
+   },
+   "evidence": [
+    {
+     "source": "Sales.co",
+     "text": "Sales.co, own campaigns, 2025 to 2026: 1.00% human replies with a plain template, 0.83% with varied wording, 0.53% with an AI first line.",
+     "url": "https://sales.co/research/personalization-no-longer-matters",
+     "seller": "yes"
+    },
+    {
+     "source": "Amplemarket",
+     "text": "Amplemarket, July 2026: 1.7% replies without AI and 2.0% with AI help, whose emails are also less alike.",
+     "url": "https://www.amplemarket.com/reports/state-of-agentic-sales-2026",
+     "seller": "yes"
+    }
+   ],
+   "otherSide": "The direct test points to Wrong, but one source is not enough.",
+   "firstRound": "Can't tell",
+   "secondRound": "Wrong",
+   "changed": false,
+   "published": "28 November 2025",
+   "originalUrl": "https://mailshake.com/blog/will-cold-email-still-work-in-2026/",
+   "pageEditedLater": true
+  },
+  {
+   "id": "P051",
+   "claim": "Teams stop trusting open rates and count replies.",
+   "topic": "Cold email",
+   "bold": false,
+   "grade": "half",
+   "gradeLabel": "Half right",
+   "confidence": "Medium",
+   "why": "Some big senders dropped open rate from their reports, others still lead with it.",
+   "test": {
+    "right": "2026 benchmark reports and tools drop open rate as a main number.",
+    "half": "Some do, but open rate is still widely reported as a headline.",
+    "wrong": "Open rate is still the main number."
+   },
+   "evidence": [
+    {
+     "source": "SmartReach",
+     "text": "SmartReach, 23 July 2026: leaves open rate out of its report on purpose.",
+     "url": "https://smartreach.io/reports/state-of-cold-email/",
+     "seller": "yes"
+    },
+    {
+     "source": "Smartlead",
+     "text": "Smartlead, January to June 2026: does not report open rate and explains why.",
+     "url": "https://www.smartlead.ai/benchmarks/state-of-cold-email",
+     "seller": "yes"
+    },
+    {
+     "source": "Snov.io",
+     "text": "Snov.io, 2026: still puts an average open rate of 27.7% near the top.",
+     "url": "https://snov.io/blog/cold-email-statistics/",
+     "seller": "yes"
+    }
+   ],
+   "otherSide": "lemlist also gives an open rate benchmark, and calls the number partly fiction in the same post ([link](https://www.lemlist.com/blog/cold-email-benchmarks)).",
+   "firstRound": "Half right",
+   "secondRound": "Right",
+   "changed": false,
+   "published": "28 November 2025",
+   "originalUrl": "https://mailshake.com/blog/will-cold-email-still-work-in-2026/",
+   "pageEditedLater": true
+  },
+  {
+   "id": "P052",
+   "claim": "LinkedIn and the phone replace cold email at the strongest outbound teams.",
+   "topic": "Cold email",
+   "bold": true,
+   "grade": "wrong",
+   "gradeLabel": "Wrong",
+   "confidence": "Medium",
+   "why": "Email is still the biggest outreach channel, and the best results come from using it with LinkedIn and calls.",
+   "test": {
+    "right": "2026 data shows top outbound teams sending little or no cold email.",
+    "half": "They send much less, but have not quit.",
+    "wrong": "Cold email is still a main channel for them."
+   },
+   "evidence": [
+    {
+     "source": "Amplemarket",
+     "text": "Amplemarket, customer data, 2026: email is about 73% of outreach tasks, LinkedIn and calls about 13% each.",
+     "url": "https://www.amplemarket.com/reports/state-of-agentic-sales-2026",
+     "seller": "yes"
+    },
+    {
+     "source": "SmartReach",
+     "text": "SmartReach, agencies, January to June 2026: 21 meetings per 1,000 people with email, LinkedIn and calls together, 8 with email alone.",
+     "url": "https://smartreach.io/reports/state-of-cold-email/",
+     "seller": "yes"
+    },
+    {
+     "source": "Growth Unhinged and GTM Strategist survey of 300 leaders",
+     "text": "Growth Unhinged and GTM Strategist survey of 300 leaders, September 2026 (summary by Salesforge): cold outreach is a core channel for 46%.",
+     "url": "https://www.salesforge.ai/blog/gtm-statistics",
+     "seller": "yes"
+    }
+   ],
+   "otherSide": "Calls went from 0.7% of tasks in 2022 to 11.9%, and 72% of SDR leaders name the phone as their best source of pipeline against 19% for email ([link](https://memoryblue.com/collateral/the-state-of-sales-development-2026/)).",
+   "firstRound": "Wrong",
+   "secondRound": "Wrong",
+   "changed": false,
+   "published": "20 January 2026",
+   "originalUrl": "https://localiq.com/blog/2026-email-marketing-trends/",
+   "pageEditedLater": true
+  },
+  {
+   "id": "P053",
+   "claim": "Cold email pays off less in 2026 than before.",
+   "topic": "Cold email",
+   "bold": false,
+   "grade": "half",
+   "gradeLabel": "Half right",
+   "confidence": "Medium",
+   "why": "Replies fell at one sender and held at another, and most of the long decline happened before 2025.",
+   "test": {
+    "right": "Average reply rates fall against 2025 in at least two independent datasets.",
+    "half": "They fall in one dataset and hold in another.",
+    "wrong": "They hold or rise."
+   },
+   "evidence": [
+    {
+     "source": "Sales.co",
+     "text": "Sales.co, 1.28M contacts: human replies fell from 1.15% (April to December 2025) to 0.67% (January to September 2026).",
+     "url": "https://sales.co/research/cold-email-reply-rates-by-year",
+     "seller": "yes"
+    },
+    {
+     "source": "Amplemarket",
+     "text": "Amplemarket, customer data: replies were about level from 2025 to 2026. The big drop came earlier, from 6.5% in 2022 to 1.8% in 2026, with 76% of it before September 2024.",
+     "url": "https://www.amplemarket.com/reports/state-of-agentic-sales-2026",
+     "seller": "yes"
+    }
+   ],
+   "otherSide": "Hunter saw replies rise from 4.1% to 4.5%, but in 2025. SmartReach's industry line also falls, but it is built from other companies' reports.",
+   "firstRound": "Half right",
+   "secondRound": "Right",
+   "changed": false,
+   "published": "20 January 2026",
+   "originalUrl": "https://localiq.com/blog/2026-email-marketing-trends/",
+   "pageEditedLater": true
+  }
+ ]
+}
