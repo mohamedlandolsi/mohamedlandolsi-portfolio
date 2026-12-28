@@ -36,7 +36,7 @@ Contrast of every text color (4.5 is the floor):
 
 At the strongest spot of the pattern the faintest text still has 4.55:1 in both palettes, so its lines and plates must not get stronger.
 
-Check any new pairing before using it. Text on a picture is measured on the picture, on its worst spot, and while a clip runs. It takes the full text color, because the quiet one is too weak on shadows and glow.
+Check any new pairing before using it. Text on a picture is measured on the picture, on its worst spot, and while a clip runs. It takes the full text color, because the quiet one is too weak on shadows and glow. The quiet color is possible only where a fade has taken the picture back to the ground, as behind the words of a cover in the dark palette.
 
 Mark colors are for shapes, never for text. `--color-mark-off` is quiet on purpose (3.5:1 against the page in dark, 2.3:1 in light), so the number or name it stands for is always written next to it. The live 3D scenes take the same hues (`lib/three/palettes.ts`), the rendered ones have their own materials (`scripts/film/looks.mjs`).
 
@@ -50,8 +50,11 @@ Geist (`--font-sans`) and Geist Mono (`--font-mono`), loaded in `app/layout.tsx`
 |---|---|---|
 | `.type-display` | 440, `clamp(2.5rem, 1.4rem + 4vw, 4.75rem)`, line height 1, -0.045em | The headline of a page |
 | `.type-chapter` | 440, `clamp(2rem, 1.4rem + 2.6vw, 3.75rem)`, line height 1, -0.045em. In a case study up to 2.625rem | The title of a part, always a good step smaller than the headline of its page |
+| `.cover-title` | 440, `--size`: from 1000px `clamp(3.5rem, min(7.2cqw, 13.4cqh), 7.5rem)`, below that `clamp(2.6rem, 12.6vw, 5rem)`. Line height 0.92, -0.055em. 104px in a window of 1440 by 900, at most 120px | The title on the cover of a rebuilt case study |
 | `.type-entry` | 460, `clamp(1.5rem, 1.3rem + 0.7vw, 1.875rem)`, -0.035em | The title of an entry |
 | `.type-number` | 420, `clamp(2.5rem, 1.6rem + 2.7vw, 4.125rem)`, -0.055em | A number that stands on its own |
+| `.case-numbers b` under a `.cover` | 400, `clamp(2.25rem, 1.1rem + 4.6cqw, 4.125rem)`, -0.06em. In a row of five `clamp(2rem, 5.2cqw, 3.5rem)`, so that "3 of 59" keeps to one line | The rows of numbers in a rebuilt case study. They are the picture of their part, so they are larger than its title |
+| `.fall-step b` | 380, `clamp(7rem, min(23cqw, 44cqh), 23rem)`, -0.06em. The words "My review" are smaller | The one number that the fall shows at a time |
 | `.fact b` | 460, `clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem)`, -0.03em | A number that belongs to an entry, a step smaller than its title |
 | `.sec-title` | 440, `clamp(1.75rem, 1.5rem + 1vw, 2.375rem)`, -0.04em | The title of a group in the decision log and the CV |
 | body | 400, 1.0625rem, line height 1.55, -0.006em | Running text |
@@ -74,6 +77,8 @@ Weight 500 is the strongest one in running text and labels (550 for the name in 
 | Header | `--nav-height` 84px, 64px under 760px. No line, no ground. It scrolls away |
 | Case study | From 1080px the list of parts (208px) stands beside the text. In the text everything stands on two lines: `--label` (labels, subheads, IDs, first table column) and `--axis` (what they belong to), which is the second of four columns. Under 640px of text width both fall under each other. `--measure` (50ch) limits running text. The bar with the reading depth and the list of parts stay in view while the page scrolls. All in `components/CaseStudy/case.css` |
 | First screen of the home page | `app/home.css`. From 1000px the film fills the screen and stands on its lower edge, and the words stand in its dark (or shaded) half. Below that: words, film, its note, both buttons, then the rest. On a phone the film goes from edge to edge, on a tablet it is narrower and its sides fade out, so that the rejected companies stay in the picture. `--size` is the headline, `--film` the height of the picture. It has to show headline, run, labels and both buttons without scrolling |
+| Cover of a rebuilt case study | `components/CaseStudy/cover.css`. From 1000px the picture fills the screen down to the bar with the reading depth, and title, sentence, note and four facts stand on its lower left. Below that the picture is the upper 43% of the screen, from edge to edge, and the words follow. The sentence is at most 27em wide at every size. `--lid` is the fade under the header, `--solid` how far the ground goes behind the words |
+| The fall | `components/Fall/fall.css`. From edge to edge, also over the list of the parts, 440svh high while it runs. In a window that is higher than wide the words stand at the top |
 | Work on the home page | `components/Work/work.css`. From 1000px the first model is wider than the text, with its words in the corner its plates leave free, and numbers and link on four columns. The others stand in rows of two, all of one size, on shared lines. On a phone the words come before the model |
 
 ## Components (classes in `globals.css`)
@@ -95,8 +100,11 @@ Weight 500 is the strongest one in running text and labels (550 for the name in 
 | First screen of the home page | `components/Hero`, in `app/home.css` |
 | Work | `components/Work`: `.work-lead`, `.work-pairs` with `.work-entry`, `.work-head`, `.work-facts`, `.work-more`. One link per project, and its reach is the whole entry |
 | Tools, rules, about, contact | `components/Tools` (the grid from `charts/`), `components/Rules`, `components/About` (beside the timeline), `components/Contact` |
-| Case study | In `components/CaseStudy/case.css`: `.case` (the page), `.case-cover`, `.case-bar` with `.case-times` (the three depths, radio inputs; the chosen one has a grey ground and a line), `.case-list` (the parts), `.case-part`, `.case-full` (the full text), `.case-numbers`, `.case-brief`, `.case-map` (model and steps), `.case-stories`, `.case-gallery`, `.case-zoom` (the large picture), `.case-pairs` (a label and its text), `.case-table` (`<Rows>`, with `data-room`), `.case-links` (the buttons at the end) |
-| Drawings | In `components/diagrams/diagrams.css`: `.dg-steps` with `.dg-st` (a flow), `.dg-lanes` (several flows under each other), `.dg-layers` with `.dg-core` (layers), `.dg-shared` (what the steps share), `.draw` (the SVG drawings) |
+| Cover of a rebuilt case study | `components/CaseStudy/Cover.tsx`, in `cover.css`: `.cover`, `.cover-picture`, `.cover-words` with `.cover-title`, `.cover-text`, `.cover-note` (what the picture is made of) and `.cover-facts` |
+| The fall | `components/Fall`: `.fall`, `.fall-stage`, `.fall-steps` with `.fall-step` (`data-tone`, and `data-now` for the one that shows), `.fall-skip` |
+| A sentence per line | `components/Lines`: breaks a short note after a sentence where it does not fit on one line |
+| Case study | In `components/CaseStudy/case.css`: `.case` (the page), `.case-cover` (the older cover, until phase 24), `.case-bar` with `.case-times` (the three depths, radio inputs; the chosen one has a grey ground and a line), `.case-list` (the parts), `.case-part`, `.case-full` (the full text), `.case-numbers`, `.case-brief`, `.case-map` (model and steps), `.case-stories`, `.case-gallery`, `.case-zoom` (the large picture), `.case-pairs` (a label and its text), `.case-table` (`<Rows>`, with `data-room`), `.case-links` (the buttons at the end) |
+| Drawings | In `components/diagrams/diagrams.css`: `.dg-steps` with `.dg-st` (a flow) and `.dg-checks` (what one step does after the other), `.dg-lanes` (several flows under each other), `.dg-layers` with `.dg-core` (layers), `.dg-shared` (what the steps share) |
 | A decision | `.decision` (details/summary panel; a row on a hairline in a case study), `.decision-id`, `.decision-title`, `.decision-content` |
 | Decision log | In `components/DecisionLog/decision-log.css`: `.decision-tools` (search and filters), `.tool-input`, `.seg` + `.seg-option` (radio inputs drawn as chips, the chosen one like the chosen reading depth), `.decision-group`, `.decision-list` (rows in one panel), `.decision-status` (the word "Superseded" in the quiet grey, no tag), `[data-current]` (the row a link pointed at), `.decision-empty` |
 | CV | `.cv-section` (label column and rows), `.cv-entry`, `.cv-entry-head`, `.cv-period`, `.cv-meta`, `.cv-points`, `.cv-stack`, `.cv-rows`; print rules in `app/cv/cv.css` |
@@ -110,7 +118,9 @@ Weight 500 is the strongest one in running text and labels (550 for the name in 
 |---|---|
 | Under the pointer | 0.2 to 0.25 s. The line of a link, the edge of a button or the arrow of a row gets stronger. Only the main button takes a color. Nothing lifts or moves |
 | Press | Buttons and the toggle scale to 0.98 while held |
-| Page change | `.page-enter` (from `app/template.tsx`): a fade of 0.35 s each time a route opens. Not on the first page of a visit, because there it held the headline back (ADR P-17). From phase 23 on, the picture of a project grows into its cover |
+| Page change | `.page-enter` (from `app/template.tsx`): a fade of 0.35 s each time a route opens. Not on the first page of a visit, because there it held the headline back (ADR P-17) |
+| From a project to its case study | The live model of the work list grows into the cover, 0.7 s, and back by the links of the site. The header and the words lie above it the whole time (`components/ProjectPicture`, ADR P-26). Only for a case study with a rendered cover. Back and Forward of the browser change the page without it |
+| The fall | Follows the scroll position, with a delay of 90 ms that turns the steps of a mouse wheel into one movement. The number of a step fades in 0.2 to 0.3 s |
 | Palette switch | A cross-fade of the whole page, 0.35 s (View Transitions, where supported). The icon that appears fades in. The switch waits up to 0.6 s for the rendered picture of the other palette |
 | Copy e-mail | `.label-swap`: the two labels cross-fade in place, and a button that is not the main one takes the green of a yes for two seconds |
 | A decision | Opens in 0.34 s |

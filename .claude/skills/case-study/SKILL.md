@@ -7,14 +7,14 @@ description: Structure, MDX components and review steps for project case study p
 
 Case studies live in `content/case-studies/<slug>.mdx` and render at `/work/<slug>`. The matching entry in `content/projects.json` holds the summary facts, the cover and the links. The full text of a page is its source: short sentences and charts stand next to it, and nothing in it is dropped or changed for them.
 
-All five pages have this structure (ADR P-18). `personal-gtm-engine.mdx` is the pattern for a long one, `signal-machine.mdx` for a short one.
+All five pages have this structure (ADR P-18). `personal-gtm-engine.mdx` is the pattern for a long one, `signal-machine.mdx` for a short one. The GTM Engine is also the pattern for the cinematic look (ADR P-26); the other four follow in phase 24 and have the older cover until then.
 
 ## Page structure
 
-1. **Cover** (from `projects.json`): the title, one or two sentences, role, period and repository beside the project's model. The sentence is the line of the home page, or `cover.text` where that line leaves out what the project is for. `cover.model` names the model, `cover.wide_only` leaves it out on a phone when the same model follows a screen later, and `cover.fact` adds one more fact. A fact with a number needs a claim.
+1. **Cover** (from `projects.json`): the title, one or two sentences, role, period and repository. In the new look they stand on a rendered picture that fills the first screen, with one line that says what the picture is made of. In the older one they stand beside the project's live model. The sentence is the line of the home page, or `cover.text` where that line leaves out what the project is for. `cover.model` names the model, `cover.wide_only` leaves it out on a phone when the same model follows a screen later, and `cover.fact` adds one more fact. A fact with a number needs a claim. `cover.film` gives a page the new cover. It needs `cover.alt` and `cover.labels` with it, and `cover.model` is then the model whose note stands on the cover. How to make the picture: `design-system` skill, `models.md`.
 2. **The bar**, which stays in view: "How much time do you have?" and the part being read. From 1080px the list of parts stands beside the text, on smaller screens it opens from the bar.
 3. **In short**: up to five numbers, then the problem, what I built and what happened, one or two sentences each.
-4. **How it works**: the project's model or drawing with its steps.
+4. **How it works**: the project's model or drawing with its steps. The model is live, because a reader chooses a step in the list or on the model (ADR P-26).
 5. The parts only this project has, one question each. The title of a part is its answer ("377 companies in, 23 out"), and under it stands one chart, drawing or table. It has to be clear when only the titles are read: "The brief's distance rule let almost every lead through", not "The brief's rule fit almost every lead". A number in "In short" is the number of the chart below it.
 6. What broke, and what I changed. Decisions that mattered. Results. What I would do next.
 
@@ -45,13 +45,14 @@ The whole text is always in the page. Hidden text is `hidden="until-found"`, so 
 | `<Decision id open?>` | One decision from `decisions.json`, with a link into the log |
 | `<Metric claim>` | A number inside a sentence, as the claim's `inline` phrase, with its source on hover or focus |
 | `<Diagram name alt>` | A drawing from `components/diagrams/` with the alt as its name. A caption is optional: it says where the drawing comes from or what it leaves out, never what the text above it already says |
-| `<RuleChart project>`, `<RuleList project>` | The rules of a sieve as one square per company, and as text |
+| `<RuleChart project id?>`, `<RuleList project>` | The rules of a sieve as one square per company, and as text. The `id` is for the link that leads past the fall |
+| `<Fall project chart>` | One run as a scene that follows the scroll position. Only in "The filter" of the GTM Engine: the site has one such scene. `chart` is the `id` of the `RuleChart` that stands right below it with the same numbers |
 | `<Shares heads rows tones>` | Parts of a whole in squares, several cases under each other |
 | `<Counts claim rows title?>` | What a total is made of, one square per thing. A row can name its own `claim` |
 | `<Scores names rows>` | One or two scores per line on a scale from 0 to 100 |
 | `<Bars title claim rows full?>` | One measure in two or three cases. A row can name its own `claim`. `full` names the number a bar over the whole width stands for, so two charts in a row have one scale |
 | `<Rows heads rows room?>` | A small table. It becomes a list on a phone. `room="last"` gives the last column the room, `room="same"` makes two columns to compare, side by side on a phone too |
-| `<Screenshot project id near? upto?>`, `<Gallery project ids near?>` | Redacted pictures from `projects.json` (`screenshots`). A click opens the picture large on the page. `near` shows its upper left part closer. `upto` shows only its top, so many pixels of the file, for the first rows of a long table |
+| `<Screenshot project id near? upto?>`, `<Gallery project ids near?>` | Redacted pictures from `projects.json` (`screenshots`). A click opens the picture large on the page. `near` shows its upper left part closer. `upto` shows only its top, so many pixels of the file, for the first rows of a long table. A mostly white one gets `"bright": true` in `projects.json`: the dark palette dims it until the pointer is on it |
 | `<Video project>`, `<Links slug>` | The walkthrough; repo, Loom and the decisions of the project as buttons at the end. A link that starts with `TODO` is left out |
 
 They are registered in `mdx-components.tsx`. Numbers in a chart come from the `data` of a claim, never from the MDX. A table is `<Rows>`: Markdown tables are not supported.
@@ -83,7 +84,9 @@ Style: see the `design-system` skill (`models.md`, last section).
 3. At each depth: every old link lands on its heading, below the header and the bar.
 4. The keyboard moves the choice of depth, the list, the steps, the stories and the pictures.
 5. Print has all the text. Without JavaScript everything is open. Without WebGL the model shows its picture and labels.
-6. Then `visual-qa` at 360, 768 and 1440 in both palettes, at "5 minutes" and at "Everything".
+6. With a rendered cover: every word on it has 4.5:1 on the pixels around it, in both palettes, from 360 to 1920 and in a low window (1000 by 700). From the home page the picture grows into the cover and back, the title is never covered, and under reduced motion the page changes at once.
+7. With the fall: scroll down, back up and fast. The stage is never empty, and "Skip to the chart" works with the keyboard. Under reduced motion, with Save-Data and without JavaScript there is one still with the number of those that are lit, and no request for a `.reel`. Capture it only after it has loaded (about 5 s after it comes near).
+8. Then `visual-qa` at 360, 768 and 1440 in both palettes, at "5 minutes" and at "Everything".
 
 ## Publishing
 

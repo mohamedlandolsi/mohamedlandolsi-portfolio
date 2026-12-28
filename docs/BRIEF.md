@@ -18,7 +18,7 @@ The differentiator is not the tools (everyone lists n8n and Clay). It is the dis
 
 Mohamed's systems screen hundreds of companies so that a few carefully reviewed messages go out, the opposite of mass outreach. The site shows this like a film (ADR P-20): **light means yes**. A company that passes the rules is lit, a rejected one stays dark, and the amber ring is the person who approves. In the dark mode the systems stand in black glass, in the light mode in white plaster in the light of a morning window. A toggle in the header switches between the two.
 
-What people remember are the **pictures**: real runs and real workflows, built from their own data. On the home page that is one rendered film on the first screen (ADR P-21) and a live 3D model for every project (ADR P-24). The film is the **sieve**: 377 real companies from one real run fall through real rule gates, and 23 move on, ending at the amber "my review" ring. Everything around the pictures is calm, on a ground with a faint pattern of empty plates (ADR P-25), and everything that has to be read exactly is flat.
+What people remember are the **pictures**: real runs and real workflows, built from their own data. On the home page that is one rendered film on the first screen (ADR P-21) and a live 3D model for every project (ADR P-24). In the GTM Engine case study it is a rendered cover, the live model with its stages, and one scene that falls with the companies through the rules while the reader scrolls (ADR P-26). The film is the **sieve**: 377 real companies from one real run fall through real rule gates, and 23 move on, ending at the amber "my review" ring. Everything around the pictures is calm, on a ground with a faint pattern of empty plates (ADR P-25), and everything that has to be read exactly is flat.
 
 The site gets this look page by page: phases 21 to 26 in `docs/CINEMATIC_PLAN_2026-12.md`. Since phase 21 every page has the new colors, type and header. The home page has its new layout since phase 22 (26 December 2026), the other pages still have the older one.
 
@@ -55,7 +55,9 @@ No blog at launch. No `/about` page (about lives on the home page). No contact f
 
 ## Case study page
 
-A cover with the project's model and four facts, then a bar that stays in view with the reading depth (1 minute, 5 minutes, everything), the current section and the progress. Every section starts with a picture or a number. "Everything" holds the full text: no sentence of the older pages was removed.
+A cover with a picture of the project, what it is in one sentence, and four facts, then a bar that stays in view with the reading depth (1 minute, 5 minutes, everything), the current section and the progress. Every section starts with a picture or a number. "Everything" holds the full text: no sentence of the older pages was removed.
+
+The GTM Engine has the cinematic look (phase 23): a rendered picture fills the first screen, and the model on the home page grows into it. In "The filter" the reader falls with the companies that pass through the five rules, or skips to the chart. The other four pages get their covers in phase 24.
 
 The parts, in this order: in short, how it works (the project's model or drawing), the parts only this project has, what broke and what changed, decisions that mattered (embedded, expandable, linked to `/decisions`), results, what I would do next, links.
 

@@ -16,7 +16,9 @@ Check every page against this list before calling it done. The look uses a black
 - A border around text that cannot be clicked. It looks like one more button. A status such as "Superseded" is a word, not a tag.
 - Two things filled with the color of the text on one screen. That is the look of the main button. A chosen filter has a grey ground and a line.
 - Text that starts at a third or fourth place from the left. A case study has two: labels, and what they belong to.
-- A row of numbers larger than the title they belong to, or a number that already stands in the picture above it.
+- A row of numbers larger than the title they belong to. The rebuilt case studies are the exception: there the row is the picture of its part.
+- A number that already stands in the picture above it. The chart under the fall is the exception, because it is the version for everybody who skips the scene or sees only the still.
+- A cover that does not say what its picture is made of.
 
 ## Pictures, 3D and charts
 
@@ -26,7 +28,10 @@ Check every page against this list before calling it done. The look uses a black
 - Text on a picture without a check of its contrast on the worst spot, also while the clip runs.
 - More than one clip on a page, a clip that cannot be paused, or one that starts under reduced motion or with Save-Data.
 - 3D where people compare values: bars, pies or axes in perspective. Those are flat charts.
-- A live model that loops, turns by itself or takes over scrolling. On the home page the scroll position turns it by a few degrees, no more (ADR P-24). One film on the whole site is moved by scrolling, the fall in the GTM Engine case study.
+- A live model that loops, turns by itself or takes over scrolling. On the home page the scroll position turns it by a few degrees, no more (ADR P-24). One scene on the whole site is moved by scrolling, the fall in the GTM Engine case study.
+- A second scene that follows the scroll position, one without a link past it, or one that changes the speed of the page.
+- A still that names a number which is not lit in it. At rest the fall says 23, not 377.
+- A picture that covers the title on its way from one page to the next.
 - A chart whose values cannot be read without its colors, or a mark without a number or name beside it.
 - Bars over time on a line of their own, or far from their dates: they read as skill bars. The dates stand in text, and the months right under them (`Timeline`).
 - A part of a model that stands out for no reason the page gives.
@@ -47,7 +52,7 @@ Check every page against this list before calling it done. The look uses a black
 - A third accent (purple, pink, blue buttons).
 - Green for something that passed no check: a link, a heading, a tool, a month, a row under the pointer. The main button under the pointer is the one exception.
 - Amber for anything but the person: a status, my availability, decoration.
-- Gradients on buttons, text or panels. The only ones in CSS are fades in the color of the ground: under text that stands on a picture, at the edge of a picture, and where the pattern of the ground begins.
+- Gradients on buttons, text or panels. The only ones in CSS are fades in the color of the ground: under text and the header where they stand on a picture, at the edge of a picture, and where the pattern of the ground begins.
 
 ## Motion
 
