@@ -91,13 +91,16 @@ Local checks on the production build (Lighthouse 13, mobile):
 
 axe-core 4.10 (WCAG 2.2 AA and best practices): no violations on all routes, both palettes, at 360 and 1280 px.
 
-Scores (fill in after the preview deploy):
+Scores of the live site (pagespeed.web.dev, mobile, 28 December 2026, after the Prediction Scorecard went online):
 
-| Route | Performance | Accessibility | Best Practices | SEO |
-|---|---|---|---|---|
-| `/` | | | | |
-| `/work/personal-gtm-engine` | | | | |
-| `/decisions` | | | | |
+| Route | Performance | Accessibility | Best Practices | SEO | Largest paint |
+|---|---|---|---|---|---|
+| `/` | 100 | 100 | 100 | 100 | 1.3 s |
+| `/work/personal-gtm-engine` | 98, then 100 | 100 | 100 | 100 | 2.3 s, then 1.4 s |
+| `/work/prediction-scorecard` | 100 | 100 | 100 | 100 | 1.4 s |
+| `/decisions` | 100 | 100 | 100 | 100 | 1.2 s |
+
+A third report on `/work/personal-gtm-engine` gave 90, 100, 96 and 92 with a largest paint of 1.4 s: the test machine could not load `robots.txt` in time.
 
 ## Phase 8: ship
 
