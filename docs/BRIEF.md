@@ -32,6 +32,7 @@ The site gets this look page by page: phases 21 to 26 in `docs/CINEMATIC_PLAN_20
 | `/work/wavess` | Internship case study | `case-studies/wavess.mdx` |
 | `/work/signal-machine` | Case study of a prototype | `case-studies/signal-machine.mdx` |
 | `/work/pharmacy-lead-table` | Case study of a take-home assignment | `case-studies/pharmacy-lead-table.mdx` |
+| `/work/prediction-scorecard` | Case study of a study: 53 predictions checked, with a searchable list | `case-studies/prediction-scorecard.mdx`, `scorecard.json` |
 | `/decisions` | Searchable decision log across projects, deep-linkable by ID | `decisions.json` |
 | `/cv` | One-page HTML CV, print-ready, plus a PDF download | `profile.json`, `experience.json`, `skills.json` |
 | `/404` | "This page did not pass the gates." plus links home and to work | |

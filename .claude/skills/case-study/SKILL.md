@@ -7,11 +7,11 @@ description: Structure, MDX components and review steps for project case study p
 
 Case studies live in `content/case-studies/<slug>.mdx` and render at `/work/<slug>`. The matching entry in `content/projects.json` holds the summary facts, the cover and the links. The full text of a page is its source: short sentences and charts stand next to it, and nothing in it is dropped or changed for them.
 
-All five pages have this structure (ADR P-18). `personal-gtm-engine.mdx` is the pattern for a long one, `signal-machine.mdx` for a short one. The GTM Engine is also the pattern for the cinematic look (ADR P-26); the other four follow in phase 24 and have the older cover until then.
+All six pages have this structure (ADR P-18). `personal-gtm-engine.mdx` is the pattern for a long one, `signal-machine.mdx` for a short one. The GTM Engine is also the pattern for the cinematic look (ADR P-26); the other four follow in phase 24 and have the older cover until then.
 
 ## Page structure
 
-1. **Cover** (from `projects.json`): the title, one or two sentences, role, period and repository. In the new look they stand on a rendered picture that fills the first screen, with one line that says what the picture is made of. In the older one they stand beside the project's live model. The sentence is the line of the home page, or `cover.text` where that line leaves out what the project is for. `cover.model` names the model, `cover.wide_only` leaves it out on a phone when the same model follows a screen later, and `cover.fact` adds one more fact. A fact with a number needs a claim. `cover.film` gives a page the new cover. It needs `cover.alt` and `cover.labels` with it, and `cover.model` is then the model whose note stands on the cover. How to make the picture: `design-system` skill, `models.md`.
+1. **Cover** (from `projects.json`): the title, one or two sentences, role, period and repository. In the new look they stand on a rendered picture that fills the first screen, with one line that says what the picture is made of. In the older one they stand beside the project's live model. The sentence is the line of the home page, or `cover.text` where that line leaves out what the project is for. `cover.model` names the model, `cover.wide_only` leaves it out on a phone when the same model follows a screen later, and `cover.facts` adds more facts, each with a label (`href` makes one a link). A fact with a number needs a claim. `cover.film` gives a page the new cover. It needs `cover.alt` and `cover.labels` with it, and `cover.model` is then the model whose note stands on the cover. How to make the picture: `design-system` skill, `models.md`.
 2. **The bar**, which stays in view: "How much time do you have?" and the part being read. From 1080px the list of parts stands beside the text, on smaller screens it opens from the bar.
 3. **In short**: up to five numbers, then the problem, what I built and what happened, one or two sentences each.
 4. **How it works**: the project's model or drawing with its steps. The model is live, because a reader chooses a step in the list or on the model (ADR P-26).
@@ -48,10 +48,13 @@ The whole text is always in the page. Hidden text is `hidden="until-found"`, so 
 | `<RuleChart project id?>`, `<RuleList project>` | The rules of a sieve as one square per company, and as text. The `id` is for the link that leads past the fall |
 | `<Fall project chart>` | One run as a scene that follows the scroll position. Only in "The filter" of the GTM Engine: the site has one such scene. `chart` is the `id` of the `RuleChart` that stands right below it with the same numbers |
 | `<Shares heads rows tones>` | Parts of a whole in squares, several cases under each other |
-| `<Counts claim rows title?>` | What a total is made of, one square per thing. A row can name its own `claim` |
+| `<Counts claim rows title?>` | What a total is made of, one square per thing. A row can name its own `claim` and a `tone` |
+| `<Pairs rows>` | Short points: what each is about, and beside it the sentence that says it |
+| `<Words title>` | The words of a field, for readers who do not work in it. Closed at every reading time |
 | `<Scores names rows>` | One or two scores per line on a scale from 0 to 100 |
 | `<Bars title claim rows full?>` | One measure in two or three cases. A row can name its own `claim`. `full` names the number a bar over the whole width stands for, so two charts in a row have one scale |
 | `<Rows heads rows room?>` | A small table. It becomes a list on a phone. `room="last"` gives the last column the room, `room="same"` makes two columns to compare, side by side on a phone too |
+| `<GradeKey>`, `<BoldOrSafe>`, `<Cases>` with `<Case>`, `<Rounds>`, `<RoundTotals>`, `<Changes>` with `<Change>`, `<Predictions>` | Only for the prediction scorecard (`components/Scorecard/`). They read `content/scorecard.json`. `<Predictions>` is the list with search and filters, and a link like `#P004` opens a row |
 | `<Screenshot project id near? upto?>`, `<Gallery project ids near?>` | Redacted pictures from `projects.json` (`screenshots`). A click opens the picture large on the page. `near` shows its upper left part closer. `upto` shows only its top, so many pixels of the file, for the first rows of a long table. A mostly white one gets `"bright": true` in `projects.json`: the dark palette dims it until the pointer is on it |
 | `<Video project>`, `<Links slug>` | The walkthrough; repo, Loom and the decisions of the project as buttons at the end. A link that starts with `TODO` is left out |
 
@@ -71,6 +74,7 @@ A screenshot covers every prospect name with a solid block and has no browser ch
 | `job-radar-rules` | The README of the job-radar repository (versioned config) and the v2 runbook |
 | `signal-machine` | The README of the signal-machine repository ("How it works") |
 | `pharmacy-lead-table` | The build guide and the Part 2 summary of the take-home |
+| `prediction-scorecard` | The text of the case study, part "How it works" |
 | `wavess-architecture` | `docs/reference/wavess/p69-069.png` (Figure 2.13). Redraw: Portal, Tropicc, Oceanss on top; Wavess-Core below; shared PostgreSQL, Redis, workers and LLM chain at the bottom. No client names |
 | `wavess-access` | Report section 3.2.1 and Table 3.1 (the access layers, claim W10) |
 | `wavess-llm-router` | Report section 3.2.2 and Table 3.2 (the three routing paths), with `docs/reference/wavess/p78-078.png` (Figure 2.18). Fallbacks are listed as a set: the report does not give their order |

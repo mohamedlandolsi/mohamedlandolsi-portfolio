@@ -25,7 +25,7 @@ Colors, type, header, footer, buttons and links are new on every page since phas
 
 | | Not rebuilt yet | Rebuilt |
 |---|---|---|
-| Pages | The other four case studies (24), then decisions, CV, walkthrough and 404 (25) | Home (22), GTM Engine (23) |
+| Pages | The other five case studies (24), then decisions, CV, walkthrough and 404 (25) | Home (22), GTM Engine (23) |
 | First screen | Words beside a model, or a title alone | A rendered picture fills it, behind the words and the header (`components/Film/`): on the home page with a clip, on the cover of a case study without one |
 | Further down | Live 3D models in their place beside the text (`components/Model/`) | On the home page the live 3D model of every project, large and without a frame: Mohamed likes them better there than rendered pictures (ADR P-24). In a case study the live model beside the list of its stages (ADR P-26). In the GTM Engine also the fall, the one scene that follows the scroll position |
 

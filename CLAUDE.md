@@ -43,7 +43,7 @@ npm run film       # renders the pictures and clips that are outdated (needs a g
 
 ## Content: single source of truth
 
-- All facts live in `content/`: `profile.json`, `experience.json`, `projects.json`, `skills.json`, `decisions.json`, `claims.md`, and `content/case-studies/*.mdx`.
+- All facts live in `content/`: `profile.json`, `experience.json`, `projects.json`, `skills.json`, `decisions.json`, `scorecard.json` (the 53 rows of the prediction scorecard), `claims.md`, and `content/case-studies/*.mdx`.
 - Pages render from these files. Never hard-code a fact, number, date, name or link in a component.
 - Never invent or round a number. Every number shown must exist in `content/claims.md` with its source and date. If a number is missing, leave a visible `TODO` and tell Mohamed.
 - If `content/` contradicts anything else (an old CV, the old site, your memory), `content/` wins.
@@ -75,13 +75,15 @@ components/             one folder per component
   Model/                3D models: figures (data and labels), stills, loader
   charts/               unit rows, dot plot, bars, tool grid, timeline
   CaseStudy/            the case study page: cover, reading depth, parts, stages, stories, pictures
+  Filters/              chips, search field and links to a row, for the decision log and the list of predictions
   Fall/                 the one scene that follows the scroll position, in the GTM Engine case study
   Lines/                a short note, broken after a sentence
   Opening/              stands after the first screen of a long page, so that is painted first (ADR P-19)
+  Scorecard/            the charts and the list of the prediction scorecard
   ProjectPicture/       ties a project's model on the home page to its cover, so that one grows into the other
   diagrams/, mdx/       drawings, and what a case study can use in its MDX
 content/                facts (see above); workflows/ is written by scripts/extract-workflow.mjs
-lib/content.ts          typed loaders for content/*.json
+lib/content.ts          typed loaders for content/*.json (lib/scorecard.ts for the predictions)
 lib/three/              the 3D stage and the shapes; the only place in the site that imports three
 scripts/                check-content, extract-workflow, render-stills, browser (opens Chrome without a window)
   film/                 the renderer: the list of films, their shots, the two looks

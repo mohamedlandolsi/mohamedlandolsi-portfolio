@@ -124,6 +124,7 @@ On the home page every project has one (ADR P-24). In the case studies the model
 | `platform` | The Wavess platform in three layers | W2, W4, the case study text | Home. Wavess, the cover |
 | `signals` | Where every job post of a Signal Machine run ended up | S1, S2, S3, S5 | Home. Signal Machine, the cover |
 | `leads` | The pharmacy leads, each as tall as its tier | P3, P5 | Home. Pharmacy, the cover |
+| `grades` | The 53 predictions in the stack of their grade. The three I changed stick out and have an amber edge | C2, `scorecard.json` | Home. Prediction Scorecard, the cover |
 
 ```tsx
 <Model figure="radar" replay />
@@ -173,7 +174,7 @@ The still picture is the layout. The live model repeats its proportions at every
 ### Labels
 
 - HTML text at a named point of the model (its `anchors`). Three places: `column` (beside the model, with a thin line to the point), `above`, and `plate` (printed on a plate, in its perspective).
-- `value` is a number from the data or a name; `text` says what it is, and whether it is a part of the number above it ("of these, to a person"). `apart` keeps a number that counts something else away from the others. `tone` marks only what passed (green) and the human step (amber).
+- `value` is a number from the data or a name; `text` says what it is, and whether it is a part of the number above it ("of these, to a person"). `apart` keeps a number that counts something else away from the others. `mark` puts the square of the charts before the text, where the labels are the key to the colors and no line leads to a point. `tone` marks only what passed (green) and the human step (amber).
 - Two layouts: `wide`, and `narrow` for a box under 480px. Printed text that would come out under 9px is left out. The names then stand under the note as text (`names` in `figures.ts` is the word before them: "Stages").
 - Under every model stands one line (`note`) that says what one object is: "One cube per company."
 - The description replaces the labels for a screen reader, because `role="img"` hides what is inside. So it names every number: up to four sentences.
@@ -199,7 +200,7 @@ Server components in HTML and CSS with one stylesheet, `charts.css`. The value a
 
 | Part | Use it for |
 |---|---|
-| `UnitRows`, `Units`, `UnitKey` | Counts up to a few hundred: one square per thing. Lines break after a round number, so they can be counted |
+| `UnitRows`, `Units`, `UnitKey`, `Mark` | Counts up to a few hundred: one square per thing. A grade has a look of its own: `pass` is right, `half` is half green and half grey, `wrong` has the color of the text, `none` is only an outline. Wrong is never amber. Lines break after a round number, so they can be counted |
 | `DotPlot` | One or two scores per line, on a scale from 0 to 100. The higher one stands above the line |
 | `BarPair` | One measure in two cases, mostly before and after |
 | `ToolGrid` | Which tool was used in which project (`lib/tools.ts`) |
